@@ -181,6 +181,39 @@ public class PlayerState
 		return ownedItems.getOrDefault(itemId, 0);
 	}
 
+	/** The id of everything the player has at least one of. */
+	public Set<Integer> getOwnedItemIds()
+	{
+		return java.util.Collections.unmodifiableSet(ownedItems.keySet());
+	}
+
+	/** Boss names with a kill count on record, as they were set. */
+	public Map<String, Integer> getBossKillCounts()
+	{
+		return java.util.Collections.unmodifiableMap(bossKillCounts);
+	}
+
+	private String slayerTask;
+	private int slayerTaskRemaining;
+
+	/** The assigned Slayer task and how many are left to kill; a null name for none. */
+	public void setSlayerTask(String name, int remaining)
+	{
+		this.slayerTask = name;
+		this.slayerTaskRemaining = remaining;
+	}
+
+	/** What the player's Slayer master last assigned, or null when there is no task. */
+	public String getSlayerTask()
+	{
+		return slayerTask;
+	}
+
+	public int getSlayerTaskRemaining()
+	{
+		return slayerTaskRemaining;
+	}
+
 	public void setEquippedItems(Set<Integer> items)
 	{
 		this.equippedItems = items;

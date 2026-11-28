@@ -351,30 +351,30 @@ public class ContentDatabaseTest
 	}
 
 	/**
-	 * Woodcutting is judged end to end, and should stay that way. The axis is
-	 * populated skill by skill, so a partially judged skill is the dangerous
-	 * state: an unlabelled method next to labelled ones reads as "ordinary"
-	 * when it actually means "nobody has looked". Add the judgement when you
-	 * add the method, or add the skill to the exemption below with a reason.
+	 * Every method is judged for attention, and should stay that way. A
+	 * partially judged file is the dangerous state: an unlabelled method next to
+	 * labelled ones reads as "ordinary" when it actually means "nobody has
+	 * looked". Add the judgement when you add the method - gen_methods.py will
+	 * not run without it.
 	 */
 	@Test
-	public void everyWoodcuttingMethodIsJudgedForAttention()
+	public void everyMethodIsJudgedForAttention()
 	{
 		List<String> unjudged = new ArrayList<>();
 		for (TrainingMethod method : methods)
 		{
-			if (!"WOODCUTTING".equals(method.getSkill()) || method.isTickManipulation())
+			if (method.isTickManipulation())
 			{
 				continue;
 			}
 			if (method.getAttention() == null)
 			{
-				unjudged.add(method.getName() + " " + method.getMinLevel()
-					+ "-" + method.getMaxLevel());
+				unjudged.add(method.getSkill() + " " + method.getName() + " "
+					+ method.getMinLevel() + "-" + method.getMaxLevel());
 			}
 		}
 
-		assertEquals("Woodcutting methods with no attention judgement: " + unjudged,
+		assertEquals("methods with no attention judgement: " + unjudged,
 			0, unjudged.size());
 	}
 

@@ -141,11 +141,13 @@ m("FARMING", 9, 99, "Herb runs", None,
 MG = W + "Magic_training"
 m("MAGIC", 1, 21, "Enchanting jewellery / spells on crabs", 32000, None, MG)
 m("MAGIC", 21, 55, "Low Level Alchemy", 60000,
-  "Stationary and cheap; the standard way through the 20s and 30s", MG)
+  "Stationary and cheap; the standard way through the 20s and 30s", MG,
+  xp_each=31, consumes=[("Nature rune", 1)])
 m("MAGIC", 43, 55, "Superheat Item", 97000,
   "Gives Smithing xp at the same time, but you pay for the ore", MG)
 m("MAGIC", 55, 99, "High Level Alchemy (passive)", 78000,
-  "Done alongside another activity rather than as a session of its own", MG)
+  "Done alongside another activity rather than as a session of its own", MG,
+  xp_each=65, consumes=[("Nature rune", 1)])
 m("MAGIC", 55, 80, "Tele-alching at Camelot", 144000,
   "Alch between teleports; profitable and needs no combat", MG)
 m("MAGIC", 70, 99, "Ice Bursting maniacal monkeys", 310000,
@@ -156,7 +158,8 @@ m("MAGIC", 70, 99, "Ice Bursting zombie pirates", 330000,
 m("MAGIC", 80, 99, "Stun-alching", 256000,
   "Fastest non-combat Magic, at a punishing click rate", MG)
 m("MAGIC", 86, 99, "Plank Make", 90000,
-  "Near-AFK and profitable; requires Lunar Diplomacy", MG)
+  "Near-AFK and profitable; requires Dream Mentor. An earth staff covers the earth runes.", MG,
+  xp_each=90, consumes=[("Astral rune", 2), ("Nature rune", 1)])
 
 # ---------------------------------------------------------------- SMITHING
 S = W + "Smithing_training"
@@ -170,9 +173,11 @@ m("SMITHING", 15, 99, "Blast Furnace (iron through rune bars)", 75000,
 m("SMITHING", 20, 99, "Dart tips and nails", 13000,
   "Near-zero attention; usually breaks even", S)
 m("SMITHING", 35, 99, "Steel cannonballs", 14000,
-  "The AFK option — slow, but you can run it while doing something else", S)
+  "The AFK option — slow, but you can run it while doing something else", S,
+  xp_each=25.6, consumes=[("Steel bar", 1)])
 m("SMITHING", 40, 99, "Blast Furnace (gold bars, goldsmith gauntlets)", 380000,
-  "By far the fastest Smithing; needs goldsmith gauntlets, ice gloves and Family Crest", BF)
+  "By far the fastest Smithing; needs goldsmith gauntlets, ice gloves and Family Crest", BF,
+  xp_each=56.2, consumes=[("Gold ore", 1)])
 
 # ---------------------------------------------------------------- RANGED
 R = W + "Ranged_training"
@@ -216,14 +221,33 @@ m("MINING", 92, 99, "Amethyst", 22000, "Slow but profitable and nearly AFK", MI)
 # ---------------------------------------------------------------- CRAFTING
 C = W + "Crafting_training"
 m("CRAFTING", 1, 20, "Leather crafting (gloves through chaps)", 60000, None, C)
-m("CRAFTING", 20, 54, "Cutting gems (sapphire through diamond)", 139000,
-  "Rate roughly doubles as better gems unlock; a jeweller's chisel adds another ~10%", C)
+# One row per gem rather than "sapphire through diamond": that name is a class
+# of item, so there was nothing to count, and one rate for the lot was the
+# sapphire rate all the way to 54. The wiki's table assumes 2,780 gems an hour.
+m("CRAFTING", 20, 27, "Cutting sapphires", 139000,
+  "A jeweller's chisel adds another ~10% to every gem", C,
+  xp_each=50, consumes=[("Uncut sapphire", 1)])
+m("CRAFTING", 27, 34, "Cutting emeralds", 188000, None, C,
+  xp_each=67.5, consumes=[("Uncut emerald", 1)])
+m("CRAFTING", 34, 43, "Cutting rubies", 236000, None, C,
+  xp_each=85, consumes=[("Uncut ruby", 1)])
+m("CRAFTING", 43, 54, "Cutting diamonds", 299000, None, C,
+  xp_each=107.5, consumes=[("Uncut diamond", 1)])
 m("CRAFTING", 54, 63, "Crafting battlestaves", 245000,
   "Fast and close to break-even if you alch the staves", C)
 m("CRAFTING", 61, 99, "Superglass Make", 108000,
   "Requires Lunar Diplomacy; profitable and calmer than d'hide", C)
-m("CRAFTING", 63, 99, "Dragonhide bodies", 313000,
-  "Fastest normal-pace Crafting; a costume needle removes the thread juggling", C)
+# Likewise one row per hide. The single row quoted the green rate to 99 and
+# could not say how much leather to buy. The wiki assumes 1,685 bodies an hour.
+m("CRAFTING", 63, 71, "Green dragonhide bodies", 313000,
+  "Fastest normal-pace Crafting; a costume needle removes the thread juggling", C,
+  xp_each=186, consumes=[("Green dragon leather", 3)])
+m("CRAFTING", 71, 77, "Blue dragonhide bodies", 354000, None, C,
+  xp_each=210, consumes=[("Blue dragon leather", 3)])
+m("CRAFTING", 77, 84, "Red dragonhide bodies", 394000, None, C,
+  xp_each=234, consumes=[("Red dragon leather", 3)])
+m("CRAFTING", 84, 99, "Black dragonhide bodies", 435000, None, C,
+  xp_each=258, consumes=[("Black dragon leather", 3)])
 
 # ---------------------------------------------------------------- WOODCUTTING
 WC = W + "Woodcutting_training"
@@ -345,7 +369,8 @@ m("COOKING", 30, 99, "1-tick karambwan", 464000,
   "Tick-perfect cooking; the fastest Cooking in the game, near 1M/hr by level 99", CO, tick=True)
 m("COOKING", 40, 68, "Cooking lobsters", 120000, "Cheap, and profitable at most prices", CO)
 m("COOKING", 68, 99, "Jugs of wine", 490000,
-  "Fastest normal-pace Cooking, and wine never burns", CO)
+  "Fastest normal-pace Cooking, and wine never burns", CO,
+  xp_each=200, consumes=[("Grapes", 1), ("Jug of water", 1)])
 m("COOKING", 84, 99, "Cooking anglerfish", 305000,
   "Fast and turns a profit rather than costing one", CO)
 
@@ -373,21 +398,27 @@ m("FIREMAKING", 50, 99, "Wintertodt", 161000,
   "Pays in supply crates and pyromancer pieces and gives passive Woodcutting xp; ~320k by level 99",
   W + "Wintertodt", activity="minigame_wintertodt")
 m("FIREMAKING", 75, 99, "Burning magic logs", 451000,
-  "Much faster than Wintertodt, but you are buying every log", FM)
+  "Much faster than Wintertodt, but you are buying every log", FM,
+  xp_each=303.8, consumes=[("Magic logs", 1)])
 m("FIREMAKING", 90, 99, "Burning redwood logs", 519000,
-  "Fastest Firemaking in the game, and the most expensive", FM)
+  "Fastest Firemaking in the game, and the most expensive", FM,
+  xp_each=350, consumes=[("Redwood logs", 1)])
 
 # ---------------------------------------------------------------- HERBLORE
 H = W + "Herblore_training"
 m("HERBLORE", 1, 30, "Attack and antipoison potions", 62000,
   "Druidic Ritual unlocks the skill at level 3 and quests cover much of the rest of this bracket", H)
-m("HERBLORE", 30, 38, "Defence potions", 187000, None, H)
-m("HERBLORE", 38, 63, "Prayer potions", 218000, "Profitable as well as fast", H)
+m("HERBLORE", 30, 38, "Defence potions", 187000, None, H,
+  xp_each=75, consumes=[("Ranarr potion (unf)", 1), ("White berries", 1)])
+m("HERBLORE", 38, 63, "Prayer potions", 218000, "Profitable as well as fast", H,
+  xp_each=87.5, consumes=[("Ranarr potion (unf)", 1), ("Snape grass", 1)])
 m("HERBLORE", 60, 99, "Mastering Mixology", 105000,
   "Requires Children of the Sun; slower, but it pays in reward points rather than costing gp",
   W + "Mastering_Mixology")
-m("HERBLORE", 63, 69, "Super restores", 356000, None, H)
-m("HERBLORE", 69, 92, "Antifire potions", 393000, None, H)
+m("HERBLORE", 63, 69, "Super restores", 356000, None, H,
+  xp_each=142.5, consumes=[("Snapdragon potion (unf)", 1), ("Red spiders' eggs", 1)])
+m("HERBLORE", 69, 92, "Antifire potions", 393000, None, H,
+  xp_each=157.5, consumes=[("Lantadyme potion (unf)", 1), ("Dragon scale dust", 1)])
 m("HERBLORE", 77, 99, "Stamina / extended antifire with tick manipulation", 535000,
   "Tick-perfect mixing; the fastest Herblore short of the very top potions", H, tick=True)
 m("HERBLORE", 92, 99, "Super antifire potions", 450000, None, H)
@@ -459,11 +490,14 @@ m("HUNTER", 91, 99, "Hunter rumours — Master tier (Hunters' Guild)", 195000,
 CN = W + "Construction_training"
 m("CONSTRUCTION", 1, 33, "Planks, crude chairs and oak repair benches", 120000, None, CN)
 m("CONSTRUCTION", 33, 52, "Oak larders", 480000,
-  "A butler from level 40 does the banking for you", CN)
+  "A butler from level 40 does the banking for you", CN,
+  xp_each=480, consumes=[("Oak plank", 8)])
 m("CONSTRUCTION", 52, 77, "Mahogany tables", 900000,
-  "Needs a demon butler; among the most expensive training in the game", CN)
+  "Needs a demon butler; among the most expensive training in the game", CN,
+  xp_each=840, consumes=[("Mahogany plank", 6)])
 m("CONSTRUCTION", 74, 99, "Oak dungeon doors", 550000,
-  "The budget option — meaningfully cheaper than mahogany for a modest rate loss", CN)
+  "The budget option — meaningfully cheaper than mahogany for a modest rate loss", CN,
+  xp_each=600, consumes=[("Oak plank", 10)])
 m("CONSTRUCTION", 77, 99, "Gnome benches (superior garden)", 1100000,
   "Fastest xp/hr of any skill in the game; needs a demon butler", CN)
 
@@ -533,6 +567,151 @@ m("SAILING", 73, 80, "Shipwreck salvaging (mercenary wrecks)", 55000,
 m("SAILING", 80, 99, "Shipwreck salvaging (Fremennik and merchant wrecks)", 65000,
   "Two rune hooks; merchant wrecks from 87 reach 80-95k an hour with dragon hooks",
   SS, attention="AFK")
+
+# ---------------------------------------------------------------- attention
+# How much of the player's attention each method costs, for every skill that
+# was not judged where it is written above (Woodcutting and Sailing were).
+#
+# A table rather than an argument on each row because the point is that it is
+# COMPLETE: a skill with some methods labelled and some not reads as though the
+# unlabelled ones were ordinary, which nobody decided. So every method that is
+# not tick manipulation has to appear here or carry its own judgement, and the
+# asserts below fail the run when one does not.
+#
+# AFK means minutes between inputs or none to speak of; DEMANDING means
+# near-constant input to reach the stated rate; ORDINARY is everything else and
+# prints no label. A method that is merely repetitive is ORDINARY.
+AFK, ORD, DEM = "AFK", "ORDINARY", "DEMANDING"
+ATTENTION = {
+    "AGILITY": {
+        "Gnome Stronghold / Draynor rooftop": ORD, "Brimhaven Agility Arena": ORD,
+        "Agility Pyramid": ORD, "Wilderness Agility Course": ORD,
+        "Hallowed Sepulchre (floor 1)": DEM, "Hallowed Sepulchre (floor 2)": DEM,
+        "Hallowed Sepulchre (floors 3-4)": DEM, "Hallowed Sepulchre (floor 5)": DEM,
+        "Seers' Village rooftop": ORD, "Pollnivneach rooftop": ORD, "Prifddinas rooftop": ORD,
+        "Rellekka rooftop": ORD, "Ardougne rooftop": ORD,
+    },
+    "THIEVING": {
+        "Pickpocketing men, farmers and master farmers": ORD,
+        "Stealing from Aldarin villa chests": ORD,
+        "Blackjacking bandits (Pollnivneach)": DEM,
+        "Stealing artefacts (Port Piscarilius)": ORD,
+        "Pickpocketing Knights of Ardougne": ORD,
+        "Blackjacking menaphite thugs": DEM,
+        "Pickpocketing vyres (Darkmeyer)": ORD, "Rogues' Castle chests": ORD,
+        "Pyramid Plunder": DEM,
+    },
+    "FARMING": {
+        "Quests and allotment runs": ORD,
+        "Tree runs (regular, fruit and hardwood trees)": ORD, "Herb runs": ORD,
+    },
+    "MAGIC": {
+        "Enchanting jewellery / spells on crabs": ORD, "Low Level Alchemy": ORD,
+        "Superheat Item": ORD, "High Level Alchemy (passive)": ORD,
+        "Tele-alching at Camelot": ORD, "Ice Bursting maniacal monkeys": DEM,
+        "Ice Bursting zombie pirates": DEM, "Stun-alching": DEM, "Plank Make": AFK,
+    },
+    "SMITHING": {
+        "Smithing bronze through steel at an anvil": ORD, "Giants' Foundry": ORD,
+        "Blast Furnace (iron through rune bars)": ORD, "Dart tips and nails": AFK,
+        "Steel cannonballs": AFK, "Blast Furnace (gold bars, goldsmith gauntlets)": DEM,
+    },
+    "RANGED": {
+        "Dwarf multicannon on ogres or similar": ORD, "Gemstone crab": AFK,
+        "Chinning maniacal monkeys (grey chinchompas)": DEM,
+        "Chinning maniacal monkeys (red chinchompas)": DEM,
+        "Chinning maniacal monkeys (black chinchompas)": DEM,
+        "Nightmare Zone (venator bow)": AFK, "Venator bow at maniacal monkeys": ORD,
+    },
+    "MINING": {
+        "Copper and tin ore": ORD, "Iron ore (power mining)": ORD, "Motherlode Mine": AFK,
+        "Gem rocks (Shilo Village)": ORD, "Calcified rocks (Lovakengj)": AFK,
+        "Crashed stars": AFK, "Volcanic Mine": DEM, "Blast Mine": ORD, "Amethyst": AFK,
+    },
+    "CRAFTING": {
+        "Leather crafting (gloves through chaps)": ORD, "Cutting sapphires": ORD,
+        "Cutting emeralds": ORD, "Cutting rubies": ORD, "Cutting diamonds": ORD,
+        "Crafting battlestaves": ORD, "Superglass Make": ORD,
+        "Green dragonhide bodies": ORD, "Blue dragonhide bodies": ORD,
+        "Red dragonhide bodies": ORD, "Black dragonhide bodies": ORD,
+    },
+    "FISHING": {
+        "Net fishing (shrimp and anchovies)": ORD, "Fly fishing (trout and salmon)": ORD,
+        "Drift net fishing (Fossil Island)": ORD, "Barbarian Fishing": ORD,
+        "Leechfin fishing": DEM, "Minnows": ORD, "Dark crabs": AFK,
+    },
+    "ATTACK": {
+        "Low-level monsters (chickens, cows, Al Kharid warriors)": ORD,
+        "Sand or ammonite crabs": AFK, "Gemstone crab (Tlati Rainforest)": AFK,
+        "Slayer tasks": ORD, "Sulphur naguas (Neypotzli)": ORD, "Nightmare Zone": AFK,
+        "Maniacal monkeys (Ape Atoll)": ORD,
+    },
+    "HITPOINTS": {"Comes naturally from any combat training": ORD},
+    "PRAYER": {
+        "Burying bones / Ectofuntus": ORD, "Gilded altar with dragon bones": ORD,
+        "Libation bowl with blessed bone shards": ORD, "Chaos Temple altar": ORD,
+        "Gilded altar with superior dragon bones": ORD,
+    },
+    "COOKING": {
+        "Cooking shrimp, trout and salmon": ORD, "Karambwan at the Hosidius kitchen": ORD,
+        "Cooking lobsters": ORD, "Jugs of wine": ORD, "Cooking anglerfish": ORD,
+    },
+    "FLETCHING": {
+        "Arrow shafts and shortbows": ORD, "Darts": ORD, "Oak and willow longbows": ORD,
+        "Battlestaves (celastrus bark)": ORD, "Yew longbows (u)": ORD, "Redwood shields": ORD,
+    },
+    "FIREMAKING": {
+        "Burning regular and oak logs": ORD, "Burning willow and maple logs": ORD,
+        "Wintertodt": ORD, "Burning magic logs": ORD, "Burning redwood logs": ORD,
+    },
+    "HERBLORE": {
+        "Attack and antipoison potions": ORD, "Defence potions": ORD, "Prayer potions": ORD,
+        "Mastering Mixology": ORD, "Super restores": ORD, "Antifire potions": ORD,
+        "Super antifire potions": ORD,
+    },
+    "SLAYER": {"Tasks from your assigned Slayer master": ORD},
+    "RUNECRAFT": {
+        "Quests": ORD, "Talisman tiaras": DEM, "Lava runes": DEM,
+        "Guardians of the Rift": ORD, "Ourania (ZMI) altar": ORD,
+        "Blood runes (Arceuus)": AFK, "Double astral runes": ORD,
+    },
+    "HUNTER": {
+        "Bird snaring (crimson swifts / Feldip weasels)": ORD,
+        "Bird house runs (Fossil Island)": AFK, "Butterfly netting (ruby harvests)": ORD,
+        "Box trapping (red crabs)": ORD, "Box trapping (embertailed jerboas)": ORD,
+        "Falconry (spotted kebbits)": ORD, "Deadfall trapping (razor-backed kebbits)": ORD,
+        "Carnivorous (red) chinchompas": ORD,
+        "Hunter rumours — Expert tier (Hunters' Guild)": ORD, "Black chinchompas": ORD,
+        "Box trapping (rainbow crabs)": ORD, "Herbiboar (Fossil Island)": ORD,
+        "Hunter rumours — Master tier (Hunters' Guild)": ORD,
+    },
+    "CONSTRUCTION": {
+        "Planks, crude chairs and oak repair benches": ORD, "Oak larders": DEM,
+        "Mahogany tables": DEM, "Oak dungeon doors": DEM,
+        "Gnome benches (superior garden)": DEM,
+    },
+    "SAILING": {
+        "Pandemonium (quest)": ORD, "Sea charting, with courier tasks on the way": ORD,
+        "Sea charting and courier tasks": ORD,
+    },
+}
+ATTENTION["STRENGTH"] = ATTENTION["DEFENCE"] = ATTENTION["ATTACK"]
+
+_used = set()
+_judged = set((x["skill"], x["name"]) for x in OUT if x.get("attention"))
+for x in OUT:
+    key = (x["skill"], x["name"])
+    if x.get("intensity") or key in _judged:
+        # Tick manipulation says so itself; a method judged on one bracket
+        # shares it with the rest when the database loads.
+        continue
+    verdict = ATTENTION.get(x["skill"], {}).get(x["name"])
+    assert verdict, "no attention judgement for %s / %s" % key
+    x["attention"] = verdict
+    _used.add(key)
+for skill, names in ATTENTION.items():
+    for name in names:
+        assert (skill, name) in _used, "attention table names no method: %s / %s" % (skill, name)
 
 # ---------------------------------------------------------------- emit
 ORDER = ['AGILITY', 'THIEVING', 'FARMING', 'MAGIC', 'SMITHING', 'RANGED', 'MINING', 'CRAFTING',

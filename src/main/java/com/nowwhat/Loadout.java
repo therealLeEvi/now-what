@@ -50,6 +50,73 @@ final class Loadout
 		}
 	}
 
+	/**
+	 * The best kit the player can put together from what they own: for each
+	 * slot, the first option they have, looking through the kits best first.
+	 * <p>
+	 * This is the answer to the question the written setups leave open. They
+	 * say what the best helm is and what the budget one is; the player standing
+	 * in a bank wants to know which of them is theirs. A slot they own nothing
+	 * for is left out, so it draws as an empty box.
+	 *
+	 * @param kits the setups of one family, best first
+	 * @param owns whether the player has this item, in any of its variants
+	 */
+	static Loadout bestOwned(List<Loadout> kits, java.util.function.IntPredicate owns)
+	{
+		Loadout yours = new Loadout();
+		for (int slot : slotsOf(kits))
+		{
+			Integer found = null;
+			for (Loadout kit : kits)
+			{
+				for (int id : kit.options(slot))
+				{
+					if (owns.test(id))
+					{
+						found = id;
+						break;
+					}
+				}
+				if (found != null)
+				{
+					yours.add(found, slot, kit.twoHanded.contains(found));
+					break;
+				}
+			}
+		}
+		return yours;
+	}
+
+	/** Every slot any of these kits fills, in the order first seen. */
+	static Set<Integer> slotsOf(List<Loadout> kits)
+	{
+		Set<Integer> slots = new java.util.LinkedHashSet<>();
+		for (Loadout kit : kits)
+		{
+			slots.addAll(kit.bySlot.keySet());
+		}
+		return slots;
+	}
+
+	/**
+	 * How many of the slots these kits fill the player has something for. A
+	 * shield behind a two-handed weapon does not count: it cannot be worn with
+	 * it, so it is not part of the kit they would actually take.
+	 */
+	int wearable()
+	{
+		int count = 0;
+		for (int slot : bySlot.keySet())
+		{
+			if (worn(slot, 0) != null)
+			{
+				count++;
+			}
+		}
+		return count;
+	}
+
 	/** How many different slots the setup fills. */
 	int slotCount()
 	{

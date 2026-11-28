@@ -147,6 +147,77 @@ class PlanView
 		gear.setClientThread(clientThread);
 	}
 
+	/** Told whenever the player picks a method, so the panel can keep the choice. */
+	private Runnable onChoice = () ->
+	{
+	};
+
+	void setOnChoice(Runnable onChoice)
+	{
+		this.onChoice = onChoice;
+	}
+
+	/** The method names the player has picked, for keeping between sessions. */
+	Set<String> chosen()
+	{
+		return java.util.Collections.unmodifiableSet(chosenOptions);
+	}
+
+	/** Puts back the choices of an earlier session. */
+	void setChosen(java.util.Collection<String> titles)
+	{
+		chosenOptions.clear();
+		chosenOptions.addAll(titles);
+	}
+
+	/** Picks a method by name before a plan is drawn, as if it had been clicked in it. */
+	void prefer(String title)
+	{
+		chosenOptions.add(title);
+		onChoice.run();
+	}
+
+	/**
+	 * What the player owns, in any variant, and whether their bank is part of
+	 * that. An open plan is drawn again when it changes, without moving the
+	 * view: a loadout that still shows the helm you just bought as missing is
+	 * the plan being wrong, but nobody asked for the redraw.
+	 */
+	void setOwned(Set<Integer> owned, boolean bankSeen)
+	{
+		if (gear.setOwned(owned, bankSeen) && lastPath != null)
+		{
+			renderPath(lastPath, false);
+		}
+	}
+
+	/** Kill counts by activity id; only fights with a count on record are in it. */
+	private Map<String, Integer> killCounts = java.util.Collections.emptyMap();
+
+	void setKillCounts(Map<String, Integer> byActivityId)
+	{
+		killCounts = byActivityId == null ? java.util.Collections.emptyMap() : byActivityId;
+	}
+
+	/**
+	 * How many times the player has done the thing this plan ends in, when
+	 * RuneLite has a count for it. Said only when there is one: no count means
+	 * no kill message has been seen, which is not the same as never having been.
+	 */
+	private void renderKillCount(Path path)
+	{
+		Activity target = preparationFor(path);
+		Integer count = target == null ? null : killCounts.get(target.getId());
+		if (count == null || count <= 0)
+		{
+			return;
+		}
+		JLabel line = kit.resultLine("Your " + target.getName() + " count: "
+			+ exact(count), SUBTLE, 0);
+		line.setFont(SMALL_FONT);
+		stack(pathResultContainer, line);
+	}
+
 	/**
 	 * Renders a Path (from any of the three goal types) as an ordered,
 	 * numbered list of concrete steps, plus any warnings the planner hit.
@@ -160,6 +231,7 @@ class PlanView
 	{
 		lastPath = path;
 		optionBodiesShown.clear();
+		gear.beginRender();
 		pathResultContainer.removeAll();
 
 		JLabel titleLabel = kit.resultLine(path.getGoal().getLabel(), ACCENT, 0);
@@ -171,6 +243,7 @@ class PlanView
 		// route back to the pickers and the suggestions.
 		stack(pathResultContainer, kit.linkRow(java.util.Collections.singletonList(
 			kit.actionLink("\u2190 Back", () -> onClose.run()))));
+		renderKillCount(path);
 
 		if (path.isAlreadyComplete())
 		{
@@ -600,6 +673,15 @@ class PlanView
 			? "What to bring"
 			: "What to bring to " + borrowedFrom;
 		stack(pathResultContainer, kit.microLabel(whose, SUBTLE, 11));
+		if (gear.ownedWithoutBank())
+		{
+			// Without it "what you own" is what you are carrying, and a kit
+			// shown as mostly missing would be wrong about most of it.
+			JLabel note = kit.resultLine("Open your bank once and the kit below will mark "
+				+ "what you already own.", SUBTLE, 0);
+			note.setFont(SMALL_FONT);
+			stack(pathResultContainer, note);
+		}
 
 		for (List<Activity.GearSetup> family : GearView.setupFamilies(activity.getSetups()).values())
 		{
@@ -1350,8 +1432,18 @@ class PlanView
 		}
 		stack(card, kit.microLabel(allMade ? "Make" : "Buy", SUBTLE, 6, 12));
 		GearView.Pictured pictured = new GearView.Pictured();
+		// What the list comes to at the Grand Exchange. A plan that says 23,423
+		// bones has told you how many and not whether you can afford them, and
+		// that sum is the next thing a player leaves the client to work out.
+		long cost = 0;
+		boolean priced = false;
+		boolean unpriced = false;
+		// A price still on its way; the plan is drawn again when it arrives,
+		// and no total is better than one that is missing an item.
+		boolean pending = false;
 		for (PathStep.Option.Needed line : needed)
 		{
+			boolean made = MADE_NOT_BOUGHT.contains(line.getItem().toLowerCase(java.util.Locale.ROOT));
 			Integer id = gear.firstItemFor(line.getItem());
 			if (id == null || pictured.names.size() >= GearView.MAX_ICONS)
 			{
@@ -1359,10 +1451,28 @@ class PlanView
 				// words rather than being dropped.
 				pictured.inWords.add(exact(line.getQuantity()) + " "
 					+ line.getItem().toLowerCase(java.util.Locale.ROOT));
+				unpriced |= !made;
 				continue;
 			}
 			pictured.names.putIfAbsent(id, line.getItem());
 			pictured.counts.put(id, exact(line.getQuantity()));
+			if (!made)
+			{
+				long each = gear.priceOf(id);
+				if (each == GearView.PRICE_PENDING)
+				{
+					pending = true;
+				}
+				else if (each > 0)
+				{
+					cost += each * line.getQuantity();
+					priced = true;
+				}
+				else
+				{
+					unpriced = true;
+				}
+			}
 		}
 		gear.stackCountedRows(card, pictured);
 		for (String words : pictured.getInWords())
@@ -1370,6 +1480,16 @@ class PlanView
 			JLabel line = kit.resultLine(words, DETAIL, 0);
 			line.setFont(SMALL_FONT);
 			stack(card, line);
+		}
+		if (priced && !pending)
+		{
+			// Rounded, unlike the counts: a price moves by the hour, and the
+			// digits of one would claim more than is known.
+			JLabel total = kit.resultLine((unpriced ? "At least " : "About ")
+				+ XpTable.formatXp(cost) + " gp at Grand Exchange prices", DETAIL, 0);
+			total.setFont(SMALL_FONT);
+			total.setBorder(new EmptyBorder(4, 0, 1, 0));
+			stack(card, total);
 		}
 	}
 
@@ -1426,6 +1546,7 @@ class PlanView
 		// Picking a method re-forms the runs around it, so no run stays expanded
 		// under a key that described the old arrangement.
 		expandedSteps.removeIf(key -> key.startsWith("run:"));
+		onChoice.run();
 		renderPath(lastPath);
 	}
 

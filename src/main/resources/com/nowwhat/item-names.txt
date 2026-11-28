@@ -1,9 +1,14 @@
 113	strength potion(4)
+223	red spiders eggs
+231	snape grass
+239	white berries
+241	dragon scale dust
 311	harpoon
 333	trout
 379	lobster
 385	shark
 391	manta ray
+444	gold ore
 536	dragon bones
 542	monks robe
 544	monks robe top
@@ -59,18 +64,27 @@
 1409	ibans staff	known
 1434	dragon mace
 1506	gas mask	known
+1513	magic logs
 1515	yew logs	known
 1523	lockpick
 1540	antidragon shield	known
 1603	ruby
+1617	uncut diamond
+1619	uncut ruby
+1621	uncut emerald
+1623	uncut sapphire
 1704	amulet of glory	known
 1718	holy symbol
 1725	amulet of strength
 1727	amulet of magic
 1731	amulet of power
+1745	green dragon leather
 1755	chisel
+1937	jug of water
+1987	grapes
 2011	curry
 2347	hammer
+2353	steel bar
 2412	saradomin cape	known
 2434	prayer potion(4)
 2436	super attack(4)
@@ -83,6 +97,9 @@
 2491	black dhide vambraces
 2497	black dhide chaps
 2503	black dhide body
+2505	blue dragon leather
+2507	red dragon leather
+2509	black dragon leather
 2550	ring of recoil
 2552	ring of dueling(8)
 2572	ring of wealth
@@ -184,12 +201,15 @@
 8009	falador teleport
 8010	camelot teleport
 8289	lumbridge
+8778	oak plank
+8782	mahogany plank
 8839	void knight top	known
 8840	void knight robe	known
 8842	void knight gloves	known
 8850	rune defender	known
 8921	black mask	known
 8923	witchwood icon	known
+9075	astral rune
 9084	lunar staff	known
 9185	rune crossbow	known
 9240	sapphire bolts (e)

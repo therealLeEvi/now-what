@@ -6,6 +6,10 @@ import com.nowwhat.model.Activity;
 import com.nowwhat.model.Goal;
 import com.nowwhat.model.ItemSource;
 import com.nowwhat.model.Path;
+import com.nowwhat.model.PathStep;
+import com.nowwhat.model.TrainingMethod;
+import com.nowwhat.data.SlayerTasks;
+import com.nowwhat.engine.XpTable;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
@@ -122,6 +126,31 @@ public class NowWhatPanel extends PluginPanel
 	/** The category a roll is restricted to, or null for anything. */
 	private Activity.Category rollCategory;
 	private final java.util.Random random = new java.util.Random();
+
+	/**
+	 * The plan the player had open last, offered back on the opening screen.
+	 * <p>
+	 * A plan used to last exactly as long as the client stayed open. Someone
+	 * working towards 85 Slayer over a fortnight met the same three questions
+	 * every evening and answered them the same way; "what was I doing?" is the
+	 * commonest form "what now?" takes.
+	 */
+	private Goal rememberedGoal;
+	/** Saves the goal and the chosen methods; the plugin keeps them per account. */
+	private java.util.function.BiConsumer<String, String> planMemory = (goal, choices) ->
+	{
+	};
+	/** The top of the opening screen: the plan to pick up, and the Slayer task. */
+	private final JPanel continueContainer = growingColumn();
+	private final JPanel slayerContainer = growingColumn();
+	private String slayerTask;
+	private int slayerRemaining;
+	/** Every training method, for a roll that wants something low-effort. */
+	private List<TrainingMethod> methods = java.util.Collections.emptyList();
+	private Map<String, Integer> levels = java.util.Collections.emptyMap();
+	/** True while the roll is after a nearly-AFK training method rather than an activity. */
+	private boolean rollChill;
+	private TrainingMethod rolledMethod;
 
 	private final JCheckBox tickManipulationCheckbox;
 	/**
@@ -669,6 +698,9 @@ public class NowWhatPanel extends PluginPanel
 	private void buildStartScreen()
 	{
 		stack(startContainer, sectionHeader("What now?"));
+		// Not stack(): these two fill in later and have to be free to grow.
+		startContainer.add(continueContainer);
+		startContainer.add(slayerContainer);
 		stack(startContainer, startOption("Plan a path",
 			"A boss, a skill level, an item - and everything it takes to get there.",
 			() -> setMode(Mode.CHOOSE)));
@@ -683,6 +715,249 @@ public class NowWhatPanel extends PluginPanel
 		stack(startContainer, startOption("Almost there",
 			"What you are a few levels or a quest away from being able to do.",
 			() -> setMode(Mode.ALMOST)));
+	}
+
+	/** A column whose height follows its contents, for a block that is filled in after it is placed. */
+	private static JPanel growingColumn()
+	{
+		JPanel panel = new JPanel()
+		{
+			@Override
+			public Dimension getMaximumSize()
+			{
+				return new Dimension(Integer.MAX_VALUE, getPreferredSize().height);
+			}
+		};
+		panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+		panel.setBackground(ColorScheme.DARK_GRAY_COLOR);
+		panel.setAlignmentX(Component.LEFT_ALIGNMENT);
+		return panel;
+	}
+
+	/** Where the last plan and the chosen methods are kept between sessions. */
+	public void setPlanMemory(java.util.function.BiConsumer<String, String> memory)
+	{
+		this.planMemory = memory;
+		plan.setOnChoice(this::remember);
+	}
+
+	/**
+	 * Hands back what an earlier session saved: the goal as {@link Goal#encode()}
+	 * wrote it, and the chosen method names one to a line. Either may be null.
+	 */
+	public void restorePlan(String goal, String choices)
+	{
+		List<String> picked = new ArrayList<>();
+		if (choices != null)
+		{
+			for (String title : choices.split("\n"))
+			{
+				if (!title.isEmpty())
+				{
+					picked.add(title);
+				}
+			}
+		}
+		plan.setChosen(picked);
+		rememberedGoal = Goal.decode(goal);
+		// A goal naming something a later version no longer ships would plan to
+		// nowhere, so it is dropped rather than offered.
+		if (rememberedGoal != null && rememberedGoal.getActivityId() != null
+			&& !activitiesById.containsKey(rememberedGoal.getActivityId()))
+		{
+			rememberedGoal = null;
+		}
+		if (rememberedGoal != null && rememberedGoal.getItemId() != null
+			&& !itemSourcesById.containsKey(rememberedGoal.getItemId()))
+		{
+			rememberedGoal = null;
+		}
+		renderContinue();
+	}
+
+	private void remember()
+	{
+		planMemory.accept(rememberedGoal == null ? null : rememberedGoal.encode(),
+			String.join("\n", plan.chosen()));
+	}
+
+	/** The "pick up where you left off" card, or nothing when there is no plan to pick up. */
+	private void renderContinue()
+	{
+		continueContainer.removeAll();
+		if (rememberedGoal != null)
+		{
+			final Goal goal = rememberedGoal;
+			JPanel block = kit.optionCard(false);
+			int outer = kit.cardInset;
+			kit.cardInset = CARD_INSET;
+			try
+			{
+				stack(block, kit.microLabel("Pick up where you left off", SUBTLE, 0));
+				JLabel heading = kit.resultLine(goal.getLabel() + " \u2192", ACCENT, 0);
+				heading.setFont(STEP_TITLE_FONT);
+				kit.makeClickable(heading, () -> showPlan(pathResolver.apply(goal)));
+				stack(block, heading);
+
+				String next = nextStepOf(goal);
+				if (next != null)
+				{
+					JLabel detail = kit.resultLine(next, DETAIL, 0);
+					detail.setFont(SMALL_FONT);
+					stack(block, detail);
+				}
+				stack(block, kit.linkRow(java.util.Collections.singletonList(
+					kit.actionLink("Forget this plan", () ->
+					{
+						rememberedGoal = null;
+						remember();
+						renderContinue();
+					})), 0));
+			}
+			finally
+			{
+				kit.cardInset = outer;
+			}
+			continueContainer.add(block);
+		}
+		continueContainer.revalidate();
+		continueContainer.repaint();
+		SwingUtilities.invokeLater(this::sinkFooter);
+	}
+
+	/** One line on where a remembered plan stands, or null when there is nothing useful to say. */
+	private String nextStepOf(Goal goal)
+	{
+		Path path;
+		try
+		{
+			path = pathResolver.apply(goal);
+		}
+		catch (RuntimeException e)
+		{
+			return null;
+		}
+		if (path == null)
+		{
+			return null;
+		}
+		if (path.isAlreadyComplete())
+		{
+			return "Done. Time for a new one?";
+		}
+		if (path.isRequirementsAlreadyMet())
+		{
+			return "Nothing in the way: you can go now.";
+		}
+		for (PathStep step : path.getSteps())
+		{
+			if (!step.isTarget())
+			{
+				return "Next: " + step.getTitle();
+			}
+		}
+		return null;
+	}
+
+	/** The assigned Slayer task, from the plugin's refresh; a null name for none. */
+	public void setSlayerTask(String name, int remaining)
+	{
+		if (java.util.Objects.equals(name, slayerTask) && remaining == slayerRemaining)
+		{
+			return;
+		}
+		slayerTask = name;
+		slayerRemaining = remaining;
+		renderSlayerTask();
+	}
+
+	/**
+	 * The Slayer task as the first thing on the opening screen. The game has
+	 * already answered "what now?" for anyone holding one; the panel adds what
+	 * the game does not say, which is that the task can be spent on a boss.
+	 */
+	private void renderSlayerTask()
+	{
+		slayerContainer.removeAll();
+		if (slayerTask != null && slayerRemaining > 0)
+		{
+			final String task = slayerTask;
+			JPanel block = kit.optionCard(false);
+			int outer = kit.cardInset;
+			kit.cardInset = CARD_INSET;
+			try
+			{
+				stack(block, kit.microLabel("Your Slayer task", SUBTLE, 0));
+				JLabel heading = kit.resultLine(slayerRemaining + " " + task, PRIMARY, 0);
+				heading.setFont(STEP_TITLE_FONT);
+				stack(block, heading);
+
+				Map<String, String> idsByName = new HashMap<>();
+				for (Activity activity : allActivities)
+				{
+					if (activity.getCategory() == Activity.Category.PVM)
+					{
+						idsByName.put(activity.getName().toLowerCase(Locale.ROOT), activity.getId());
+					}
+				}
+				List<String> fights = SlayerTasks.activitiesFor(task, idsByName);
+				boolean isItsOwnFight = !fights.isEmpty()
+					&& fights.get(0).equals(idsByName.get(task.toLowerCase(Locale.ROOT)));
+				if (!fights.isEmpty())
+				{
+					JLabel hint = kit.resultLine(isItsOwnFight && fights.size() == 1
+						? "Where to go and what to bring:"
+						: "Counts towards the task, with what to bring:", DETAIL, 0);
+					hint.setFont(SMALL_FONT);
+					stack(block, hint);
+				}
+				for (String id : fights)
+				{
+					final Activity fight = activitiesById.get(id);
+					if (fight == null)
+					{
+						continue;
+					}
+					JLabel link = kit.resultLine(fight.getName() + " \u2192", ACCENT, 0);
+					kit.makeClickable(link, () -> planFor(fight));
+					stack(block, link);
+				}
+				if (!isItsOwnFight)
+				{
+					final String url = SlayerTasks.wikiUrl(task);
+					JLabel wiki = kit.actionLink("Where to find them \u2197",
+						() -> PanelKit.openUrl(url));
+					wiki.setToolTipText(url);
+					stack(block, kit.linkRow(java.util.Collections.singletonList(wiki), 0));
+				}
+			}
+			finally
+			{
+				kit.cardInset = outer;
+			}
+			slayerContainer.add(block);
+		}
+		slayerContainer.revalidate();
+		slayerContainer.repaint();
+		SwingUtilities.invokeLater(this::sinkFooter);
+	}
+
+	/** Every training method, so a roll can offer a low-effort one. */
+	public void setTrainingMethods(List<TrainingMethod> all)
+	{
+		methods = all == null ? java.util.Collections.emptyList() : all;
+	}
+
+	/** What the player owns, in any variant, and whether the bank is part of it. */
+	public void setOwned(Set<Integer> ownedBaseIds, boolean bankSeen)
+	{
+		plan.setOwned(ownedBaseIds, bankSeen);
+	}
+
+	/** Kill counts by activity id, for the fights RuneLite has a count for. */
+	public void setKillCounts(Map<String, Integer> byActivityId)
+	{
+		plan.setKillCounts(byActivityId);
 	}
 
 	private JPanel startOption(String title, String blurb, Runnable action)
@@ -766,6 +1041,12 @@ public class NowWhatPanel extends PluginPanel
 	 */
 	private void showPlan(Path path)
 	{
+		if (path != null && path.getGoal() != null)
+		{
+			rememberedGoal = path.getGoal();
+			remember();
+			renderContinue();
+		}
 		planOpen = true;
 		showScreen();
 		plan.renderPath(path);
@@ -810,6 +1091,12 @@ public class NowWhatPanel extends PluginPanel
 	 */
 	private void roll()
 	{
+		if (rollChill)
+		{
+			rollChillMethod();
+			return;
+		}
+		rolledMethod = null;
 		List<Activity> pool = new ArrayList<>();
 		// Logged out there is no player state to filter by, so the whole
 		// catalogue is the pool and the panel says so rather than sitting empty.
@@ -850,6 +1137,111 @@ public class NowWhatPanel extends PluginPanel
 		renderRoll();
 	}
 
+	/**
+	 * Picks a nearly-AFK training method the player can use at their level.
+	 * <p>
+	 * The other moods roll an activity; this one rolls a way to train, because
+	 * "something I can do while watching a film" is a question about effort,
+	 * and effort is recorded on methods. Each method is offered once, at the
+	 * bracket the player is in, in a skill they have not finished.
+	 */
+	private void rollChillMethod()
+	{
+		rolled = null;
+		// By name alone: the Nightmare Zone is one idea, not three because it
+		// trains Attack, Strength and Defence. It is offered for whichever of
+		// those is furthest behind.
+		Map<String, TrainingMethod> pool = new java.util.LinkedHashMap<>();
+		for (TrainingMethod method : methods)
+		{
+			if (method.getAttention() != TrainingMethod.Attention.AFK || method.isPvpRisk())
+			{
+				continue;
+			}
+			Integer level = levels.get(method.getSkill().toUpperCase(Locale.ROOT));
+			// Logged out there are no levels to go by, so every method is in.
+			if (level != null && (level < method.getMinLevel() || level >= method.getMaxLevel()))
+			{
+				continue;
+			}
+			TrainingMethod already = pool.get(method.getName());
+			Integer other = already == null ? null
+				: levels.get(already.getSkill().toUpperCase(Locale.ROOT));
+			if (already == null || (level != null && other != null && level < other))
+			{
+				pool.put(method.getName(), method);
+			}
+		}
+		List<String> keys = new ArrayList<>(pool.keySet());
+		keys.removeIf(key -> recentRolls.contains("method:" + key));
+		if (keys.isEmpty())
+		{
+			recentRolls.clear();
+			keys.addAll(pool.keySet());
+		}
+		if (keys.isEmpty())
+		{
+			rolledMethod = null;
+		}
+		else
+		{
+			String key = keys.get(random.nextInt(keys.size()));
+			rolledMethod = pool.get(key);
+			recentRolls.addLast("method:" + key);
+			while (recentRolls.size() > 6)
+			{
+				recentRolls.removeFirst();
+			}
+		}
+		renderRoll();
+	}
+
+	/** Plans the skill a rolled method trains, with that method already picked in the plan. */
+	private void planMethod(TrainingMethod method)
+	{
+		// To the top of the method's own range, across all of its brackets.
+		int target = method.getMaxLevel();
+		for (TrainingMethod other : methods)
+		{
+			if (other.getSkill().equals(method.getSkill()) && other.getName().equals(method.getName()))
+			{
+				target = Math.max(target, other.getMaxLevel());
+			}
+		}
+		plan.prefer(method.getName());
+		showPlan(pathResolver.apply(Goal.skillLevel(method.getSkill(), Math.min(99, target), false)));
+	}
+
+	private void renderRolledMethod()
+	{
+		final TrainingMethod method = rolledMethod;
+		stack(randomContainer, kit.hairline());
+		stack(randomContainer, kit.microLabel(titleCase(method.getSkill()) + " \u00b7 nearly AFK",
+			SUBTLE, 11));
+		JLabel name = kit.resultLine(method.getName(), PRIMARY, 0);
+		name.setFont(STEP_TITLE_FONT);
+		stack(randomContainer, name);
+		if (method.getXpPerHour() != null && method.getXpPerHour() > 0)
+		{
+			stack(randomContainer, kit.microLabel("From " + XpTable.formatXp(method.getXpPerHour())
+				+ " xp/hr", SUBTLE, 3, 0));
+		}
+		if (method.getNotes() != null && !method.getNotes().isEmpty())
+		{
+			JLabel notes = kit.resultLine(method.getNotes(), DETAIL, 0);
+			notes.setFont(SMALL_FONT);
+			stack(randomContainer, notes);
+		}
+		if (levels.isEmpty())
+		{
+			stack(randomContainer, kit.resultLine("! Rolled from every method \u2014 log in so this "
+				+ "can pick one for your levels.", Color.ORANGE, 0));
+		}
+		stack(randomContainer, kit.linkRow(java.util.Arrays.asList(
+			kit.actionLink("Plan it \u2192", () -> planMethod(method)),
+			kit.actionLink("Roll again", this::roll))));
+	}
+
 	private Activity weightedPick(List<Activity> pool)
 	{
 		if (pool.isEmpty())
@@ -879,9 +1271,15 @@ public class NowWhatPanel extends PluginPanel
 		stack(randomContainer, sectionHeader("Something to do"));
 		stack(randomContainer, categoryRow());
 
-		if (rolled == null)
+		if (rollChill && rolledMethod != null)
 		{
-			stack(randomContainer, kit.resultLine("Nothing to pick from in that category.", SUBTLE, 0));
+			renderRolledMethod();
+		}
+		else if (rolled == null)
+		{
+			stack(randomContainer, kit.resultLine(rollChill
+				? "No low-effort method recorded for your levels yet."
+				: "Nothing to pick from in that category.", SUBTLE, 0));
 		}
 		else
 		{
@@ -942,8 +1340,23 @@ public class NowWhatPanel extends PluginPanel
 
 		JPanel rows = new JPanel();
 		column(rows);
+		// A mood rather than a category: it rolls a way to train, not a place to go.
+		JLabel chill = new JLabel("Something low-effort");
+		chill.setForeground(rollChill ? ACCENT : QUIET_LINK);
+		chill.setFont(SMALL_FONT);
+		chill.setToolTipText("A nearly-AFK training method you can use at your levels");
+		if (!rollChill)
+		{
+			kit.makeClickable(chill, () ->
+			{
+				rollChill = true;
+				roll();
+			});
+		}
+
 		rows.add(kit.linkRow(top));
 		rows.add(kit.linkRow(bottom));
+		rows.add(kit.linkRow(java.util.Collections.singletonList(chill)));
 		rows.setMaximumSize(new Dimension(Integer.MAX_VALUE, rows.getPreferredSize().height));
 		return rows;
 	}
@@ -955,7 +1368,7 @@ public class NowWhatPanel extends PluginPanel
 	 */
 	private JLabel categoryChip(String text, Activity.Category category)
 	{
-		boolean on = rollCategory == category;
+		boolean on = !rollChill && rollCategory == category;
 		JLabel chip = new JLabel(text);
 		chip.setForeground(on ? ACCENT : QUIET_LINK);
 		chip.setFont(SMALL_FONT);
@@ -963,6 +1376,7 @@ public class NowWhatPanel extends PluginPanel
 		{
 			kit.makeClickable(chip, () ->
 			{
+				rollChill = false;
 				rollCategory = category;
 				roll();
 			});
@@ -1026,6 +1440,7 @@ public class NowWhatPanel extends PluginPanel
 	 */
 	public void setProgress(Map<String, Integer> currentLevels, Set<String> finishedActivities)
 	{
+		levels = currentLevels == null ? java.util.Collections.emptyMap() : currentLevels;
 		plan.setProgress(currentLevels, finishedActivities);
 	}
 
@@ -1053,7 +1468,12 @@ public class NowWhatPanel extends PluginPanel
 		Map<String, String> missingById)
 	{
 		this.availableNow = availableNowList;
-		if (mode == Mode.RANDOM && rolled == null)
+		if (rememberedGoal != null && !planOpen && mode == Mode.START)
+		{
+			// The "next" line follows the player's progress while the screen is open.
+			renderContinue();
+		}
+		if (mode == Mode.RANDOM && rolled == null && rolledMethod == null)
 		{
 			// The panel can open before the first refresh arrives; once it does,
 			// a roll that had nothing to draw from gets its answer.

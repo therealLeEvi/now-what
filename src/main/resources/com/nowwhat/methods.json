@@ -5,7 +5,8 @@
     "maxLevel": 20,
     "name": "Gnome Stronghold / Draynor rooftop",
     "xpPerHour": 9000,
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Agility_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Agility_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "AGILITY",
@@ -14,7 +15,8 @@
     "name": "Brimhaven Agility Arena",
     "xpPerHour": 30000,
     "notes": "Tickets buy Agility xp in bulk; the rate climbs toward 50k by level 40",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Agility_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Agility_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "AGILITY",
@@ -23,7 +25,8 @@
     "name": "Agility Pyramid",
     "xpPerHour": 25000,
     "notes": "Slower, but the only course that pays you while you run it",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Agility_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Agility_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "AGILITY",
@@ -33,7 +36,8 @@
     "xpPerHour": 50000,
     "notes": "Fastest in this bracket, but player killers camp the obstacles. Bring nothing you mind losing.",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Agility_training",
-    "risk": "PVP"
+    "risk": "PVP",
+    "attention": "ORDINARY"
   },
   {
     "skill": "AGILITY",
@@ -42,7 +46,8 @@
     "name": "Hallowed Sepulchre (floor 1)",
     "xpPerHour": 45000,
     "notes": "Requires Sins of the Father; the safe answer to the same bracket as the Wilderness course",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Hallowed_Sepulchre"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Hallowed_Sepulchre",
+    "attention": "DEMANDING"
   },
   {
     "skill": "AGILITY",
@@ -51,7 +56,8 @@
     "name": "Seers' Village rooftop",
     "xpPerHour": 50000,
     "notes": "Marks of Grace toward the graceful outfit",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Agility_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Agility_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "AGILITY",
@@ -59,7 +65,8 @@
     "maxLevel": 72,
     "name": "Hallowed Sepulchre (floor 2)",
     "xpPerHour": 56000,
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Hallowed_Sepulchre"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Hallowed_Sepulchre",
+    "attention": "DEMANDING"
   },
   {
     "skill": "AGILITY",
@@ -68,7 +75,8 @@
     "name": "Pollnivneach rooftop",
     "xpPerHour": 47000,
     "notes": "Marks of Grace toward the graceful outfit",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Agility_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Agility_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "AGILITY",
@@ -77,7 +85,8 @@
     "name": "Hallowed Sepulchre (floors 3-4)",
     "xpPerHour": 69000,
     "notes": "Reaches roughly 80k once floor 4 opens at 77",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Hallowed_Sepulchre"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Hallowed_Sepulchre",
+    "attention": "DEMANDING"
   },
   {
     "skill": "AGILITY",
@@ -86,7 +95,8 @@
     "name": "Prifddinas rooftop",
     "xpPerHour": 60000,
     "notes": "Requires Song of the Elves",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Agility_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Agility_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "AGILITY",
@@ -95,7 +105,8 @@
     "name": "Rellekka rooftop",
     "xpPerHour": 50000,
     "notes": "Marks of Grace toward the graceful outfit",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Agility_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Agility_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "AGILITY",
@@ -104,7 +115,8 @@
     "name": "Hallowed Sepulchre (floor 5)",
     "xpPerHour": 98000,
     "notes": "Fastest Agility in the game and entirely safe",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Hallowed_Sepulchre"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Hallowed_Sepulchre",
+    "attention": "DEMANDING"
   },
   {
     "skill": "AGILITY",
@@ -113,7 +125,8 @@
     "name": "Ardougne rooftop",
     "xpPerHour": 66000,
     "notes": "Best rooftop rate; the Ardougne hard diary speeds it up further",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Agility_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Agility_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "THIEVING",
@@ -122,7 +135,8 @@
     "name": "Pickpocketing men, farmers and master farmers",
     "xpPerHour": 20000,
     "notes": "Quests skip most of this bracket outright",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Thieving_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Thieving_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "THIEVING",
@@ -131,7 +145,8 @@
     "name": "Stealing from Aldarin villa chests",
     "xpPerHour": 60000,
     "notes": "Bring lockpicks and stamina potions",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Thieving_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Thieving_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "THIEVING",
@@ -140,7 +155,8 @@
     "name": "Blackjacking bandits (Pollnivneach)",
     "xpPerHour": 99000,
     "notes": "Very click-intensive; the rate more than doubles by level 65",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Blackjack"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Blackjack",
+    "attention": "DEMANDING"
   },
   {
     "skill": "THIEVING",
@@ -149,7 +165,8 @@
     "name": "Stealing artefacts (Port Piscarilius)",
     "xpPerHour": 150000,
     "notes": "Needs Piscarilius favour; far calmer than blackjacking",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Thieving_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Thieving_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "THIEVING",
@@ -158,7 +175,8 @@
     "name": "Pickpocketing Knights of Ardougne",
     "xpPerHour": 86000,
     "notes": "Safe and low-setup. Over 55-99: ~200 dodgy necklaces, ~16k hitpoints healed, ~7.6M coins.",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Thieving_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Thieving_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "THIEVING",
@@ -166,7 +184,8 @@
     "maxLevel": 65,
     "name": "Pickpocketing Knights of Ardougne",
     "xpPerHour": 98000,
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Thieving_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Thieving_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "THIEVING",
@@ -174,7 +193,8 @@
     "maxLevel": 70,
     "name": "Pickpocketing Knights of Ardougne",
     "xpPerHour": 109000,
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Thieving_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Thieving_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "THIEVING",
@@ -183,7 +203,8 @@
     "name": "Blackjacking menaphite thugs",
     "xpPerHour": 230000,
     "notes": "Fastest safe method outside the Wilderness, at high click intensity",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Blackjack"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Blackjack",
+    "attention": "DEMANDING"
   },
   {
     "skill": "THIEVING",
@@ -191,7 +212,8 @@
     "maxLevel": 75,
     "name": "Pickpocketing Knights of Ardougne",
     "xpPerHour": 124000,
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Thieving_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Thieving_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "THIEVING",
@@ -199,7 +221,8 @@
     "maxLevel": 80,
     "name": "Pickpocketing Knights of Ardougne",
     "xpPerHour": 141000,
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Thieving_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Thieving_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "THIEVING",
@@ -207,7 +230,8 @@
     "maxLevel": 85,
     "name": "Pickpocketing Knights of Ardougne",
     "xpPerHour": 159000,
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Thieving_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Thieving_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "THIEVING",
@@ -216,7 +240,8 @@
     "name": "Pickpocketing vyres (Darkmeyer)",
     "xpPerHour": 120000,
     "notes": "Requires Sins of the Father; good profit alongside the xp",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Thieving_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Thieving_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "THIEVING",
@@ -226,7 +251,8 @@
     "xpPerHour": 300000,
     "notes": "The fastest Thieving there is. Player killers camp the castle, and you lose what you carry.",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Thieving_training",
-    "risk": "PVP"
+    "risk": "PVP",
+    "attention": "ORDINARY"
   },
   {
     "skill": "THIEVING",
@@ -234,7 +260,8 @@
     "maxLevel": 90,
     "name": "Pickpocketing Knights of Ardougne",
     "xpPerHour": 182000,
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Thieving_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Thieving_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "THIEVING",
@@ -242,7 +269,8 @@
     "maxLevel": 95,
     "name": "Pickpocketing Knights of Ardougne",
     "xpPerHour": 209000,
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Thieving_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Thieving_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "THIEVING",
@@ -251,7 +279,8 @@
     "name": "Pyramid Plunder",
     "xpPerHour": 270000,
     "notes": "Nearly as fast as Rogues' Castle with no PvP exposure at all",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Pyramid_Plunder"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Pyramid_Plunder",
+    "attention": "DEMANDING"
   },
   {
     "skill": "THIEVING",
@@ -259,7 +288,8 @@
     "maxLevel": 99,
     "name": "Pickpocketing Knights of Ardougne",
     "xpPerHour": 240000,
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Thieving_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Thieving_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "FARMING",
@@ -268,7 +298,8 @@
     "name": "Quests and allotment runs",
     "xpPerHour": null,
     "notes": "Quests cover much of it; allotments fill the rest until oak trees open at 15.",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Farming_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Farming_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "FARMING",
@@ -278,7 +309,8 @@
     "xpPerHour": null,
     "notes": "Far less xp than a tree run, but among the best passive income in the game.",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Farming_runs",
-    "activity": "skilling_herb_runs"
+    "activity": "skilling_herb_runs",
+    "attention": "ORDINARY"
   },
   {
     "skill": "FARMING",
@@ -288,7 +320,8 @@
     "xpPerHour": null,
     "notes": "The best Farming xp there is, a few minutes of clicking per run. Regular trees: oak 15, willow 30, maple 45, yew 60, magic 75. Fruit trees from 27: apple 27, banana 33, orange 39, curry 42, pineapple 51, papaya 57, palm 68, dragonfruit 81. Hardwood trees on Fossil Island from 35, calquat 72 and celastrus 85 along the way.",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Farming_runs",
-    "activity": "skilling_tree_runs"
+    "activity": "skilling_tree_runs",
+    "attention": "ORDINARY"
   },
   {
     "skill": "MAGIC",
@@ -296,7 +329,8 @@
     "maxLevel": 21,
     "name": "Enchanting jewellery / spells on crabs",
     "xpPerHour": 32000,
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Magic_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Magic_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "MAGIC",
@@ -305,7 +339,14 @@
     "name": "Low Level Alchemy",
     "xpPerHour": 60000,
     "notes": "Stationary and cheap; the standard way through the 20s and 30s",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Magic_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Magic_training",
+    "xpPerAction": 31,
+    "consumes": [
+      {
+        "item": "Nature rune"
+      }
+    ],
+    "attention": "ORDINARY"
   },
   {
     "skill": "MAGIC",
@@ -314,7 +355,8 @@
     "name": "Superheat Item",
     "xpPerHour": 97000,
     "notes": "Gives Smithing xp at the same time, but you pay for the ore",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Magic_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Magic_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "MAGIC",
@@ -323,7 +365,8 @@
     "name": "Tele-alching at Camelot",
     "xpPerHour": 144000,
     "notes": "Alch between teleports; profitable and needs no combat",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Magic_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Magic_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "MAGIC",
@@ -332,7 +375,14 @@
     "name": "High Level Alchemy (passive)",
     "xpPerHour": 78000,
     "notes": "Done alongside another activity rather than as a session of its own",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Magic_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Magic_training",
+    "xpPerAction": 65,
+    "consumes": [
+      {
+        "item": "Nature rune"
+      }
+    ],
+    "attention": "ORDINARY"
   },
   {
     "skill": "MAGIC",
@@ -341,7 +391,8 @@
     "name": "Ice Bursting maniacal monkeys",
     "xpPerHour": 310000,
     "notes": "Requires Monkey Madness II; roughly 400k once Ice Barrage unlocks at 94",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Magic_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Magic_training",
+    "attention": "DEMANDING"
   },
   {
     "skill": "MAGIC",
@@ -351,7 +402,8 @@
     "xpPerHour": 330000,
     "notes": "As fast as maniacal monkeys, and it pays for itself. You are a target the whole time.",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Magic_training",
-    "risk": "PVP"
+    "risk": "PVP",
+    "attention": "DEMANDING"
   },
   {
     "skill": "MAGIC",
@@ -360,7 +412,8 @@
     "name": "Stun-alching",
     "xpPerHour": 256000,
     "notes": "Fastest non-combat Magic, at a punishing click rate",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Magic_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Magic_training",
+    "attention": "DEMANDING"
   },
   {
     "skill": "MAGIC",
@@ -368,8 +421,19 @@
     "maxLevel": 99,
     "name": "Plank Make",
     "xpPerHour": 90000,
-    "notes": "Near-AFK and profitable; requires Lunar Diplomacy",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Magic_training"
+    "notes": "Near-AFK and profitable; requires Dream Mentor. An earth staff covers the earth runes.",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Magic_training",
+    "xpPerAction": 90,
+    "consumes": [
+      {
+        "item": "Astral rune",
+        "each": 2
+      },
+      {
+        "item": "Nature rune"
+      }
+    ],
+    "attention": "AFK"
   },
   {
     "skill": "SMITHING",
@@ -378,7 +442,8 @@
     "name": "Smithing bronze through steel at an anvil",
     "xpPerHour": 14000,
     "notes": "Rate climbs steeply as better bars unlock",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Smithing_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Smithing_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "SMITHING",
@@ -387,7 +452,8 @@
     "name": "Giants' Foundry",
     "xpPerHour": 98000,
     "notes": "Requires Sleeping Giants; low cost and low attention",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Giants%27_Foundry"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Giants%27_Foundry",
+    "attention": "ORDINARY"
   },
   {
     "skill": "SMITHING",
@@ -396,7 +462,8 @@
     "name": "Blast Furnace (iron through rune bars)",
     "xpPerHour": 75000,
     "notes": "Slower than gold but turns a profit instead of costing",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Blast_Furnace"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Blast_Furnace",
+    "attention": "ORDINARY"
   },
   {
     "skill": "SMITHING",
@@ -405,7 +472,8 @@
     "name": "Dart tips and nails",
     "xpPerHour": 13000,
     "notes": "Near-zero attention; usually breaks even",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Smithing_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Smithing_training",
+    "attention": "AFK"
   },
   {
     "skill": "SMITHING",
@@ -414,7 +482,14 @@
     "name": "Steel cannonballs",
     "xpPerHour": 14000,
     "notes": "The AFK option — slow, but you can run it while doing something else",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Smithing_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Smithing_training",
+    "xpPerAction": 25.6,
+    "consumes": [
+      {
+        "item": "Steel bar"
+      }
+    ],
+    "attention": "AFK"
   },
   {
     "skill": "SMITHING",
@@ -423,7 +498,14 @@
     "name": "Blast Furnace (gold bars, goldsmith gauntlets)",
     "xpPerHour": 380000,
     "notes": "By far the fastest Smithing; needs goldsmith gauntlets, ice gloves and Family Crest",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Blast_Furnace"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Blast_Furnace",
+    "xpPerAction": 56.2,
+    "consumes": [
+      {
+        "item": "Gold ore"
+      }
+    ],
+    "attention": "DEMANDING"
   },
   {
     "skill": "RANGED",
@@ -432,7 +514,8 @@
     "name": "Dwarf multicannon on ogres or similar",
     "xpPerHour": 40000,
     "notes": "Fastest option before chinning unlocks",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Ranged_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ranged_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "RANGED",
@@ -441,7 +524,8 @@
     "name": "Gemstone crab",
     "xpPerHour": 30000,
     "notes": "Fully idle; far slower than chinning but costs nothing and needs no attention",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Ranged_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ranged_training",
+    "attention": "AFK"
   },
   {
     "skill": "RANGED",
@@ -450,7 +534,8 @@
     "name": "Chinning maniacal monkeys (grey chinchompas)",
     "xpPerHour": 290000,
     "notes": "Requires Monkey Madness II chapter II; chins are consumed, so this is expensive",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Ranged_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ranged_training",
+    "attention": "DEMANDING"
   },
   {
     "skill": "RANGED",
@@ -459,7 +544,8 @@
     "name": "Chinning maniacal monkeys (red chinchompas)",
     "xpPerHour": 430000,
     "notes": "Expensive — budget for the chins before you start",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Ranged_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ranged_training",
+    "attention": "DEMANDING"
   },
   {
     "skill": "RANGED",
@@ -468,7 +554,8 @@
     "name": "Chinning maniacal monkeys (black chinchompas)",
     "xpPerHour": 690000,
     "notes": "The fastest xp/hr in the game, priced accordingly. Near 1M/hr at 99 with Rigour and void.",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Ranged_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ranged_training",
+    "attention": "DEMANDING"
   },
   {
     "skill": "RANGED",
@@ -477,7 +564,8 @@
     "name": "Nightmare Zone (venator bow)",
     "xpPerHour": 140000,
     "notes": "Largely AFK, and a fraction of the cost of chinning",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Nightmare_Zone"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Nightmare_Zone",
+    "attention": "AFK"
   },
   {
     "skill": "RANGED",
@@ -486,7 +574,8 @@
     "name": "Venator bow at maniacal monkeys",
     "xpPerHour": 140000,
     "notes": "Cheaper alternative to chins at the same spot",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Ranged_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ranged_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "MINING",
@@ -494,7 +583,8 @@
     "maxLevel": 15,
     "name": "Copper and tin ore",
     "xpPerHour": 15000,
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Mining_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Mining_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "MINING",
@@ -503,7 +593,8 @@
     "name": "Iron ore (power mining)",
     "xpPerHour": 45000,
     "notes": "Drop the ore rather than banking it; Varrock armour helps",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Mining_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Mining_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "MINING",
@@ -512,7 +603,8 @@
     "name": "Motherlode Mine",
     "xpPerHour": 35000,
     "notes": "Low attention, and pays in nuggets and Prospector pieces. Reaches ~62k with upgrades.",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Motherlode_Mine"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Motherlode_Mine",
+    "attention": "AFK"
   },
   {
     "skill": "MINING",
@@ -521,7 +613,8 @@
     "name": "Gem rocks (Shilo Village)",
     "xpPerHour": 46000,
     "notes": "Requires the medium Karamja diary; the gems are worth real money",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Mining_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Mining_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "MINING",
@@ -540,7 +633,8 @@
     "name": "Calcified rocks (Lovakengj)",
     "xpPerHour": 40000,
     "notes": "Requires Lovakengj favour; the ore feeds the Blast Mine minigame itself",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Mining_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Mining_training",
+    "attention": "AFK"
   },
   {
     "skill": "MINING",
@@ -549,7 +643,8 @@
     "name": "Crashed stars",
     "xpPerHour": 26000,
     "notes": "Very low effort; stardust charges the celestial ring",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Mining_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Mining_training",
+    "attention": "AFK"
   },
   {
     "skill": "MINING",
@@ -558,7 +653,8 @@
     "name": "Volcanic Mine",
     "xpPerHour": 84000,
     "notes": "Group minigame requiring Bone Voyage; fastest normal-pace Mining",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Volcanic_Mine"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Volcanic_Mine",
+    "attention": "DEMANDING"
   },
   {
     "skill": "MINING",
@@ -567,7 +663,8 @@
     "name": "Blast Mine",
     "xpPerHour": 65000,
     "notes": "Profitable solo minigame; needs dynamite, a chisel and a tinderbox",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Blast_Mine"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Blast_Mine",
+    "attention": "ORDINARY"
   },
   {
     "skill": "MINING",
@@ -576,7 +673,8 @@
     "name": "Amethyst",
     "xpPerHour": 22000,
     "notes": "Slow but profitable and nearly AFK",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Mining_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Mining_training",
+    "attention": "AFK"
   },
   {
     "skill": "CRAFTING",
@@ -584,16 +682,69 @@
     "maxLevel": 20,
     "name": "Leather crafting (gloves through chaps)",
     "xpPerHour": 60000,
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Crafting_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Crafting_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "CRAFTING",
     "minLevel": 20,
-    "maxLevel": 54,
-    "name": "Cutting gems (sapphire through diamond)",
+    "maxLevel": 27,
+    "name": "Cutting sapphires",
     "xpPerHour": 139000,
-    "notes": "Rate roughly doubles as better gems unlock; a jeweller's chisel adds another ~10%",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Crafting_training"
+    "notes": "A jeweller's chisel adds another ~10% to every gem",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Crafting_training",
+    "xpPerAction": 50,
+    "consumes": [
+      {
+        "item": "Uncut sapphire"
+      }
+    ],
+    "attention": "ORDINARY"
+  },
+  {
+    "skill": "CRAFTING",
+    "minLevel": 27,
+    "maxLevel": 34,
+    "name": "Cutting emeralds",
+    "xpPerHour": 188000,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Crafting_training",
+    "xpPerAction": 67.5,
+    "consumes": [
+      {
+        "item": "Uncut emerald"
+      }
+    ],
+    "attention": "ORDINARY"
+  },
+  {
+    "skill": "CRAFTING",
+    "minLevel": 34,
+    "maxLevel": 43,
+    "name": "Cutting rubies",
+    "xpPerHour": 236000,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Crafting_training",
+    "xpPerAction": 85,
+    "consumes": [
+      {
+        "item": "Uncut ruby"
+      }
+    ],
+    "attention": "ORDINARY"
+  },
+  {
+    "skill": "CRAFTING",
+    "minLevel": 43,
+    "maxLevel": 54,
+    "name": "Cutting diamonds",
+    "xpPerHour": 299000,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Crafting_training",
+    "xpPerAction": 107.5,
+    "consumes": [
+      {
+        "item": "Uncut diamond"
+      }
+    ],
+    "attention": "ORDINARY"
   },
   {
     "skill": "CRAFTING",
@@ -602,7 +753,8 @@
     "name": "Crafting battlestaves",
     "xpPerHour": 245000,
     "notes": "Fast and close to break-even if you alch the staves",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Crafting_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Crafting_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "CRAFTING",
@@ -611,16 +763,73 @@
     "name": "Superglass Make",
     "xpPerHour": 108000,
     "notes": "Requires Lunar Diplomacy; profitable and calmer than d'hide",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Crafting_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Crafting_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "CRAFTING",
     "minLevel": 63,
-    "maxLevel": 99,
-    "name": "Dragonhide bodies",
+    "maxLevel": 71,
+    "name": "Green dragonhide bodies",
     "xpPerHour": 313000,
     "notes": "Fastest normal-pace Crafting; a costume needle removes the thread juggling",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Crafting_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Crafting_training",
+    "xpPerAction": 186,
+    "consumes": [
+      {
+        "item": "Green dragon leather",
+        "each": 3
+      }
+    ],
+    "attention": "ORDINARY"
+  },
+  {
+    "skill": "CRAFTING",
+    "minLevel": 71,
+    "maxLevel": 77,
+    "name": "Blue dragonhide bodies",
+    "xpPerHour": 354000,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Crafting_training",
+    "xpPerAction": 210,
+    "consumes": [
+      {
+        "item": "Blue dragon leather",
+        "each": 3
+      }
+    ],
+    "attention": "ORDINARY"
+  },
+  {
+    "skill": "CRAFTING",
+    "minLevel": 77,
+    "maxLevel": 84,
+    "name": "Red dragonhide bodies",
+    "xpPerHour": 394000,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Crafting_training",
+    "xpPerAction": 234,
+    "consumes": [
+      {
+        "item": "Red dragon leather",
+        "each": 3
+      }
+    ],
+    "attention": "ORDINARY"
+  },
+  {
+    "skill": "CRAFTING",
+    "minLevel": 84,
+    "maxLevel": 99,
+    "name": "Black dragonhide bodies",
+    "xpPerHour": 435000,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Crafting_training",
+    "xpPerAction": 258,
+    "consumes": [
+      {
+        "item": "Black dragon leather",
+        "each": 3
+      }
+    ],
+    "attention": "ORDINARY"
   },
   {
     "skill": "WOODCUTTING",
@@ -818,7 +1027,8 @@
     "maxLevel": 20,
     "name": "Net fishing (shrimp and anchovies)",
     "xpPerHour": 10000,
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Fishing_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Fishing_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "FISHING",
@@ -827,7 +1037,8 @@
     "name": "Fly fishing (trout and salmon)",
     "xpPerHour": 25000,
     "notes": "Rate climbs toward 50k by the top of the bracket",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Fishing_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Fishing_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "FISHING",
@@ -836,7 +1047,8 @@
     "name": "Drift net fishing (Fossil Island)",
     "xpPerHour": 53000,
     "notes": "Trains Hunter at the same time; requires Bone Voyage",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Drift_net_fishing"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Drift_net_fishing",
+    "attention": "ORDINARY"
   },
   {
     "skill": "FISHING",
@@ -845,7 +1057,8 @@
     "name": "Barbarian Fishing",
     "xpPerHour": 37000,
     "notes": "Passive Agility and Strength xp alongside the Fishing",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Barbarian_Fishing"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Barbarian_Fishing",
+    "attention": "ORDINARY"
   },
   {
     "skill": "FISHING",
@@ -874,7 +1087,8 @@
     "name": "Leechfin fishing",
     "xpPerHour": 109000,
     "notes": "Requires The Blood Moon Rises; fastest normal-pace Fishing but very click heavy",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Fishing_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Fishing_training",
+    "attention": "DEMANDING"
   },
   {
     "skill": "FISHING",
@@ -883,7 +1097,8 @@
     "name": "Minnows",
     "xpPerHour": 40000,
     "notes": "Profitable, and needs the full angler's outfit",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Fishing_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Fishing_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "FISHING",
@@ -893,7 +1108,8 @@
     "xpPerHour": 40000,
     "notes": "Taken for the profit, not the xp. You can be killed for the catch.",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Fishing_training",
-    "risk": "PVP"
+    "risk": "PVP",
+    "attention": "AFK"
   },
   {
     "skill": "ATTACK",
@@ -902,7 +1118,8 @@
     "name": "Low-level monsters (chickens, cows, Al Kharid warriors)",
     "xpPerHour": 12000,
     "notes": "Quests skip most of this bracket",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "ATTACK",
@@ -911,7 +1128,8 @@
     "name": "Sand or ammonite crabs",
     "xpPerHour": 30000,
     "notes": "Fully AFK — the default when you want to do something else at the same time",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training",
+    "attention": "AFK"
   },
   {
     "skill": "ATTACK",
@@ -920,7 +1138,8 @@
     "name": "Gemstone crab (Tlati Rainforest)",
     "xpPerHour": 50000,
     "notes": "Infinite health and low accuracy, so no food is needed",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training",
+    "attention": "AFK"
   },
   {
     "skill": "ATTACK",
@@ -929,7 +1148,8 @@
     "name": "Slayer tasks",
     "xpPerHour": 35000,
     "notes": "Slower per hour, but it trains Slayer at the same time and pays for itself in drops",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Slayer"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Slayer",
+    "attention": "ORDINARY"
   },
   {
     "skill": "ATTACK",
@@ -938,7 +1158,8 @@
     "name": "Sulphur naguas (Neypotzli)",
     "xpPerHour": 75000,
     "notes": "Requires 48 Slayer; restores prayer and the drops are worth keeping",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "ATTACK",
@@ -947,7 +1168,8 @@
     "name": "Nightmare Zone",
     "xpPerHour": 60000,
     "notes": "The most AFK method in the game — minutes between clicks",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Nightmare_Zone"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Nightmare_Zone",
+    "attention": "AFK"
   },
   {
     "skill": "ATTACK",
@@ -956,7 +1178,8 @@
     "name": "Maniacal monkeys (Ape Atoll)",
     "xpPerHour": 200000,
     "notes": "Requires Monkey Madness II; prayer potion drops sustain Piety",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "STRENGTH",
@@ -965,7 +1188,8 @@
     "name": "Low-level monsters (chickens, cows, Al Kharid warriors)",
     "xpPerHour": 12000,
     "notes": "Quests skip most of this bracket",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "STRENGTH",
@@ -974,7 +1198,8 @@
     "name": "Sand or ammonite crabs",
     "xpPerHour": 30000,
     "notes": "Fully AFK — the default when you want to do something else at the same time",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training",
+    "attention": "AFK"
   },
   {
     "skill": "STRENGTH",
@@ -983,7 +1208,8 @@
     "name": "Gemstone crab (Tlati Rainforest)",
     "xpPerHour": 50000,
     "notes": "Infinite health and low accuracy, so no food is needed",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training",
+    "attention": "AFK"
   },
   {
     "skill": "STRENGTH",
@@ -992,7 +1218,8 @@
     "name": "Slayer tasks",
     "xpPerHour": 35000,
     "notes": "Slower per hour, but it trains Slayer at the same time and pays for itself in drops",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Slayer"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Slayer",
+    "attention": "ORDINARY"
   },
   {
     "skill": "STRENGTH",
@@ -1001,7 +1228,8 @@
     "name": "Sulphur naguas (Neypotzli)",
     "xpPerHour": 75000,
     "notes": "Requires 48 Slayer; restores prayer and the drops are worth keeping",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "STRENGTH",
@@ -1010,7 +1238,8 @@
     "name": "Nightmare Zone",
     "xpPerHour": 60000,
     "notes": "The most AFK method in the game — minutes between clicks",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Nightmare_Zone"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Nightmare_Zone",
+    "attention": "AFK"
   },
   {
     "skill": "STRENGTH",
@@ -1019,7 +1248,8 @@
     "name": "Maniacal monkeys (Ape Atoll)",
     "xpPerHour": 200000,
     "notes": "Requires Monkey Madness II; prayer potion drops sustain Piety",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "DEFENCE",
@@ -1028,7 +1258,8 @@
     "name": "Low-level monsters (chickens, cows, Al Kharid warriors)",
     "xpPerHour": 12000,
     "notes": "Quests skip most of this bracket",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "DEFENCE",
@@ -1037,7 +1268,8 @@
     "name": "Sand or ammonite crabs",
     "xpPerHour": 30000,
     "notes": "Fully AFK — the default when you want to do something else at the same time",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training",
+    "attention": "AFK"
   },
   {
     "skill": "DEFENCE",
@@ -1046,7 +1278,8 @@
     "name": "Gemstone crab (Tlati Rainforest)",
     "xpPerHour": 50000,
     "notes": "Infinite health and low accuracy, so no food is needed",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training",
+    "attention": "AFK"
   },
   {
     "skill": "DEFENCE",
@@ -1055,7 +1288,8 @@
     "name": "Slayer tasks",
     "xpPerHour": 35000,
     "notes": "Slower per hour, but it trains Slayer at the same time and pays for itself in drops",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Slayer"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Slayer",
+    "attention": "ORDINARY"
   },
   {
     "skill": "DEFENCE",
@@ -1064,7 +1298,8 @@
     "name": "Sulphur naguas (Neypotzli)",
     "xpPerHour": 75000,
     "notes": "Requires 48 Slayer; restores prayer and the drops are worth keeping",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "DEFENCE",
@@ -1073,7 +1308,8 @@
     "name": "Nightmare Zone",
     "xpPerHour": 60000,
     "notes": "The most AFK method in the game — minutes between clicks",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Nightmare_Zone"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Nightmare_Zone",
+    "attention": "AFK"
   },
   {
     "skill": "DEFENCE",
@@ -1082,7 +1318,8 @@
     "name": "Maniacal monkeys (Ape Atoll)",
     "xpPerHour": 200000,
     "notes": "Requires Monkey Madness II; prayer potion drops sustain Piety",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "HITPOINTS",
@@ -1091,7 +1328,8 @@
     "name": "Comes naturally from any combat training",
     "xpPerHour": null,
     "notes": "Not trained directly — gained automatically from Attack/Strength/Defence/Ranged/Magic combat xp",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Hitpoints"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Hitpoints",
+    "attention": "ORDINARY"
   },
   {
     "skill": "PRAYER",
@@ -1100,7 +1338,8 @@
     "name": "Burying bones / Ectofuntus",
     "xpPerHour": 25000,
     "notes": "Quests cover most of this bracket faster than burying does",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Prayer_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Prayer_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "PRAYER",
@@ -1115,7 +1354,8 @@
       {
         "item": "Dragon bones"
       }
-    ]
+    ],
+    "attention": "ORDINARY"
   },
   {
     "skill": "PRAYER",
@@ -1130,7 +1370,8 @@
       {
         "item": "Blessed bone shards"
       }
-    ]
+    ],
+    "attention": "ORDINARY"
   },
   {
     "skill": "PRAYER",
@@ -1140,7 +1381,8 @@
     "xpPerHour": 500000,
     "notes": "Half the bone cost, from a 50% save chance. Bring one inventory at a time and expect to die.",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Chaos_Temple",
-    "risk": "PVP"
+    "risk": "PVP",
+    "attention": "ORDINARY"
   },
   {
     "skill": "PRAYER",
@@ -1155,7 +1397,8 @@
       {
         "item": "Superior dragon bones"
       }
-    ]
+    ],
+    "attention": "ORDINARY"
   },
   {
     "skill": "COOKING",
@@ -1163,7 +1406,8 @@
     "maxLevel": 40,
     "name": "Cooking shrimp, trout and salmon",
     "xpPerHour": 30000,
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Cooking_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Cooking_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "COOKING",
@@ -1172,7 +1416,8 @@
     "name": "Karambwan at the Hosidius kitchen",
     "xpPerHour": 141000,
     "notes": "Requires Tai Bwo Wannai Trio; the kitchen's burn reduction does the work",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Cooking_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Cooking_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "COOKING",
@@ -1191,7 +1436,8 @@
     "name": "Cooking lobsters",
     "xpPerHour": 120000,
     "notes": "Cheap, and profitable at most prices",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Cooking_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Cooking_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "COOKING",
@@ -1200,7 +1446,17 @@
     "name": "Jugs of wine",
     "xpPerHour": 490000,
     "notes": "Fastest normal-pace Cooking, and wine never burns",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Cooking_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Cooking_training",
+    "xpPerAction": 200,
+    "consumes": [
+      {
+        "item": "Grapes"
+      },
+      {
+        "item": "Jug of water"
+      }
+    ],
+    "attention": "ORDINARY"
   },
   {
     "skill": "COOKING",
@@ -1209,7 +1465,8 @@
     "name": "Cooking anglerfish",
     "xpPerHour": 305000,
     "notes": "Fast and turns a profit rather than costing one",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Cooking_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Cooking_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "FLETCHING",
@@ -1217,7 +1474,8 @@
     "maxLevel": 20,
     "name": "Arrow shafts and shortbows",
     "xpPerHour": 10000,
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Fletching_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Fletching_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "FLETCHING",
@@ -1226,7 +1484,8 @@
     "name": "Darts",
     "xpPerHour": 21000,
     "notes": "Zero-time training — fletch while doing something else entirely",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Fletching_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Fletching_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "FLETCHING",
@@ -1235,7 +1494,8 @@
     "name": "Oak and willow longbows",
     "xpPerHour": 18000,
     "notes": "Roughly break-even",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Fletching_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Fletching_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "FLETCHING",
@@ -1250,7 +1510,8 @@
       {
         "item": "Celastrus bark"
       }
-    ]
+    ],
+    "attention": "ORDINARY"
   },
   {
     "skill": "FLETCHING",
@@ -1265,7 +1526,8 @@
       {
         "item": "Yew logs"
       }
-    ]
+    ],
+    "attention": "ORDINARY"
   },
   {
     "skill": "FLETCHING",
@@ -1281,7 +1543,8 @@
         "item": "Redwood logs",
         "each": 2
       }
-    ]
+    ],
+    "attention": "ORDINARY"
   },
   {
     "skill": "FIREMAKING",
@@ -1289,7 +1552,8 @@
     "maxLevel": 30,
     "name": "Burning regular and oak logs",
     "xpPerHour": 45000,
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Firemaking_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Firemaking_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "FIREMAKING",
@@ -1298,7 +1562,8 @@
     "name": "Burning willow and maple logs",
     "xpPerHour": 107000,
     "notes": "Burn in a line next to a bank",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Firemaking_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Firemaking_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "FIREMAKING",
@@ -1308,7 +1573,8 @@
     "xpPerHour": 161000,
     "notes": "Pays in supply crates and pyromancer pieces and gives passive Woodcutting xp; ~320k by level 99",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Wintertodt",
-    "activity": "minigame_wintertodt"
+    "activity": "minigame_wintertodt",
+    "attention": "ORDINARY"
   },
   {
     "skill": "FIREMAKING",
@@ -1317,7 +1583,14 @@
     "name": "Burning magic logs",
     "xpPerHour": 451000,
     "notes": "Much faster than Wintertodt, but you are buying every log",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Firemaking_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Firemaking_training",
+    "xpPerAction": 303.8,
+    "consumes": [
+      {
+        "item": "Magic logs"
+      }
+    ],
+    "attention": "ORDINARY"
   },
   {
     "skill": "FIREMAKING",
@@ -1326,7 +1599,14 @@
     "name": "Burning redwood logs",
     "xpPerHour": 519000,
     "notes": "Fastest Firemaking in the game, and the most expensive",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Firemaking_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Firemaking_training",
+    "xpPerAction": 350,
+    "consumes": [
+      {
+        "item": "Redwood logs"
+      }
+    ],
+    "attention": "ORDINARY"
   },
   {
     "skill": "HERBLORE",
@@ -1335,7 +1615,8 @@
     "name": "Attack and antipoison potions",
     "xpPerHour": 62000,
     "notes": "Druidic Ritual unlocks the skill at level 3 and quests cover much of the rest of this bracket",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Herblore_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Herblore_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "HERBLORE",
@@ -1343,7 +1624,17 @@
     "maxLevel": 38,
     "name": "Defence potions",
     "xpPerHour": 187000,
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Herblore_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Herblore_training",
+    "xpPerAction": 75,
+    "consumes": [
+      {
+        "item": "Ranarr potion (unf)"
+      },
+      {
+        "item": "White berries"
+      }
+    ],
+    "attention": "ORDINARY"
   },
   {
     "skill": "HERBLORE",
@@ -1352,7 +1643,17 @@
     "name": "Prayer potions",
     "xpPerHour": 218000,
     "notes": "Profitable as well as fast",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Herblore_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Herblore_training",
+    "xpPerAction": 87.5,
+    "consumes": [
+      {
+        "item": "Ranarr potion (unf)"
+      },
+      {
+        "item": "Snape grass"
+      }
+    ],
+    "attention": "ORDINARY"
   },
   {
     "skill": "HERBLORE",
@@ -1361,7 +1662,8 @@
     "name": "Mastering Mixology",
     "xpPerHour": 105000,
     "notes": "Requires Children of the Sun; slower, but it pays in reward points rather than costing gp",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Mastering_Mixology"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Mastering_Mixology",
+    "attention": "ORDINARY"
   },
   {
     "skill": "HERBLORE",
@@ -1369,7 +1671,17 @@
     "maxLevel": 69,
     "name": "Super restores",
     "xpPerHour": 356000,
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Herblore_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Herblore_training",
+    "xpPerAction": 142.5,
+    "consumes": [
+      {
+        "item": "Snapdragon potion (unf)"
+      },
+      {
+        "item": "Red spiders' eggs"
+      }
+    ],
+    "attention": "ORDINARY"
   },
   {
     "skill": "HERBLORE",
@@ -1377,7 +1689,17 @@
     "maxLevel": 92,
     "name": "Antifire potions",
     "xpPerHour": 393000,
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Herblore_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Herblore_training",
+    "xpPerAction": 157.5,
+    "consumes": [
+      {
+        "item": "Lantadyme potion (unf)"
+      },
+      {
+        "item": "Dragon scale dust"
+      }
+    ],
+    "attention": "ORDINARY"
   },
   {
     "skill": "HERBLORE",
@@ -1395,7 +1717,8 @@
     "maxLevel": 99,
     "name": "Super antifire potions",
     "xpPerHour": 450000,
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Herblore_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Herblore_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "SLAYER",
@@ -1404,7 +1727,8 @@
     "name": "Tasks from your assigned Slayer master",
     "xpPerHour": null,
     "notes": "Not an hourly grind. Better masters (Nieve, Duradel) unlock better tasks and more points.",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Slayer"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Slayer",
+    "attention": "ORDINARY"
   },
   {
     "skill": "RUNECRAFT",
@@ -1413,7 +1737,8 @@
     "name": "Talisman tiaras",
     "xpPerHour": 36000,
     "notes": "The grind, if you would rather not quest — expensive and click-intensive",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Runecraft_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Runecraft_training",
+    "attention": "DEMANDING"
   },
   {
     "skill": "RUNECRAFT",
@@ -1430,7 +1755,8 @@
       "Temple of the Eye",
       "The Eyes of Glouphrie",
       "The Slug Menace"
-    ]
+    ],
+    "attention": "ORDINARY"
   },
   {
     "skill": "RUNECRAFT",
@@ -1439,7 +1765,8 @@
     "name": "Lava runes",
     "xpPerHour": 43200,
     "notes": "No pouches yet — a binding necklace guarantees the combination",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Runecraft_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Runecraft_training",
+    "attention": "DEMANDING"
   },
   {
     "skill": "RUNECRAFT",
@@ -1448,7 +1775,8 @@
     "name": "Lava runes",
     "xpPerHour": 51400,
     "notes": "With small and medium pouches",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Runecraft_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Runecraft_training",
+    "attention": "DEMANDING"
   },
   {
     "skill": "RUNECRAFT",
@@ -1458,7 +1786,8 @@
     "xpPerHour": 30000,
     "notes": "Passive Mining and Crafting xp, plus the Raiments of the Eye and the colossal pouch",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Guardians_of_the_Rift",
-    "activity": "minigame_guardians_of_the_rift"
+    "activity": "minigame_guardians_of_the_rift",
+    "attention": "ORDINARY"
   },
   {
     "skill": "RUNECRAFT",
@@ -1467,7 +1796,8 @@
     "name": "Ourania (ZMI) altar",
     "xpPerHour": 35000,
     "notes": "No quest requirements, profitable, and no combat risk; climbs steeply once you have pouches",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Ourania_Altar"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ourania_Altar",
+    "attention": "ORDINARY"
   },
   {
     "skill": "RUNECRAFT",
@@ -1476,7 +1806,8 @@
     "name": "Lava runes",
     "xpPerHour": 62900,
     "notes": "With small, medium and large pouches",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Runecraft_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Runecraft_training",
+    "attention": "DEMANDING"
   },
   {
     "skill": "RUNECRAFT",
@@ -1485,7 +1816,8 @@
     "name": "Lava runes",
     "xpPerHour": 77600,
     "notes": "With the giant pouch; a colossal pouch is worth about 2k/hr more here",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Runecraft_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Runecraft_training",
+    "attention": "DEMANDING"
   },
   {
     "skill": "RUNECRAFT",
@@ -1494,7 +1826,8 @@
     "name": "Blood runes (Arceuus)",
     "xpPerHour": 36000,
     "notes": "Best gp/hr in the skill, with passive Mining and Crafting xp",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Runecraft_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Runecraft_training",
+    "attention": "AFK"
   },
   {
     "skill": "RUNECRAFT",
@@ -1503,7 +1836,8 @@
     "name": "Double astral runes",
     "xpPerHour": 42000,
     "notes": "Requires Lunar Diplomacy; strong profit alongside the xp",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Runecraft_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Runecraft_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "RUNECRAFT",
@@ -1512,7 +1846,8 @@
     "name": "Lava runes",
     "xpPerHour": 100800,
     "notes": "With a colossal pouch from Guardians of the Rift — the pouch matters more than the level",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Runecraft_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Runecraft_training",
+    "attention": "DEMANDING"
   },
   {
     "skill": "HUNTER",
@@ -1520,7 +1855,8 @@
     "maxLevel": 15,
     "name": "Bird snaring (crimson swifts / Feldip weasels)",
     "xpPerHour": 13000,
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Hunter_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Hunter_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "HUNTER",
@@ -1529,7 +1865,8 @@
     "name": "Bird house runs (Fossil Island)",
     "xpPerHour": 25000,
     "notes": "Passive: a few minutes every 50. Run it alongside other training; scales with birdhouse tier.",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Bird_house_trapping"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Bird_house_trapping",
+    "attention": "AFK"
   },
   {
     "skill": "HUNTER",
@@ -1537,7 +1874,8 @@
     "maxLevel": 21,
     "name": "Butterfly netting (ruby harvests)",
     "xpPerHour": 20000,
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Hunter_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Hunter_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "HUNTER",
@@ -1546,7 +1884,8 @@
     "name": "Box trapping (red crabs)",
     "xpPerHour": 31000,
     "notes": "Two traps until level 40",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Hunter_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Hunter_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "HUNTER",
@@ -1555,7 +1894,8 @@
     "name": "Box trapping (embertailed jerboas)",
     "xpPerHour": 50000,
     "notes": "Three traps from level 40",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Hunter_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Hunter_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "HUNTER",
@@ -1563,7 +1903,8 @@
     "maxLevel": 49,
     "name": "Falconry (spotted kebbits)",
     "xpPerHour": 60000,
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Hunter_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Hunter_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "HUNTER",
@@ -1572,7 +1913,8 @@
     "name": "Deadfall trapping (razor-backed kebbits)",
     "xpPerHour": 130000,
     "notes": "Fastest safe method for most of the mid game and far faster than box trapping",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Hunter_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Hunter_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "HUNTER",
@@ -1581,7 +1923,8 @@
     "name": "Carnivorous (red) chinchompas",
     "xpPerHour": 120000,
     "notes": "The safe alternative to black chins. Needs Eagles' Peak; faster once five traps unlock at 80.",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Chinchompa_hunting"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Chinchompa_hunting",
+    "attention": "ORDINARY"
   },
   {
     "skill": "HUNTER",
@@ -1590,7 +1933,8 @@
     "name": "Hunter rumours — Expert tier (Hunters' Guild)",
     "xpPerHour": 160000,
     "notes": "Safe, varied, and pays in hunter loot sacks. Novice and Adept open at 46 and 57 but are slower.",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Rumour"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Rumour",
+    "attention": "ORDINARY"
   },
   {
     "skill": "HUNTER",
@@ -1600,7 +1944,8 @@
     "xpPerHour": 145000,
     "notes": "You lose everything you carry on death. Rates climb past 200k once five traps unlock at 80.",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Chinchompa_hunting",
-    "risk": "PVP"
+    "risk": "PVP",
+    "attention": "ORDINARY"
   },
   {
     "skill": "HUNTER",
@@ -1609,7 +1954,8 @@
     "name": "Box trapping (rainbow crabs)",
     "xpPerHour": 155000,
     "notes": "Five traps from level 80",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Hunter_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Hunter_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "HUNTER",
@@ -1618,7 +1964,8 @@
     "name": "Herbiboar (Fossil Island)",
     "xpPerHour": 137000,
     "notes": "Also yields herbs; no traps or supplies needed",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Herbiboar"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Herbiboar",
+    "attention": "ORDINARY"
   },
   {
     "skill": "HUNTER",
@@ -1637,7 +1984,8 @@
     "name": "Hunter rumours — Master tier (Hunters' Guild)",
     "xpPerHour": 195000,
     "notes": "Requires At First Light; the fastest safe method in the skill",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Rumour"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Rumour",
+    "attention": "ORDINARY"
   },
   {
     "skill": "CONSTRUCTION",
@@ -1645,7 +1993,8 @@
     "maxLevel": 33,
     "name": "Planks, crude chairs and oak repair benches",
     "xpPerHour": 120000,
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Construction_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Construction_training",
+    "attention": "ORDINARY"
   },
   {
     "skill": "CONSTRUCTION",
@@ -1654,7 +2003,15 @@
     "name": "Oak larders",
     "xpPerHour": 480000,
     "notes": "A butler from level 40 does the banking for you",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Construction_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Construction_training",
+    "xpPerAction": 480,
+    "consumes": [
+      {
+        "item": "Oak plank",
+        "each": 8
+      }
+    ],
+    "attention": "DEMANDING"
   },
   {
     "skill": "CONSTRUCTION",
@@ -1663,7 +2020,15 @@
     "name": "Mahogany tables",
     "xpPerHour": 900000,
     "notes": "Needs a demon butler; among the most expensive training in the game",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Construction_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Construction_training",
+    "xpPerAction": 840,
+    "consumes": [
+      {
+        "item": "Mahogany plank",
+        "each": 6
+      }
+    ],
+    "attention": "DEMANDING"
   },
   {
     "skill": "CONSTRUCTION",
@@ -1672,7 +2037,15 @@
     "name": "Oak dungeon doors",
     "xpPerHour": 550000,
     "notes": "The budget option — meaningfully cheaper than mahogany for a modest rate loss",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Construction_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Construction_training",
+    "xpPerAction": 600,
+    "consumes": [
+      {
+        "item": "Oak plank",
+        "each": 10
+      }
+    ],
+    "attention": "DEMANDING"
   },
   {
     "skill": "CONSTRUCTION",
@@ -1681,7 +2054,8 @@
     "name": "Gnome benches (superior garden)",
     "xpPerHour": 1100000,
     "notes": "Fastest xp/hr of any skill in the game; needs a demon butler",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Construction_training"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Construction_training",
+    "attention": "DEMANDING"
   },
   {
     "skill": "SAILING",
@@ -1693,7 +2067,8 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Sailing_training",
     "quests": [
       "Pandemonium"
-    ]
+    ],
+    "attention": "ORDINARY"
   },
   {
     "skill": "SAILING",
@@ -1702,7 +2077,8 @@
     "name": "Sea charting, with courier tasks on the way",
     "xpPerHour": 10000,
     "notes": "Chart every sea you can reach and carry cargo between the ports as you go. Prying Times at 12 and Current Affairs at 22 unlock more charting tasks. Always trim your sails.",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Sea_charting"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Sea_charting",
+    "attention": "ORDINARY"
   },
   {
     "skill": "SAILING",
@@ -1721,7 +2097,8 @@
     "name": "Sea charting and courier tasks",
     "xpPerHour": 10000,
     "notes": "The calmer way to 45. Crab Quest at 40 gives 10,000 xp, and charting alone carries you to about level 50.",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Sea_charting"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Sea_charting",
+    "attention": "ORDINARY"
   },
   {
     "skill": "SAILING",

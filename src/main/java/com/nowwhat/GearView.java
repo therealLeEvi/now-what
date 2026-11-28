@@ -102,6 +102,140 @@ class GearView
 	}
 
 	/**
+	 * What the player owns, as the base id of each item, so a charged or
+	 * degraded or ornamented copy counts as the item a setup names. Empty until
+	 * the plugin has read it.
+	 */
+	private Set<Integer> owned = java.util.Collections.emptySet();
+	/** False until the bank has been opened once; until then "owned" is only what is carried. */
+	private boolean bankSeen;
+	private boolean ownedKnown;
+
+	/**
+	 * What the plan on screen has asked about, and the answer it was given.
+	 * <p>
+	 * What a player owns changes every time they eat a shark or pick up a drop,
+	 * and redrawing the plan for each of those would reset the loadout they are
+	 * stepping through. Only a change to something actually drawn is worth it.
+	 */
+	private final Map<Integer, Boolean> asked = new HashMap<>();
+
+	/** Called as a plan starts drawing, so only that plan's items are watched. */
+	void beginRender()
+	{
+		asked.clear();
+	}
+
+	/** Returns true when this changed what the drawn plan shows. */
+	boolean setOwned(Set<Integer> ownedBaseIds, boolean bankSeen)
+	{
+		boolean changed = bankSeen != this.bankSeen || !ownedKnown;
+		owned = ownedBaseIds == null ? java.util.Collections.emptySet() : ownedBaseIds;
+		this.bankSeen = bankSeen;
+		ownedKnown = true;
+		for (Map.Entry<Integer, Boolean> answer : new HashMap<>(asked).entrySet())
+		{
+			changed |= has(answer.getKey()) != answer.getValue();
+		}
+		return changed;
+	}
+
+	/** Whether the player has this item, in any of its forms. */
+	boolean owns(int itemId)
+	{
+		boolean has = has(itemId);
+		asked.put(itemId, has);
+		return has;
+	}
+
+	private boolean has(int itemId)
+	{
+		if (owned.isEmpty())
+		{
+			return false;
+		}
+		try
+		{
+			return owned.contains(net.runelite.client.game.ItemVariationMapping.map(itemId));
+		}
+		catch (RuntimeException | LinkageError e)
+		{
+			return owned.contains(itemId);
+		}
+	}
+
+	/** True when gear can be marked as owned but the bank has not been read yet. */
+	boolean ownedWithoutBank()
+	{
+		return itemManager != null && clientThread != null && ownedKnown && !bankSeen;
+	}
+
+	/** Returned by {@link #priceOf} while a price is still being fetched. */
+	static final long PRICE_PENDING = -1;
+	/**
+	 * Item id to its Grand Exchange price, 0 for none. Filled on the game thread
+	 * and read on Swing's, like the slots.
+	 */
+	private final Map<Integer, Long> prices = new ConcurrentHashMap<>();
+	/** Ids waiting for the next price lookup. Swing thread only. */
+	private final Set<Integer> pricesToLookUp = new LinkedHashSet<>();
+
+	/**
+	 * The Grand Exchange price of one of an item: 0 when there is none to quote,
+	 * and {@link #PRICE_PENDING} the first time it is asked.
+	 * <p>
+	 * RuneLite only answers a price on the game thread. Asking from here threw,
+	 * and because it threw part-way through drawing a plan, the plan stopped at
+	 * its first step. So the price is fetched over there and the plan is drawn
+	 * again once it is in, exactly as the gear slots are.
+	 */
+	long priceOf(int itemId)
+	{
+		if (itemManager == null || clientThread == null)
+		{
+			return 0;
+		}
+		Long known = prices.get(itemId);
+		if (known != null)
+		{
+			return known;
+		}
+		if (pricesToLookUp.isEmpty())
+		{
+			SwingUtilities.invokeLater(this::lookUpPrices);
+		}
+		pricesToLookUp.add(itemId);
+		return PRICE_PENDING;
+	}
+
+	private void lookUpPrices()
+	{
+		List<Integer> ids = new ArrayList<>(pricesToLookUp);
+		pricesToLookUp.clear();
+		if (ids.isEmpty())
+		{
+			return;
+		}
+		clientThread.invoke(() ->
+		{
+			for (int id : ids)
+			{
+				long price = 0;
+				try
+				{
+					price = itemManager.getItemPrice(id);
+				}
+				catch (RuntimeException | AssertionError e)
+				{
+					log.debug("No price for item {}", id, e);
+				}
+				prices.put(id, price);
+			}
+			SwingUtilities.invokeLater(redraw);
+		});
+	}
+
+	/**
 	 * The worn-equipment tab, as the game lays it out: three columns, five rows,
 	 * with the head and legs alone in the middle column. -1 is a gap.
 	 */
@@ -423,8 +557,19 @@ class GearView
 	private JPanel loadoutView(List<String> labels, List<Loadout> loadouts,
 		Map<Integer, String> names, Map<Integer, String> counts)
 	{
+		// The kit the player can already put together, ahead of the written
+		// ones: {-1, 0}. The setups say what is best and what is cheap; this is
+		// the one that answers "what do I take".
+		Loadout yours = owned.isEmpty() ? null : Loadout.bestOwned(loadouts, this::owns);
+		boolean hasYours = yours != null && yours.slotCount() > 0;
+		int slotsTotal = Loadout.slotsOf(loadouts).size();
+
 		// Every step of every kit, in order: {kit, step within that kit}.
 		List<int[]> walk = new ArrayList<>();
+		if (hasYours)
+		{
+			walk.add(new int[]{-1, 0});
+		}
 		for (int kit = 0; kit < loadouts.size(); kit++)
 		{
 			for (int inner = 0; inner < loadouts.get(kit).steps(); inner++)
@@ -470,7 +615,11 @@ class GearView
 		column.add(gridRow, BorderLayout.CENTER);
 
 		int steps = walk.size();
-		int[] step = {0};
+		int written = steps - (hasYours ? 1 : 0);
+		// Opens on the player's own kit once it is most of one. With two slots
+		// out of eleven it would open on a grid of empty boxes, so the best
+		// written kit leads and theirs is one step back.
+		int[] step = {hasYours && yours.wearable() * 2 < slotsTotal ? 1 : 0};
 		// Two lines: which kit is on show, and where this is in the whole run.
 		// "Budget 1/2" counted inside one kit only, so nothing said the arrows
 		// went on past it into the next one.
@@ -481,6 +630,7 @@ class GearView
 		position.setFont(MICRO_FONT);
 		position.setForeground(SUBTLE);
 		boolean named = labels.stream().anyMatch(java.util.Objects::nonNull);
+		boolean twoLines = named || hasYours;
 		JLabel back = stepArrow("\u2039", "The option before, in every slot");
 		JLabel forward = stepArrow("\u203a", "The next option down, in every slot");
 
@@ -488,7 +638,8 @@ class GearView
 		{
 			int kit = walk.get(step[0])[0];
 			int at = walk.get(step[0])[1];
-			Loadout loadout = loadouts.get(kit);
+			boolean mine = kit < 0;
+			Loadout loadout = mine ? yours : loadouts.get(kit);
 			for (Map.Entry<Integer, JLabel> cell : cells.entrySet())
 			{
 				int slot = cell.getKey();
@@ -501,21 +652,42 @@ class GearView
 					// sprite arrives, so a fast click cannot leave a stale one.
 					itemManager.getImage(id).addTo(label);
 				}
-				label.setToolTipText(slotTooltip(slot, loadout, at, names, counts));
+				// Edged in green when it is in the bank already, the same green
+				// a chosen method gets: this part is settled.
+				label.setBorder(BorderFactory.createLineBorder(
+					id != null && owns(id) ? CHOSEN : SLOT_EDGE));
+				List<Integer> options = mine ? optionsAcross(loadouts, slot) : loadout.options(slot);
+				label.setToolTipText(slotTooltip(slot, options, id,
+					id == null && loadout.isBlockedByTwoHander(at), names, counts));
 			}
-			// A count, not "cheaper": the setup's own name already says whether it
-			// is the best-in-slot kit or the budget one, and in a hybrid kit the
-			// second weapon is a switch rather than a downgrade.
-			String count = (step[0] + 1) + " of " + steps;
-			String label = labels.get(kit);
-			caption.setText(named ? label : count);
-			// The caption can be cut short in its 112px; the tooltip never is.
-			caption.setToolTipText(named ? label : null);
-			position.setText(named ? count : "");
+			if (mine)
+			{
+				caption.setText("What you own");
+				caption.setToolTipText(bankSeen
+					? "The best of each slot from your bank, inventory and worn gear"
+					: "From what you are carrying and wearing. Open your bank to count it too.");
+				position.setText(yours.wearable() + " of " + slotsTotal + " slots");
+			}
+			else
+			{
+				// A count, not "cheaper": the setup's own name already says whether it
+				// is the best-in-slot kit or the budget one, and in a hybrid kit the
+				// second weapon is a switch rather than a downgrade.
+				String count = (step[0] - (hasYours ? 1 : 0) + 1) + " of " + written;
+				String label = labels.get(kit);
+				caption.setText(named ? label : count);
+				// The caption can be cut short in its 112px; the tooltip never is.
+				caption.setToolTipText(named ? label : null);
+				position.setText(named ? count : "");
+			}
+			int nextKit = step[0] >= steps - 1 ? kit : walk.get(step[0] + 1)[0];
 			forward.setToolTipText(step[0] >= steps - 1 ? null
-				: named && walk.get(step[0] + 1)[0] != kit
-					? "Next: " + labels.get(walk.get(step[0] + 1)[0])
+				: named && nextKit != kit
+					? "Next: " + labels.get(nextKit)
+					: mine ? "The best kit written for this"
 					: "The next option down, in every slot");
+			back.setToolTipText(hasYours && step[0] == 1 ? "What you own"
+				: "The option before, in every slot");
 			back.setForeground(step[0] > 0 ? QUIET_LINK : ARROW_OFF);
 			forward.setForeground(step[0] < steps - 1 ? QUIET_LINK : ARROW_OFF);
 		};
@@ -542,10 +714,10 @@ class GearView
 			JPanel nav = new JPanel(new BorderLayout());
 			nav.setOpaque(false);
 			nav.add(back, BorderLayout.WEST);
-			JPanel middle = new JPanel(new java.awt.GridLayout(named ? 2 : 1, 1));
+			JPanel middle = new JPanel(new java.awt.GridLayout(twoLines ? 2 : 1, 1));
 			middle.setOpaque(false);
 			middle.add(caption);
-			if (named)
+			if (twoLines)
 			{
 				middle.add(position);
 			}
@@ -614,20 +786,42 @@ class GearView
 		});
 	}
 
-	/** The slot's name, then every option for it best first, with the one shown in bold. */
-	private static String slotTooltip(int slot, Loadout loadout, int step,
+	/** Every option any of these kits writes for a slot, best kit first, without repeats. */
+	private static List<Integer> optionsAcross(List<Loadout> kits, int slot)
+	{
+		List<Integer> all = new ArrayList<>();
+		for (Loadout kit : kits)
+		{
+			for (int id : kit.options(slot))
+			{
+				if (!all.contains(id))
+				{
+					all.add(id);
+				}
+			}
+		}
+		return all;
+	}
+
+	/**
+	 * The slot's name, then every option for it best first, with the one shown
+	 * in bold and the ones the player has marked as theirs.
+	 */
+	private String slotTooltip(int slot, List<Integer> options, Integer worn, boolean blocked,
 		Map<Integer, String> names, Map<Integer, String> counts)
 	{
 		StringBuilder tip = new StringBuilder("<html><b>").append(slotName(slot)).append("</b>");
-		Integer worn = loadout.worn(slot, step);
-		List<Integer> options = loadout.options(slot);
 		if (options.isEmpty())
 		{
 			return tip.append("<br>Nothing listed for this slot</html>").toString();
 		}
-		if (worn == null)
+		if (blocked)
 		{
 			tip.append("<br><i>Empty: the weapon takes both hands</i>");
+		}
+		else if (worn == null)
+		{
+			tip.append("<br><i>You have none of these yet</i>");
 		}
 		for (int id : options)
 		{
@@ -637,7 +831,15 @@ class GearView
 			{
 				name = escapeHtml(count) + " \u00d7 " + name;
 			}
-			tip.append("<br>").append(Integer.valueOf(id).equals(worn) ? "<b>" + name + "</b>" : name);
+			if (Integer.valueOf(id).equals(worn))
+			{
+				name = "<b>" + name + "</b>";
+			}
+			if (owns(id))
+			{
+				name += " <font color='#86C98A'>(yours)</font>";
+			}
+			tip.append("<br>").append(name);
 		}
 		return tip.append("</html>").toString();
 	}
@@ -895,7 +1097,8 @@ class GearView
 		{
 			String count = pictured.counts.get(item.getKey());
 			JLabel icon = new JLabel(count == null ? "" : count);
-			icon.setToolTipText(item.getValue());
+			icon.setToolTipText(owns(item.getKey())
+				? item.getValue() + " (you have this)" : item.getValue());
 			icon.setHorizontalAlignment(JLabel.CENTER);
 			icon.setHorizontalTextPosition(JLabel.CENTER);
 			icon.setVerticalTextPosition(JLabel.BOTTOM);

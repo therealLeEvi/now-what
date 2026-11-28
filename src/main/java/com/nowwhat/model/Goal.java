@@ -173,6 +173,68 @@ public class Goal
 		return countOwned;
 	}
 
+	/**
+	 * This goal as one line of text, so the last plan a player had open can be
+	 * kept between sessions and offered back to them.
+	 * <p>
+	 * Tab-separated rather than JSON: every field is a name, a number or a flag,
+	 * none of which can hold a tab, and the reader below can then be a plain
+	 * split that has nothing to do with how the class happens to be laid out.
+	 */
+	public String encode()
+	{
+		return String.join("\t",
+			type.name(),
+			skillName == null ? "" : skillName,
+			String.valueOf(targetLevel),
+			itemId == null ? "" : itemId,
+			String.valueOf(targetQuantity),
+			activityId == null ? "" : activityId,
+			allowTickManipulation ? "1" : "0",
+			countOwned ? "1" : "0",
+			label == null ? "" : label.replace('\t', ' '));
+	}
+
+	/**
+	 * Reads back what {@link #encode()} wrote, or null for anything else. A goal
+	 * saved by an older version, or damaged in the settings file, is simply not
+	 * offered back - it is a convenience, and never worth failing over.
+	 */
+	public static Goal decode(String text)
+	{
+		if (text == null || text.isEmpty())
+		{
+			return null;
+		}
+		String[] parts = text.split("\t", -1);
+		if (parts.length != 9)
+		{
+			return null;
+		}
+		try
+		{
+			Type type = Type.valueOf(parts[0]);
+			String skill = parts[1].isEmpty() ? null : parts[1];
+			int level = Integer.parseInt(parts[2]);
+			String item = parts[3].isEmpty() ? null : parts[3];
+			int quantity = Integer.parseInt(parts[4]);
+			String activity = parts[5].isEmpty() ? null : parts[5];
+			// A goal with nothing to aim at would plan to nowhere.
+			if ((type == Type.SKILL_LEVEL && skill == null)
+				|| (type == Type.ITEM_QUANTITY && item == null)
+				|| (type == Type.ACTIVITY && activity == null))
+			{
+				return null;
+			}
+			return new Goal(type, skill, level, item, quantity, activity, parts[8],
+				"1".equals(parts[6]), "1".equals(parts[7]));
+		}
+		catch (IllegalArgumentException e)
+		{
+			return null;
+		}
+	}
+
 	/** The same goal again, planned as if the player owned none of it yet. */
 	public Goal ignoringWhatIsOwned()
 	{

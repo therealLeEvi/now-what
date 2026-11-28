@@ -112,7 +112,29 @@ public class PanelShot
 			f.setSize(width, height);
 			f.validate();
 
-			if ("choose".equals(pickActivity) || "roll".equals(pickActivity))
+			if ("start".equals(pickActivity) || "chill".equals(pickActivity))
+			{
+				// The opening screen as a returning player sees it: a plan to
+				// pick up and a Slayer task. "chill" goes on to roll a
+				// low-effort training method.
+				java.util.Map<String, Integer> levels = new java.util.HashMap<>();
+				for (net.runelite.api.Skill skill : net.runelite.api.Skill.values())
+				{
+					levels.put(skill.name(), STATE.getSkillLevel(skill.name()));
+				}
+				panel.setProgress(levels, java.util.Collections.emptySet());
+				panel.setTrainingMethods(tm.getAllMethods());
+				panel.restorePlan(com.nowwhat.model.Goal.skillLevel("THIEVING", 99, false).encode(),
+					"Pyramid Plunder");
+				panel.setSlayerTask("Gargoyles", 143);
+				panel.update(ad.getAllActivities(), ad.getAllActivities().subList(0, 4));
+				if ("chill".equals(pickActivity))
+				{
+					clickLabel(panel, "Surprise me");
+					clickLabel(panel, "Something low-effort");
+				}
+			}
+			else if ("choose".equals(pickActivity) || "roll".equals(pickActivity))
 			{
 				// The opening fork: click through to the screen being checked,
 				// the way a player reaches it.

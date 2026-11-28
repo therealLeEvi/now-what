@@ -6,6 +6,7 @@ import com.nowwhat.data.CombatAchievementTracker;
 import com.nowwhat.data.DiaryTracker;
 import com.nowwhat.data.ItemSourceDatabase;
 import com.nowwhat.data.ItemTracker;
+import com.nowwhat.data.KillCounts;
 import com.nowwhat.data.TrainingMethodDatabase;
 import com.nowwhat.engine.PathPlanner;
 import com.nowwhat.engine.PrerequisiteResolver;
@@ -26,7 +27,9 @@ import net.runelite.api.Client;
 import net.runelite.api.GameState;
 import net.runelite.api.Quest;
 import net.runelite.api.Skill;
+import net.runelite.api.gameval.DBTableID;
 import net.runelite.api.gameval.VarPlayerID;
+import net.runelite.api.gameval.VarbitID;
 import net.runelite.api.events.GameStateChanged;
 import net.runelite.api.events.GameTick;
 import net.runelite.api.events.ItemContainerChanged;
@@ -142,6 +145,18 @@ public class NowWhatPlugin extends Plugin
 		// Gear is drawn in the shape of the worn-equipment tab, and which slot an
 		// item goes in can only be asked on the game thread.
 		panel.setClientThread(clientThread);
+		panel.setTrainingMethods(trainingMethodDatabase.getAllMethods());
+		// The last plan and the methods picked in it, kept per account so the
+		// panel can offer to pick up where the player left off.
+		panel.setPlanMemory((goal, choices) ->
+		{
+			if (configManager.getRSProfileKey() == null)
+			{
+				return;
+			}
+			saveOrClear(LAST_GOAL_KEY, goal);
+			saveOrClear(LAST_CHOICES_KEY, choices);
+		});
 		// Lets the panel open another plugin's sidebar panel when it points at
 		// one - the toolbar is the only thing that can.
 
@@ -209,11 +224,30 @@ public class NowWhatPlugin extends Plugin
 		}
 	}
 
+	private static final String CONFIG_GROUP = "nowwhat";
+	private static final String LAST_GOAL_KEY = "lastGoal";
+	private static final String LAST_CHOICES_KEY = "lastChoices";
+	/** The account whose remembered plan the panel currently holds. */
+	private String memoryLoadedFor;
+
+	private void saveOrClear(String key, String value)
+	{
+		if (value == null || value.isEmpty())
+		{
+			configManager.unsetRSProfileConfiguration(CONFIG_GROUP, key);
+		}
+		else
+		{
+			configManager.setRSProfileConfiguration(CONFIG_GROUP, key, value);
+		}
+	}
+
 	/** Another account has logged in: what was known about the last one's items goes. */
 	@Subscribe
 	public void onRuneScapeProfileChanged(RuneScapeProfileChanged event)
 	{
 		lastLevels.clear();
+		memoryLoadedFor = null;
 		itemTracker.load();
 		ticksSinceRefresh = REFRESH_INTERVAL_TICKS;
 	}
@@ -249,8 +283,47 @@ public class NowWhatPlugin extends Plugin
 			PlayerState state = buildPlayerState();
 			latestState = state;
 
+			// Once per account: the plan they had open last time.
+			String account = configManager.getRSProfileKey();
+			final boolean restore = account != null && !account.equals(memoryLoadedFor);
+			final String lastGoal = restore
+				? configManager.getRSProfileConfiguration(CONFIG_GROUP, LAST_GOAL_KEY) : null;
+			final String lastChoices = restore
+				? configManager.getRSProfileConfiguration(CONFIG_GROUP, LAST_CHOICES_KEY) : null;
+			if (restore)
+			{
+				memoryLoadedFor = account;
+			}
+
+			// Kill counts by activity id, which is what the panel looks them up by.
+			final Map<String, Integer> killCounts = new HashMap<>();
+			for (Activity activity : activityDatabase.getAllActivities())
+			{
+				int kc = state.getBossKillCount(activity.getName());
+				if (kc > 0)
+				{
+					killCounts.put(activity.getId(), kc);
+				}
+			}
+
+			// An owned item counts in any of its forms: a charged trident is still
+			// the trident the setup names, and a degraded Barrows helm is still
+			// the helm.
+			final Set<Integer> owned = new java.util.HashSet<>();
+			for (int id : state.getOwnedItemIds())
+			{
+				owned.add(net.runelite.client.game.ItemVariationMapping.map(id));
+			}
+
 			SwingUtilities.invokeLater(() ->
 			{
+				if (restore)
+				{
+					panel.restorePlan(lastGoal, lastChoices);
+				}
+				panel.setOwned(owned, state.isBankSnapshotAvailable());
+				panel.setKillCounts(killCounts);
+				panel.setSlayerTask(state.getSlayerTask(), state.getSlayerTaskRemaining());
 				Set<Activity.Category> hidden = hiddenCategories();
 				// Before the suggestions, because this can rebuild a rendered
 				// plan and the update below repaints around it.
@@ -360,14 +433,87 @@ public class NowWhatPlugin extends Plugin
 		itemTracker.onContainerChanged(InventoryID.WORN, client.getItemContainer(InventoryID.WORN));
 		itemTracker.writeInto(state);
 
-		// PvM boss KC and collection log slot data intentionally left as
-		// integration points - see README. For boss KC specifically: prefer
-		// reading VarPlayerID.TOTAL_<BOSS>_KILLS-style varps directly (this is
-		// how Goal Planner does it - no chat parsing or network calls needed)
-		// once the per-boss varp ids are mapped; chat-message parsing is a
-		// fallback only for bosses without a known varp.
+		readKillCounts(state);
+		readSlayerTask(state);
+
+		// Collection log slot data is still an integration point - see DEVLOG.
 
 		return state;
+	}
+
+	/**
+	 * Kill counts, from what RuneLite's Chat Commands plugin has already saved
+	 * for this account. Read-only, and nothing is recorded for a fight it has
+	 * never seen a kill message for - see {@link KillCounts}.
+	 */
+	private void readKillCounts(PlayerState state)
+	{
+		for (Activity activity : activityDatabase.getAllActivities())
+		{
+			Activity.Category category = activity.getCategory();
+			if (category != Activity.Category.PVM && category != Activity.Category.MINIGAME)
+			{
+				continue;
+			}
+			int kc = KillCounts.lookUp(activity.getName(), key ->
+				configManager.getRSProfileConfiguration(KillCounts.CONFIG_GROUP, key, int.class));
+			if (kc > 0)
+			{
+				state.setBossKillCount(activity.getName(), kc);
+			}
+		}
+	}
+
+	/** The game's id for "a boss", where the boss itself is named in a second value. */
+	private static final int SLAYER_BOSS_TASK = 98;
+
+	/**
+	 * The assigned Slayer task, read the way RuneLite's own Slayer plugin reads
+	 * it: how many are left, which task, and the task's name out of the game's
+	 * own table. Client thread only. Any failure means "no task known", which
+	 * costs the panel one card and nothing else.
+	 */
+	private void readSlayerTask(PlayerState state)
+	{
+		try
+		{
+			int remaining = client.getVarpValue(VarPlayerID.SLAYER_COUNT);
+			if (remaining <= 0)
+			{
+				return;
+			}
+			int taskId = client.getVarpValue(VarPlayerID.SLAYER_TARGET);
+			int row;
+			if (taskId == SLAYER_BOSS_TASK)
+			{
+				List<Integer> rows = client.getDBRowsByValue(DBTableID.SlayerTaskSublist.ID,
+					DBTableID.SlayerTaskSublist.COL_TASK_SUBTABLE_ID, 0,
+					client.getVarbitValue(VarbitID.SLAYER_TARGET_BOSSID));
+				if (rows.isEmpty())
+				{
+					return;
+				}
+				row = (Integer) client.getDBTableField(rows.get(0),
+					DBTableID.SlayerTaskSublist.COL_TASK, 0)[0];
+			}
+			else
+			{
+				List<Integer> rows = client.getDBRowsByValue(DBTableID.SlayerTask.ID,
+					DBTableID.SlayerTask.COL_ID, 0, taskId);
+				if (rows.isEmpty())
+				{
+					return;
+				}
+				row = rows.get(0);
+			}
+			String name = (String) client.getDBTableField(row,
+				DBTableID.SlayerTask.COL_NAME_UPPERCASE, 0)[0];
+			state.setSlayerTask(name, remaining);
+		}
+		catch (RuntimeException e)
+		{
+			log.debug("Could not read the Slayer task", e);
+		}
 	}
 
 	/**

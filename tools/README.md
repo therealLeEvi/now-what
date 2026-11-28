@@ -133,13 +133,18 @@ wiki's framing:
   actions**, then applies the per-action quantity - 8.3 shields' worth of xp is
   9 shields and 18 logs, not 17. Both fields or neither.
 
-  Only methods that name one concrete item carry this. `"Dragonhide bodies"` and
-  `"Cutting gems (sapphire through diamond)"` name a *class* of material, so
-  there is nothing to count - and both are also wrong about their rate at the
-  bottom of their range, since they quote the figure for the best material in
-  the class (313k/hr needs black hides, which need 84 Crafting, from a bracket
-  starting at 63). Splitting them per material fixes the count and the rate
-  together, and needs per-material xp/hr read off the wiki rather than derived.
+  Only methods that name one concrete item carry this, and only where the
+  count is exact. `"Dart tips and nails"` names a *class* of item, so there is
+  nothing to count. Cooking below a food's stop-burn level is left out too: a
+  count that ignores the burnt ones leaves the player short. Dragonhide bodies
+  and cut gems used to be one row each for the whole class; they are a row per
+  material now, each with its own rate from the wiki's Crafting training table.
+- `ATTENTION`, near the end of the file, is the effort judgement for every
+  method that does not carry `attention=` on its own row: `AFK`, `ORDINARY` or
+  `DEMANDING`. It has to be complete. The script stops if a method that is not
+  tick manipulation has no judgement, or if the table names a method that does
+  not exist, because a half-judged skill reads as though the unlabelled methods
+  were ordinary.
 
 ### diary_data.py
 

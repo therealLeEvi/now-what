@@ -1925,10 +1925,100 @@ Combat Achievement tier chain, the Barrows sets and the shop items) had been
 made in the JSON directly, so regenerating would have deleted them. They are in
 `gen_data.py` now, and regenerating reproduces the shipped files.
 
+## Six things at once: yours, last time, kill counts, the task, effort, and the bill (2026-11-28)
+
+Asked what a good next update would be, six ideas came out and the answer was
+"all of them". They share a theme: each uses something the plugin already read
+and did nothing with.
+
+### The kit you own
+
+`ITEM_OWNED` worked and nothing used it; the bank was read and only item goals
+looked at it. A loadout now has a step in front of the written kits, *What you
+own*: for each slot, the first option the player has, looking through the
+family's kits best first (`Loadout.bestOwned`, pure and tested). It opens there
+once it fills at least half the slots, and one step back from the best kit
+otherwise - two slots out of eleven is a grid of empty boxes. Owned slots are
+edged in the same green a chosen method gets, in every kit, and a slot's hover
+marks which options are the player's.
+
+Three things worth keeping:
+
+- **Ownership is by base item.** Ids go through RuneLite's
+  `ItemVariationMapping` on both sides, so a charged trident, a degraded Barrows
+  helm and an ornamented whip all count as the item the setup names.
+- **The plan is only redrawn when something drawn changed.** What a player owns
+  changes every time they eat a shark. `GearView` remembers which ids the open
+  plan asked about and what it was told, and a refresh that flips none of those
+  answers redraws nothing.
+- **No bank, no claims.** Until the bank has been opened once, "owned" is what
+  is carried, and the plan says so in a line above the kit.
+
+The loadout only draws inside a client, so no offline render covers it. The
+selection logic is tested; the drawing was checked by hand in a client.
+
+### Picking up where you left off
+
+`Goal.encode()` and `decode()` turn a goal into one tab-separated line; the
+plugin keeps it and the chosen method names per account. The opening screen
+puts it on top with the next step named, replanned on each refresh so the line
+follows progress. Deliberately a card to click and not a plan reopened for you:
+the panel opening on last week's plan would be the panel deciding.
+
+### Kill counts were already on disk
+
+The plan was to map a varp per boss. RuneLite's Chat Commands plugin already
+saves every count per account under the group `killcount`, keyed by the name in
+the game's own message, so `KillCounts` reads those. The names differ in a
+handful of places (the Inferno is counted under TzKal-Zuk, the Dagannoth Kings
+are three counts) and that table is the whole of the work. A count is only
+shown when there is one: no record means no message was seen, not no kills.
+It turned out no activity in the data uses `BOSS_KC`, so gap 2 below was a
+trap for the future more than a live bug.
+
+### The Slayer task
+
+Read the way RuneLite's Slayer plugin reads it: two varps and the game's own
+task table for the name. `SlayerTasks` maps a task to the activities it can be
+spent on, plain monster first and boss after, and `SlayerTasksTest` checks
+every id against activities.json. A task with nothing in the database gets a
+link to the wiki's page for it, which is honest about where this plugin's
+knowledge ends: writing where-and-how for a hundred tasks is its own project.
+
+### Effort, for every skill
+
+Attention was judged for Woodcutting and Sailing only. It now covers all 207
+methods, from a table in `gen_methods.py` that has to be complete: the script
+stops on a method with no judgement. Most are ORDINARY and print nothing, which
+is the point - the label is for the methods that are one extreme or the other.
+The roll gained "something low-effort", which draws a nearly-AFK method the
+player's levels allow and plans the skill with that method already picked.
+
+### The shopping lists, and the bill
+
+24 more methods carry a list, every xp value read off the wiki. Two were left
+out because the wiki did not state the number needed: super antifires (bones
+per potion) and gnome benches (not on the Construction page). Cooking has wine
+only, because food burns and a count that ignores that leaves the player short.
+Dragonhide bodies and cut gems became a row per material; the earlier note here
+that the single rows quoted the best material's rate was wrong - they quoted the
+*worst* one's, all the way up. Each list now ends in a total at Grand Exchange
+prices, rounded, because a price moves by the hour.
+
+The total broke the plan the first time it met a real client. RuneLite only
+answers a price on the game thread, the panel asked from Swing's, and the error
+landed part-way through drawing: 90 Prayer showed its first step and nothing
+after it. No offline render could have caught it, since there is no item
+manager outside a client. Prices are now fetched on the game thread and the
+plan drawn again when they arrive, the way gear slots already were.
+
+The owned loadout, the Slayer card and the kill counts were all checked in a
+logged-in client the same day and were right.
+
 ## Where this stands
 
 Everything below is in git and building. Last brought up to date on
-2026-11-03.
+2026-11-28.
 
 **Renamed to Now What on 2026-11-03.** Another plugin called Next Step, with the
 same `com.nextstep.NextStepPlugin` class, was already on the Plugin Hub. The
@@ -1940,7 +2030,7 @@ this section is history and still uses the old names.
 - Reads from the client: skill levels, completed quests, **quest points**,
   **all 48 diary tiers**, **Combat Achievement tiers and points total**, combat
   level, and bank / inventory / worn equipment.
-- 344 activities and 245 item sources, with zero dangling references. Every
+- 343 activities and 552 item sources, with zero dangling references. Every
   points shop names the activity its currency is earned in. Every boss on the
   wiki's boss list, plus the non-boss combat money makers.
 - Suggestions respect the wiki's recommended stats, and Wilderness content can
@@ -1948,7 +2038,7 @@ this section is history and still uses the old names.
 - Planning: prerequisite chains, skill segments with xp and time estimates,
   recursive item sourcing, and item goals that subtract what you already own.
 - Panel renders correctly at real sidebar width, with no horizontal scroll.
-- 142 tests, including content-integrity checks that fail the build on a bad
+- 186 tests, including content-integrity checks that fail the build on a bad
   quest reference, skill name, ingredient or missing item id.
 - Exercised in a real dev client against a logged-in account; the Combat
   Achievement points total matched the in-game interface.
@@ -1959,15 +2049,15 @@ this section is history and still uses the old names.
    at a time as the player browses the log. Needs interface scraping via
    `ScriptID.COLLECTION_DRAW_LIST`, persistence, and a "never looked" state
    carried into the UI so an unopened tab isn't reported as "not obtained".
-2. **Boss kill counts are not read**, so `BOSS_KC` requirements can never be
-   satisfied — the same class of bug quest points had before it was fixed.
+2. ~~Boss kill counts are not read.~~ Read since 2026-11-28, from the counts
+   RuneLite's Chat Commands plugin saves. Only fights it has seen a kill
+   message for have one.
 3. **Quest links come from the wiki now, but only the direct ones the
    infobox lists.** Miniquests RuneLite cannot track (Barbarian Training's
    parts, Knight Waves Training Grounds) are dropped or never complete.
    Re-run `tools/audit_quests.py` after a quest release.
-4. **No content gates on gear.** `ITEM_OWNED` exists and works but is used by
-   nothing, and `PlayerState.isEquipped` has no callers. Gear is read; it just
-   doesn't change a plan yet beyond item goals.
+4. **No content gates on gear.** A loadout now shows which of its items the
+   player owns, but `ITEM_OWNED` is still used by no requirement.
 5. **"(started)" quest requirements are over-required** on diaries — needs a
    `QUEST_STARTED` requirement type.
 6. **There is no total-level requirement type**, so Last Man Standing's entry
@@ -1981,7 +2071,7 @@ this section is history and still uses the old names.
 
 | Command | What it does |
 | --- | --- |
-| `./gradlew test` | 142 tests, including content integrity |
+| `./gradlew test` | 186 tests, including content integrity |
 | `./gradlew run` | Launches a dev-mode RuneLite client with the plugin side-loaded, from its own jar so a rebuild cannot reach it |
 | `./gradlew panelshot --args="241 out.png activity:<id>"` | Renders the panel offline; also accepts `skill:ATTACK:99` and `item:<ID>` |
 | `./gradlew plandiag` | Dumps what the planner returns for every activity |

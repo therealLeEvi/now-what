@@ -82,4 +82,50 @@ public class LoadoutTest
 		// The shield is still listed for hovering, just not drawn as worn.
 		assertEquals(Arrays.asList(200, 201), loadout.options(SHIELD));
 	}
+
+	@Test
+	public void yourKitTakesTheBestOwnedOptionInEachSlotAcrossKits()
+	{
+		Loadout best = new Loadout();
+		best.add(1, HEAD, false);
+		best.add(2, HEAD, false);
+		best.add(10, BODY, false);
+		Loadout budget = new Loadout();
+		budget.add(3, HEAD, false);
+		budget.add(11, BODY, false);
+		budget.add(20, RING, false);
+
+		// Owns the second-best helm, the budget body and no ring at all.
+		java.util.Set<Integer> owned = new java.util.HashSet<>(Arrays.asList(2, 3, 11));
+		Loadout yours = Loadout.bestOwned(Arrays.asList(best, budget), owned::contains);
+
+		assertEquals(Integer.valueOf(2), yours.worn(HEAD, 0));
+		assertEquals(Integer.valueOf(11), yours.worn(BODY, 0));
+		assertNull(yours.worn(RING, 0));
+		assertEquals(2, yours.wearable());
+		assertEquals(3, Loadout.slotsOf(Arrays.asList(best, budget)).size());
+	}
+
+	@Test
+	public void yourKitDoesNotCountAShieldBehindATwoHandedWeapon()
+	{
+		Loadout kit = new Loadout();
+		kit.add(1, WEAPON, true);
+		kit.add(2, SHIELD, false);
+
+		Loadout yours = Loadout.bestOwned(Arrays.asList(kit), id -> true);
+
+		assertEquals(Integer.valueOf(1), yours.worn(WEAPON, 0));
+		assertNull(yours.worn(SHIELD, 0));
+		assertEquals(1, yours.wearable());
+	}
+
+	@Test
+	public void owningNothingListedLeavesYourKitEmpty()
+	{
+		Loadout kit = new Loadout();
+		kit.add(1, HEAD, false);
+
+		assertEquals(0, Loadout.bestOwned(Arrays.asList(kit), id -> false).slotCount());
+	}
 }

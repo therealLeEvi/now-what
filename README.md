@@ -4,7 +4,7 @@ A RuneLite sidebar plugin that answers the two questions a bank screen tends to
 produce: **"what should I do tonight?"** and **"how do I actually get that?"**
 
 It reads your live skills, quests, achievement diaries, Combat Achievements,
-combat level and what you own, and plans backwards from a goal to the things you
+combat level, Slayer task and what you own, and plans backwards from a goal to the things you
 have to do first, including what to wear and what to bring when you get there.
 
 ## What it does
@@ -15,7 +15,14 @@ away, and within a few levels. Each one says what is missing ("Needs 91 Slayer,
 you have 87"). A fight is only suggested once you have the stats the wiki
 recommends for it, so a new account is not pointed at the Inferno; a few levels
 short, it shows as "Recommended 90 Ranged, you have 87". If you would rather not
-choose, it will roll one for you, optionally within a category.
+choose, it will roll one for you, optionally within a category, or roll
+"something low-effort": a nearly-AFK way to train that fits your levels.
+
+**Where you left off.** The plan you had open last, and the methods you picked
+in it, are kept per account. The panel opens with it on top, with the next step
+named, so "what was I doing?" is one click. If you have a Slayer task it is
+there too, with the bosses it can be spent on: a gargoyle task lists the
+Grotesque Guardians, a hellhound task lists Cerberus.
 
 **What to do there.** Picking something you can already do does not stop at
 "you meet the requirements": it says where it is, how to get there and what you
@@ -47,10 +54,20 @@ somewhere's kit. Planning "Pet snakeling" gives you Zulrah's setup; planning an
 Ancestral robe top gives you the Chambers of Xeric's; planning 99 Firemaking
 gives you Wintertodt's warm clothing.
 
+**And which of it is already yours.** A loadout opens on *What you own*: the
+best item you have for each slot, out of everything the setups list, from your
+bank, inventory and worn gear. Slots you already have covered are edged in
+green, hovering a slot marks which of its options are yours, and the arrows
+step on to the best-in-slot and budget kits as before. A charged, degraded or
+ornamented copy counts as the item. The bank is only known once you have opened
+it, and the panel says so until then.
+
 **And how much of it to buy.** Where a method's xp comes in countable actions,
 the card does the division: 99 Prayer from 43 at a gilded altar is not just
 "9 hours", it is **23,423 superior dragon bones**. That is the arithmetic people
-leave the client to do in a wiki tab.
+leave the client to do in a wiki tab. Herblore, Construction, Crafting,
+Smithing, Firemaking, Magic and wine-making carry the same lists, and each ends
+in what the lot costs at current Grand Exchange prices.
 
 **It defers to plugins that do a job better.** Where Quest Helper is the right
 tool for a quest step, the panel says so, and tells you whether you have it
@@ -68,8 +85,8 @@ installed and switched on.
 | Show Wilderness suggestions | on | Include bosses and monsters in the Wilderness, where other players can attack you |
 
 Methods also carry what an xp/hr figure cannot say: `Wilderness - PvP risk`,
-`Tick manipulation`, and, where it has been assessed, `Constant input` or
-`Nearly AFK`. Bloodwood trees are the fastest Woodcutting that is not tick
+`Tick manipulation`, and `Constant input` or `Nearly AFK` where a method is
+one or the other. Every method in every skill has been judged for this. Bloodwood trees are the fastest Woodcutting that is not tick
 manipulation *and* a two-tick cycle across three trees; ironwood is one tree
 every four minutes at half the rate. The panel says which is which instead of
 ranking them by xp and leaving you to find out.
@@ -98,9 +115,12 @@ see instead. A screenshot of the sidebar is welcome.
 ## The data
 
 The plugin ships its own content database rather than calling anything at
-runtime: **344 activities**, including every boss on the wiki's boss list,
-**201 training methods across 24 skills** and **245 item sources**. Everything ships inside the plugin, nothing is downloaded,
-and it makes no network requests of its own.
+runtime: **343 activities**, including every boss on the wiki's boss list,
+**207 training methods across 24 skills** and **552 item sources**. Everything ships inside the plugin, nothing is downloaded,
+and it makes no network requests of its own. Prices come from the client's own
+price list, and kill counts from what RuneLite's Chat Commands plugin has
+already saved for your account; a fight it has no count for is simply not
+given one.
 
 That data is taken from the [Old School RuneScape Wiki](https://oldschool.runescape.wiki/),
 which publishes under CC BY-NC-SA 3.0. Every record carries the `wikiUrl` of the
