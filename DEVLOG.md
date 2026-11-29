@@ -2222,6 +2222,22 @@ Farming guide's level 1 section is a list of links. The notes follow the wiki.
 - `paneltext` takes `ironman=1` and `f2p=1`, and a `quest_` id as an activity
   goal.
 
+## A bought item says what it costs and how else to get it (2026-11-29)
+
+Found in the live client the same day: "Buy 1x Ball of wool" said "Grand
+Exchange - Strings an amulet" and stopped. No price, and nothing for the player
+who would rather shear a sheep.
+
+- A "Buy" step carries its item and count (`PathStep.buying`) and the plan
+  prints the Grand Exchange price under it, through the same lookup the
+  shopping lists use (`PlanView.priceLine`). Not shown to an ironman.
+- 28 of the 59 bought items had no other source written down. `GE_HOW` in
+  `gen_data.py` gives each one, from its wiki page, in the "Grand Exchange;
+  or ..." form the ironman step already reads. So this also closes most of the
+  ironman gap noted above: their step now names the sheep, the shop or the
+  altar instead of pointing at the wiki. Soul runes are the one left without.
+- The price line cannot be seen outside a client; `paneltext` has no prices.
+
 ## Where this stands
 
 Everything below is in git and building. Last brought up to date on
@@ -2281,7 +2297,7 @@ this section is history and still uses the old names.
 
 | Command | What it does |
 | --- | --- |
-| `./gradlew test` | 212 tests, including content integrity |
+| `./gradlew test` | 213 tests, including content integrity |
 | `./gradlew run` | Launches a dev-mode RuneLite client with the plugin side-loaded, from its own jar so a rebuild cannot reach it |
 | `./gradlew panelshot --args="241 out.png activity:<id>"` | Renders the panel offline; also accepts `skill:ATTACK:99` and `item:<ID>` |
 | `./gradlew plandiag` | Dumps what the planner returns for every activity |

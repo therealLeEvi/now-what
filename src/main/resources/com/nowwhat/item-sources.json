@@ -363,7 +363,7 @@
     "displayName": "Dragon scimitar",
     "gameItemId": 4587,
     "type": "GE_BUY",
-    "detail": "Cheap early melee upgrade",
+    "detail": "Grand Exchange; or buy one from Daga on Ape Atoll for 100,000 coins. Needs Monkey Madness I to wield",
     "skillRequirement": {
       "type": "QUEST_COMPLETE",
       "value": "Monkey Madness I"
@@ -375,7 +375,7 @@
     "displayName": "Amulet of fury",
     "gameItemId": 6585,
     "type": "GE_BUY",
-    "detail": "Standard all-round amulet",
+    "detail": "Grand Exchange; or cast Lvl-6 Enchant (87 Magic) on an onyx amulet, which takes 90 Crafting to make",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Amulet_of_fury"
   },
   {
@@ -428,7 +428,7 @@
     "displayName": "Rune platebody",
     "gameItemId": 1127,
     "type": "GE_BUY",
-    "detail": "Budget melee body",
+    "detail": "Grand Exchange; or buy one from Oziach in Edgeville after Dragon Slayer I, or smith one from 5 runite bars at 99 Smithing",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Rune_platebody"
   },
   {
@@ -436,14 +436,16 @@
     "displayName": "Cadava berries",
     "gameItemId": 753,
     "type": "GE_BUY",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Cadava_berries"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Cadava_berries",
+    "detail": "Grand Exchange; or pick them from the cadava bushes south-east of Varrock, next to the mine"
   },
   {
     "id": "JANGERBERRIES",
     "displayName": "Jangerberries",
     "gameItemId": 247,
     "type": "GE_BUY",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Jangerberries"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Jangerberries",
+    "detail": "Grand Exchange; or grow them in a bush patch from jangerberry seeds at 48 Farming"
   },
   {
     "id": "DRAGON_HUNTER_CROSSBOW",
@@ -1221,7 +1223,7 @@
     "displayName": "Amulet of glory",
     "gameItemId": 1704,
     "type": "GE_BUY",
-    "detail": "Teleports and a solid all-round amulet",
+    "detail": "Grand Exchange; or cast Lvl-5 Enchant (68 Magic) on a dragonstone amulet, which takes 80 Crafting to make",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Amulet_of_glory"
   },
   {
@@ -1229,7 +1231,7 @@
     "displayName": "Berserker necklace",
     "gameItemId": 11128,
     "type": "GE_BUY",
-    "detail": "Obsidian melee, from the TzHaar",
+    "detail": "Grand Exchange; or cast Lvl-6 Enchant (87 Magic) on an onyx necklace",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Berserker_necklace"
   },
   {
@@ -1237,7 +1239,7 @@
     "displayName": "Rune crossbow",
     "gameItemId": 9185,
     "type": "GE_BUY",
-    "detail": "The standard mid-game ranged weapon",
+    "detail": "Grand Exchange; or fletch one at 69 Fletching from a yew stock, runite limbs and a crossbow string. The crazy archaeologist also drops it",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Rune_crossbow"
   },
   {
@@ -3582,7 +3584,7 @@
     "displayName": "Blood rune",
     "gameItemId": 565,
     "type": "GE_BUY",
-    "detail": "Grand Exchange",
+    "detail": "Grand Exchange; or craft them at the Blood Altar with 77 Runecraft, after Sins of the Father",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Blood_rune"
   },
   {
@@ -3590,7 +3592,7 @@
     "displayName": "Warrior ring",
     "gameItemId": 6735,
     "type": "GE_BUY",
-    "detail": "Grand Exchange",
+    "detail": "Grand Exchange; also dropped by Dagannoth Rex",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Warrior_ring"
   },
   {
@@ -3924,7 +3926,7 @@
     "displayName": "Anti-dragon shield",
     "gameItemId": 1540,
     "type": "GE_BUY",
-    "detail": "Grand Exchange",
+    "detail": "Grand Exchange; or free from Duke Horacio in Lumbridge Castle once Dragon Slayer I is started",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Anti-dragon_shield"
   },
   {
@@ -4353,7 +4355,7 @@
     "displayName": "Iron bar",
     "gameItemId": 2351,
     "type": "GE_BUY",
-    "detail": "Grand Exchange",
+    "detail": "Grand Exchange; or smelt iron ore at a furnace with 15 Smithing. Half the ore is lost unless you wear a ring of forging",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Iron_bar"
   },
   {
@@ -4361,7 +4363,7 @@
     "displayName": "Battlestaff",
     "gameItemId": 1391,
     "type": "GE_BUY",
-    "detail": "Grand Exchange",
+    "detail": "Grand Exchange; or buy them from Zaff in Varrock (after What Lies Below), Baba Yaga on Lunar Isle or the Wizards' Guild magic store",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Battlestaff"
   },
   {
@@ -4415,7 +4417,7 @@
     "displayName": "Sunfire splinters",
     "gameItemId": 28924,
     "type": "GE_BUY",
-    "detail": "Grand Exchange",
+    "detail": "Grand Exchange; also from the Fortis Colosseum, sunlight antelope and the Hueycoatl",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Sunfire_splinters"
   },
   {
@@ -4558,7 +4560,7 @@
     "displayName": "Thread",
     "gameItemId": 1734,
     "type": "GE_BUY",
-    "detail": "Grand Exchange",
+    "detail": "Grand Exchange; or a crafting shop, such as Dommik's Crafting Store in Al Kharid. It cannot be made",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Thread"
   },
   {
@@ -4706,7 +4708,7 @@
     "displayName": "Onyx",
     "gameItemId": 6573,
     "type": "GE_BUY",
-    "detail": "A cut onyx",
+    "detail": "Grand Exchange; or cut an uncut onyx at 67 Crafting. TzHaar-Hur-Lek in Mor Ul Rek sells one for 300,000 Tokkul, and Zulrah and Skotizo drop it",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Onyx"
   },
   {
@@ -4714,7 +4716,7 @@
     "displayName": "Gold bar",
     "gameItemId": 2357,
     "type": "GE_BUY",
-    "detail": "One gold bar per piece of jewellery",
+    "detail": "Grand Exchange; or smelt gold ore at a furnace with 40 Smithing",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Gold_bar"
   },
   {
@@ -4722,7 +4724,7 @@
     "displayName": "Ball of wool",
     "gameItemId": 1759,
     "type": "GE_BUY",
-    "detail": "Strings an amulet",
+    "detail": "Grand Exchange; or shear a sheep (the field north of Lumbridge) and spin the wool on a spinning wheel",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Ball_of_wool"
   },
   {
@@ -4730,7 +4732,7 @@
     "displayName": "Soul rune",
     "gameItemId": 566,
     "type": "GE_BUY",
-    "detail": "Rune for Lvl-7 Enchant",
+    "detail": "Grand Exchange",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Soul_rune"
   },
   {
@@ -4738,7 +4740,7 @@
     "displayName": "Cosmic rune",
     "gameItemId": 564,
     "type": "GE_BUY",
-    "detail": "Rune for the enchant spells",
+    "detail": "Grand Exchange; or craft them at the Cosmic Altar in Zanaris with 27 Runecraft, after Lost City",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Cosmic_rune"
   },
   {
@@ -4930,7 +4932,7 @@
     "displayName": "Ranger boots",
     "gameItemId": 2577,
     "type": "GE_BUY",
-    "detail": "A medium Treasure Trail reward",
+    "detail": "Grand Exchange; otherwise only from medium Treasure Trails",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Ranger_boots"
   },
   {
@@ -5008,7 +5010,7 @@
     "displayName": "Holy sandals",
     "gameItemId": 12598,
     "type": "GE_BUY",
-    "detail": "A medium Treasure Trail reward",
+    "detail": "Grand Exchange; otherwise only from medium Treasure Trails",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Holy_sandals"
   },
   {
@@ -5128,7 +5130,7 @@
     "displayName": "Dragon sq shield",
     "gameItemId": 1187,
     "type": "GE_BUY",
-    "detail": "The base for a dragon kiteshield",
+    "detail": "Grand Exchange; or join a shield left half (a very rare drop) and a shield right half (750,000 coins in the Legends' Guild) at an anvil with 60 Smithing",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Dragon_sq_shield"
   },
   {
@@ -5200,7 +5202,7 @@
     "displayName": "Crossbow string",
     "gameItemId": 9438,
     "type": "GE_BUY",
-    "detail": "Strings any crossbow",
+    "detail": "Grand Exchange; or spin sinew or tree roots on a spinning wheel",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Crossbow_string"
   },
   {
@@ -5236,7 +5238,7 @@
     "displayName": "Monkey tail",
     "gameItemId": 19610,
     "type": "GE_BUY",
-    "detail": "Dropped by demonic gorillas; strings a ballista",
+    "detail": "Grand Exchange; also dropped by demonic gorillas",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Monkey_tail"
   },
   {
@@ -6295,7 +6297,7 @@
     "displayName": "Ruby necklace",
     "gameItemId": 1660,
     "type": "GE_BUY",
-    "detail": "Grand Exchange.",
+    "detail": "Grand Exchange; or make one at a furnace from a gold bar and a ruby with a necklace mould, at 40 Crafting",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Ruby_necklace"
   },
   {
@@ -7652,7 +7654,7 @@
     "displayName": "Willow logs",
     "gameItemId": 1519,
     "type": "GE_BUY",
-    "detail": "Grand Exchange",
+    "detail": "Grand Exchange; or chop willow trees at 30 Woodcutting",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Willow_logs"
   },
   {
@@ -7660,7 +7662,7 @@
     "displayName": "Yew logs",
     "gameItemId": 1515,
     "type": "GE_BUY",
-    "detail": "Grand Exchange",
+    "detail": "Grand Exchange; or chop yew trees at 60 Woodcutting",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Yew_logs"
   },
   {
@@ -7668,7 +7670,7 @@
     "displayName": "Redwood logs",
     "gameItemId": 19669,
     "type": "GE_BUY",
-    "detail": "Grand Exchange",
+    "detail": "Grand Exchange; or chop redwoods in the Woodcutting Guild at 90 Woodcutting",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Redwood_logs"
   },
   {

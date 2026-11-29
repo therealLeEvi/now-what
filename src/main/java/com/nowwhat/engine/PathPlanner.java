@@ -665,6 +665,10 @@ public class PathPlanner
 			{
 				other = other.substring(3);
 			}
+			if (other.endsWith("."))
+			{
+				other = other.substring(0, other.length() - 1);
+			}
 			other = Character.toUpperCase(other.charAt(0)) + other.substring(1);
 		}
 		String text = "Ironmen cannot buy this on the Grand Exchange. "
@@ -1023,7 +1027,8 @@ public class PathPlanner
 					source.getDetail() == null ? "Grand Exchange"
 						: source.getDetail().startsWith("Grand Exchange") ? source.getDetail()
 						: "Grand Exchange \u2014 " + source.getDetail(),
-					source.getWikiUrl()));
+					source.getWikiUrl())
+					.buying(source.getGameItemId() == null ? 0 : source.getGameItemId(), quantity));
 				break;
 			case SHOP:
 			{

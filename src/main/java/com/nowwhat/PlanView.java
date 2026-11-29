@@ -1503,11 +1503,41 @@ class PlanView
 				kit.questHelperPointer(PathStep.Type.DO_QUEST, option.getQuests().size()));
 		}
 
+		// What a "Buy" step costs. Without it the plan said to buy a thing and
+		// left the player to find out whether they could afford it.
+		String price = step.getBuyItemId() > 0 && !ironman
+			? priceLine(gear.priceOf(step.getBuyItemId()), step.getBuyQuantity()) : null;
+		if (price != null)
+		{
+			JLabel cost = kit.resultLine(price, DETAIL, 0);
+			cost.setFont(SMALL_FONT);
+			cost.setBorder(new EmptyBorder(4, 0, 1, 0));
+			stack(card, cost);
+		}
+
 		if (option.getWikiUrl() != null)
 		{
 			stack(card, kit.linkRow(java.util.Collections.singletonList(
 				kit.actionLink("Wiki \u2197", () -> PanelKit.openUrl(option.getWikiUrl()))), 0));
 		}
+	}
+
+	/**
+	 * The price under a "Buy" step, or null while it is being fetched or when
+	 * the Grand Exchange quotes none. Rounded for the reason the shopping
+	 * list's total is: a price moves by the hour.
+	 */
+	static String priceLine(long each, int quantity)
+	{
+		if (each <= 0)
+		{
+			return null;
+		}
+		String one = XpTable.formatXp(each) + " gp";
+		return quantity <= 1
+			? "About " + one + " at Grand Exchange prices"
+			: "About " + XpTable.formatXp(each * quantity) + " gp at Grand Exchange prices ("
+				+ one + " each)";
 	}
 
 	/**

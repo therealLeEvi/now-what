@@ -99,4 +99,14 @@ public class PlanSummaryTest
 		}
 		assertTrue(first + " against " + last, first > last * 2);
 	}
+
+	/** A "Buy" step says what it costs; nothing while the price is unknown. */
+	@Test
+	public void aBuyStepSaysWhatItCosts()
+	{
+		assertEquals("About 150 gp at Grand Exchange prices", PlanView.priceLine(150, 1));
+		assertEquals("About 3,000 gp at Grand Exchange prices (150 gp each)", PlanView.priceLine(150, 20));
+		assertNull(PlanView.priceLine(0, 5));
+		assertNull(PlanView.priceLine(-1, 5));
+	}
 }

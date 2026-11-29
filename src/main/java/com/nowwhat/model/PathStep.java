@@ -365,6 +365,30 @@ public class PathStep
 		return this;
 	}
 
+	/**
+	 * The item a "Buy" step sends the player to the Grand Exchange for, and how
+	 * many, so the panel can say what that costs. 0 for every other step.
+	 */
+	private int buyItemId;
+	private int buyQuantity;
+
+	public int getBuyItemId()
+	{
+		return buyItemId;
+	}
+
+	public int getBuyQuantity()
+	{
+		return buyQuantity;
+	}
+
+	public PathStep buying(int itemId, int quantity)
+	{
+		this.buyItemId = itemId;
+		this.buyQuantity = quantity;
+		return this;
+	}
+
 	public PathStep asRecommended()
 	{
 		this.recommended = true;

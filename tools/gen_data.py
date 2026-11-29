@@ -1782,6 +1782,63 @@ for entry in REWARD_ENTRIES:
         (k, entry[k]) for k in ITEM_KEY_ORDER if k in entry)
 items = list(by_id.values())
 
+# A bought item said where to buy it and nothing else: "Grand Exchange - strings
+# an amulet" leaves the player who would rather make a ball of wool, or who
+# cannot afford the thing, exactly where they started. Each line below is the
+# other way to get the item, from its own wiki page (or the page of the shop,
+# bush or altar it names). The form "Grand Exchange; ..." is the one the plan
+# already reads for an ironman, who gets the second half as their step.
+GE_HOW = {
+    "BALL_OF_WOOL": "or shear a sheep (the field north of Lumbridge) and spin the wool on a "
+                    "spinning wheel",
+    "DRAGON_SCIMITAR": "or buy one from Daga on Ape Atoll for 100,000 coins. "
+                       "Needs Monkey Madness I to wield",
+    "AMULET_OF_FURY": "or cast Lvl-6 Enchant (87 Magic) on an onyx amulet, which takes "
+                      "90 Crafting to make",
+    "RUNE_PLATEBODY": "or buy one from Oziach in Edgeville after Dragon Slayer I, or smith one "
+                      "from 5 runite bars at 99 Smithing",
+    "CADAVA_BERRIES": "or pick them from the cadava bushes south-east of Varrock, next to the mine",
+    "JANGERBERRIES": "or grow them in a bush patch from jangerberry seeds at 48 Farming",
+    "AMULET_OF_GLORY": "or cast Lvl-5 Enchant (68 Magic) on a dragonstone amulet, which takes "
+                       "80 Crafting to make",
+    "BERSERKER_NECKLACE": "or cast Lvl-6 Enchant (87 Magic) on an onyx necklace",
+    "RUNE_CROSSBOW": "or fletch one at 69 Fletching from a yew stock, runite limbs and a crossbow "
+                     "string. The crazy archaeologist also drops it",
+    "BLOOD_RUNE": "or craft them at the Blood Altar with 77 Runecraft, after Sins of the Father",
+    "WARRIOR_RING": "also dropped by Dagannoth Rex",
+    "ANTI_DRAGON_SHIELD": "or free from Duke Horacio in Lumbridge Castle once Dragon Slayer I "
+                          "is started",
+    "IRON_BAR": "or smelt iron ore at a furnace with 15 Smithing. Half the ore is lost unless "
+                "you wear a ring of forging",
+    "BATTLESTAFF": "or buy them from Zaff in Varrock (after What Lies Below), Baba Yaga on "
+                   "Lunar Isle or the Wizards' Guild magic store",
+    "SUNFIRE_SPLINTERS": "also from the Fortis Colosseum, sunlight antelope and the Hueycoatl",
+    "THREAD": "or a crafting shop, such as Dommik's Crafting Store in Al Kharid. "
+              "It cannot be made",
+    "ONYX": "or cut an uncut onyx at 67 Crafting. TzHaar-Hur-Lek in Mor Ul Rek sells one for "
+            "300,000 Tokkul, and Zulrah and Skotizo drop it",
+    "GOLD_BAR": "or smelt gold ore at a furnace with 40 Smithing",
+    "COSMIC_RUNE": "or craft them at the Cosmic Altar in Zanaris with 27 Runecraft, after "
+                   "Lost City",
+    "DRAGON_SQ_SHIELD": "or join a shield left half (a very rare drop) and a shield right half "
+                        "(750,000 coins in the Legends' Guild) at an anvil with 60 Smithing",
+    "CROSSBOW_STRING": "or spin sinew or tree roots on a spinning wheel",
+    "RUBY_NECKLACE": "or make one at a furnace from a gold bar and a ruby with a necklace mould, "
+                     "at 40 Crafting",
+    "WILLOW_LOGS": "or chop willow trees at 30 Woodcutting",
+    "YEW_LOGS": "or chop yew trees at 60 Woodcutting",
+    "REDWOOD_LOGS": "or chop redwoods in the Woodcutting Guild at 90 Woodcutting",
+    "RANGER_BOOTS": "otherwise only from medium Treasure Trails",
+    "HOLY_SANDALS": "otherwise only from medium Treasure Trails",
+    "MONKEY_TAIL": "also dropped by demonic gorillas",
+}
+for iid, how in GE_HOW.items():
+    assert by_id[iid]["type"] == "GE_BUY", iid
+    by_id[iid]["detail"] = "Grand Exchange; " + how
+# What a thing is for is not where to get it: "strings an amulet" under a plan
+# for a ball of wool read as an instruction. No second source confirmed here.
+by_id["SOUL_RUNE"]["detail"] = "Grand Exchange"
+
 quest_names = {a["name"] for a in activities if a["category"] == "QUEST"}
 diary_ids = {a["id"] for a in activities if a["category"] == "DIARY"}
 VALID_SKILLS = {"ATTACK", "STRENGTH", "DEFENCE", "RANGED", "PRAYER", "MAGIC", "RUNECRAFT",
