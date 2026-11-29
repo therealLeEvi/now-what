@@ -134,6 +134,11 @@ public class SearchPicker<T> extends JPanel
 		results.setVisibleRowCount(VISIBLE_ROWS);
 		results.setBackground(ColorScheme.DARKER_GRAY_COLOR);
 		results.setBorder(new EmptyBorder(0, 0, 0, 0));
+		// The list takes the width it is given, not the width of its longest
+		// name. "Recipe for Disaster - Another Cook's Quest" asked for 245px in
+		// a 225px sidebar; a name that long is cut with an ellipsis and shown in
+		// full on hover.
+		results.setFixedCellWidth(60);
 		results.setCellRenderer(new DefaultListCellRenderer()
 		{
 			@Override
@@ -142,6 +147,7 @@ public class SearchPicker<T> extends JPanel
 			{
 				super.getListCellRendererComponent(list, value, index, isSelected, focused);
 				setText(value == null ? "" : label(value));
+				setToolTipText(getText());
 				return this;
 			}
 

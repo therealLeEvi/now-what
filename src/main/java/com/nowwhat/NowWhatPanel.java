@@ -159,6 +159,11 @@ public class NowWhatPanel extends PluginPanel
 	 * is part of asking the question, not a standing preference.
 	 */
 	private final JCheckBox countOwnedCheckbox;
+	private SearchPicker<Activity> questPicker;
+	/** Quests, diary tiers and the like the player has finished, by name. */
+	private Set<String> finished = java.util.Collections.emptySet();
+	private boolean freeToPlay;
+	private Map<String, Integer> killCounts = java.util.Collections.emptyMap();
 	/** Wrapped lines, links and the other small pieces every screen is built from. */
 	private final PanelKit kit;
 	/** The plan to a goal: its steps, the choices made in it, and what to bring. */
@@ -241,12 +246,9 @@ public class NowWhatPanel extends PluginPanel
 				+ "Either way you see one intensity, not both mixed together.</html>");
 		stack(chooseContainer, tickManipulationCheckbox);
 
-		// Quests are deliberately absent. 168 of the 256 activities are quests,
-		// so they drowned every boss, diary and minigame in the dropdown - and
-		// picking one as a goal is a question Quest Helper answers better than a
-		// path ever could. They get their own section below instead. Quests that
-		// are *prerequisites* on a path are unaffected: naming those, in order,
-		// is still this plugin's job.
+		// Quests are not in this dropdown: more than half the activities are
+		// quests, and they drowned every boss, diary and minigame in it. They
+		// have a search box of their own further down instead.
 		List<Activity> sortedActivities = allActivities.stream()
 			.filter(a -> a.getCategory() != Activity.Category.QUEST)
 			.sorted(Comparator.comparing(Activity::getName))
@@ -649,37 +651,37 @@ public class NowWhatPanel extends PluginPanel
 	}
 
 	/**
-	 * Quests get a signpost rather than a picker.
+	 * A quest as a goal, typed at rather than scrolled through.
 	 * <p>
-	 * Listing 168 quests to choose a goal from would be rebuilding the front
-	 * page of a plugin that already does it better - Quest Helper lists what you
-	 * can start, with its requirements, and then walks you through it. What this
-	 * panel keeps is the part Quest Helper doesn't do: when a quest stands
-	 * between you and something you asked for, it is named in the plan, in order.
+	 * This used to be a signpost to Quest Helper and nothing else, on the
+	 * grounds that Quest Helper walks a quest better than a path could. It
+	 * does, and it still gets the walkthrough. But "what do I need before I can
+	 * start Dragon Slayer II" is this plugin's question - the levels, the
+	 * quests under it, in order - and a quest could only be asked about when it
+	 * happened to stand in front of something else. A search box keeps the 180
+	 * of them out of the Activity dropdown, which was the reason they were
+	 * left out of it.
 	 */
 	private JPanel questsSection()
 	{
-		JPanel block = new JPanel();
-		block.setLayout(new BoxLayout(block, BoxLayout.Y_AXIS));
-		block.setBackground(ColorScheme.DARK_GRAY_COLOR);
-		block.setAlignmentX(Component.LEFT_ALIGNMENT);
-		block.setBorder(new EmptyBorder(4, 0, 8, 0));
-
-		block.add(kit.microLabel("Quests", SUBTLE, 0));
-
-		JLabel body = kit.resultLine("Pick a quest in Quest Helper \u2014 it lists every one you "
-			+ "can start and walks you through it. Quests needed for a goal here still "
-			+ "show up in its plan.", DETAIL, 0);
-		body.setFont(SMALL_FONT);
-		body.setBorder(new EmptyBorder(3, 0, 0, 0));
-		block.add(body);
-
+		List<Activity> quests = allActivities.stream()
+			.filter(a -> a.getCategory() == Activity.Category.QUEST)
+			.sorted(Comparator.comparing(Activity::getName))
+			.collect(Collectors.toList());
+		questPicker = new SearchPicker<>(quests, Activity::getName,
+			"Search for a quest", "Type to search, or pick from the list");
 		JLabel pointer = kit.helperPointer(PanelKit.QUEST_HELPER, "quest-helper",
-			"is installed and ready.", "the quest list and walkthroughs", 0);
-		block.add(pointer);
-
-		block.setMaximumSize(new Dimension(Integer.MAX_VALUE, block.getPreferredSize().height));
-		return block;
+			"walks you through it once you can start.", "the walkthrough itself", 0);
+		return goalBlock("Quest", questPicker, pointer, "Plan path", e ->
+		{
+			Activity selected = questPicker.getSelected();
+			if (selected == null)
+			{
+				questPicker.promptForChoice();
+				return;
+			}
+			planFor(selected);
+		});
 	}
 
 	/** A vertical, left-aligned, transparent strip - the shape every screen uses. */
@@ -949,6 +951,17 @@ public class NowWhatPanel extends PluginPanel
 	}
 
 	/** What the player owns, in any variant, and whether the bank is part of it. */
+	/**
+	 * What kind of account this is, read from the game on each refresh: an
+	 * ironman cannot use the Grand Exchange, and a free player cannot use
+	 * members' methods.
+	 */
+	public void setAccount(boolean ironman, boolean freeToPlay)
+	{
+		this.freeToPlay = freeToPlay;
+		plan.setIronman(ironman);
+	}
+
 	public void setOwned(Set<Integer> ownedBaseIds, boolean bankSeen)
 	{
 		plan.setOwned(ownedBaseIds, bankSeen);
@@ -957,6 +970,7 @@ public class NowWhatPanel extends PluginPanel
 	/** Kill counts by activity id, for the fights RuneLite has a count for. */
 	public void setKillCounts(Map<String, Integer> byActivityId)
 	{
+		killCounts = byActivityId == null ? java.util.Collections.emptyMap() : byActivityId;
 		plan.setKillCounts(byActivityId);
 	}
 
@@ -1082,12 +1096,16 @@ public class NowWhatPanel extends PluginPanel
 	/**
 	 * Picks one thing to do, from what the player can actually do right now.
 	 * <p>
-	 * Weighted by the activity's own priority rather than drawn flat: two thirds
-	 * of the bundled activities are quests, so a flat draw would answer "do a
-	 * quest" two times in three and the feature would feel broken. Weighting
-	 * keeps the long tail reachable while the notable content comes up more
-	 * often, and the category filter is there for when the player does have a
-	 * mood in mind.
+	 * The kind of thing is drawn first, then the thing. More than half the
+	 * bundled activities are quests, and on a new account nearly everything
+	 * open is one: drawn from a single pool, "Surprise me" answered "do a
+	 * quest" nineteen times in twenty there. Each kind the player can do
+	 * anything in now gets a fair turn, and the category filter is there for
+	 * when they do have a mood in mind.
+	 * <p>
+	 * Within a kind the draw leans toward the front of the list, which the
+	 * suggestion engine has put in order: fights not yet tried and nearest the
+	 * player's level, quests easiest first.
 	 */
 	private void roll()
 	{
@@ -1164,6 +1182,16 @@ public class NowWhatPanel extends PluginPanel
 			{
 				continue;
 			}
+			// Nor one the player cannot use: behind a quest they have not done,
+			// or members only on a free account.
+			if (method.isFreeOnly() && !freeToPlay)
+			{
+				continue;
+			}
+			if (level != null && (!usable(method) || (freeToPlay && !method.isFreeToPlay())))
+			{
+				continue;
+			}
 			TrainingMethod already = pool.get(method.getName());
 			Integer other = already == null ? null
 				: levels.get(already.getSkill().toUpperCase(Locale.ROOT));
@@ -1194,6 +1222,35 @@ public class NowWhatPanel extends PluginPanel
 			}
 		}
 		renderRoll();
+	}
+
+	/** Whether every quest and level a method needs first is behind the player. */
+	private boolean usable(TrainingMethod method)
+	{
+		for (com.nowwhat.model.Requirement req : method.getRequirements())
+		{
+			switch (req.getType())
+			{
+				case QUEST_COMPLETE:
+					if (!finished.contains(req.getValue()))
+					{
+						return false;
+					}
+					break;
+				case SKILL_LEVEL:
+				{
+					Integer level = levels.get(req.getValue().toUpperCase(Locale.ROOT));
+					if (level != null && level < req.getThreshold())
+					{
+						return false;
+					}
+					break;
+				}
+				default:
+					break;
+			}
+		}
+		return true;
 	}
 
 	/** Plans the skill a rolled method trains, with that method already picked in the plan. */
@@ -1244,25 +1301,48 @@ public class NowWhatPanel extends PluginPanel
 
 	private Activity weightedPick(List<Activity> pool)
 	{
+		return pick(pool, random);
+	}
+
+	/**
+	 * One of the pool: a kind drawn evenly from the kinds present, then one of
+	 * that kind, the first in the list three times as likely as the last.
+	 */
+	static Activity pick(List<Activity> pool, java.util.Random random)
+	{
 		if (pool.isEmpty())
 		{
 			return null;
 		}
-		int total = 0;
+		Map<Activity.Category, List<Activity>> byKind = new java.util.LinkedHashMap<>();
 		for (Activity activity : pool)
 		{
-			total += Math.max(1, activity.getPriority());
+			byKind.computeIfAbsent(activity.getCategory(), kind -> new ArrayList<>()).add(activity);
+		}
+		List<List<Activity>> kinds = new ArrayList<>(byKind.values());
+		List<Activity> kind = kinds.get(random.nextInt(kinds.size()));
+		int size = kind.size();
+		int total = 0;
+		for (int i = 0; i < size; i++)
+		{
+			total += weight(i, size);
 		}
 		int target = random.nextInt(total);
-		for (Activity activity : pool)
+		for (int i = 0; i < size; i++)
 		{
-			target -= Math.max(1, activity.getPriority());
+			target -= weight(i, size);
 			if (target < 0)
 			{
-				return activity;
+				return kind.get(i);
 			}
 		}
-		return pool.get(pool.size() - 1);
+		return kind.get(size - 1);
+	}
+
+	/** Three for the front of a list, falling evenly to one at the back. */
+	private static int weight(int index, int size)
+	{
+		return size <= 1 ? 1 : 100 + 200 * (size - 1 - index) / (size - 1);
 	}
 
 	private void renderRoll()
@@ -1293,11 +1373,31 @@ public class NowWhatPanel extends PluginPanel
 			name.setFont(STEP_TITLE_FONT);
 			stack(randomContainer, name);
 
-			if (rolled.getDescription() != null && !rolled.getDescription().isEmpty())
+			String told = rolled.getHowTo();
+			if (told != null && !told.isEmpty())
 			{
-				JLabel description = kit.resultLine(rolled.getDescription(), DETAIL, 0);
-				description.setFont(SMALL_FONT);
-				stack(randomContainer, description);
+				// A line each for a quest's start and its hardest fight; anything
+				// longer is the plan's to lay out, and gets its one-line form.
+				boolean brief = rolled.getCategory() == Activity.Category.QUEST;
+				for (String part : brief ? told.split("\n") : new String[]{rolled.getDescription()})
+				{
+					if (part.trim().isEmpty())
+					{
+						continue;
+					}
+					JLabel description = kit.resultLine(part.trim(), DETAIL, 0);
+					description.setFont(SMALL_FONT);
+					stack(randomContainer, description);
+				}
+			}
+			Integer kills = killCounts.get(rolled.getId());
+			if ((rolled.getCategory() == Activity.Category.PVM
+				|| rolled.getCategory() == Activity.Category.MINIGAME) && !availableNow.isEmpty())
+			{
+				JLabel tried = kit.resultLine(kills == null || kills <= 0
+					? "You have not done this yet." : "Your count: " + kills + ".", SUBTLE, 0);
+				tried.setFont(SMALL_FONT);
+				stack(randomContainer, tried);
 			}
 
 			if (availableNow.isEmpty())
@@ -1441,6 +1541,7 @@ public class NowWhatPanel extends PluginPanel
 	public void setProgress(Map<String, Integer> currentLevels, Set<String> finishedActivities)
 	{
 		levels = currentLevels == null ? java.util.Collections.emptyMap() : currentLevels;
+		finished = finishedActivities == null ? java.util.Collections.emptySet() : finishedActivities;
 		plan.setProgress(currentLevels, finishedActivities);
 	}
 

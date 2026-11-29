@@ -40,6 +40,17 @@ public class Activity
 	private List<Requirement> recommended = Collections.emptyList();
 	/** Takes place in the Wilderness, where other players can attack you. */
 	private boolean wilderness;
+	/**
+	 * A quest's difficulty as the wiki grades it, 1 (Novice) to 5 (Grandmaster),
+	 * or 0 for anything that has no grade. Used to put the easy quests in front
+	 * of the hard ones, where every quest used to rank the same.
+	 */
+	private int difficulty;
+	/**
+	 * Something a free player can do. Unset means members only, which is true
+	 * of nearly everything in the data, so the short list is the one marked.
+	 */
+	private boolean freeToPlay;
 
 	/**
 	 * What to wear and what to bring, for content you can now actually attempt.
@@ -316,5 +327,30 @@ public class Activity
 	public boolean isWilderness()
 	{
 		return wilderness;
+	}
+
+	/** 1 (Novice) to 5 (Grandmaster) for a quest the wiki grades, otherwise 0. */
+	public int getDifficulty()
+	{
+		return difficulty;
+	}
+
+	public boolean isFreeToPlay()
+	{
+		return freeToPlay;
+	}
+
+	/** Sets the difficulty of a programmatically built quest. */
+	public Activity withDifficulty(int difficulty)
+	{
+		this.difficulty = difficulty;
+		return this;
+	}
+
+	/** Marks a programmatically built activity as open to free players. */
+	public Activity asFreeToPlay()
+	{
+		this.freeToPlay = true;
+		return this;
 	}
 }

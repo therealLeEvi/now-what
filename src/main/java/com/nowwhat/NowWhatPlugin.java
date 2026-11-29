@@ -139,6 +139,7 @@ public class NowWhatPlugin extends Plugin
 		prerequisiteResolver = new PrerequisiteResolver(activityDatabase.getAllActivities());
 		pathPlanner = new PathPlanner(activityDatabase.getAllActivities(), prerequisiteResolver,
 			trainingMethodDatabase, itemSourceDatabase);
+		pathPlanner.setAvoidWilderness(() -> !config.showWilderness());
 
 		panel = new NowWhatPanel(config, activityDatabase.getAllActivities(),
 			itemSourceDatabase.getAllSources(), this::resolvePath, pluginManager, itemManager);
@@ -321,6 +322,7 @@ public class NowWhatPlugin extends Plugin
 				{
 					panel.restorePlan(lastGoal, lastChoices);
 				}
+				panel.setAccount(state.isIronman(), state.isFreeToPlay());
 				panel.setOwned(owned, state.isBankSnapshotAvailable());
 				panel.setKillCounts(killCounts);
 				panel.setSlayerTask(state.getSlayerTask(), state.getSlayerTaskRemaining());
@@ -432,9 +434,14 @@ public class NowWhatPlugin extends Plugin
 		itemTracker.onContainerChanged(InventoryID.INV, client.getItemContainer(InventoryID.INV));
 		itemTracker.onContainerChanged(InventoryID.WORN, client.getItemContainer(InventoryID.WORN));
 		itemTracker.writeInto(state);
+		// The collection log itself is only readable while it is open; what the
+		// player owns is known now, and owning the item proves the slot.
+		com.nowwhat.data.CollectionLogOwnership.apply(state,
+			net.runelite.client.game.ItemVariationMapping::map);
 
 		readKillCounts(state);
 		readSlayerTask(state);
+		readAccountType(state);
 
 		// Collection log slot data is still an integration point - see DEVLOG.
 
@@ -461,6 +468,27 @@ public class NowWhatPlugin extends Plugin
 			{
 				state.setBossKillCount(activity.getName(), kc);
 			}
+		}
+	}
+
+	/**
+	 * Whether this is an ironman and whether it has membership, both read from
+	 * the game so there is no setting to get wrong. Any ironman value above
+	 * zero is some kind of ironman, group ones included, and none of them can
+	 * use the Grand Exchange. An account counts as free only with no membership
+	 * days left and on a free world: either one alone is not proof.
+	 */
+	private void readAccountType(PlayerState state)
+	{
+		try
+		{
+			state.setIronman(client.getVarbitValue(VarbitID.IRONMAN) > 0);
+			boolean membersWorld = client.getWorldType().contains(net.runelite.api.WorldType.MEMBERS);
+			state.setFreeToPlay(!membersWorld && client.getVarpValue(VarPlayerID.ACCOUNT_CREDIT) <= 0);
+		}
+		catch (RuntimeException e)
+		{
+			log.debug("Could not read the account type", e);
 		}
 	}
 

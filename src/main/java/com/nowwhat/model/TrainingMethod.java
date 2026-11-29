@@ -129,6 +129,34 @@ public class TrainingMethod
 	/** Null when absent from methods.json, meaning "not judged" - see {@link Attention}. */
 	private Attention attention;
 	/**
+	 * True for a method done alongside the real training rather than as it:
+	 * herb runs, which pay well and give little xp. It only matters between
+	 * methods that tie on rate, which in practice means those with no hourly
+	 * rate at all. There the tie used to fall to whichever unlocked first, so
+	 * herb runs headed all of 15-99 Farming under their own note saying a tree
+	 * run is far more xp.
+	 */
+	private boolean alongside;
+	/**
+	 * What has to be done before this method can be used at all: the quest
+	 * that opens the Hallowed Sepulchre, the one that teaches the spell.
+	 * <p>
+	 * These were sentences in the note ("Needs Sins of the Father"), which a
+	 * plan cannot read. So the fastest method headed its range whether or not
+	 * the player could use it, and the quest it needed was never mentioned as
+	 * something to do. As data, a method the player cannot use yet gives way to
+	 * one they can, and says what it is waiting for.
+	 */
+	private java.util.List<Requirement> requirements;
+	/** Open to free players. Unset means members only, as on {@link Activity}. */
+	private boolean freeToPlay;
+	/**
+	 * Recorded so that a free account has something to train on, and left out
+	 * of a member's plan, where it would only be a slower or dearer copy of a
+	 * method the member already has.
+	 */
+	private boolean freeOnly;
+	/**
 	 * The xp one action of this method gives - one bone offered, one bow strung,
 	 * one gem cut. Null for a method whose xp does not come in countable units,
 	 * such as a minigame or a stretch of combat.
@@ -364,6 +392,41 @@ public class TrainingMethod
 	public boolean isPvpRisk()
 	{
 		return getRisk() == Risk.PVP;
+	}
+
+	public boolean isAlongside()
+	{
+		return alongside;
+	}
+
+	/** Never null - a method anyone at the level can use returns an empty list. */
+	public java.util.List<Requirement> getRequirements()
+	{
+		return requirements == null ? java.util.Collections.emptyList() : requirements;
+	}
+
+	public boolean isFreeToPlay()
+	{
+		return freeToPlay;
+	}
+
+	public boolean isFreeOnly()
+	{
+		return freeOnly;
+	}
+
+	/** Sets what the method needs first, for programmatic construction (tests). */
+	public TrainingMethod withRequirements(Requirement... needed)
+	{
+		this.requirements = java.util.Arrays.asList(needed);
+		return this;
+	}
+
+	/** Marks a programmatically built method as open to free players. */
+	public TrainingMethod asFreeToPlay()
+	{
+		this.freeToPlay = true;
+		return this;
 	}
 }
 

@@ -1,5 +1,7 @@
 package com.nowwhat.engine;
 
+import com.nowwhat.model.Requirement;
+import com.nowwhat.model.PlayerState;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
@@ -144,9 +146,46 @@ public class SkillPathPlannerTest
 		assertEquals(2, riskOptions.size());
 		// The flag travels as data rather than as text welded into the name, so
 		// the panel can render it as a tag instead of a longer sentence.
-		assertTrue(riskOptions.get(0).isPvpRisk());
-		assertEquals("Wilderness rocks", riskOptions.get(0).getTitle());
-		assertTrue(!riskOptions.get(1).isPvpRisk());
+		//
+		// It is listed after the safe one although it is faster: the first
+		// option is the one a plan reads as recommending, and a rate is not
+		// reason enough to recommend somewhere the player can be killed.
+		assertEquals("Safe rocks", riskOptions.get(0).getTitle());
+		assertTrue(!riskOptions.get(0).isPvpRisk());
+		assertEquals("Wilderness rocks", riskOptions.get(1).getTitle());
+		assertTrue(riskOptions.get(1).isPvpRisk());
+	}
+
+	@Test
+	public void wildernessMethodsAreLeftOutWhenThePlayerHasSwitchedTheWildernessOff()
+	{
+		List<TrainingMethod> methods = Arrays.asList(
+			wilderness(1, 99, "Wilderness rocks", 90000),
+			normal(1, 99, "Safe rocks", 80000)
+		);
+		SkillPathPlanner avoiding = new SkillPathPlanner();
+		avoiding.setAvoidWilderness(() -> true);
+
+		List<PathStep> steps = avoiding.plan("MINING", 1, 40, methods, false, new ArrayList<>());
+
+		assertEquals(1, steps.size());
+		assertEquals(1, steps.get(0).getAlternatives().size());
+		assertEquals("Safe rocks", steps.get(0).getAlternatives().get(0).getTitle());
+	}
+
+	@Test
+	public void aWildernessMethodIsKeptWhenItIsTheOnlyOneThereIs()
+	{
+		// Switched off or not, a range with no method at all is a worse answer
+		// than one with a warning on it.
+		List<TrainingMethod> methods = Arrays.asList(wilderness(1, 99, "Wilderness rocks", 90000));
+		SkillPathPlanner avoiding = new SkillPathPlanner();
+		avoiding.setAvoidWilderness(() -> true);
+
+		List<PathStep> steps = avoiding.plan("MINING", 1, 40, methods, false, new ArrayList<>());
+
+		assertEquals(1, steps.size());
+		assertTrue(steps.get(0).getAlternatives().get(0).isPvpRisk());
 	}
 
 	@Test
@@ -332,5 +371,54 @@ public class SkillPathPlannerTest
 			false, new ArrayList<>());
 
 		assertTrue(steps.get(0).getAlternatives().get(0).getNeeded().isEmpty());
+	}
+
+	/**
+	 * A method behind a quest the player has not done gives way to one they can
+	 * use, whatever its rate, and says what it is waiting for.
+	 */
+	@Test
+	public void aMethodThePlayerCannotUseYetGoesBehindOneTheyCan()
+	{
+		TrainingMethod sepulchre = normal(52, 62, "Hallowed Sepulchre", 60000).withRequirements(
+			new Requirement(Requirement.Type.QUEST_COMPLETE, "Sins of the Father", 0));
+		TrainingMethod rooftop = normal(52, 62, "Rooftop", 45000);
+		PlayerState state = new PlayerState();
+
+		List<PathStep> steps = planner.plan("MINING", 52, 62, Arrays.asList(sepulchre, rooftop), false,
+			new ArrayList<>(), 0, state);
+
+		List<PathStep.Option> options = steps.get(0).getAlternatives();
+		assertEquals("Rooftop", options.get(0).getTitle());
+		assertEquals("Hallowed Sepulchre", options.get(1).getTitle());
+		assertEquals("Needs Sins of the Father first.", options.get(1).getDetail());
+
+		// With the quest done it is simply the faster method again.
+		state.addCompletedQuest("Sins of the Father");
+		steps = planner.plan("MINING", 52, 62, Arrays.asList(sepulchre, rooftop), false,
+			new ArrayList<>(), 0, state);
+		assertEquals("Hallowed Sepulchre", steps.get(0).getAlternatives().get(0).getTitle());
+		assertNull(steps.get(0).getAlternatives().get(0).getDetail());
+	}
+
+	@Test
+	public void aFreePlayerIsGivenFreeMethodsWhereThereAreAny()
+	{
+		TrainingMethod members = normal(1, 50, "Members rock", 90000);
+		TrainingMethod free = normal(1, 30, "Free rock", 20000).asFreeToPlay();
+		PlayerState state = new PlayerState();
+		state.setFreeToPlay(true);
+		List<String> warnings = new ArrayList<>();
+
+		List<PathStep> steps = planner.plan("MINING", 1, 50, Arrays.asList(members, free), false,
+			warnings, 0, state);
+
+		// 1-30 has a free method, so the members' one is gone from it.
+		assertEquals(1, steps.get(0).getAlternatives().size());
+		assertEquals("Free rock", steps.get(0).getAlternatives().get(0).getTitle());
+		// 30-50 has none: the members' method stays, marked, and the plan says so.
+		assertEquals("Members rock", steps.get(1).getAlternatives().get(0).getTitle());
+		assertEquals("Members only.", steps.get(1).getAlternatives().get(0).getDetail());
+		assertEquals(1, warnings.size());
 	}
 }

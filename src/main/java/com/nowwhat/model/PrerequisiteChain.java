@@ -15,6 +15,13 @@ public class PrerequisiteChain
 	private final List<Requirement> standaloneRequirements;
 	/** Requirement values referenced (e.g. a quest name) that weren't found in the activity database - can't be chained further. */
 	private final List<String> unresolvedReferences;
+	/**
+	 * Which quest or tier along the chain asked for each standalone
+	 * requirement, by the requirement object itself. A plan for Desert
+	 * Treasure II trains nine skills, and without this it could not say which
+	 * of a dozen quests any one of them was for.
+	 */
+	private final java.util.Map<Requirement, String> askedBy;
 
 	public PrerequisiteChain(Activity target, boolean alreadyUnlocked, List<Activity> requiredActivitiesInOrder,
 		List<Requirement> standaloneRequirements, List<String> unresolvedReferences)
@@ -24,6 +31,26 @@ public class PrerequisiteChain
 		this.requiredActivitiesInOrder = requiredActivitiesInOrder;
 		this.standaloneRequirements = standaloneRequirements;
 		this.unresolvedReferences = unresolvedReferences;
+		this.askedBy = new java.util.IdentityHashMap<>();
+	}
+
+	/** As above, with who asked for each standalone requirement. */
+	public PrerequisiteChain(Activity target, boolean alreadyUnlocked, List<Activity> requiredActivitiesInOrder,
+		List<Requirement> standaloneRequirements, List<String> unresolvedReferences,
+		java.util.Map<Requirement, String> askedBy)
+	{
+		this.target = target;
+		this.alreadyUnlocked = alreadyUnlocked;
+		this.requiredActivitiesInOrder = requiredActivitiesInOrder;
+		this.standaloneRequirements = standaloneRequirements;
+		this.unresolvedReferences = unresolvedReferences;
+		this.askedBy = askedBy;
+	}
+
+	/** The name of the activity that asked for this requirement, or null when it is not known. */
+	public String askedBy(Requirement requirement)
+	{
+		return askedBy.get(requirement);
 	}
 
 	public Activity getTarget()

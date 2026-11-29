@@ -73,6 +73,13 @@ public class PanelText
 				}
 				continue;
 			}
+			if (args[i].equals("ironman=1") || args[i].equals("f2p=1"))
+			{
+				// The account type, as the plugin would read it from the game.
+				state.setIronman(state.isIronman() || args[i].startsWith("ironman"));
+				state.setFreeToPlay(state.isFreeToPlay() || args[i].startsWith("f2p"));
+				continue;
+			}
 			if (args[i].startsWith("quest="))
 			{
 				state.addCompletedQuest(args[i].substring(6).replace('+', ' '));
@@ -98,6 +105,31 @@ public class PanelText
 		{
 		};
 
+		// An unknown goal id throws on the event thread, and the frame it left
+		// behind kept the JVM alive: the tool hung instead of saying what was
+		// wrong. Report it and leave.
+		Thread.setDefaultUncaughtExceptionHandler((thread, error) ->
+		{
+			error.printStackTrace();
+			System.exit(1);
+		});
+		try
+		{
+			run(args, goal, state, ad, is, planner, config);
+		}
+		catch (Exception ex)
+		{
+			Throwable cause = ex.getCause() != null ? ex.getCause() : ex;
+			System.out.println("!! " + cause.getMessage());
+			System.exit(1);
+		}
+		System.exit(0);
+	}
+
+	@SuppressWarnings("unchecked")
+	private static void run(String[] args, String goal, PlayerState state, ActivityDatabase ad,
+		ItemSourceDatabase is, PathPlanner planner, NowWhatConfig config) throws Exception
+	{
 		SwingUtilities.invokeAndWait(() ->
 		{
 			NowWhatPanel panel = new NowWhatPanel(config, ad.getAllActivities(), is.getAllSources(),
@@ -110,6 +142,7 @@ public class PanelText
 			f.setSize(240, 900);
 			f.validate();
 
+			panel.setAccount(state.isIronman(), state.isFreeToPlay());
 			// The pool a roll draws from, as a live refresh would supply it.
 			panel.update(ad.getAllActivities(), ad.getAllActivities().subList(0, 4));
 
@@ -175,6 +208,14 @@ public class PanelText
 				row = 4;
 				spinners.get(3).setValue(Integer.parseInt(parts[1]));
 			}
+			else if (parts[1].startsWith("quest_"))
+			{
+				// Quests have a search box of their own, the last goal block.
+				row = planButtons.size() - 1;
+				List<com.nowwhat.SearchPicker> pickers = new ArrayList<>();
+				findAll(panel, com.nowwhat.SearchPicker.class, pickers);
+				selectIn(pickers.get(1), parts[1]);
+			}
 			else
 			{
 				row = 0;
@@ -229,7 +270,7 @@ public class PanelText
 					{
 						System.out.println("!! no clickable label containing: " + needle);
 					}
-					results = (Container) field.get(panel);
+					results = (Container) field.get(plan);
 				}
 				print(results, 0);
 			}
@@ -239,7 +280,6 @@ public class PanelText
 			}
 			f.dispose();
 		});
-		System.exit(0);
 	}
 
 	private static void print(Container c, int depth)

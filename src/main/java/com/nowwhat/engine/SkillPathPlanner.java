@@ -1,6 +1,8 @@
 package com.nowwhat.engine;
 
 import com.nowwhat.model.PathStep;
+import com.nowwhat.model.PlayerState;
+import com.nowwhat.model.Requirement;
 import com.nowwhat.model.TrainingMethod;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -32,6 +34,19 @@ import java.util.TreeSet;
  */
 public class SkillPathPlanner
 {
+	/**
+	 * Whether the player has asked not to be sent into the Wilderness. The
+	 * setting already hid Wilderness fights from the suggestions; a skill plan
+	 * never heard about it, so with it switched off 99 Thieving still opened on
+	 * Rogues' Castle.
+	 */
+	private java.util.function.BooleanSupplier avoidWilderness = () -> false;
+
+	public void setAvoidWilderness(java.util.function.BooleanSupplier avoidWilderness)
+	{
+		this.avoidWilderness = avoidWilderness;
+	}
+
 	public List<PathStep> plan(String skill, int fromLevel, int toLevel, List<TrainingMethod> methods,
 		boolean preferTickManipulation, List<String> warningsOut)
 	{
@@ -50,6 +65,19 @@ public class SkillPathPlanner
 	public List<PathStep> plan(String skill, int fromLevel, int toLevel, List<TrainingMethod> methods,
 		boolean preferTickManipulation, List<String> warningsOut, long currentXp)
 	{
+		return plan(skill, fromLevel, toLevel, methods, preferTickManipulation, warningsOut, currentXp, null);
+	}
+
+	/**
+	 * @param state the player, or null when nothing is known about them. With
+	 *              it, a method they cannot use yet - one behind a quest they
+	 *              have not done - gives way to one they can, and says what it
+	 *              is waiting for; and a free player is given free methods.
+	 */
+	public List<PathStep> plan(String skill, int fromLevel, int toLevel, List<TrainingMethod> methods,
+		boolean preferTickManipulation, List<String> warningsOut, long currentXp, PlayerState state)
+	{
+		boolean membersOnlyStretch = false;
 		long alreadyGained = 0;
 		if (currentXp > XpTable.xpForLevel(fromLevel) && currentXp < XpTable.xpForLevel(fromLevel + 1))
 		{
@@ -138,6 +166,13 @@ public class SkillPathPlanner
 				chosen = normalCovering;
 			}
 
+			if (state == null || !state.isFreeToPlay())
+			{
+				// A member is not shown the rows that exist only for free accounts.
+				chosen = new ArrayList<>(chosen);
+				chosen.removeIf(TrainingMethod::isFreeOnly);
+			}
+
 			if (chosen.isEmpty())
 			{
 				String note = "No training method covers " + skill + " level " + segmentStart + "\u2013" + segmentEnd
@@ -151,11 +186,54 @@ public class SkillPathPlanner
 			}
 
 			chosen = new ArrayList<>(chosen);
-			// Plain xp/hr order, rate-less methods last. A quest route ranking
+			if (avoidWilderness.getAsBoolean())
+			{
+				// Dropped outright, unless that would leave the range with no
+				// method at all: a gap is worse than a warning label.
+				List<TrainingMethod> safe = new ArrayList<>(chosen);
+				safe.removeIf(TrainingMethod::isPvpRisk);
+				if (!safe.isEmpty())
+				{
+					chosen = safe;
+				}
+			}
+			if (state != null && state.isFreeToPlay())
+			{
+				// The same rule as the Wilderness one above: members' methods go,
+				// unless they are all there is, and then the plan says so once.
+				List<TrainingMethod> free = new ArrayList<>(chosen);
+				free.removeIf(method -> !method.isFreeToPlay());
+				if (!free.isEmpty())
+				{
+					chosen = free;
+				}
+				else
+				{
+					membersOnlyStretch = true;
+				}
+			}
+			// xp/hr order, rate-less methods last. A quest route ranking
 			// first would make it the headline for its whole range, which turns
 			// "here is a shortcut" into "go and quest" - the panel keeps such an
 			// option visible instead of promoting it (see renderStep).
-			chosen.sort(Comparator.comparingInt(this::rate).reversed());
+			//
+			// Wilderness methods go behind everything else whatever their rate.
+			// The first method is the one a plan is read as recommending, and
+			// "the fastest" is not a good enough reason to recommend somewhere
+			// the player can be killed for what they carry: the Wilderness
+			// Agility Course headed every plan through the 50s. They stay one
+			// click away, with their rate and their warning.
+			//
+			// Last, between methods that tie on rate, one meant to be done
+			// alongside the others gives way (see TrainingMethod.isAlongside).
+			//
+			// First of all, a method the player cannot use yet goes behind every
+			// one they can. Agility through the 50s opened on the Hallowed
+			// Sepulchre for an account that had never been to Morytania.
+			chosen.sort(Comparator.comparing((TrainingMethod method) -> waitingFor(method, state) != null)
+				.thenComparing(TrainingMethod::isPvpRisk)
+				.thenComparing(Comparator.comparingInt(this::rate).reversed())
+				.thenComparing(TrainingMethod::isAlongside));
 
 			Segment previous = segments.isEmpty() ? null : segments.get(segments.size() - 1);
 			if (previous != null && previous.end == segmentStart
@@ -201,7 +279,7 @@ public class SkillPathPlanner
 				// than hand the player one long wrapped sentence to read back.
 				options.add(new PathStep.Option(
 					method.getName(),
-					method.getNotes(),
+					notes(method, state),
 					timeEstimate(method, segmentXp),
 					method.getWikiUrl(),
 					method.getQuests(),
@@ -224,7 +302,64 @@ public class SkillPathPlanner
 				.withLevels(skill, segment.start, segment.end));
 		}
 
+		if (membersOnlyStretch)
+		{
+			warningsOut.add("Part of " + capitalize(skill) + " has no free-to-play method recorded, "
+				+ "so members' methods are shown there.");
+		}
 		return steps;
+	}
+
+	/**
+	 * What a method is waiting for before this player can use it, as words
+	 * ("Sins of the Father"), or null when they can use it now or nothing is
+	 * known about them.
+	 */
+	static String waitingFor(TrainingMethod method, PlayerState state)
+	{
+		if (state == null)
+		{
+			return null;
+		}
+		List<String> missing = new ArrayList<>();
+		for (Requirement req : method.getRequirements())
+		{
+			if (RequirementEvaluator.isMet(req, state))
+			{
+				continue;
+			}
+			switch (req.getType())
+			{
+				case SKILL_LEVEL:
+					missing.add(req.getThreshold() + " " + req.getValue().charAt(0)
+						+ req.getValue().substring(1).toLowerCase(java.util.Locale.ROOT));
+					break;
+				default:
+					missing.add(req.getValue());
+			}
+		}
+		if (missing.isEmpty())
+		{
+			return null;
+		}
+		return missing.size() == 1 ? missing.get(0)
+			: String.join(", ", missing.subList(0, missing.size() - 1)) + " and " + missing.get(missing.size() - 1);
+	}
+
+	/** The method's note, opened with what it is waiting for when the player cannot use it yet. */
+	private static String notes(TrainingMethod method, PlayerState state)
+	{
+		String waiting = waitingFor(method, state);
+		String lead = waiting == null ? null : "Needs " + waiting + " first.";
+		if (state != null && state.isFreeToPlay() && !method.isFreeToPlay())
+		{
+			lead = lead == null ? "Members only." : "Members only. " + lead;
+		}
+		if (lead == null)
+		{
+			return method.getNotes();
+		}
+		return method.getNotes() == null || method.getNotes().isEmpty() ? lead : lead + " " + method.getNotes();
 	}
 
 	/** A level range that resolved to one particular set of methods. */

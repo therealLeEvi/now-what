@@ -347,6 +347,24 @@ public class PathStep
 		return recommended;
 	}
 
+	/**
+	 * What along the way this step is for, when that is not the goal itself:
+	 * the quest that asks for the level. Null when nothing more specific than
+	 * the goal is known.
+	 */
+	private String neededFor;
+
+	public String getNeededFor()
+	{
+		return neededFor;
+	}
+
+	public PathStep neededFor(String what)
+	{
+		this.neededFor = what;
+		return this;
+	}
+
 	public PathStep asRecommended()
 	{
 		this.recommended = true;

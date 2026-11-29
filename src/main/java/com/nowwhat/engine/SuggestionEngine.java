@@ -7,7 +7,9 @@ import com.nowwhat.model.Requirement;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 /**
@@ -61,7 +63,7 @@ public class SuggestionEngine
 		List<Activity> result = new ArrayList<>();
 		for (Activity activity : allActivities)
 		{
-			if (isHidden(activity, hiddenCategories, hideWilderness))
+			if (isHidden(activity, state, hiddenCategories, hideWilderness))
 			{
 				continue;
 			}
@@ -74,8 +76,92 @@ public class SuggestionEngine
 				result.add(activity);
 			}
 		}
-		result.sort(Comparator.comparingInt(Activity::getPriority).reversed());
+		result.sort(Comparator.comparingInt(Activity::getPriority).reversed()
+			.thenComparingInt(activity -> rankWithinCategory(activity, state)));
 		return result;
+	}
+
+	/**
+	 * Where an activity stands among the others of its kind; lower is sooner.
+	 * <p>
+	 * Priority is one number per category - every boss is a 6, every quest a 5 -
+	 * so within a category the order was the order of the data file, and a
+	 * maxed account was as likely to be pointed at the Giant Mole as at
+	 * anything it had not already done a thousand times.
+	 * <ul>
+	 *   <li>A fight or minigame the player has never done comes before one they
+	 *       have, and among those the one that asks most of them comes first:
+	 *       it is the nearest to their level, where the list used to make no
+	 *       difference between a first boss and a last one.</li>
+	 *   <li>Quests go easiest first, by the wiki's own grade. A short Novice
+	 *       quest is the better thing to hand someone who asked for anything.</li>
+	 *   <li>Diary tiers go in tier order.</li>
+	 * </ul>
+	 */
+	static int rankWithinCategory(Activity activity, PlayerState state)
+	{
+		if (activity.getCategory() == null)
+		{
+			return 0;
+		}
+		switch (activity.getCategory())
+		{
+			case QUEST:
+				// An ungraded quest sits with the middle of the range.
+				return activity.getDifficulty() == 0 ? 3 : activity.getDifficulty();
+			case PVM:
+			case MINIGAME:
+				return (state.getBossKillCount(activity.getName()) > 0 ? 1000 : 0)
+					+ (200 - asksFor(activity));
+			case DIARY:
+			{
+				String id = activity.getId() == null ? "" : activity.getId().toUpperCase(java.util.Locale.ROOT);
+				return id.endsWith("_EASY") ? 0 : id.endsWith("_MEDIUM") ? 1 : id.endsWith("_HARD") ? 2 : 3;
+			}
+			default:
+				return 0;
+		}
+	}
+
+	/** The highest level an activity requires or recommends, as a rough measure of how far along it is. */
+	private static int asksFor(Activity activity)
+	{
+		int highest = 0;
+		for (Requirement req : activity.getRequirements())
+		{
+			highest = Math.max(highest, levelOf(req));
+		}
+		for (Requirement req : activity.getRecommended())
+		{
+			highest = Math.max(highest, levelOf(req));
+		}
+		return highest;
+	}
+
+	private static int levelOf(Requirement req)
+	{
+		switch (req.getType())
+		{
+			case SKILL_LEVEL:
+				return req.getThreshold();
+			case COMBINED_SKILL_LEVEL:
+				return req.getThreshold() / Math.max(1, req.getValue().split(",").length);
+			case COMBAT_LEVEL:
+				// On the same scale as a skill: combat tops out at 126.
+				return req.getThreshold() * 99 / 126;
+			case ANY_OF:
+			{
+				// The easiest way in is what the activity really asks.
+				int lowest = Integer.MAX_VALUE;
+				for (Requirement option : req.getAnyOf())
+				{
+					lowest = Math.min(lowest, levelOf(option));
+				}
+				return lowest == Integer.MAX_VALUE ? 0 : lowest;
+			}
+			default:
+				return 0;
+		}
 	}
 
 	/**
@@ -103,10 +189,11 @@ public class SuggestionEngine
 	public List<Activity> getAlmostAvailable(List<Activity> allActivities, PlayerState state,
 		Set<Activity.Category> hiddenCategories, boolean hideWilderness)
 	{
+		Map<String, Activity> gates = gates(allActivities);
 		List<Activity> result = new ArrayList<>();
 		for (Activity activity : allActivities)
 		{
-			if (isHidden(activity, hiddenCategories, hideWilderness))
+			if (isHidden(activity, state, hiddenCategories, hideWilderness))
 			{
 				continue;
 			}
@@ -114,12 +201,39 @@ public class SuggestionEngine
 			{
 				continue;
 			}
-			if (isAlmost(activity, state))
+			if (isAlmost(activity, state, gates))
 			{
 				result.add(activity);
 			}
 		}
 		return result;
+	}
+
+	/**
+	 * Every quest, diary tier and Combat Achievement tier, by what a
+	 * requirement calls it, so "one quest away" can look at the quest.
+	 */
+	private static Map<String, Activity> gates(List<Activity> allActivities)
+	{
+		Map<String, Activity> gates = new HashMap<>();
+		for (Activity activity : allActivities)
+		{
+			if (activity.getCategory() == Activity.Category.QUEST)
+			{
+				gates.put(Requirement.Type.QUEST_COMPLETE + ":" + activity.getName(), activity);
+			}
+			else if (activity.getCategory() == Activity.Category.DIARY && activity.getId() != null)
+			{
+				gates.put(Requirement.Type.DIARY_COMPLETE + ":"
+					+ activity.getId().toUpperCase(java.util.Locale.ROOT), activity);
+			}
+			else if (activity.getCategory() == Activity.Category.COMBAT_ACHIEVEMENT && activity.getId() != null)
+			{
+				gates.put(Requirement.Type.COMBAT_ACHIEVEMENT_TIER + ":"
+					+ activity.getId().toUpperCase(java.util.Locale.ROOT), activity);
+			}
+		}
+		return gates;
 	}
 
 	/**
@@ -129,7 +243,7 @@ public class SuggestionEngine
 	 * requirement away and also far below its recommended stats is not close,
 	 * whatever the requirement says.
 	 */
-	private boolean isAlmost(Activity activity, PlayerState state)
+	private boolean isAlmost(Activity activity, PlayerState state, Map<String, Activity> gates)
 	{
 		List<Requirement> recommended = unmetRecommended(activity, state);
 		if (meetsAllRequirements(activity, state))
@@ -148,7 +262,30 @@ public class SuggestionEngine
 			return true;
 		}
 		Requirement missing = theOneMissing(activity, state);
-		return missing != null && isClose(missing, state) && recommended.isEmpty();
+		return missing != null && isClose(missing, state) && recommended.isEmpty()
+			&& canBeStarted(missing, state, gates);
+	}
+
+	/**
+	 * Whether the one quest, diary tier or Combat Achievement tier in the way
+	 * is itself something the player can do now.
+	 * <p>
+	 * One missing quest used to count as close however far away that quest
+	 * was: Zulrah was "almost there" for an account with nothing but Regicide
+	 * to go, and Regicide a dozen quests and five skills off. One step deep was
+	 * the whole look. Now the step has to be one the player can take.
+	 */
+	private boolean canBeStarted(Requirement missing, PlayerState state, Map<String, Activity> gates)
+	{
+		if (missing.getValue() == null)
+		{
+			return true;
+		}
+		String value = missing.getType() == Requirement.Type.QUEST_COMPLETE
+			? missing.getValue() : missing.getValue().toUpperCase(java.util.Locale.ROOT);
+		Activity gate = gates.get(missing.getType() + ":" + value);
+		// Not a quest or tier, or one the data does not hold: nothing to look into.
+		return gate == null || meetsAllRequirements(gate, state);
 	}
 
 	/** The recommended stats this player does not have yet, in the order the data lists them. */
@@ -273,7 +410,8 @@ public class SuggestionEngine
 			case QUEST_POINTS:
 				return req.getThreshold() + " Quest points, you have " + state.getQuestPoints();
 			case QUEST_COMPLETE:
-				return req.getValue() + " done first";
+				// Only listed when the quest can be started, so say so.
+				return req.getValue() + " done first, which you can start now";
 			case COMBAT_ACHIEVEMENT_TIER:
 			{
 				CombatAchievementTier tier = CombatAchievementTier.fromKey(req.getValue());
@@ -316,10 +454,15 @@ public class SuggestionEngine
 	}
 
 	/** An activity with no category at all is never hidden: it has no switch. */
-	private boolean isHidden(Activity activity, Set<Activity.Category> hiddenCategories,
-		boolean hideWilderness)
+	private boolean isHidden(Activity activity, PlayerState state,
+		Set<Activity.Category> hiddenCategories, boolean hideWilderness)
 	{
 		if (hideWilderness && activity.isWilderness())
+		{
+			return true;
+		}
+		// A free player cannot do members' content whatever their levels say.
+		if (state.isFreeToPlay() && !activity.isFreeToPlay())
 		{
 			return true;
 		}

@@ -27,7 +27,7 @@ RECOMMENDED = {
     "pvm_barrows": [C(MELEE, 100), S("MAGIC", 50), S("DEFENCE", 50), S("PRAYER", 43)],
     # --- God Wars ---
     "pvm_general_graardor": [ANY(S("ATTACK", 80), S("RANGED", 80)), S("DEFENCE", 70), S("HITPOINTS", 80), S("PRAYER", 44)],
-    "pvm_kreearra": [S("DEFENCE", 70), S("HITPOINTS", 70), S("PRAYER", 44)],
+    "pvm_kreearra": [S("RANGED", 80), S("DEFENCE", 80), S("HITPOINTS", 80), S("PRAYER", 44)],
     "pvm_commander_zilyana": [S("RANGED", 80), S("DEFENCE", 80), S("HITPOINTS", 70), S("PRAYER", 44)],
     "pvm_kril_tsutsaroth": [ANY(C(MELEE, 170), S("RANGED", 85)), S("DEFENCE", 80), S("HITPOINTS", 80), S("PRAYER", 70)],
     "pvm_nex": [ANY(S("RANGED", 90), C(MELEE, 180)), S("DEFENCE", 80), S("HITPOINTS", 90), S("PRAYER", 70)],
@@ -137,7 +137,7 @@ NOTES = {
     "pvm_gemstone_crab": "No recommended stats on the wiki; it is a combat training boss meant for any level.",
     "pvm_brutus": "No recommended stats on the wiki; the main page says it is designed for low-level players and can be fought almost straight after starting.",
     "pvm_alchemical_hydra": "Strategies page has no stats section; taken from Money_making_guide/Killing_the_Alchemical_Hydra (Ranged 75+, Prayer 74+, Hitpoints 85+).",
-    "pvm_kreearra": "Wiki lists Ranged 70 (=hard requirement, 80 ideal) and Combat 85 'required'; combat level cannot be expressed in these forms, so it is left out.",
+    "pvm_kreearra": "Wiki lists Ranged, Defence and Hitpoints as 70+ with 80+ recommended. The 80s are used, not the minimums: the card's own text says 'Recommended 80+ Ranged, Defence and Hitpoints', and with the 70s a 72-Ranged account was told it could start now directly above that sentence. Combat 85 'required' cannot be expressed in these forms, so it is left out.",
     "pvm_commander_zilyana": "Wiki also suggests Combat 100+, which cannot be expressed and is left out.",
     "pvm_general_graardor": "Strength 70 is both the hard requirement and the wiki minimum, so melee is gated on Attack 80 only.",
     "pvm_kril_tsutsaroth": "Used the 'Attacker' column (lower) rather than 'Tank'.",

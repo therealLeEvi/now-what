@@ -536,4 +536,77 @@ public class ContentDatabaseTest
 			}
 		}
 	}
+
+	/** A method waiting on a quest the data does not hold would wait for ever. */
+	@Test
+	public void everyMethodRequirementNamesAKnownQuest()
+	{
+		Set<String> questNames = new HashSet<>();
+		for (Activity activity : activities)
+		{
+			if (activity.getCategory() == Activity.Category.QUEST)
+			{
+				questNames.add(activity.getName());
+			}
+		}
+		List<String> dangling = new ArrayList<>();
+		for (TrainingMethod method : methods)
+		{
+			for (Requirement req : method.getRequirements())
+			{
+				if (req.getType() == Requirement.Type.QUEST_COMPLETE && !questNames.contains(req.getValue()))
+				{
+					dangling.add(method.getName() + " -> " + req.getValue());
+				}
+			}
+		}
+		assertEquals("methods waiting on unknown quests: " + dangling, 0, dangling.size());
+	}
+
+	/** Every quest's description was the one word "Quest". */
+	@Test
+	public void everyQuestSaysMoreThanThatItIsAQuest()
+	{
+		List<String> bare = new ArrayList<>();
+		for (Activity activity : activities)
+		{
+			if (activity.getCategory() == Activity.Category.QUEST
+				&& (activity.getDescription() == null || !activity.getDescription().contains("Start:")))
+			{
+				bare.add(activity.getName());
+			}
+		}
+		// The one page with no infobox to read.
+		assertTrue("quests with nothing to say: " + bare, bare.size() <= 1);
+	}
+
+	/**
+	 * A free player has to be able to plan every free skill from 1 to 99
+	 * without being handed a members' method.
+	 */
+	@Test
+	public void everyFreeSkillHasAFreeMethodAtEveryLevel()
+	{
+		List<String> gaps = new ArrayList<>();
+		for (String skill : Arrays.asList("ATTACK", "STRENGTH", "DEFENCE", "RANGED", "PRAYER", "MAGIC",
+			"RUNECRAFT", "CRAFTING", "MINING", "SMITHING", "FISHING", "COOKING", "FIREMAKING",
+			"WOODCUTTING"))
+		{
+			for (int level = 1; level < 99; level++)
+			{
+				boolean covered = false;
+				for (TrainingMethod method : methods)
+				{
+					covered |= method.isFreeToPlay() && !method.isTickManipulation()
+						&& method.getSkill().equals(skill)
+						&& method.getMinLevel() <= level && method.getMaxLevel() > level;
+				}
+				if (!covered)
+				{
+					gaps.add(skill + " " + level);
+				}
+			}
+		}
+		assertEquals("levels with no free-to-play method: " + gaps, 0, gaps.size());
+	}
 }

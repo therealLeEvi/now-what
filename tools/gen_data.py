@@ -14,9 +14,10 @@ from activity_text import DESCRIPTIONS
 from boss_uniques import UNIQUES, NOTES as UNIQUE_NOTES
 from reward_items import ENTRIES as REWARD_ENTRIES, MODIFY as REWARD_MODIFY, ITEM_KEY_ORDER
 try:
-    from quest_wiki_data import QUEST_WIKI
+    from quest_wiki_data import QUEST_WIKI, QUEST_INFO
 except ImportError:  # first run, before tools/audit_quests.py has written it
     QUEST_WIKI = {}
+    QUEST_INFO = {}
 
 WIKI_SKILLS = """
 The Dig Site | AGILITY:10, HERBLORE:10, THIEVING:25
@@ -202,6 +203,9 @@ QUEST_PREREQS = {
     "Garden of Tranquillity": ["Creature of Fenkenstrain"],
     "Creature of Fenkenstrain": ["Priest in Peril"],
     "King's Ransom": ["Holy Grail", "Merlin's Crystal", "Murder Mystery", "One Small Favour"],
+    # Not a quest page on the wiki (it is an activity infobox, with no
+    # requirements field for audit_quests.py to read), so this one stays by hand.
+    "Knight Waves Training Grounds": ["King's Ransom"],
     "Holy Grail": ["Merlin's Crystal"],
     "The Path of Glouphrie": ["The Eyes of Glouphrie", "Waterfall Quest"],
     "The Eyes of Glouphrie": ["The Grand Tree"],
@@ -367,6 +371,40 @@ for name, wiki in QUEST_WIKI.items():
         for pr in wiki["prereqs"]:
             quests.setdefault(pr, {"skills": {}, "qp": 0, "combat": 0})
 
+# What a quest card says. Every quest's description used to be the one word
+# "Quest", so a rolled quest was a name and nothing else, and nothing kept a
+# level 3 account away from one with a level 83 dragon in it. The wiki's
+# infobox has all of it (see tools/audit_quests.py): where it starts, how hard
+# and how long, whether a free player can do it, the combat level it
+# recommends and the hardest fight.
+DIFFICULTY = {"Novice": 1, "Intermediate": 2, "Experienced": 3, "Master": 4, "Grandmaster": 5}
+
+
+def quest_text(name):
+    about = QUEST_INFO.get(name, {})
+    difficulty = about.get("difficulty")
+    length = about.get("length")
+    if difficulty in DIFFICULTY:
+        kind = difficulty + " quest"
+    elif difficulty in ("1", "2"):
+        kind = "Miniquest"
+    elif name.startswith("Recipe for Disaster - "):
+        kind = "Part of Recipe for Disaster"
+    else:
+        kind = "Quest"
+    first = kind + (", " + length.lower() if length else "") + "."
+    if about.get("members") is False:
+        first += " Free to play."
+    lines = [first]
+    if about.get("start"):
+        lines.append("Start: " + about["start"])
+    fight = about.get("fight")
+    # A level 3 monkey is not a fight worth warning anyone about.
+    if fight and int(fight[fight.rindex("level ") + 6:-1]) >= 20:
+        lines.append("Hardest fight: " + fight + ".")
+    return "\n".join(lines)
+
+
 activities = []
 for name in sorted(quests):
     data = quests[name]
@@ -379,16 +417,29 @@ for name in sorted(quests):
         reqs.append({"type": "COMBAT_LEVEL", "value": "COMBAT_LEVEL", "threshold": data['combat']})
     for pr in QUEST_PREREQS.get(name, []):
         reqs.append({"type": "QUEST_COMPLETE", "value": pr})
-    activities.append({
+    entry = {
         "id": "quest_" + slug(name),
         "name": name,
         "category": "QUEST",
-        "description": "Quest",
+        "description": quest_text(name),
         "reasonTemplate": "You meet the requirements for this quest",
         "wikiUrl": wiki_url(name),
         "priority": 5,
         "requirements": reqs,
-    })
+    }
+    about = QUEST_INFO.get(name, {})
+    if about.get("difficulty") in DIFFICULTY:
+        entry["difficulty"] = DIFFICULTY[about["difficulty"]]
+    if about.get("members") is False:
+        entry["freeToPlay"] = True
+    # Recommended, never required: it holds the quest back from the
+    # suggestions and shows in a plan as a recommended step, the same way a
+    # boss's recommended stats do. A combat level the game itself checks is
+    # already a requirement above and is not said twice.
+    if about.get("combat", 0) > data['combat']:
+        entry["recommended"] = [{"type": "COMBAT_LEVEL", "value": "COMBAT_LEVEL",
+                                 "threshold": about["combat"]}]
+    activities.append(entry)
 
 # ---- PVM ----
 # Slayer levels and quest unlocks are hard gates and accurate. Gear/stat advice
@@ -663,7 +714,6 @@ PVM_PREP = {
                                         "Hands: void knight gloves",
                                         "Weapon: twisted bow plus toxic blowpipe",
                                         "Ammo: seeking dragon arrows then dragon arrows",
-                                        "Shield: twisted buckler",
                                         "Neck: rupture then anguish",
                                         "Cape: Dizana's quiver then Ava's assembler"]),
             ("Magic (best to worst)", ["Head/body/legs: ancestral or virtus",
@@ -1182,7 +1232,7 @@ MISC_PREP = {'minigame_last_man_standing': {'supplies': [
                                         'Amulet of strength',
                                         'Rune platebody and rune platelegs',
                                         'Barrows gloves or combat bracelet']]],
-                           'supplies': ['Rune platebody and rune platelegs to animate',
+                           'supplies': ['Rune full helm, platebody and platelegs to animate',
                                         'Sharks or monkfish',
                                         'Games necklace'],
                            'strategyUrl': 'https://oldschool.runescape.wiki/w/Warriors%27_Guild'}}
@@ -1316,6 +1366,10 @@ def soft(req):
 
 
 known_ids = {a["id"] for a in activities}
+# What a free player can do besides the free quests, which the wiki's infobox
+# already marks. Everything else in the data is members only.
+FREE_TO_PLAY = {"pvm_obor", "pvm_bryophyta", "minigame_last_man_standing"}
+assert FREE_TO_PLAY <= known_ids, sorted(FREE_TO_PLAY - known_ids)
 known_fights = {a["id"] for a in activities if a["category"] == "PVM"}
 assert set(RECOMMENDED) <= known_ids, sorted(set(RECOMMENDED) - known_ids)
 assert set(WILDERNESS) <= known_ids, sorted(set(WILDERNESS) - known_ids)
@@ -1327,6 +1381,8 @@ for a in activities:
         a["recommended"] = [soft(r) for r in RECOMMENDED[a["id"]]]
     if a["id"] in WILDERNESS:
         a["wilderness"] = True
+    if a["id"] in FREE_TO_PLAY:
+        a["freeToPlay"] = True
 
 # Avernic treads (max) are the best boots for all three combat styles almost
 # everywhere, and most top-end kits were written before they existed: 19 "best
@@ -1658,6 +1714,51 @@ for iid, display, game_id, stype, detail, kc, req, prep, unit in UNIQUES:
         entry["skillRequirement"] = req
     entry["wikiUrl"] = wiki_url(display.replace(" (damaged)", ""))
     items.append(entry)
+
+# Raid uniques, worked out from the reward chests' own pages rather than
+# estimated. The hand-entered figures in ITEMS above matched no team size or
+# points total: a twisted bow read as 500 raids where a 30,000-point raid gives
+# about 1 in 868. Read 2026-11-29 from
+#   https://oldschool.runescape.wiki/w/Ancient_chest     (Chambers of Xeric)
+#   https://oldschool.runescape.wiki/w/Monumental_chest  (Theatre of Blood)
+#   https://oldschool.runescape.wiki/w/Nex
+# A number is only honest with its basis beside it, so each carries a note.
+#
+# Chambers of Xeric: 1% unique chance per 8,676 points, then the item by its
+# weight out of 60 (the August 2026 weights). 30,000 points is the usual figure
+# for a solo raid.
+COX_POINTS = 30000
+COX_WEIGHTS = {"TWISTED_BOW": 2, "KODAI_WAND": 2, "ELDER_MAUL": 2, "DRAGON_CLAWS": 3,
+               "DINHS_BULWARK": 3, "ANCESTRAL_HAT": 4, "ANCESTRAL_ROBE_TOP": 4,
+               "ANCESTRAL_ROBE_BOTTOM": 4, "DRAGON_HUNTER_CROSSBOW": 4, "TWISTED_BUCKLER": 4,
+               "DEXTEROUS_PRAYER_SCROLL": 14, "ARCANE_PRAYER_SCROLL": 14}
+COX_NOTE = ("Assumes 30,000 points a raid, a typical solo. The chance rises with the points "
+            "you score, and in a team the drop goes to one player")
+# Theatre of Blood: a deathless team has a 1 in 9.1 chance of one unique between
+# them, then the item by its weight out of 19.
+TOB_WEIGHTS = {"SCYTHE_OF_VITUR": 1, "GHRAZI_RAPIER": 2, "SANGUINESTI_STAFF": 2,
+               "JUSTICIAR_FACEGUARD": 2, "JUSTICIAR_CHESTGUARD": 2, "JUSTICIAR_LEGGUARDS": 2,
+               "AVERNIC_DEFENDER": 8}
+TOB_NOTE = ("For the whole team in a raid with no deaths. One player receives it, so in a "
+            "team of four expect about four times as many")
+NEX_NOTE = ("For the whole team each kill. One player receives it, weighted by damage "
+            "dealt, so your own wait is longer in a bigger team")
+_by_item = {e["id"]: e for e in items}
+for iid, weight in COX_WEIGHTS.items():
+    entry = _by_item[iid]
+    assert entry["detail"] == "Chambers of Xeric", iid
+    entry["estimatedKc"] = int(round(1 / (COX_POINTS / 8676.0 / 100 * weight / 60.0)))
+    entry["attemptUnit"] = "raids"
+    entry["note"] = COX_NOTE
+for iid, weight in TOB_WEIGHTS.items():
+    entry = _by_item[iid]
+    assert entry["detail"] == "Theatre of Blood", iid
+    entry["estimatedKc"] = int(round(9.1 * 19 / weight))
+    entry["attemptUnit"] = "raids"
+    entry["note"] = TOB_NOTE
+for entry in items:
+    if entry.get("preparationFrom") == "pvm_nex" and entry["type"] == "MONSTER_DROP":
+        entry["note"] = NEX_NOTE
 
 # Earned rewards (skilling and minigame shops, diaries, quests) and the finished
 # items made out of boss and Slayer components, with the corrections to entries

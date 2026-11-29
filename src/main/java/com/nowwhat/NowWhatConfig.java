@@ -65,7 +65,7 @@ public interface NowWhatConfig extends Config
 	@ConfigItem(
 		keyName = "showWilderness",
 		name = "Show Wilderness suggestions",
-		description = "Include bosses and monsters in the Wilderness, where other players can attack you and you can lose items on death",
+		description = "Include bosses, monsters and training methods in the Wilderness, where other players can attack you and you can lose items on death",
 		position = 6
 	)
 	default boolean showWilderness()

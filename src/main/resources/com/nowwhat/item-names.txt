@@ -9,6 +9,7 @@
 385	shark
 391	manta ray
 444	gold ore
+532	big bones
 536	dragon bones
 542	monks robe
 544	monks robe top
@@ -66,6 +67,7 @@
 1506	gas mask	known
 1513	magic logs
 1515	yew logs	known
+1517	maple logs
 1523	lockpick
 1540	antidragon shield	known
 1603	ruby

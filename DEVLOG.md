@@ -2015,10 +2015,217 @@ plan drawn again when they arrive, the way gear slots already were.
 The owned loadout, the Slayer card and the kill counts were all checked in a
 logged-in client the same day and were right.
 
+## Five readers, and checking what they said (2026-11-29)
+
+The plugin was read by five agents, each as a different player: someone who has
+never played, a new player, a mid-level player back after five years, a
+near-maxed main and a mid-game ironman. Each was given a concrete account and
+went through what the panel renders for it (`paneltext`, plus a throwaway
+harness that prints the real "can do now" and "almost there" lists, since
+`paneltext start` feeds the panel a stub pool).
+
+The useful lesson is about the method, not the findings: **the readers were
+wrong often enough that nothing they said could be fixed unchecked.** Every
+factual claim was looked up on the wiki before any data moved. Claims that did
+not survive:
+
+- Hallowed Sepulchre floors 4 and 5 "need 82 and 92". The wiki says 77 and 87,
+  which is what `gen_methods.py` already had.
+- Rooftop courses "need 10 Agility". Draynor is level 1.
+- 2-tick harpooning "is not the fastest Fishing". The wiki says it is.
+
+And the readers could not have known the Chambers of Xeric unique weights
+changed in August 2026 (total weight 69 to 60). Their arithmetic for a twisted
+bow was right for the old table.
+
+### What was wrong, and is fixed
+
+**Quest data.** `audit_quests.py` had never produced entries for most of the
+Recipe for Disaster subquests, so the hand table stood: King Awowogei and Sir
+Amik Varze required *the whole quest*, which requires them, and which put 175
+quest points and fifteen quests in front of Monkey Madness II. Re-running the
+audit fixed the chain from the wiki and added the two subquests that were
+missing altogether (Mountain Dwarf, Wartface & Bentnoze). The audit also could
+not read a requirement that is nothing but a link (`*[[Priest in Peril]]`, on
+His Faithful Servants); it can now. Knight Waves Training Grounds is an activity
+page with no requirements field, so its King's Ransom link is by hand in
+`QUEST_PREREQS`.
+
+**Raid drop estimates** were hand-entered and matched no points total or team
+size. They are computed in `gen_data.py` now, from the reward chests' pages,
+and each carries a note saying what it assumes: Chambers of Xeric at 30,000
+points a raid, Theatre of Blood per deathless team, Nex per kill for the team.
+
+**Methods.** Guardians of the Rift and the Ourania altar were one flat rate each
+and are bracketed from the wiki's tables (Guardians at 88 Runecraft read 30k
+where the table says 65k). Mahogany Homes was missing and is in, four tiers.
+Kourend favour is gone from the notes. Calcified rocks are in Cam Torum and
+give bone shards, not in Lovakengj feeding the Blast Mine. The Wilderness course
+note says it takes 52 to enter. Several methods now say in their note what they
+need (Dwarf Cannon, Desert Treasure I, Bone Voyage, Children of the Sun), which
+is as far as that goes until a method can carry a real requirement.
+
+**A plan no longer leads with a Wilderness method**, whatever its rate, and the
+"Show Wilderness suggestions" setting now reaches skill plans: off, it drops
+Wilderness methods unless nothing else covers the range. It had only ever
+filtered the suggestion list. Herb runs no longer head 15-99 Farming over tree
+runs; they tied (neither has an hourly rate) and the tie fell to whichever
+unlocked first, so `methods.json` has an `alongside` flag for a method that
+gives way in a tie.
+
+**The item planner.**
+- A requirement the player already meets is never a step. An either-or
+  requirement was printed even with one option met, so a dragon defender opened
+  on "Attack level 99" for an account with 145 Attack and Strength combined.
+  Unmet, its options are listed nearest first with where the player stands.
+- An item behind a quest or diary gets that quest's chain. It used to print
+  "Complete Monkey Madness I" and stop, where an activity behind the same quest
+  got everything under it.
+- A quest reward names its quest and ends in collecting the item. Barrows
+  gloves read "Complete quest for Barrows gloves".
+- "Grand Exchange - Grand Exchange" for entries whose detail already says where
+  to buy.
+
+**Collection log goals went on being suggested for ever**, because nothing
+fills `PlayerState`'s collection log fields. `CollectionLogOwnership` marks a
+goal done when the player owns the item, or something only made from it. That
+is proof one way only: sold the drop, or never opened the bank, and it is still
+suggested.
+
+**Kree'arra** was suggested to an account its own text said was not ready
+("Recommended 80+ Ranged, Defence and Hitpoints", over data holding the 70s).
+The data holds the 80s now.
+
+**`paneltext click=`** crashed on every plan (it read the plan's field off the
+panel), and an unknown goal id hung the tool instead of saying so. Both fixed;
+all five readers had hit the first.
+
+### What they said that is design, not error
+
+Left alone at the time, for a decision rather than a fix. All eight were built
+the same day; see the next section.
+
+1. Every quest's description is the word "Quest", so a rolled quest shows a name
+   and nothing else, and on a new account "Surprise me" is a quest 93% of the
+   time. Quests have no recommended combat level either, so the guard that keeps
+   a level 3 away from a fight never applies to one.
+2. Nothing ranks within a category. Every boss is priority 6. Kill counts and
+   Combat Achievement points are read and not used for it.
+3. "Almost there" looks one requirement deep: one missing quest counts as close
+   however far away that quest is.
+4. A long plan has no summary, no "start here", and does not say which quest a
+   training step is for.
+5. Methods have no requirements of their own, so a default can need a quest the
+   plan never mentions. The notes say so now; the plan still does not add it.
+6. Quests cannot be picked as a goal.
+7. No account type: nothing for ironmen (59 items have the Grand Exchange as
+   their only source), nothing marking members' content.
+8. Low-level methods name what to train on and not how to start.
+
+## The eight design points, built (2026-11-29)
+
+The eight things the readers raised that were design rather than error, taken
+in one go. The numbers are theirs.
+
+**1. A quest card says something.** Every quest's description was the word
+"Quest". `audit_quests.py` already had each quest's wiki page cached for its
+requirements; it now reads the rest of the infobox into `QUEST_INFO`: where the
+quest starts, the wiki's difficulty and length, whether a free player can do
+it, the combat level the wiki recommends (125 of the 187 have one) and the
+hardest enemy the quest makes you kill. `gen_data.py` writes that as the
+description, laid out a line each, and the recommended combat level goes in
+`recommended`, which is the guard that already keeps a low account away from a
+boss. A level 3 is no longer offered Dragon Slayer I. `howTo` shows a quest's
+description in its plan, where it used to skip quests.
+
+"Surprise me" drew from one pool weighted by priority, and on a new account
+nearly everything in the pool is a quest. It draws the kind of thing first,
+evenly from the kinds present, then one of that kind (`NowWhatPanel.pick`).
+
+**2. Order within a category.** `SuggestionEngine.rankWithinCategory`: a fight
+or minigame never done before one that has been, and among those the one that
+asks most of the player first; quests easiest first by the wiki's grade; diary
+tiers in tier order. The roll leans toward the front of that order, three to
+one from first to last, and a rolled fight says whether the player has done it.
+
+**3. "Almost there" looks at the quest.** One missing quest, diary tier or
+Combat Achievement tier only counts as close when the player can start it now.
+The line under it says so.
+
+**4. A long plan opens with what is in it.** "In this plan: 4 skills to train
+and 5 quests. Start at the top, with Agility 52 to 55." (`PlanView.summary`;
+four steps or more, and not for a single skill's brackets.) A training step a
+quest along the way asked for says "For The Dig Site" under its title:
+`PrerequisiteChain.askedBy`, carried on `PathStep.neededFor`. Not said when the
+asker is the goal, and dropped once that quest is finished.
+
+**5. Methods carry what they need.** `requirements` on a training method, from
+the `NEEDS` table in `gen_methods.py`: 32 methods, each with the sentence taken
+back out of its note. A method the player cannot use yet sorts behind every one
+they can and opens its note with "Needs Sins of the Father first." The plan
+does not add the quest as a step; the method simply stops being the default
+until it is done. Only quests that must be *finished* are in the table. One that
+only has to be started stays in its note, for the reason in gap 5 below.
+All of Herblore waits on Druidic Ritual.
+
+**6. A quest can be the goal.** A search box, "Quest", at the foot of the goal
+pickers. The 2026 decision to leave quests out ("Quests are a signpost, not a
+picker", further up) was about the Activity dropdown drowning in them, and
+that still holds: they are searched for, not listed. Quest Helper still gets
+the walkthrough. What this adds is the question it does not answer, which is
+what stands between the player and starting.
+
+**7. Account type, read from the game.** No setting. `VarbitID.IRONMAN` above
+zero is an ironman of some kind; an account is free to play with no membership
+days (`VarPlayerID.ACCOUNT_CREDIT`) *and* on a free world, since either alone
+proves nothing.
+- An ironman is never told to buy on the Grand Exchange. The step reads "Get"
+  and gives the entry's other source where it names one ("Dropped by the
+  Corporeal Beast"); where it names none it says so and points at the wiki
+  page. That is the honest limit: the 59 items with no other source recorded
+  still have none recorded. Shopping lists read "Gather" and carry no price.
+- A free account is offered only what is marked `freeToPlay`: the 22 free
+  quests, Obor, Bryophyta and Last Man Standing. Its skill plans use free
+  methods, and where a skill has none the members' ones are shown, marked
+  "Members only." with one warning.
+- The method table was the members' game, with nothing free past level 30 or
+  40. 24 rows were added from the wiki's free-to-play guides. They are
+  `freeOnly`: a member never sees them, because several quote a higher rate
+  than the method a member is better sent to (yew logs against Wintertodt) and
+  would have taken over the members' plans. `ContentDatabaseTest` checks every
+  free skill has a free method at every level.
+
+**8. The first method says how to start.** Seventeen level-1 methods have a
+note saying where to go and where the tool comes from: the East Lumbridge
+Swamp mine and the tutor who hands out a pickaxe, Turael in Burthorpe, the
+estate agent and Amy for Mahogany Homes. Each line is from the wiki page for
+the shop, tutor or guide it names.
+
+### What a helper got wrong, again
+
+The free-to-play facts were gathered by a second agent told to quote the wiki
+line behind each one. It reported back, unprompted, three places where the
+brief it was given was wrong: the Hunter guide starts with the Natural History
+Quiz and not bird snares, Fletching and Thieving both lead with quests, and the
+Farming guide's level 1 section is a list of links. The notes follow the wiki.
+
+### Not done, and worth knowing
+
+- Nothing here was run in a live client. The two values behind account type
+  are read the way RuneLite documents them and have not been seen against a
+  real ironman or a real free account.
+- Ironman plans avoid the Grand Exchange in item steps only. A training
+  method that assumes bought supplies still assumes them; it says "Gather"
+  and leaves the gathering to the player.
+- The melee and Woodcutting free-to-play guides give almost no hourly rates,
+  so those rows have none and no time estimate.
+- `paneltext` takes `ironman=1` and `f2p=1`, and a `quest_` id as an activity
+  goal.
+
 ## Where this stands
 
 Everything below is in git and building. Last brought up to date on
-2026-11-28.
+2026-11-29.
 
 **Renamed to Now What on 2026-11-03.** Another plugin called Next Step, with the
 same `com.nextstep.NextStepPlugin` class, was already on the Plugin Hub. The
@@ -2049,6 +2256,8 @@ this section is history and still uses the old names.
    at a time as the player browses the log. Needs interface scraping via
    `ScriptID.COLLECTION_DRAW_LIST`, persistence, and a "never looked" state
    carried into the UI so an unopened tab isn't reported as "not obtained".
+   Since 2026-11-29 a collection log goal is at least marked done when the
+   player owns the item (`CollectionLogOwnership`).
 2. ~~Boss kill counts are not read.~~ Read since 2026-11-28, from the counts
    RuneLite's Chat Commands plugin saves. Only fights it has seen a kill
    message for have one.
@@ -2059,7 +2268,8 @@ this section is history and still uses the old names.
 4. **No content gates on gear.** A loadout now shows which of its items the
    player owns, but `ITEM_OWNED` is still used by no requirement.
 5. **"(started)" quest requirements are over-required** on diaries — needs a
-   `QUEST_STARTED` requirement type.
+   `QUEST_STARTED` requirement type. The same gap is why a training method
+   that only needs a quest started keeps that in its note.
 6. **There is no total-level requirement type**, so Last Man Standing's entry
    requirement (750 total and 30 Quest points, or 1,500 total) is only in its
    description and is not enforced by the planner.
@@ -2071,7 +2281,7 @@ this section is history and still uses the old names.
 
 | Command | What it does |
 | --- | --- |
-| `./gradlew test` | 186 tests, including content integrity |
+| `./gradlew test` | 212 tests, including content integrity |
 | `./gradlew run` | Launches a dev-mode RuneLite client with the plugin side-loaded, from its own jar so a rebuild cannot reach it |
 | `./gradlew panelshot --args="241 out.png activity:<id>"` | Renders the panel offline; also accepts `skill:ATTACK:99` and `item:<ID>` |
 | `./gradlew plandiag` | Dumps what the planner returns for every activity |

@@ -55,6 +55,39 @@ public class PrerequisiteResolver
 		}
 	}
 
+	/**
+	 * The quest, diary tier or Combat Achievement tier a requirement names, or
+	 * null when it names none of those (or one the database does not hold).
+	 * <p>
+	 * An item's own requirement is a bare "Complete Monkey Madness I". Without
+	 * this the item planner could only print that line, where an activity goal
+	 * behind the same quest gets the whole chain under it.
+	 */
+	public Activity activityFor(Requirement req)
+	{
+		if (req == null || req.getValue() == null)
+		{
+			return null;
+		}
+		switch (req.getType())
+		{
+			case QUEST_COMPLETE:
+				return questsByName.get(req.getValue());
+			case DIARY_COMPLETE:
+				return diaryTiersById.get(req.getValue().toUpperCase());
+			case COMBAT_ACHIEVEMENT_TIER:
+				return combatAchievementTiersById.get(req.getValue().toUpperCase());
+			default:
+				return null;
+		}
+	}
+
+	/** The quest of this exact name, or null. */
+	public Activity questNamed(String name)
+	{
+		return name == null ? null : questsByName.get(name);
+	}
+
 	public PrerequisiteChain resolve(Activity target, PlayerState state)
 	{
 		if (RequirementEvaluator.isAlreadyDone(target, state))
@@ -67,10 +100,12 @@ public class PrerequisiteResolver
 		List<String> unresolved = new ArrayList<>();
 		Set<String> visiting = new LinkedHashSet<>();
 		Set<String> visited = new LinkedHashSet<>();
+		Map<Requirement, String> askedBy = new java.util.IdentityHashMap<>();
 
-		walk(target, state, orderedSteps, standalone, unresolved, visiting, visited, true);
+		walk(target, state, orderedSteps, standalone, unresolved, visiting, visited, true, askedBy);
 
-		return new PrerequisiteChain(target, false, orderedSteps, dedupeRequirements(standalone), unresolved);
+		return new PrerequisiteChain(target, false, orderedSteps, dedupeRequirements(standalone), unresolved,
+			askedBy);
 	}
 
 	/**
@@ -79,7 +114,7 @@ public class PrerequisiteResolver
 	 */
 	private void walk(Activity activity, PlayerState state, List<Activity> orderedSteps,
 		List<Requirement> standalone, List<String> unresolved, Set<String> visiting, Set<String> visited,
-		boolean isTarget)
+		boolean isTarget, Map<Requirement, String> askedBy)
 	{
 		if (visited.contains(activity.getId()))
 		{
@@ -110,7 +145,7 @@ public class PrerequisiteResolver
 					Activity questPrereq = questsByName.get(req.getValue());
 					if (questPrereq != null)
 					{
-						walk(questPrereq, state, orderedSteps, standalone, unresolved, visiting, visited, false);
+						walk(questPrereq, state, orderedSteps, standalone, unresolved, visiting, visited, false, askedBy);
 					}
 					else
 					{
@@ -123,7 +158,7 @@ public class PrerequisiteResolver
 					Activity diaryPrereq = diaryTiersById.get(req.getValue().toUpperCase());
 					if (diaryPrereq != null)
 					{
-						walk(diaryPrereq, state, orderedSteps, standalone, unresolved, visiting, visited, false);
+						walk(diaryPrereq, state, orderedSteps, standalone, unresolved, visiting, visited, false, askedBy);
 					}
 					else
 					{
@@ -139,7 +174,7 @@ public class PrerequisiteResolver
 					Activity tierPrereq = combatAchievementTiersById.get(req.getValue().toUpperCase());
 					if (tierPrereq != null)
 					{
-						walk(tierPrereq, state, orderedSteps, standalone, unresolved, visiting, visited, false);
+						walk(tierPrereq, state, orderedSteps, standalone, unresolved, visiting, visited, false, askedBy);
 					}
 					else
 					{
@@ -153,6 +188,7 @@ public class PrerequisiteResolver
 					// to here - PathPlanner expands each of these appropriately
 					// (training steps, or a presented choice for ANY_OF).
 					standalone.add(req);
+					askedBy.put(req, activity.getName());
 			}
 		}
 

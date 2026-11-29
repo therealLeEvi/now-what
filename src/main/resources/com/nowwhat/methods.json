@@ -6,6 +6,7 @@
     "name": "Gnome Stronghold / Draynor rooftop",
     "xpPerHour": 9000,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Agility_training",
+    "notes": "The Gnome Stronghold course is south of the Grand Tree, north-west of East Ardougne, and has no requirements: walk in and start. The Draynor rooftop course also opens at level 1, by the rough wall north of Draynor's bank.",
     "attention": "ORDINARY"
   },
   {
@@ -34,7 +35,7 @@
     "maxLevel": 62,
     "name": "Wilderness Agility Course",
     "xpPerHour": 50000,
-    "notes": "Fastest in this bracket, but player killers camp the obstacles. Bring nothing you mind losing.",
+    "notes": "Needs 52 Agility to enter; a summer pie boosts you in from 47. Player killers camp the obstacles, so bring nothing you mind losing.",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Agility_training",
     "risk": "PVP",
     "attention": "ORDINARY"
@@ -45,8 +46,14 @@
     "maxLevel": 62,
     "name": "Hallowed Sepulchre (floor 1)",
     "xpPerHour": 45000,
-    "notes": "Requires Sins of the Father; the safe answer to the same bracket as the Wilderness course",
+    "notes": "The safe answer to the same bracket as the Wilderness course",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Hallowed_Sepulchre",
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Sins of the Father"
+      }
+    ],
     "attention": "DEMANDING"
   },
   {
@@ -66,6 +73,12 @@
     "name": "Hallowed Sepulchre (floor 2)",
     "xpPerHour": 56000,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Hallowed_Sepulchre",
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Sins of the Father"
+      }
+    ],
     "attention": "DEMANDING"
   },
   {
@@ -86,6 +99,12 @@
     "xpPerHour": 69000,
     "notes": "Reaches roughly 80k once floor 4 opens at 77",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Hallowed_Sepulchre",
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Sins of the Father"
+      }
+    ],
     "attention": "DEMANDING"
   },
   {
@@ -94,8 +113,13 @@
     "maxLevel": 99,
     "name": "Prifddinas rooftop",
     "xpPerHour": 60000,
-    "notes": "Requires Song of the Elves",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Agility_training",
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Song of the Elves"
+      }
+    ],
     "attention": "ORDINARY"
   },
   {
@@ -116,6 +140,12 @@
     "xpPerHour": 98000,
     "notes": "Fastest Agility in the game and entirely safe",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Hallowed_Sepulchre",
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Sins of the Father"
+      }
+    ],
     "attention": "DEMANDING"
   },
   {
@@ -124,7 +154,7 @@
     "maxLevel": 99,
     "name": "Ardougne rooftop",
     "xpPerHour": 66000,
-    "notes": "Best rooftop rate; the Ardougne hard diary speeds it up further",
+    "notes": "Best rooftop rate; the elite Ardougne diary adds more marks of grace",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Agility_training",
     "attention": "ORDINARY"
   },
@@ -134,7 +164,7 @@
     "maxLevel": 36,
     "name": "Pickpocketing men, farmers and master farmers",
     "xpPerHour": 20000,
-    "notes": "Quests skip most of this bracket outright",
+    "notes": "Pickpocket the men and women around Lumbridge Castle to level 5, about 49 successes, then steal from the bakery stall in East Ardougne market. Quests skip most of this bracket outright.",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Thieving_training",
     "attention": "ORDINARY"
   },
@@ -164,7 +194,7 @@
     "maxLevel": 65,
     "name": "Stealing artefacts (Port Piscarilius)",
     "xpPerHour": 150000,
-    "notes": "Needs Piscarilius favour; far calmer than blackjacking",
+    "notes": "Far calmer than blackjacking; Kourend favour is no longer needed",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Thieving_training",
     "attention": "ORDINARY"
   },
@@ -239,8 +269,14 @@
     "maxLevel": 99,
     "name": "Pickpocketing vyres (Darkmeyer)",
     "xpPerHour": 120000,
-    "notes": "Requires Sins of the Father; good profit alongside the xp",
+    "notes": "Good profit alongside the xp",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Thieving_training",
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Sins of the Father"
+      }
+    ],
     "attention": "ORDINARY"
   },
   {
@@ -310,6 +346,7 @@
     "notes": "Far less xp than a tree run, but among the best passive income in the game.",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Farming_runs",
     "activity": "skilling_herb_runs",
+    "alongside": true,
     "attention": "ORDINARY"
   },
   {
@@ -330,6 +367,8 @@
     "name": "Enchanting jewellery / spells on crabs",
     "xpPerHour": 32000,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Magic_training",
+    "freeToPlay": true,
+    "notes": "Witch's Potion and Imp Catcher take you from 1 to 10 between them. Otherwise cast your strongest strike spell on the cows around Lumbridge, or on sand crabs.",
     "attention": "ORDINARY"
   },
   {
@@ -346,6 +385,7 @@
         "item": "Nature rune"
       }
     ],
+    "freeToPlay": true,
     "attention": "ORDINARY"
   },
   {
@@ -356,6 +396,7 @@
     "xpPerHour": 97000,
     "notes": "Gives Smithing xp at the same time, but you pay for the ore",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Magic_training",
+    "freeToPlay": true,
     "attention": "ORDINARY"
   },
   {
@@ -382,6 +423,7 @@
         "item": "Nature rune"
       }
     ],
+    "freeToPlay": true,
     "attention": "ORDINARY"
   },
   {
@@ -390,8 +432,18 @@
     "maxLevel": 99,
     "name": "Ice Bursting maniacal monkeys",
     "xpPerHour": 310000,
-    "notes": "Requires Monkey Madness II; roughly 400k once Ice Barrage unlocks at 94",
+    "notes": "Roughly 400k once Ice Barrage unlocks at 94",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Magic_training",
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Monkey Madness II"
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Desert Treasure I"
+      }
+    ],
     "attention": "DEMANDING"
   },
   {
@@ -400,9 +452,15 @@
     "maxLevel": 99,
     "name": "Ice Bursting zombie pirates",
     "xpPerHour": 330000,
-    "notes": "As fast as maniacal monkeys, and it pays for itself. You are a target the whole time.",
+    "notes": "As fast as maniacal monkeys and it pays for itself, but you are a target the whole time.",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Magic_training",
     "risk": "PVP",
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Desert Treasure I"
+      }
+    ],
     "attention": "DEMANDING"
   },
   {
@@ -421,7 +479,7 @@
     "maxLevel": 99,
     "name": "Plank Make",
     "xpPerHour": 90000,
-    "notes": "Near-AFK and profitable; requires Dream Mentor. An earth staff covers the earth runes.",
+    "notes": "Near-AFK and profitable. An earth staff covers the earth runes.",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Magic_training",
     "xpPerAction": 90,
     "consumes": [
@@ -433,6 +491,12 @@
         "item": "Nature rune"
       }
     ],
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Dream Mentor"
+      }
+    ],
     "attention": "AFK"
   },
   {
@@ -441,8 +505,9 @@
     "maxLevel": 40,
     "name": "Smithing bronze through steel at an anvil",
     "xpPerHour": 14000,
-    "notes": "Rate climbs steeply as better bars unlock",
+    "notes": "The Knight's Sword takes you from 1 to 29 on its own. Otherwise smelt bars at a furnace and hammer them at an anvil. Lumbridge has both north of the castle, but that anvil only makes bronze; the one south of Varrock west bank makes everything. Bring a hammer, sold at the Lumbridge General Store. The rate climbs steeply as better bars unlock.",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Smithing_training",
+    "freeToPlay": true,
     "attention": "ORDINARY"
   },
   {
@@ -451,8 +516,14 @@
     "maxLevel": 99,
     "name": "Giants' Foundry",
     "xpPerHour": 98000,
-    "notes": "Requires Sleeping Giants; low cost and low attention",
+    "notes": "Low cost and low attention",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Giants%27_Foundry",
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Sleeping Giants"
+      }
+    ],
     "attention": "ORDINARY"
   },
   {
@@ -477,6 +548,18 @@
   },
   {
     "skill": "SMITHING",
+    "minLevel": 33,
+    "maxLevel": 48,
+    "name": "Platebodies at the Varrock anvil",
+    "xpPerHour": 100000,
+    "notes": "Buy bars and smith platebodies at the anvil south of Varrock west bank: iron from 33, steel from 48, mithril from 68 and adamant from 88. Costs money at every tier.",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Free-to-play_Smithing_training",
+    "attention": "ORDINARY",
+    "freeOnly": true,
+    "freeToPlay": true
+  },
+  {
+    "skill": "SMITHING",
     "minLevel": 35,
     "maxLevel": 99,
     "name": "Steel cannonballs",
@@ -497,7 +580,7 @@
     "maxLevel": 99,
     "name": "Blast Furnace (gold bars, goldsmith gauntlets)",
     "xpPerHour": 380000,
-    "notes": "By far the fastest Smithing; needs goldsmith gauntlets, ice gloves and Family Crest",
+    "notes": "By far the fastest Smithing; wear the goldsmith gauntlets the quest gives, and ice gloves",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Blast_Furnace",
     "xpPerAction": 56.2,
     "consumes": [
@@ -505,7 +588,55 @@
         "item": "Gold ore"
       }
     ],
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Family Crest"
+      }
+    ],
     "attention": "DEMANDING"
+  },
+  {
+    "skill": "SMITHING",
+    "minLevel": 48,
+    "maxLevel": 68,
+    "name": "Platebodies at the Varrock anvil",
+    "xpPerHour": 150000,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Free-to-play_Smithing_training",
+    "freeOnly": true,
+    "freeToPlay": true
+  },
+  {
+    "skill": "SMITHING",
+    "minLevel": 68,
+    "maxLevel": 88,
+    "name": "Platebodies at the Varrock anvil",
+    "xpPerHour": 200000,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Free-to-play_Smithing_training",
+    "freeOnly": true,
+    "freeToPlay": true
+  },
+  {
+    "skill": "SMITHING",
+    "minLevel": 88,
+    "maxLevel": 99,
+    "name": "Platebodies at the Varrock anvil",
+    "xpPerHour": 250000,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Free-to-play_Smithing_training",
+    "freeOnly": true,
+    "freeToPlay": true
+  },
+  {
+    "skill": "RANGED",
+    "minLevel": 1,
+    "maxLevel": 20,
+    "name": "Chickens, cows and goblins",
+    "xpPerHour": null,
+    "notes": "Lowe's Archery Emporium in Varrock sells a shortbow and bronze arrows. The cows east of Lumbridge can be shot from behind the fence, where they cannot reach you. Use the Rapid style.",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Free-to-play_Ranged_training",
+    "attention": "ORDINARY",
+    "freeOnly": true,
+    "freeToPlay": true
   },
   {
     "skill": "RANGED",
@@ -513,8 +644,14 @@
     "maxLevel": 45,
     "name": "Dwarf multicannon on ogres or similar",
     "xpPerHour": 40000,
-    "notes": "Fastest option before chinning unlocks",
+    "notes": "Takes a cannon and a supply of cannonballs; the fastest option before chinning unlocks",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Ranged_training",
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Dwarf Cannon"
+      }
+    ],
     "attention": "ORDINARY"
   },
   {
@@ -523,9 +660,27 @@
     "maxLevel": 99,
     "name": "Gemstone crab",
     "xpPerHour": 30000,
-    "notes": "Fully idle; far slower than chinning but costs nothing and needs no attention",
+    "notes": "Fully idle; far slower than chinning but costs nothing and takes no attention",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Ranged_training",
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Children of the Sun"
+      }
+    ],
     "attention": "AFK"
+  },
+  {
+    "skill": "RANGED",
+    "minLevel": 20,
+    "maxLevel": 57,
+    "name": "Barbarians, then giant frogs",
+    "xpPerHour": null,
+    "notes": "Barbarian Village to 26, from a safe spot by its western exit, then the giant frogs in Lumbridge Swamp south of the castle.",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Free-to-play_Ranged_training",
+    "attention": "ORDINARY",
+    "freeOnly": true,
+    "freeToPlay": true
   },
   {
     "skill": "RANGED",
@@ -549,11 +704,23 @@
   },
   {
     "skill": "RANGED",
+    "minLevel": 57,
+    "maxLevel": 99,
+    "name": "Moss giants (Varrock Sewers)",
+    "xpPerHour": 35000,
+    "notes": "From a safe spot; bring a slashing weapon or a knife for the web on the way. The wiki records 35-37k an hour at level 72.",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Free-to-play_Ranged_training",
+    "attention": "ORDINARY",
+    "freeOnly": true,
+    "freeToPlay": true
+  },
+  {
+    "skill": "RANGED",
     "minLevel": 65,
     "maxLevel": 99,
     "name": "Chinning maniacal monkeys (black chinchompas)",
     "xpPerHour": 690000,
-    "notes": "The fastest xp/hr in the game, priced accordingly. Near 1M/hr at 99 with Rigour and void.",
+    "notes": "The fastest Ranged xp there is, priced accordingly. Near 1M/hr at 99 with Rigour and void.",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Ranged_training",
     "attention": "DEMANDING"
   },
@@ -584,6 +751,8 @@
     "name": "Copper and tin ore",
     "xpPerHour": 15000,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Mining_training",
+    "freeToPlay": true,
+    "notes": "The East Lumbridge Swamp mine is built for new players: follow the path south from the Lumbridge graveyard. The mining tutor there gives a bronze pickaxe free, and Bob's Brilliant Axes in Lumbridge sells one. Doric's Quest takes you from 1 to 10.",
     "attention": "ORDINARY"
   },
   {
@@ -594,6 +763,7 @@
     "xpPerHour": 45000,
     "notes": "Drop the ore rather than banking it; Varrock armour helps",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Mining_training",
+    "freeToPlay": true,
     "attention": "ORDINARY"
   },
   {
@@ -618,6 +788,16 @@
   },
   {
     "skill": "MINING",
+    "minLevel": 41,
+    "maxLevel": 99,
+    "name": "Calcified rocks (Cam Torum)",
+    "xpPerHour": 40000,
+    "notes": "Needs Perilous Moons started, to reach Cam Torum. Gives blessed bone shards for Prayer instead of ore.",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Calcified_rocks",
+    "attention": "AFK"
+  },
+  {
+    "skill": "MINING",
     "minLevel": 45,
     "maxLevel": 99,
     "name": "3-tick granite power-mining",
@@ -630,11 +810,13 @@
     "skill": "MINING",
     "minLevel": 45,
     "maxLevel": 99,
-    "name": "Calcified rocks (Lovakengj)",
-    "xpPerHour": 40000,
-    "notes": "Requires Lovakengj favour; the ore feeds the Blast Mine minigame itself",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Mining_training",
-    "attention": "AFK"
+    "name": "Iron ore at Al Kharid Mine",
+    "xpPerHour": 50000,
+    "notes": "Stand between the three iron rocks and drop the ore. The scorpions there attack players at low combat levels.",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Free-to-play_Mining_training",
+    "attention": "ORDINARY",
+    "freeOnly": true,
+    "freeToPlay": true
   },
   {
     "skill": "MINING",
@@ -683,6 +865,8 @@
     "name": "Leather crafting (gloves through chaps)",
     "xpPerHour": 60000,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Crafting_training",
+    "freeToPlay": true,
+    "notes": "Needle and thread come from Dommik's Crafting Store in Al Kharid. Make leather gloves, then boots, cowls, vambraces, bodies and chaps as each unlocks.",
     "attention": "ORDINARY"
   },
   {
@@ -699,6 +883,7 @@
         "item": "Uncut sapphire"
       }
     ],
+    "freeToPlay": true,
     "attention": "ORDINARY"
   },
   {
@@ -714,6 +899,7 @@
         "item": "Uncut emerald"
       }
     ],
+    "freeToPlay": true,
     "attention": "ORDINARY"
   },
   {
@@ -729,6 +915,7 @@
         "item": "Uncut ruby"
       }
     ],
+    "freeToPlay": true,
     "attention": "ORDINARY"
   },
   {
@@ -744,6 +931,7 @@
         "item": "Uncut diamond"
       }
     ],
+    "freeToPlay": true,
     "attention": "ORDINARY"
   },
   {
@@ -758,12 +946,35 @@
   },
   {
     "skill": "CRAFTING",
+    "minLevel": 54,
+    "maxLevel": 99,
+    "name": "Cutting diamonds",
+    "xpPerHour": 290000,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Crafting_training",
+    "xpPerAction": 107.5,
+    "consumes": [
+      {
+        "item": "Uncut diamond"
+      }
+    ],
+    "freeOnly": true,
+    "freeToPlay": true,
+    "attention": "ORDINARY"
+  },
+  {
+    "skill": "CRAFTING",
     "minLevel": 61,
     "maxLevel": 99,
     "name": "Superglass Make",
     "xpPerHour": 108000,
-    "notes": "Requires Lunar Diplomacy; profitable and calmer than d'hide",
+    "notes": "Profitable and calmer than d'hide",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Crafting_training",
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Lunar Diplomacy"
+      }
+    ],
     "attention": "ORDINARY"
   },
   {
@@ -838,7 +1049,9 @@
     "name": "Regular trees",
     "xpPerHour": 13000,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Woodcutting_training",
-    "attention": "ORDINARY"
+    "attention": "ORDINARY",
+    "freeToPlay": true,
+    "notes": "Any ordinary tree will do: west of Lumbridge Castle or outside Draynor Manor. Bob's Brilliant Axes in Lumbridge sells a bronze axe, and the woodcutting tutor in Lumbridge gives one free."
   },
   {
     "skill": "WOODCUTTING",
@@ -847,7 +1060,20 @@
     "name": "Oak trees",
     "xpPerHour": 40000,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Woodcutting_training",
-    "attention": "ORDINARY"
+    "attention": "ORDINARY",
+    "freeToPlay": true
+  },
+  {
+    "skill": "WOODCUTTING",
+    "minLevel": 30,
+    "maxLevel": 99,
+    "name": "Willow trees",
+    "xpPerHour": null,
+    "notes": "South-west of Draynor Village bank, or at Port Sarim. The standard free-to-play tree all the way up; drop the logs.",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Free-to-play_Woodcutting_training",
+    "attention": "AFK",
+    "freeOnly": true,
+    "freeToPlay": true
   },
   {
     "skill": "WOODCUTTING",
@@ -922,9 +1148,15 @@
     "maxLevel": 99,
     "name": "Sulliuscep (Fossil Island)",
     "xpPerHour": 80000,
-    "notes": "Needs Bone Voyage, and you walk a six-spot cycle across the Tar Swamp",
+    "notes": "You walk a six-spot cycle across the Tar Swamp",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Woodcutting_training",
-    "attention": "ORDINARY"
+    "attention": "ORDINARY",
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Bone Voyage"
+      }
+    ]
   },
   {
     "skill": "WOODCUTTING",
@@ -932,9 +1164,16 @@
     "maxLevel": 90,
     "name": "Camphor trees (The Great Conch)",
     "xpPerHour": 70000,
-    "notes": "Needs 45 Sailing and Troubled Tortugans started; a plain tree, no cycle to walk",
+    "notes": "Troubled Tortugans has to be started; a plain tree, no cycle to walk",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Camphor_tree",
-    "attention": "ORDINARY"
+    "attention": "ORDINARY",
+    "requirements": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "SAILING",
+        "threshold": 45
+      }
+    ]
   },
   {
     "skill": "WOODCUTTING",
@@ -951,9 +1190,15 @@
     "maxLevel": 99,
     "name": "Bloodwood trees",
     "xpPerHour": 130000,
-    "notes": "Fastest without tick manipulation, but a two-tick cycle across three trees to reach it; needs The Blood Moon Rises",
+    "notes": "Fastest without tick manipulation, but a two-tick cycle across three trees to reach it",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Woodcutting_training",
-    "attention": "DEMANDING"
+    "attention": "DEMANDING",
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "The Blood Moon Rises"
+      }
+    ]
   },
   {
     "skill": "WOODCUTTING",
@@ -980,9 +1225,16 @@
     "maxLevel": 99,
     "name": "Ironwood trees (Sunbleak Island)",
     "xpPerHour": 66000,
-    "notes": "Needs 72 Sailing; a steady rate for very little input - each tree lasts four minutes",
+    "notes": "A steady rate for very little input - each tree lasts four minutes",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Ironwood_tree",
-    "attention": "AFK"
+    "attention": "AFK",
+    "requirements": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "SAILING",
+        "threshold": 72
+      }
+    ]
   },
   {
     "skill": "WOODCUTTING",
@@ -1009,7 +1261,14 @@
     "maxLevel": 99,
     "name": "Camphor trees (The Great Conch)",
     "xpPerHour": 82000,
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Camphor_tree"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Camphor_tree",
+    "requirements": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "SAILING",
+        "threshold": 45
+      }
+    ]
   },
   {
     "skill": "WOODCUTTING",
@@ -1017,9 +1276,16 @@
     "maxLevel": 99,
     "name": "Rosewood trees (Drumstick Isle)",
     "xpPerHour": 85000,
-    "notes": "Needs 79 Sailing; drop the logs, there is no bank on the isle",
+    "notes": "Drop the logs, there is no bank on the isle",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Rosewood_tree",
-    "attention": "ORDINARY"
+    "attention": "ORDINARY",
+    "requirements": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "SAILING",
+        "threshold": 79
+      }
+    ]
   },
   {
     "skill": "FISHING",
@@ -1028,6 +1294,8 @@
     "name": "Net fishing (shrimp and anchovies)",
     "xpPerHour": 10000,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Fishing_training",
+    "freeToPlay": true,
+    "notes": "Net shrimps on the east shore of Lumbridge Swamp. The fishing tutor there gives a small fishing net free, and Gerrant's Fishy Business in Port Sarim sells one for 5 coins.",
     "attention": "ORDINARY"
   },
   {
@@ -1038,6 +1306,7 @@
     "xpPerHour": 25000,
     "notes": "Rate climbs toward 50k by the top of the bracket",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Fishing_training",
+    "freeToPlay": true,
     "attention": "ORDINARY"
   },
   {
@@ -1046,8 +1315,25 @@
     "maxLevel": 99,
     "name": "Drift net fishing (Fossil Island)",
     "xpPerHour": 53000,
-    "notes": "Trains Hunter at the same time; requires Bone Voyage",
+    "notes": "Trains Hunter at the same time",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Drift_net_fishing",
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Bone Voyage"
+      }
+    ],
+    "attention": "ORDINARY"
+  },
+  {
+    "skill": "FISHING",
+    "minLevel": 47,
+    "maxLevel": 99,
+    "name": "Fly fishing (trout and salmon)",
+    "xpPerHour": 30000,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Fishing_training",
+    "freeOnly": true,
+    "freeToPlay": true,
     "attention": "ORDINARY"
   },
   {
@@ -1086,8 +1372,14 @@
     "maxLevel": 99,
     "name": "Leechfin fishing",
     "xpPerHour": 109000,
-    "notes": "Requires The Blood Moon Rises; fastest normal-pace Fishing but very click heavy",
+    "notes": "Fastest normal-pace Fishing but very click heavy",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Fishing_training",
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "The Blood Moon Rises"
+      }
+    ],
     "attention": "DEMANDING"
   },
   {
@@ -1117,9 +1409,22 @@
     "maxLevel": 30,
     "name": "Low-level monsters (chickens, cows, Al Kharid warriors)",
     "xpPerHour": 12000,
-    "notes": "Quests skip most of this bracket",
+    "notes": "Start on the chickens and cows north-east of Lumbridge, across the River Lum; chickens need no food at all. Quests skip most of this bracket.",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training",
+    "freeToPlay": true,
     "attention": "ORDINARY"
+  },
+  {
+    "skill": "ATTACK",
+    "minLevel": 20,
+    "maxLevel": 40,
+    "name": "Barbarians or giant frogs",
+    "xpPerHour": null,
+    "notes": "Barbarian Village, or the giant frogs in Lumbridge Swamp. Wear your best armour.",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Free-to-play_melee_training",
+    "attention": "ORDINARY",
+    "freeOnly": true,
+    "freeToPlay": true
   },
   {
     "skill": "ATTACK",
@@ -1139,7 +1444,25 @@
     "xpPerHour": 50000,
     "notes": "Infinite health and low accuracy, so no food is needed",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training",
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Children of the Sun"
+      }
+    ],
     "attention": "AFK"
+  },
+  {
+    "skill": "ATTACK",
+    "minLevel": 40,
+    "maxLevel": 60,
+    "name": "Flesh Crawlers (Stronghold of Security)",
+    "xpPerHour": null,
+    "notes": "Second level of the Stronghold of Security, under Barbarian Village. They attack on sight whatever your level, so it is close to hands-off; bring food.",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Free-to-play_melee_training",
+    "attention": "AFK",
+    "freeOnly": true,
+    "freeToPlay": true
   },
   {
     "skill": "ATTACK",
@@ -1157,8 +1480,15 @@
     "maxLevel": 75,
     "name": "Sulphur naguas (Neypotzli)",
     "xpPerHour": 75000,
-    "notes": "Requires 48 Slayer; restores prayer and the drops are worth keeping",
+    "notes": "Restores prayer and the drops are worth keeping",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training",
+    "requirements": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "SLAYER",
+        "threshold": 48
+      }
+    ],
     "attention": "ORDINARY"
   },
   {
@@ -1173,12 +1503,30 @@
   },
   {
     "skill": "ATTACK",
+    "minLevel": 60,
+    "maxLevel": 99,
+    "name": "Giant spiders (Stronghold of Security)",
+    "xpPerHour": null,
+    "notes": "Third level of the Stronghold of Security. Bring food.",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Free-to-play_melee_training",
+    "attention": "ORDINARY",
+    "freeOnly": true,
+    "freeToPlay": true
+  },
+  {
+    "skill": "ATTACK",
     "minLevel": 75,
     "maxLevel": 99,
     "name": "Maniacal monkeys (Ape Atoll)",
     "xpPerHour": 200000,
-    "notes": "Requires Monkey Madness II; prayer potion drops sustain Piety",
+    "notes": "Prayer potion drops sustain Piety",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training",
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Monkey Madness II"
+      }
+    ],
     "attention": "ORDINARY"
   },
   {
@@ -1187,9 +1535,22 @@
     "maxLevel": 30,
     "name": "Low-level monsters (chickens, cows, Al Kharid warriors)",
     "xpPerHour": 12000,
-    "notes": "Quests skip most of this bracket",
+    "notes": "Start on the chickens and cows north-east of Lumbridge, across the River Lum; chickens need no food at all. Quests skip most of this bracket.",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training",
+    "freeToPlay": true,
     "attention": "ORDINARY"
+  },
+  {
+    "skill": "STRENGTH",
+    "minLevel": 20,
+    "maxLevel": 40,
+    "name": "Barbarians or giant frogs",
+    "xpPerHour": null,
+    "notes": "Barbarian Village, or the giant frogs in Lumbridge Swamp. Wear your best armour.",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Free-to-play_melee_training",
+    "attention": "ORDINARY",
+    "freeOnly": true,
+    "freeToPlay": true
   },
   {
     "skill": "STRENGTH",
@@ -1209,7 +1570,25 @@
     "xpPerHour": 50000,
     "notes": "Infinite health and low accuracy, so no food is needed",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training",
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Children of the Sun"
+      }
+    ],
     "attention": "AFK"
+  },
+  {
+    "skill": "STRENGTH",
+    "minLevel": 40,
+    "maxLevel": 60,
+    "name": "Flesh Crawlers (Stronghold of Security)",
+    "xpPerHour": null,
+    "notes": "Second level of the Stronghold of Security, under Barbarian Village. They attack on sight whatever your level, so it is close to hands-off; bring food.",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Free-to-play_melee_training",
+    "attention": "AFK",
+    "freeOnly": true,
+    "freeToPlay": true
   },
   {
     "skill": "STRENGTH",
@@ -1227,8 +1606,15 @@
     "maxLevel": 75,
     "name": "Sulphur naguas (Neypotzli)",
     "xpPerHour": 75000,
-    "notes": "Requires 48 Slayer; restores prayer and the drops are worth keeping",
+    "notes": "Restores prayer and the drops are worth keeping",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training",
+    "requirements": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "SLAYER",
+        "threshold": 48
+      }
+    ],
     "attention": "ORDINARY"
   },
   {
@@ -1243,12 +1629,30 @@
   },
   {
     "skill": "STRENGTH",
+    "minLevel": 60,
+    "maxLevel": 99,
+    "name": "Giant spiders (Stronghold of Security)",
+    "xpPerHour": null,
+    "notes": "Third level of the Stronghold of Security. Bring food.",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Free-to-play_melee_training",
+    "attention": "ORDINARY",
+    "freeOnly": true,
+    "freeToPlay": true
+  },
+  {
+    "skill": "STRENGTH",
     "minLevel": 75,
     "maxLevel": 99,
     "name": "Maniacal monkeys (Ape Atoll)",
     "xpPerHour": 200000,
-    "notes": "Requires Monkey Madness II; prayer potion drops sustain Piety",
+    "notes": "Prayer potion drops sustain Piety",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training",
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Monkey Madness II"
+      }
+    ],
     "attention": "ORDINARY"
   },
   {
@@ -1257,9 +1661,22 @@
     "maxLevel": 30,
     "name": "Low-level monsters (chickens, cows, Al Kharid warriors)",
     "xpPerHour": 12000,
-    "notes": "Quests skip most of this bracket",
+    "notes": "Start on the chickens and cows north-east of Lumbridge, across the River Lum; chickens need no food at all. Quests skip most of this bracket.",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training",
+    "freeToPlay": true,
     "attention": "ORDINARY"
+  },
+  {
+    "skill": "DEFENCE",
+    "minLevel": 20,
+    "maxLevel": 40,
+    "name": "Barbarians or giant frogs",
+    "xpPerHour": null,
+    "notes": "Barbarian Village, or the giant frogs in Lumbridge Swamp. Wear your best armour.",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Free-to-play_melee_training",
+    "attention": "ORDINARY",
+    "freeOnly": true,
+    "freeToPlay": true
   },
   {
     "skill": "DEFENCE",
@@ -1279,7 +1696,25 @@
     "xpPerHour": 50000,
     "notes": "Infinite health and low accuracy, so no food is needed",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training",
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Children of the Sun"
+      }
+    ],
     "attention": "AFK"
+  },
+  {
+    "skill": "DEFENCE",
+    "minLevel": 40,
+    "maxLevel": 60,
+    "name": "Flesh Crawlers (Stronghold of Security)",
+    "xpPerHour": null,
+    "notes": "Second level of the Stronghold of Security, under Barbarian Village. They attack on sight whatever your level, so it is close to hands-off; bring food.",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Free-to-play_melee_training",
+    "attention": "AFK",
+    "freeOnly": true,
+    "freeToPlay": true
   },
   {
     "skill": "DEFENCE",
@@ -1297,8 +1732,15 @@
     "maxLevel": 75,
     "name": "Sulphur naguas (Neypotzli)",
     "xpPerHour": 75000,
-    "notes": "Requires 48 Slayer; restores prayer and the drops are worth keeping",
+    "notes": "Restores prayer and the drops are worth keeping",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training",
+    "requirements": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "SLAYER",
+        "threshold": 48
+      }
+    ],
     "attention": "ORDINARY"
   },
   {
@@ -1313,12 +1755,30 @@
   },
   {
     "skill": "DEFENCE",
+    "minLevel": 60,
+    "maxLevel": 99,
+    "name": "Giant spiders (Stronghold of Security)",
+    "xpPerHour": null,
+    "notes": "Third level of the Stronghold of Security. Bring food.",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Free-to-play_melee_training",
+    "attention": "ORDINARY",
+    "freeOnly": true,
+    "freeToPlay": true
+  },
+  {
+    "skill": "DEFENCE",
     "minLevel": 75,
     "maxLevel": 99,
     "name": "Maniacal monkeys (Ape Atoll)",
     "xpPerHour": 200000,
-    "notes": "Requires Monkey Madness II; prayer potion drops sustain Piety",
+    "notes": "Prayer potion drops sustain Piety",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training",
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Monkey Madness II"
+      }
+    ],
     "attention": "ORDINARY"
   },
   {
@@ -1329,6 +1789,7 @@
     "xpPerHour": null,
     "notes": "Not trained directly — gained automatically from Attack/Strength/Defence/Ranged/Magic combat xp",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Hitpoints",
+    "freeToPlay": true,
     "attention": "ORDINARY"
   },
   {
@@ -1337,8 +1798,9 @@
     "maxLevel": 30,
     "name": "Burying bones / Ectofuntus",
     "xpPerHour": 25000,
-    "notes": "Quests cover most of this bracket faster than burying does",
+    "notes": "Bury every bone you pick up; the chicken coop and cow field north-east of Lumbridge are where most players start. The Restless Ghost takes you from 1 to 9, and quests cover most of this bracket faster than burying does.",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Prayer_training",
+    "freeToPlay": true,
     "attention": "ORDINARY"
   },
   {
@@ -1386,6 +1848,24 @@
   },
   {
     "skill": "PRAYER",
+    "minLevel": 30,
+    "maxLevel": 99,
+    "name": "Burying big bones",
+    "xpPerHour": 43500,
+    "notes": "Buy them on the Grand Exchange and bury them at a bank. Giant frogs and hill giants drop them if you would rather collect your own.",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Free-to-play_Prayer_training",
+    "xpPerAction": 15,
+    "consumes": [
+      {
+        "item": "Big bones"
+      }
+    ],
+    "attention": "ORDINARY",
+    "freeOnly": true,
+    "freeToPlay": true
+  },
+  {
+    "skill": "PRAYER",
     "minLevel": 70,
     "maxLevel": 99,
     "name": "Gilded altar with superior dragon bones",
@@ -1407,6 +1887,8 @@
     "name": "Cooking shrimp, trout and salmon",
     "xpPerHour": 30000,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Cooking_training",
+    "freeToPlay": true,
+    "notes": "Cook's Assistant gets you to level 4 and opens the range in Lumbridge Castle's kitchen, which burns less. Cook raw beef from the cow field or the shrimps you net; an axe and a tinderbox make a fire anywhere.",
     "attention": "ORDINARY"
   },
   {
@@ -1415,8 +1897,14 @@
     "maxLevel": 99,
     "name": "Karambwan at the Hosidius kitchen",
     "xpPerHour": 141000,
-    "notes": "Requires Tai Bwo Wannai Trio; the kitchen's burn reduction does the work",
+    "notes": "The kitchen's burn reduction does the work",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Cooking_training",
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Tai Bwo Wannai Trio"
+      }
+    ],
     "attention": "ORDINARY"
   },
   {
@@ -1427,7 +1915,13 @@
     "xpPerHour": 464000,
     "notes": "Tick-perfect cooking; the fastest Cooking in the game, near 1M/hr by level 99",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Cooking_training",
-    "intensity": "TICK_MANIPULATION"
+    "intensity": "TICK_MANIPULATION",
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Tai Bwo Wannai Trio"
+      }
+    ]
   },
   {
     "skill": "COOKING",
@@ -1437,6 +1931,7 @@
     "xpPerHour": 120000,
     "notes": "Cheap, and profitable at most prices",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Cooking_training",
+    "freeToPlay": true,
     "attention": "ORDINARY"
   },
   {
@@ -1456,6 +1951,7 @@
         "item": "Jug of water"
       }
     ],
+    "freeToPlay": true,
     "attention": "ORDINARY"
   },
   {
@@ -1475,6 +1971,7 @@
     "name": "Arrow shafts and shortbows",
     "xpPerHour": 10000,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Fletching_training",
+    "notes": "Use a knife on ordinary logs to cut arrow shafts until level 5, then shortbows. The Lumbridge General Store sells a knife, and one lies behind Bob's Brilliant Axes.",
     "attention": "ORDINARY"
   },
   {
@@ -1503,7 +2000,7 @@
     "maxLevel": 99,
     "name": "Battlestaves (celastrus bark)",
     "xpPerHour": 110000,
-    "notes": "Fastest Fletching for most of the game; the bark comes from your own farming patch",
+    "notes": "Faster than bows through this range, and one bark makes one staff",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Fletching_training",
     "xpPerAction": 80,
     "consumes": [
@@ -1535,7 +2032,7 @@
     "maxLevel": 99,
     "name": "Redwood shields",
     "xpPerHour": 168000,
-    "notes": "Fastest late-game option",
+    "notes": "A late-game alternative to bows",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Fletching_training",
     "xpPerAction": 216,
     "consumes": [
@@ -1553,6 +2050,8 @@
     "name": "Burning regular and oak logs",
     "xpPerHour": 45000,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Firemaking_training",
+    "freeToPlay": true,
+    "notes": "Use a tinderbox on logs. The Lumbridge General Store sells a tinderbox and the woodcutting tutor in Lumbridge gives one free; cut the logs yourself or buy them.",
     "attention": "ORDINARY"
   },
   {
@@ -1563,7 +2062,26 @@
     "xpPerHour": 107000,
     "notes": "Burn in a line next to a bank",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Firemaking_training",
+    "freeToPlay": true,
     "attention": "ORDINARY"
+  },
+  {
+    "skill": "FIREMAKING",
+    "minLevel": 50,
+    "maxLevel": 60,
+    "name": "Burning maple logs",
+    "xpPerHour": 200000,
+    "notes": "The wiki's figure for 1,485 logs an hour, which takes a clean line every time; expect less.",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Free-to-play_Firemaking_training",
+    "xpPerAction": 135,
+    "consumes": [
+      {
+        "item": "Maple logs"
+      }
+    ],
+    "attention": "ORDINARY",
+    "freeOnly": true,
+    "freeToPlay": true
   },
   {
     "skill": "FIREMAKING",
@@ -1575,6 +2093,24 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Wintertodt",
     "activity": "minigame_wintertodt",
     "attention": "ORDINARY"
+  },
+  {
+    "skill": "FIREMAKING",
+    "minLevel": 60,
+    "maxLevel": 99,
+    "name": "Burning yew logs",
+    "xpPerHour": 300000,
+    "notes": "The wiki's figure for 1,485 logs an hour, which takes a clean line every time; expect less.",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Free-to-play_Firemaking_training",
+    "xpPerAction": 202.5,
+    "consumes": [
+      {
+        "item": "Yew logs"
+      }
+    ],
+    "attention": "ORDINARY",
+    "freeOnly": true,
+    "freeToPlay": true
   },
   {
     "skill": "FIREMAKING",
@@ -1616,6 +2152,12 @@
     "xpPerHour": 62000,
     "notes": "Druidic Ritual unlocks the skill at level 3 and quests cover much of the rest of this bracket",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Herblore_training",
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Druidic Ritual"
+      }
+    ],
     "attention": "ORDINARY"
   },
   {
@@ -1632,6 +2174,12 @@
       },
       {
         "item": "White berries"
+      }
+    ],
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Druidic Ritual"
       }
     ],
     "attention": "ORDINARY"
@@ -1653,6 +2201,12 @@
         "item": "Snape grass"
       }
     ],
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Druidic Ritual"
+      }
+    ],
     "attention": "ORDINARY"
   },
   {
@@ -1661,8 +2215,18 @@
     "maxLevel": 99,
     "name": "Mastering Mixology",
     "xpPerHour": 105000,
-    "notes": "Requires Children of the Sun; slower, but it pays in reward points rather than costing gp",
+    "notes": "Slower, but it pays in reward points rather than costing gp",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Mastering_Mixology",
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Druidic Ritual"
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Children of the Sun"
+      }
+    ],
     "attention": "ORDINARY"
   },
   {
@@ -1679,6 +2243,12 @@
       },
       {
         "item": "Red spiders' eggs"
+      }
+    ],
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Druidic Ritual"
       }
     ],
     "attention": "ORDINARY"
@@ -1699,6 +2269,12 @@
         "item": "Dragon scale dust"
       }
     ],
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Druidic Ritual"
+      }
+    ],
     "attention": "ORDINARY"
   },
   {
@@ -1709,7 +2285,13 @@
     "xpPerHour": 535000,
     "notes": "Tick-perfect mixing; the fastest Herblore short of the very top potions",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Herblore_training",
-    "intensity": "TICK_MANIPULATION"
+    "intensity": "TICK_MANIPULATION",
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Druidic Ritual"
+      }
+    ]
   },
   {
     "skill": "HERBLORE",
@@ -1718,6 +2300,12 @@
     "name": "Super antifire potions",
     "xpPerHour": 450000,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Herblore_training",
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Druidic Ritual"
+      }
+    ],
     "attention": "ORDINARY"
   },
   {
@@ -1726,7 +2314,7 @@
     "maxLevel": 99,
     "name": "Tasks from your assigned Slayer master",
     "xpPerHour": null,
-    "notes": "Not an hourly grind. Better masters (Nieve, Duradel) unlock better tasks and more points.",
+    "notes": "Start with Turael in Burthorpe, in the house just south of the general store: he has no requirements and gives the easiest tasks. Not an hourly grind. Better masters (Nieve, Duradel) unlock better tasks and more points.",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Slayer",
     "attention": "ORDINARY"
   },
@@ -1738,6 +2326,7 @@
     "xpPerHour": 36000,
     "notes": "The grind, if you would rather not quest — expensive and click-intensive",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Runecraft_training",
+    "freeToPlay": true,
     "attention": "DEMANDING"
   },
   {
@@ -1770,6 +2359,18 @@
   },
   {
     "skill": "RUNECRAFT",
+    "minLevel": 23,
+    "maxLevel": 99,
+    "name": "Body runes",
+    "xpPerHour": null,
+    "notes": "Carry essence from Edgeville bank to the Body Altar near Barbarian Village. Slow: the wiki puts it near 20k an hour even with teleports back.",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Free-to-play_Runecraft_training",
+    "attention": "ORDINARY",
+    "freeOnly": true,
+    "freeToPlay": true
+  },
+  {
+    "skill": "RUNECRAFT",
     "minLevel": 25,
     "maxLevel": 50,
     "name": "Lava runes",
@@ -1781,21 +2382,36 @@
   {
     "skill": "RUNECRAFT",
     "minLevel": 27,
-    "maxLevel": 99,
+    "maxLevel": 50,
     "name": "Guardians of the Rift",
-    "xpPerHour": 30000,
-    "notes": "Passive Mining and Crafting xp, plus the Raiments of the Eye and the colossal pouch",
+    "xpPerHour": 25000,
+    "notes": "Passive Mining and Crafting xp, plus the Raiments of the Eye and the colossal pouch. The 85+ rate assumes a small coordinated team.",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Guardians_of_the_Rift",
     "activity": "minigame_guardians_of_the_rift",
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Temple of the Eye"
+      }
+    ],
     "attention": "ORDINARY"
   },
   {
     "skill": "RUNECRAFT",
     "minLevel": 44,
-    "maxLevel": 99,
+    "maxLevel": 50,
     "name": "Ourania (ZMI) altar",
-    "xpPerHour": 35000,
-    "notes": "No quest requirements, profitable, and no combat risk; climbs steeply once you have pouches",
+    "xpPerHour": 32000,
+    "notes": "No quest requirements, profitable, and no combat risk; the rate climbs with each pouch",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ourania_Altar",
+    "attention": "ORDINARY"
+  },
+  {
+    "skill": "RUNECRAFT",
+    "minLevel": 50,
+    "maxLevel": 70,
+    "name": "Ourania (ZMI) altar",
+    "xpPerHour": 42000,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Ourania_Altar",
     "attention": "ORDINARY"
   },
@@ -1811,6 +2427,31 @@
   },
   {
     "skill": "RUNECRAFT",
+    "minLevel": 50,
+    "maxLevel": 75,
+    "name": "Guardians of the Rift",
+    "xpPerHour": 40000,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Guardians_of_the_Rift",
+    "activity": "minigame_guardians_of_the_rift",
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Temple of the Eye"
+      }
+    ],
+    "attention": "ORDINARY"
+  },
+  {
+    "skill": "RUNECRAFT",
+    "minLevel": 70,
+    "maxLevel": 75,
+    "name": "Ourania (ZMI) altar",
+    "xpPerHour": 45000,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ourania_Altar",
+    "attention": "ORDINARY"
+  },
+  {
+    "skill": "RUNECRAFT",
     "minLevel": 75,
     "maxLevel": 85,
     "name": "Lava runes",
@@ -1818,6 +2459,31 @@
     "notes": "With the giant pouch; a colossal pouch is worth about 2k/hr more here",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Runecraft_training",
     "attention": "DEMANDING"
+  },
+  {
+    "skill": "RUNECRAFT",
+    "minLevel": 75,
+    "maxLevel": 85,
+    "name": "Guardians of the Rift",
+    "xpPerHour": 50000,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Guardians_of_the_Rift",
+    "activity": "minigame_guardians_of_the_rift",
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Temple of the Eye"
+      }
+    ],
+    "attention": "ORDINARY"
+  },
+  {
+    "skill": "RUNECRAFT",
+    "minLevel": 75,
+    "maxLevel": 85,
+    "name": "Ourania (ZMI) altar",
+    "xpPerHour": 57000,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ourania_Altar",
+    "attention": "ORDINARY"
   },
   {
     "skill": "RUNECRAFT",
@@ -1835,8 +2501,14 @@
     "maxLevel": 99,
     "name": "Double astral runes",
     "xpPerHour": 42000,
-    "notes": "Requires Lunar Diplomacy; strong profit alongside the xp",
+    "notes": "Strong profit alongside the xp",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Runecraft_training",
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Lunar Diplomacy"
+      }
+    ],
     "attention": "ORDINARY"
   },
   {
@@ -1850,12 +2522,38 @@
     "attention": "DEMANDING"
   },
   {
+    "skill": "RUNECRAFT",
+    "minLevel": 85,
+    "maxLevel": 99,
+    "name": "Guardians of the Rift",
+    "xpPerHour": 65000,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Guardians_of_the_Rift",
+    "activity": "minigame_guardians_of_the_rift",
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Temple of the Eye"
+      }
+    ],
+    "attention": "ORDINARY"
+  },
+  {
+    "skill": "RUNECRAFT",
+    "minLevel": 85,
+    "maxLevel": 99,
+    "name": "Ourania (ZMI) altar",
+    "xpPerHour": 72000,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ourania_Altar",
+    "attention": "ORDINARY"
+  },
+  {
     "skill": "HUNTER",
     "minLevel": 1,
     "maxLevel": 15,
     "name": "Bird snaring (crimson swifts / Feldip weasels)",
     "xpPerHour": 13000,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Hunter_training",
+    "notes": "The Natural History Quiz in the basement of Varrock Museum (speak to Orlando Smith) gives 1,000 xp, enough for level 9 before you catch anything. Bird snares are sold at Aleck's Hunter Emporium in Yanille.",
     "attention": "ORDINARY"
   },
   {
@@ -1866,6 +2564,12 @@
     "xpPerHour": 25000,
     "notes": "Passive: a few minutes every 50. Run it alongside other training; scales with birdhouse tier.",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Bird_house_trapping",
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Bone Voyage"
+      }
+    ],
     "attention": "AFK"
   },
   {
@@ -1922,8 +2626,14 @@
     "maxLevel": 99,
     "name": "Carnivorous (red) chinchompas",
     "xpPerHour": 120000,
-    "notes": "The safe alternative to black chins. Needs Eagles' Peak; faster once five traps unlock at 80.",
+    "notes": "The safe alternative to black chins; faster once five traps unlock at 80.",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Chinchompa_hunting",
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Eagles' Peak"
+      }
+    ],
     "attention": "ORDINARY"
   },
   {
@@ -1990,10 +2700,31 @@
   {
     "skill": "CONSTRUCTION",
     "minLevel": 1,
+    "maxLevel": 20,
+    "name": "Mahogany Homes (beginner contracts)",
+    "xpPerHour": 35000,
+    "notes": "You need a house first: an estate agent sells one for 1,000 coins (there is one in Varrock and one in Falador), or do Daddy's Home, which gives the house and level 8. Then speak to Amy in Falador, just south of the park. You repair furniture in other people's houses, far cheaper per xp than building in your own; bring planks, a hammer, a saw and sometimes a steel bar.",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Mahogany_Homes",
+    "attention": "ORDINARY"
+  },
+  {
+    "skill": "CONSTRUCTION",
+    "minLevel": 1,
     "maxLevel": 33,
     "name": "Planks, crude chairs and oak repair benches",
     "xpPerHour": 120000,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Construction_training",
+    "notes": "You need a house first: 1,000 coins at an estate agent (Varrock, Falador), or the Daddy's Home quest, which also gives level 8.",
+    "attention": "ORDINARY"
+  },
+  {
+    "skill": "CONSTRUCTION",
+    "minLevel": 20,
+    "maxLevel": 50,
+    "name": "Mahogany Homes (novice contracts)",
+    "xpPerHour": 80000,
+    "notes": "Oak planks; start from Amy in Falador",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Mahogany_Homes",
     "attention": "ORDINARY"
   },
   {
@@ -2015,6 +2746,16 @@
   },
   {
     "skill": "CONSTRUCTION",
+    "minLevel": 50,
+    "maxLevel": 70,
+    "name": "Mahogany Homes (adept contracts)",
+    "xpPerHour": 130000,
+    "notes": "Teak planks",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Mahogany_Homes",
+    "attention": "ORDINARY"
+  },
+  {
+    "skill": "CONSTRUCTION",
     "minLevel": 52,
     "maxLevel": 77,
     "name": "Mahogany tables",
@@ -2029,6 +2770,16 @@
       }
     ],
     "attention": "DEMANDING"
+  },
+  {
+    "skill": "CONSTRUCTION",
+    "minLevel": 70,
+    "maxLevel": 99,
+    "name": "Mahogany Homes (expert contracts)",
+    "xpPerHour": 185000,
+    "notes": "Mahogany planks; a plank sack lifts this to about 240k",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Mahogany_Homes",
+    "attention": "ORDINARY"
   },
   {
     "skill": "CONSTRUCTION",
@@ -2136,9 +2887,15 @@
     "maxLevel": 62,
     "name": "Courier tasks: Summer Shore route",
     "xpPerHour": 20000,
-    "notes": "Needs Troubled Tortugans. About nine deliveries an hour of 2,000-2,500 xp each; bring 20,000 coins to recover your boat.",
+    "notes": "About nine deliveries an hour of 2,000-2,500 xp each; bring 20,000 coins to recover your boat.",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Courier_tasks",
-    "attention": "ORDINARY"
+    "attention": "ORDINARY",
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Troubled Tortugans"
+      }
+    ]
   },
   {
     "skill": "SAILING",
@@ -2196,9 +2953,15 @@
     "maxLevel": 99,
     "name": "Courier tasks: Prifddinas route",
     "xpPerHour": 71000,
-    "notes": "Needs Song of the Elves. Aldarin, Port Tyras and Deepfin Point to Prifddinas.",
+    "notes": "Aldarin, Port Tyras and Deepfin Point to Prifddinas.",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Courier_tasks",
-    "attention": "ORDINARY"
+    "attention": "ORDINARY",
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Song of the Elves"
+      }
+    ]
   },
   {
     "skill": "SAILING",

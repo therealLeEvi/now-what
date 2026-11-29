@@ -52,6 +52,12 @@ public class PathPlanner
 		}
 	}
 
+	/** Passed on to the skill planner: see {@link SkillPathPlanner#setAvoidWilderness}. */
+	public void setAvoidWilderness(java.util.function.BooleanSupplier avoidWilderness)
+	{
+		skillPathPlanner.setAvoidWilderness(avoidWilderness);
+	}
+
 	public Path plan(Goal goal, PlayerState state)
 	{
 		List<PathStep> steps = new ArrayList<>();
@@ -69,7 +75,7 @@ public class PathPlanner
 				{
 					steps.addAll(skillPathPlanner.plan(goal.getSkillName(), current, goal.getTargetLevel(),
 						trainingMethodDatabase.getMethodsFor(goal.getSkillName()),
-						goal.isAllowTickManipulation(), warnings, state.getSkillXp(goal.getSkillName())));
+						goal.isAllowTickManipulation(), warnings, state.getSkillXp(goal.getSkillName()), state));
 				}
 				break;
 			}
@@ -135,9 +141,22 @@ public class PathPlanner
 					// Levels before the quests that ask for them. Listed the other
 					// way round, the plan opened with a block of quests the player
 					// could not start and only then said what to train for them.
+					if (state.isFreeToPlay() && !target.isFreeToPlay())
+					{
+						warnings.add(target.getName() + " is members' content, and this account "
+							+ "is free to play.");
+					}
 					for (Requirement req : chain.getStandaloneRequirements())
 					{
+						int before = steps.size();
 						expandStandaloneRequirement(req, state, steps, warnings, goal.isAllowTickManipulation());
+						// Which quest along the way wants the level. Not said when
+						// it is the goal itself: that is what the whole plan is for.
+						String asker = chain.askedBy(req);
+						if (asker != null && !asker.equals(target.getName()))
+						{
+							markNeededFor(steps, before, asker);
+						}
 					}
 					for (Activity prereq : chain.getRequiredActivitiesInOrder())
 					{
@@ -212,7 +231,7 @@ public class PathPlanner
 					{
 						steps.addAll(skillPathPlanner.plan(sf.skill, sf.from, sf.to,
 							trainingMethodDatabase.getMethodsFor(sf.skill),
-							goal.isAllowTickManipulation(), warnings, state.getSkillXp(sf.skill)));
+							goal.isAllowTickManipulation(), warnings, state.getSkillXp(sf.skill), state));
 					}
 				}
 				break;
@@ -338,7 +357,7 @@ public class PathPlanner
 				{
 					steps.addAll(skillPathPlanner.plan(sf.skill, sf.from, sf.to,
 						trainingMethodDatabase.getMethodsFor(sf.skill),
-						goal.isAllowTickManipulation(), warnings, state.getSkillXp(sf.skill)));
+						goal.isAllowTickManipulation(), warnings, state.getSkillXp(sf.skill), state));
 				}
 				break;
 			}
@@ -474,7 +493,7 @@ public class PathPlanner
 					continue;
 				}
 				extra.addAll(skillPathPlanner.plan(rec.getValue(), from, rec.getThreshold(),
-					trainingMethodDatabase.getMethodsFor(rec.getValue()), allowTickManipulation, warnings, state.getSkillXp(rec.getValue())));
+					trainingMethodDatabase.getMethodsFor(rec.getValue()), allowTickManipulation, warnings, state.getSkillXp(rec.getValue()), state));
 			}
 			else
 			{
@@ -494,6 +513,39 @@ public class PathPlanner
 	private void expandStandaloneRequirement(Requirement req, PlayerState state, List<PathStep> steps,
 		List<String> warnings, boolean allowTickManipulation)
 	{
+		// Nothing to plan for a requirement the player already meets. Each
+		// branch below used to make this check for itself and two did not: an
+		// either-or requirement was listed even when one of its options was
+		// met (a dragon defender opened with "Attack level 99" for an account
+		// whose Attack and Strength already added up to the 130 that is the
+		// third option), and a finished quest was still printed as a step.
+		if (RequirementEvaluator.isMet(req, state))
+		{
+			return;
+		}
+
+		// A quest, diary tier or Combat Achievement tier is not a line of text,
+		// it is a chain: Monkey Madness I has quests and levels of its own. An
+		// item behind one used to say "Complete Monkey Madness I" and stop.
+		Activity gate = prerequisiteResolver.activityFor(req);
+		if (gate != null)
+		{
+			PrerequisiteChain chain = prerequisiteResolver.resolve(gate, state);
+			for (Requirement inner : chain.getStandaloneRequirements())
+			{
+				int before = steps.size();
+				expandStandaloneRequirement(inner, state, steps, warnings, allowTickManipulation);
+				markNeededFor(steps, before, chain.askedBy(inner));
+			}
+			for (Activity prereq : chain.getRequiredActivitiesInOrder())
+			{
+				steps.add(activityStep(prereq, null));
+			}
+			warnings.addAll(chain.getUnresolvedReferences());
+			steps.add(activityStep(gate, null));
+			return;
+		}
+
 		if (req.getType() == Requirement.Type.SKILL_LEVEL)
 		{
 			int current = state.getSkillLevel(req.getValue());
@@ -502,7 +554,7 @@ public class PathPlanner
 				return; // already met, nothing to plan
 			}
 			List<PathStep> skillSteps = skillPathPlanner.plan(req.getValue(), current, req.getThreshold(),
-				trainingMethodDatabase.getMethodsFor(req.getValue()), allowTickManipulation, warnings, state.getSkillXp(req.getValue()));
+				trainingMethodDatabase.getMethodsFor(req.getValue()), allowTickManipulation, warnings, state.getSkillXp(req.getValue()), state);
 			if (skillSteps.isEmpty() && req.getHint() != null)
 			{
 				// Fall back to the authored hint if we have no structured method data for this skill.
@@ -549,10 +601,18 @@ public class PathPlanner
 			// explicit choice instead, same philosophy as multiple training
 			// methods: don't silently collapse to one branch when the data
 			// doesn't give a basis to prefer one over another.
+			// Nearest first. The data lists them in the wiki's order, which for
+			// the Warriors' Guild is 99 Attack, 99 Strength, then 130 combined:
+			// the one almost everybody uses came last, behind "Show 2 other".
+			List<Requirement> nearestFirst = new ArrayList<>(req.getAnyOf());
+			nearestFirst.sort(java.util.Comparator.comparingInt(child -> gap(child, state)));
 			List<PathStep.Option> options = new ArrayList<>();
-			for (Requirement child : req.getAnyOf())
+			for (Requirement child : nearestFirst)
 			{
-				options.add(new PathStep.Option(describeRequirement(child), child.getHint(), null));
+				String standing = standing(child, state);
+				String note = child.getHint() == null ? standing
+					: standing == null ? child.getHint() : child.getHint() + " " + standing;
+				options.add(new PathStep.Option(describeRequirement(child), note, null));
 			}
 			if (!options.isEmpty())
 			{
@@ -562,6 +622,106 @@ public class PathPlanner
 		}
 
 		steps.add(new PathStep(PathStep.Type.INFO, describeRequirement(req), req.getHint(), null));
+	}
+
+	/** Says on every step added since {@code from} what it is needed for, unless it already says. */
+	private static void markNeededFor(List<PathStep> steps, int from, String what)
+	{
+		if (what == null)
+		{
+			return;
+		}
+		for (int i = from; i < steps.size(); i++)
+		{
+			if (steps.get(i).getNeededFor() == null)
+			{
+				steps.get(i).neededFor(what);
+			}
+		}
+	}
+
+	/**
+	 * The step for something an ironman would otherwise be told to buy.
+	 * <p>
+	 * "Buy 1x Dragon scimitar - Grand Exchange" is no plan at all for an
+	 * account that cannot use the Grand Exchange, and 59 items had nothing
+	 * else. Where the entry names another source after the Grand Exchange, that
+	 * is what is shown; where it names none, the step says so and points at the
+	 * wiki page, which lists every shop and drop. Not pretending to know is
+	 * better than sending them to a clerk who will not serve them.
+	 */
+	static PathStep ironmanStep(ItemSource source, int quantity)
+	{
+		String detail = source.getDetail();
+		String other = null;
+		if (detail != null && detail.startsWith("Grand Exchange;"))
+		{
+			other = detail.substring("Grand Exchange;".length()).trim();
+			if (other.startsWith("also "))
+			{
+				other = other.substring(5);
+			}
+			else if (other.startsWith("or "))
+			{
+				other = other.substring(3);
+			}
+			other = Character.toUpperCase(other.charAt(0)) + other.substring(1);
+		}
+		String text = "Ironmen cannot buy this on the Grand Exchange. "
+			+ (other != null ? other + "."
+				: "The wiki page lists the shops, drops and ways to make it.");
+		return new PathStep(PathStep.Type.ACQUIRE_ITEM,
+			"Get " + quantity + "x " + source.getDisplayName(), text, source.getWikiUrl());
+	}
+
+	/** A quest, diary tier or similar as a step of a plan, the way an activity goal lists it. */
+	private static PathStep activityStep(Activity activity, String hint)
+	{
+		String detail = activity.getCategory()
+			+ (activity.getDescription() != null ? " \u2014 " + activity.getDescription() : "");
+		return new PathStep(stepTypeFor(activity.getCategory()), activity.getName(),
+			hint != null ? hint : detail, activity.getWikiUrl());
+	}
+
+	/** How far the player is from a level requirement; large for anything that is not one. */
+	private static int gap(Requirement req, PlayerState state)
+	{
+		switch (req.getType())
+		{
+			case SKILL_LEVEL:
+				return Math.max(0, req.getThreshold() - state.getSkillLevel(req.getValue()));
+			case COMBINED_SKILL_LEVEL:
+				// Per skill, or 130 across two skills looks further off than 99 in
+				// one to an account at level 1, when it is plainly the nearer.
+				return Math.max(0, req.getThreshold() - combined(req, state))
+					/ req.getValue().split(",").length;
+			default:
+				return Integer.MAX_VALUE;
+		}
+	}
+
+	/** "You have 72." for a level requirement, null for anything else. */
+	private static String standing(Requirement req, PlayerState state)
+	{
+		switch (req.getType())
+		{
+			case SKILL_LEVEL:
+				return "You have " + state.getSkillLevel(req.getValue()) + ".";
+			case COMBINED_SKILL_LEVEL:
+				return "You have " + combined(req, state) + ".";
+			default:
+				return null;
+		}
+	}
+
+	private static int combined(Requirement req, PlayerState state)
+	{
+		int sum = 0;
+		for (String skill : req.getValue().split(","))
+		{
+			sum += state.getSkillLevel(skill.trim());
+		}
+		return sum;
 	}
 
 	/**
@@ -835,15 +995,34 @@ public class PathPlanner
 		// before the acquisition step so the prerequisite reads first.
 		if (source.getSkillRequirement() != null)
 		{
-			expandStandaloneRequirement(source.getSkillRequirement(), state, steps, warnings, allowTickManipulation);
+			Requirement own = source.getSkillRequirement();
+			expandStandaloneRequirement(own, state, steps, warnings, allowTickManipulation);
+			// A quest requirement's hint is about the item, not the quest: "55
+			// Defence to wear". The quest is listed by name with the others in
+			// front of it, where there is no room for a note, so the note gets
+			// a line of its own under the item's name.
+			if (own.getHint() != null && prerequisiteResolver.activityFor(own) != null)
+			{
+				steps.add(new PathStep(PathStep.Type.INFO, source.getDisplayName(), own.getHint(), null));
+			}
 		}
 
 		switch (source.getType())
 		{
 			case GE_BUY:
+				if (state.isIronman())
+				{
+					steps.add(ironmanStep(source, quantity));
+					break;
+				}
 				steps.add(new PathStep(PathStep.Type.ACQUIRE_ITEM,
 					"Buy " + quantity + "x " + source.getDisplayName(),
-					"Grand Exchange" + (source.getDetail() != null ? " \u2014 " + source.getDetail() : ""),
+					// Some entries open their own detail with where to buy ("Grand
+					// Exchange; also dropped by..."), which read "Grand Exchange -
+					// Grand Exchange" with the label put in front of it again.
+					source.getDetail() == null ? "Grand Exchange"
+						: source.getDetail().startsWith("Grand Exchange") ? source.getDetail()
+						: "Grand Exchange \u2014 " + source.getDetail(),
 					source.getWikiUrl()));
 				break;
 			case SHOP:
@@ -900,10 +1079,37 @@ public class PathPlanner
 				break;
 			}
 			case QUEST_REWARD:
-				steps.add(new PathStep(PathStep.Type.DO_QUEST,
-					"Complete quest for " + source.getDisplayName(),
-					source.getDetail(), source.getWikiUrl()));
+			{
+				// The quest or diary is the work, and it is named and planned
+				// with its whole chain: by the requirement above when the entry
+				// carries one, here when it only names the quest in its detail
+				// (Barrows gloves and "Recipe for Disaster"). What is left is
+				// picking the reward up. This used to be a second step reading
+				// "Complete quest for Barrows gloves", which named no quest.
+				Requirement own = source.getSkillRequirement();
+				boolean planned = own != null && prerequisiteResolver.activityFor(own) != null;
+				Activity quest = planned ? null : prerequisiteResolver.questNamed(source.getDetail());
+				if (quest != null)
+				{
+					expandStandaloneRequirement(new Requirement(Requirement.Type.QUEST_COMPLETE, quest.getName(), 0), state, steps,
+						warnings, allowTickManipulation);
+					planned = true;
+				}
+				if (planned)
+				{
+					steps.add(new PathStep(PathStep.Type.ACQUIRE_ITEM,
+						"Collect " + quantity + "x " + source.getDisplayName(),
+						quest != null ? "Reward from " + quest.getName() : source.getDetail(),
+						source.getWikiUrl()));
+				}
+				else
+				{
+					steps.add(new PathStep(PathStep.Type.DO_QUEST,
+						"Complete quest for " + source.getDisplayName(),
+						source.getDetail(), source.getWikiUrl()));
+				}
 				break;
+			}
 			case CRAFT:
 			{
 				// Pieces that drop from the same fight are one trip, not three. A

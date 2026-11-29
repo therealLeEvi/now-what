@@ -31,7 +31,10 @@ and which patches you have unlocked.
 
 **Plan a path to anything.** Pick a goal three ways:
 
-- **an activity**: a boss, a raid, a quest, a diary tier, a minigame
+- **an activity**: a boss, a raid, a diary tier, a minigame
+- **a quest**: type to search for it. The plan is everything that stands
+  between you and starting, and says where the quest starts, how long the wiki
+  calls it and the hardest thing you have to fight
 - **a skill level**: "99 Attack", broken into the methods that get you there
 - **an item**: the drop, the raid, or the Grand Exchange. Type to search it:
   "drag cl" finds Dragon claws, "seers ring" finds Seers' ring with or without
@@ -69,6 +72,14 @@ leave the client to do in a wiki tab. Herblore, Construction, Crafting,
 Smithing, Firemaking, Magic and wine-making carry the same lists, and each ends
 in what the lot costs at current Grand Exchange prices.
 
+**It knows what kind of account you have.** Nothing to set: it reads it from
+the game. An ironman is never told to buy something on the Grand Exchange, and
+shopping lists are not priced. A free-to-play account is only offered free
+quests, bosses and training methods.
+
+**A method you cannot use yet is not the default.** A training method behind a
+quest says which quest, and gives way to one you can use today.
+
 **It defers to plugins that do a job better.** Where Quest Helper is the right
 tool for a quest step, the panel says so, and tells you whether you have it
 installed and switched on.
@@ -82,7 +93,7 @@ installed and switched on.
 | Show PvM suggestions | on | Include bosses and PvM |
 | Show collection log suggestions | on | Include collection log slots |
 | Prefer tick-manipulation methods | off | Plan with tick-manipulation training methods where they exist, falling back to normal ones. Exclusive, not additive, and overridable per lookup in the panel. |
-| Show Wilderness suggestions | on | Include bosses and monsters in the Wilderness, where other players can attack you |
+| Show Wilderness suggestions | on | Include bosses, monsters and training methods in the Wilderness, where other players can attack you |
 
 Methods also carry what an xp/hr figure cannot say: `Wilderness - PvP risk`,
 `Tick manipulation`, and `Constant input` or `Nearly AFK` where a method is
@@ -115,8 +126,8 @@ see instead. A screenshot of the sidebar is welcome.
 ## The data
 
 The plugin ships its own content database rather than calling anything at
-runtime: **343 activities**, including every boss on the wiki's boss list,
-**207 training methods across 24 skills** and **552 item sources**. Everything ships inside the plugin, nothing is downloaded,
+runtime: **345 activities**, including every boss on the wiki's boss list,
+**242 training methods across 24 skills** and **552 item sources**. Everything ships inside the plugin, nothing is downloaded,
 and it makes no network requests of its own. Prices come from the client's own
 price list, and kill counts from what RuneLite's Chat Commands plugin has
 already saved for your account; a fight it has no count for is simply not

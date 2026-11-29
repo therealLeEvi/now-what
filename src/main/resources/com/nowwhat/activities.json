@@ -3,7 +3,7 @@
     "id": "quest_a_kingdom_divided",
     "name": "A Kingdom Divided",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Experienced quest, long.\nStart: Talk to Martin Holt at the entrance to Kourend Castle in Kingstown.\nHardest fight: Xamphur (level 239).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/A_Kingdom_Divided",
     "priority": 5,
@@ -63,13 +63,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Tale of the Righteous"
       }
+    ],
+    "difficulty": 3,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 70
+      }
     ]
   },
   {
     "id": "quest_a_night_at_the_theatre",
     "name": "A Night at the Theatre",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Master quest, medium.\nStart: Talk to the Mysterious Stranger inside Ver Sinhaza, south-east of Meiyerditch.\nHardest fight: Hespori (level 302).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/A_Night_at_the_Theatre",
     "priority": 5,
@@ -78,13 +86,21 @@
         "type": "QUEST_COMPLETE",
         "value": "A Taste of Hope"
       }
+    ],
+    "difficulty": 4,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 95
+      }
     ]
   },
   {
     "id": "quest_a_ruff_situation",
     "name": "A Ruff Situation",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Novice quest, short.\nStart: Talk to Talia in the Dog Shelter just south-west of the Edgeville Monastery.\nHardest fight: Outlaws (level 22).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/A_Ruff_Situation",
     "priority": 5,
@@ -94,23 +110,32 @@
         "value": "CRAFTING",
         "threshold": 15
       }
-    ]
+    ],
+    "difficulty": 1
   },
   {
     "id": "quest_a_soul_s_bane",
     "name": "A Soul's Bane",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, short.\nStart: Talk to Launa east of Varrock, just south of the Earth Altar.\nHardest fight: parts of Tolna (level 46).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/A_Soul's_Bane",
     "priority": 5,
-    "requirements": []
+    "requirements": [],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 30
+      }
+    ]
   },
   {
     "id": "quest_a_tail_of_two_cats",
     "name": "A Tail of Two Cats",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, medium.\nStart: Talk to Unferth at his house in Burthorpe.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/A_Tail_of_Two_Cats",
     "priority": 5,
@@ -119,13 +144,14 @@
         "type": "QUEST_COMPLETE",
         "value": "Icthlarin's Little Helper"
       }
-    ]
+    ],
+    "difficulty": 2
   },
   {
     "id": "quest_a_taste_of_hope",
     "name": "A Taste of Hope",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Experienced quest, medium.\nStart: Talk to Garth in Ver Sinhaza by the entrance to the Theatre of Blood.\nHardest fight: Ranis Drakan (level 233).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/A_Taste_of_Hope",
     "priority": 5,
@@ -159,13 +185,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Darkness of Hallowvale"
       }
+    ],
+    "difficulty": 3,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 70
+      }
     ]
   },
   {
     "id": "quest_alfred_grimhand_s_barcrawl",
     "name": "Alfred Grimhand's Barcrawl",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Miniquest, medium.\nStart: Speak to the barbarian guard at the entrance of the Barbarian Agility Training Course.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Alfred_Grimhand's_Barcrawl",
     "priority": 5,
@@ -175,7 +209,7 @@
     "id": "quest_animal_magnetism",
     "name": "Animal Magnetism",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, medium.\nStart: Talk to Ava in Draynor Manor.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Animal_Magnetism",
     "priority": 5,
@@ -212,13 +246,14 @@
         "type": "QUEST_COMPLETE",
         "value": "Priest in Peril"
       }
-    ]
+    ],
+    "difficulty": 2
   },
   {
     "id": "quest_another_slice_of_h_a_m",
     "name": "Another Slice of H.A.M.",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, short.\nStart: Talk to Ur-tag in Dorgesh-Kaan.\nHardest fight: Sigmund (level 64).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Another_Slice_of_H.A.M.",
     "priority": 5,
@@ -245,13 +280,21 @@
         "type": "QUEST_COMPLETE",
         "value": "The Dig Site"
       }
+    ],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 35
+      }
     ]
   },
   {
     "id": "quest_barbarian_training",
     "name": "Barbarian Training",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Experienced quest, medium.\nStart: Speak to Otto Godblessed in his grotto at the lake atop Baxtorian Falls.\nHardest fight: mithril dragons (level 304).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Barbarian_Training",
     "priority": 5,
@@ -300,13 +343,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Tai Bwo Wannai Trio"
       }
+    ],
+    "difficulty": 3,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 70
+      }
     ]
   },
   {
     "id": "quest_below_ice_mountain",
     "name": "Below Ice Mountain",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Novice quest, short. Free to play.\nStart: Talk to Willow on the path south of Ice Mountain.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Below_Ice_Mountain",
     "priority": 5,
@@ -316,13 +367,22 @@
         "value": "QUEST_POINTS",
         "threshold": 16
       }
+    ],
+    "difficulty": 1,
+    "freeToPlay": true,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 15
+      }
     ]
   },
   {
     "id": "quest_beneath_cursed_sands",
     "name": "Beneath Cursed Sands",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Master quest, medium.\nStart: Talk to Jamila at her stall in Sophanem.\nHardest fight: Champion of Scabaras (level 379).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Beneath_Cursed_Sands",
     "priority": 5,
@@ -346,13 +406,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Contact!"
       }
+    ],
+    "difficulty": 4,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 85
+      }
     ]
   },
   {
     "id": "quest_between_a_rock",
     "name": "Between a Rock...",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Experienced quest, medium.\nStart: Talk to Dondakan the Dwarf at the Keldagrim south-west mine.\nHardest fight: Arzinian Being of Bordanzan (level 75).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Between_a_Rock...",
     "priority": 5,
@@ -380,13 +448,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Fishing Contest"
       }
+    ],
+    "difficulty": 3,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 50
+      }
     ]
   },
   {
     "id": "quest_big_chompy_bird_hunting",
     "name": "Big Chompy Bird Hunting",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, short.\nStart: Talk to Rantz by the eastern coast of Feldip Hills, east of fairy ring.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Big_Chompy_Bird_Hunting",
     "priority": 5,
@@ -406,13 +482,21 @@
         "value": "RANGED",
         "threshold": 30
       }
+    ],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 25
+      }
     ]
   },
   {
     "id": "quest_biohazard",
     "name": "Biohazard",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Novice quest, short.\nStart: Talk to Elena in her house in East Ardougne.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Biohazard",
     "priority": 5,
@@ -421,13 +505,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Plague City"
       }
+    ],
+    "difficulty": 1,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 10
+      }
     ]
   },
   {
     "id": "quest_black_knights_fortress",
     "name": "Black Knights' Fortress",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, very short. Free to play.\nStart: Talk to Sir Amik Varze on the ground floor of the White Knights' Castle's western tower in Falador.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Black_Knights'_Fortress",
     "priority": 5,
@@ -437,13 +529,22 @@
         "value": "QUEST_POINTS",
         "threshold": 12
       }
+    ],
+    "difficulty": 2,
+    "freeToPlay": true,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 15
+      }
     ]
   },
   {
     "id": "quest_bone_voyage",
     "name": "Bone Voyage",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, short.\nStart: Talk to Curator Haig Halen in the Varrock Museum.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Bone_Voyage",
     "priority": 5,
@@ -452,13 +553,14 @@
         "type": "QUEST_COMPLETE",
         "value": "The Dig Site"
       }
-    ]
+    ],
+    "difficulty": 2
   },
   {
     "id": "quest_cabin_fever",
     "name": "Cabin Fever",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Experienced quest, short.\nStart: Talk to Bill Teach at The Green Ghost inn in Port Phasmatys.\nHardest fight: Pirates (level 57).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Cabin_Fever",
     "priority": 5,
@@ -491,23 +593,32 @@
         "type": "QUEST_COMPLETE",
         "value": "Rum Deal"
       }
+    ],
+    "difficulty": 3,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 35
+      }
     ]
   },
   {
     "id": "quest_children_of_the_sun",
     "name": "Children of the Sun",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Novice quest, very short.\nStart: Talk to Noah or Alina in Varrock square.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Children_of_the_Sun",
     "priority": 5,
-    "requirements": []
+    "requirements": [],
+    "difficulty": 1
   },
   {
     "id": "quest_client_of_kourend",
     "name": "Client of Kourend",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Novice quest, short.\nStart: Talk to Veos at Port Piscarilius.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Client_of_Kourend",
     "priority": 5,
@@ -516,13 +627,14 @@
         "type": "QUEST_COMPLETE",
         "value": "X Marks the Spot"
       }
-    ]
+    ],
+    "difficulty": 1
   },
   {
     "id": "quest_cold_war",
     "name": "Cold War",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, medium.\nStart: Talk to Larry at Ardougne Zoo.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Cold_War",
     "priority": 5,
@@ -552,13 +664,21 @@
         "value": "THIEVING",
         "threshold": 15
       }
+    ],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 30
+      }
     ]
   },
   {
     "id": "quest_contact",
     "name": "Contact!",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Experienced quest, short.\nStart: Talk to the High Priest of Icthlarin in Sophanem.\nHardest fight: Giant Scarab (level 191).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Contact!",
     "priority": 5,
@@ -571,23 +691,33 @@
         "type": "QUEST_COMPLETE",
         "value": "Icthlarin's Little Helper"
       }
+    ],
+    "difficulty": 3,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 70
+      }
     ]
   },
   {
     "id": "quest_cook_s_assistant",
     "name": "Cook's Assistant",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Novice quest, very short. Free to play.\nStart: Talk to the Cook in the kitchen of Lumbridge Castle.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Cook's_Assistant",
     "priority": 5,
-    "requirements": []
+    "requirements": [],
+    "difficulty": 1,
+    "freeToPlay": true
   },
   {
     "id": "quest_creature_of_fenkenstrain",
     "name": "Creature of Fenkenstrain",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, medium.\nStart: Read the signpost in the middle of Canifis.\nHardest fight: Experiment (level 51).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Creature_of_Fenkenstrain",
     "priority": 5,
@@ -606,13 +736,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Priest in Peril"
       }
+    ],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 30
+      }
     ]
   },
   {
     "id": "quest_darkness_of_hallowvale",
     "name": "Darkness of Hallowvale",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Experienced quest, long.\nStart: Talk to Veliaf Hurtz in the basement of the Burgh de Rott inn.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Darkness_of_Hallowvale",
     "priority": 5,
@@ -656,23 +794,32 @@
         "type": "QUEST_COMPLETE",
         "value": "In Aid of the Myreque"
       }
+    ],
+    "difficulty": 3,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 50
+      }
     ]
   },
   {
     "id": "quest_death_plateau",
     "name": "Death Plateau",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Novice quest, short.\nStart: Talk to Denulth in his tent in Burthorpe.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Death_Plateau",
     "priority": 5,
-    "requirements": []
+    "requirements": [],
+    "difficulty": 1
   },
   {
     "id": "quest_death_to_the_dorgeshuun",
     "name": "Death to the Dorgeshuun",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, medium.\nStart: Talk to Mistag in the Dorgesh-Kaan mine.\nHardest fight: Sigmund (level 50).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Death_to_the_Dorgeshuun",
     "priority": 5,
@@ -691,13 +838,21 @@
         "type": "QUEST_COMPLETE",
         "value": "The Lost Tribe"
       }
+    ],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 30
+      }
     ]
   },
   {
     "id": "quest_defender_of_varrock",
     "name": "Defender of Varrock",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Experienced quest, medium.\nStart: Talk to Elias White in the Jolly Boar Inn.\nHardest fight: At least six armoured zombies (level 85).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Defender_of_Varrock",
     "priority": 5,
@@ -744,23 +899,40 @@
         "type": "QUEST_COMPLETE",
         "value": "Demon Slayer"
       }
+    ],
+    "difficulty": 3,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 65
+      }
     ]
   },
   {
     "id": "quest_demon_slayer",
     "name": "Demon Slayer",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Novice quest, short. Free to play.\nStart: Talk to Aris in the tent on the western side of Varrock Square.\nHardest fight: Delrith (level 27).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Demon_Slayer",
     "priority": 5,
-    "requirements": []
+    "requirements": [],
+    "difficulty": 1,
+    "freeToPlay": true,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 15
+      }
+    ]
   },
   {
     "id": "quest_desert_treasure_i",
     "name": "Desert Treasure I",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Master quest, long.\nStart: Talk to Asgarnia Smith at the Bedabin Camp.\nHardest fight: Fareed (level 167).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Desert_Treasure_I",
     "priority": 5,
@@ -809,13 +981,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Waterfall Quest"
       }
+    ],
+    "difficulty": 4,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 70
+      }
     ]
   },
   {
     "id": "quest_desert_treasure_ii_the_fallen_empire",
     "name": "Desert Treasure II - The Fallen Empire",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Grandmaster quest, very long.\nStart: Investigate the Ancient Vault north-east of Nardah.\nHardest fight: Leviathan (level 593).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Desert_Treasure_II_-_The_Fallen_Empire",
     "priority": 5,
@@ -878,13 +1058,21 @@
         "type": "QUEST_COMPLETE",
         "value": "His Faithful Servants"
       }
+    ],
+    "difficulty": 5,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 100
+      }
     ]
   },
   {
     "id": "quest_devious_minds",
     "name": "Devious Minds",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Experienced quest, short.\nStart: Talk to the monk outside the Paterdomus Temple, at the northern end of the River Salve.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Devious_Minds",
     "priority": 5,
@@ -916,23 +1104,33 @@
         "type": "QUEST_COMPLETE",
         "value": "Doric's Quest"
       }
+    ],
+    "difficulty": 3,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 30
+      }
     ]
   },
   {
     "id": "quest_doric_s_quest",
     "name": "Doric's Quest",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Novice quest, very short. Free to play.\nStart: Talk to Doric in the small house north of Falador, just outside the east gate of Taverley.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Doric's_Quest",
     "priority": 5,
-    "requirements": []
+    "requirements": [],
+    "difficulty": 1,
+    "freeToPlay": true
   },
   {
     "id": "quest_dragon_slayer_i",
     "name": "Dragon Slayer I",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Experienced quest, medium. Free to play.\nStart: Talk to the Guildmaster in the Champions' Guild.\nHardest fight: Elvarg (level 83).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Dragon_Slayer_I",
     "priority": 5,
@@ -942,13 +1140,22 @@
         "value": "QUEST_POINTS",
         "threshold": 32
       }
+    ],
+    "difficulty": 3,
+    "freeToPlay": true,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 45
+      }
     ]
   },
   {
     "id": "quest_dragon_slayer_ii",
     "name": "Dragon Slayer II",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Grandmaster quest, very long.\nStart: Talk to Alec Kincade outside the Myths' Guild.\nHardest fight: Galvek (level 608).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Dragon_Slayer_II",
     "priority": 5,
@@ -1030,13 +1237,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Barbarian Training"
       }
+    ],
+    "difficulty": 5,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 100
+      }
     ]
   },
   {
     "id": "quest_dream_mentor",
     "name": "Dream Mentor",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Master quest, medium.\nStart: Talk to the fallen man in the small cave in the Lunar Isle mine.\nHardest fight: Inadequacy (level 343).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Dream_Mentor",
     "priority": 5,
@@ -1054,33 +1269,43 @@
         "type": "QUEST_COMPLETE",
         "value": "Eadgar's Ruse"
       }
-    ]
+    ],
+    "difficulty": 4
   },
   {
     "id": "quest_druidic_ritual",
     "name": "Druidic Ritual",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Novice quest, very short.\nStart: Talk to Kaqemeex in the stone circle north of Taverley.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Druidic_Ritual",
     "priority": 5,
-    "requirements": []
+    "requirements": [],
+    "difficulty": 1,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 10
+      }
+    ]
   },
   {
     "id": "quest_dwarf_cannon",
     "name": "Dwarf Cannon",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Novice quest, short.\nStart: Talk to Captain Lawgof, south of the Coal Trucks, north-west of the Fishing Guild.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Dwarf_Cannon",
     "priority": 5,
-    "requirements": []
+    "requirements": [],
+    "difficulty": 1
   },
   {
     "id": "quest_eadgar_s_ruse",
     "name": "Eadgar's Ruse",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, medium.\nStart: Talk to Sanfew on the ground floor of the herbalist shop in Taverley.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Eadgar's_Ruse",
     "priority": 5,
@@ -1098,13 +1323,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Troll Stronghold"
       }
+    ],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 50
+      }
     ]
   },
   {
     "id": "quest_eagles_peak",
     "name": "Eagles' Peak",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Novice quest, short.\nStart: Talk to Charlie at the Ardougne Zoo.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Eagles'_Peak",
     "priority": 5,
@@ -1114,13 +1347,21 @@
         "value": "HUNTER",
         "threshold": 27
       }
+    ],
+    "difficulty": 1,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 10
+      }
     ]
   },
   {
     "id": "quest_elemental_workshop_i",
     "name": "Elemental Workshop I",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Novice quest, very short.\nStart: Search the bookcase in the house immediately south-west of the Seers' Village bank.\nHardest fight: Earth elemental (level 35).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Elemental_Workshop_I",
     "priority": 5,
@@ -1140,13 +1381,21 @@
         "value": "SMITHING",
         "threshold": 20
       }
+    ],
+    "difficulty": 1,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 15
+      }
     ]
   },
   {
     "id": "quest_elemental_workshop_ii",
     "name": "Elemental Workshop II",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, short.\nStart: Search the bookcases in the Exam Centre's library.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Elemental_Workshop_II",
     "priority": 5,
@@ -1165,13 +1414,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Elemental Workshop I"
       }
+    ],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 15
+      }
     ]
   },
   {
     "id": "quest_enakhra_s_lament",
     "name": "Enakhra's Lament",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Experienced quest, medium.\nStart: Talk to Lazim just north-east of the Desert Quarry.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Enakhra's_Lament",
     "priority": 5,
@@ -1196,13 +1453,21 @@
         "value": "PRAYER",
         "threshold": 43
       }
+    ],
+    "difficulty": 3,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 25
+      }
     ]
   },
   {
     "id": "quest_enlightened_journey",
     "name": "Enlightened Journey",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, short.\nStart: Talk to Auguste on Entrana.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Enlightened_Journey",
     "priority": 5,
@@ -1227,13 +1492,14 @@
         "value": "QUEST_POINTS",
         "threshold": 20
       }
-    ]
+    ],
+    "difficulty": 2
   },
   {
     "id": "quest_enter_the_abyss",
     "name": "Enter the Abyss",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Miniquest, very short.\nStart: Speak to the Mage of Zamorak at the end of the River Lum in the Wilderness (Roams levels 4-7).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Enter_the_Abyss",
     "priority": 5,
@@ -1248,17 +1514,19 @@
     "id": "quest_ernest_the_chicken",
     "name": "Ernest the Chicken",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Novice quest, very short. Free to play.\nStart: Talk to Veronica, south of Draynor Manor by the gate.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Ernest_the_Chicken",
     "priority": 5,
-    "requirements": []
+    "requirements": [],
+    "difficulty": 1,
+    "freeToPlay": true
   },
   {
     "id": "quest_fairytale_i_growing_pains",
     "name": "Fairytale I - Growing Pains",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, medium.\nStart: Talk to Martin the Master Gardener by the pig pen in Draynor Village.\nHardest fight: Tanglefoot (level 111).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Fairytale_I_-_Growing_Pains",
     "priority": 5,
@@ -1271,13 +1539,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Nature Spirit"
       }
+    ],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 50
+      }
     ]
   },
   {
     "id": "quest_fairytale_ii_cure_a_queen",
     "name": "Fairytale II - Cure a Queen",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Experienced quest, medium.\nStart: Talk to Martin the Master Gardener by the pig pen in Draynor Village.\nHardest fight: Goraks (level 145).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Fairytale_II_-_Cure_a_Queen",
     "priority": 5,
@@ -1301,13 +1577,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Fairytale I - Growing Pains"
       }
+    ],
+    "difficulty": 3,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 55
+      }
     ]
   },
   {
     "id": "quest_fallen_from_grace",
     "name": "Fallen From Grace",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Experienced quest, short.\nStart: Talk to Cormac, the mayor of Auchrie, on the island of Wyrmscraig.\nHardest fight: Mad Angel (level 270).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Fallen_From_Grace",
     "priority": 5,
@@ -1336,13 +1620,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Pandemonium"
       }
+    ],
+    "difficulty": 3,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 75
+      }
     ]
   },
   {
     "id": "quest_family_crest",
     "name": "Family Crest",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Experienced quest, medium.\nStart: Talk to Dimintheis in south-eastern Varrock.\nHardest fight: Chronozon (level 170).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Family_Crest",
     "priority": 5,
@@ -1367,23 +1659,39 @@
         "value": "SMITHING",
         "threshold": 40
       }
+    ],
+    "difficulty": 3,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 55
+      }
     ]
   },
   {
     "id": "quest_fight_arena",
     "name": "Fight Arena",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, short.\nStart: Talk to Lady Servil west of the Ardougne Monastery, just outside the north-eastern corner of the Gnome Maze.\nHardest fight: Bouncer (level 137).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Fight_Arena",
     "priority": 5,
-    "requirements": []
+    "requirements": [],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 50
+      }
+    ]
   },
   {
     "id": "quest_fishing_contest",
     "name": "Fishing Contest",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Novice quest, very short.\nStart: Talk to Austri east of White Wolf Mountain or Vestri to the west of it, by either tunnel entrance.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Fishing_Contest",
     "priority": 5,
@@ -1393,13 +1701,14 @@
         "value": "FISHING",
         "threshold": 10
       }
-    ]
+    ],
+    "difficulty": 1
   },
   {
     "id": "quest_forgettable_tale",
     "name": "Forgettable Tale...",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, long.\nStart: Talk to Commander Veldaban in the Dwarven Black Guard headquarters in Keldagrim.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Forgettable_Tale...",
     "priority": 5,
@@ -1422,13 +1731,14 @@
         "type": "QUEST_COMPLETE",
         "value": "Fishing Contest"
       }
-    ]
+    ],
+    "difficulty": 2
   },
   {
     "id": "quest_garden_of_tranquillity",
     "name": "Garden of Tranquillity",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, long.\nStart: Talk to Queen Ellamaria in the garden of Varrock Palace.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Garden_of_Tranquillity",
     "priority": 5,
@@ -1442,23 +1752,25 @@
         "type": "QUEST_COMPLETE",
         "value": "Creature of Fenkenstrain"
       }
-    ]
+    ],
+    "difficulty": 2
   },
   {
     "id": "quest_gertrude_s_cat",
     "name": "Gertrude's Cat",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Novice quest, very short.\nStart: Talk to Gertrude in her house just west of Varrock.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Gertrude's_Cat",
     "priority": 5,
-    "requirements": []
+    "requirements": [],
+    "difficulty": 1
   },
   {
     "id": "quest_getting_ahead",
     "name": "Getting Ahead",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, short.\nStart: Talk to Gordon on his farm south of the Farming Guild.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Getting_Ahead",
     "priority": 5,
@@ -1477,13 +1789,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Perilous Moons"
       }
+    ],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 45
+      }
     ]
   },
   {
     "id": "quest_ghosts_ahoy",
     "name": "Ghosts Ahoy",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, medium.\nStart: Talk to Velorina in Port Phasmatys.\nHardest fight: Giant lobster (level 32).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Ghosts_Ahoy",
     "priority": 5,
@@ -1506,23 +1826,33 @@
         "type": "QUEST_COMPLETE",
         "value": "The Restless Ghost"
       }
+    ],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 15
+      }
     ]
   },
   {
     "id": "quest_goblin_diplomacy",
     "name": "Goblin Diplomacy",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Novice quest, very short. Free to play.\nStart: Talk to General Bentnoze or General Wartface in Goblin Village.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Goblin_Diplomacy",
     "priority": 5,
-    "requirements": []
+    "requirements": [],
+    "difficulty": 1,
+    "freeToPlay": true
   },
   {
     "id": "quest_grim_tales",
     "name": "Grim Tales",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Master quest, medium.\nStart: Talk to Sylas in Taverley, just south of the house portal.\nHardest fight: Glod (level 138).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Grim_Tales",
     "priority": 5,
@@ -1556,13 +1886,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Witch's House"
       }
+    ],
+    "difficulty": 4,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 55
+      }
     ]
   },
   {
     "id": "quest_haunted_mine",
     "name": "Haunted Mine",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Experienced quest, short.\nStart: Talk to the Zealot by the Abandoned Mine in the south-western corner of Morytania.\nHardest fight: Treus Dayth (level 95).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Haunted_Mine",
     "priority": 5,
@@ -1576,23 +1914,39 @@
         "type": "QUEST_COMPLETE",
         "value": "Priest in Peril"
       }
+    ],
+    "difficulty": 3,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 50
+      }
     ]
   },
   {
     "id": "quest_hazeel_cult",
     "name": "Hazeel Cult",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Novice quest, very short.\nStart: Talk to Ceril Carnillean in East Ardougne, just north of the Clock Tower.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Hazeel_Cult",
     "priority": 5,
-    "requirements": []
+    "requirements": [],
+    "difficulty": 1,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 10
+      }
+    ]
   },
   {
     "id": "quest_heroes_quest",
     "name": "Heroes' Quest",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Experienced quest, medium.\nStart: Talk to Achietties by the entrance to the Heroes' Guild, between Taverley and Burthorpe.\nHardest fight: Ice Queen (level 111).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Heroes'_Quest",
     "priority": 5,
@@ -1638,23 +1992,44 @@
         "type": "QUEST_COMPLETE",
         "value": "Dragon Slayer I"
       }
+    ],
+    "difficulty": 3,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 50
+      }
     ]
   },
   {
     "id": "quest_his_faithful_servants",
     "name": "His Faithful Servants",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Experienced quest, very short.\nStart: Speak to the Strange Old Man wandering in the Barrows, east of Mort'ton.\nHardest fight: Verac the Defiled (level 115).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/His_Faithful_Servants",
     "priority": 5,
-    "requirements": []
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Priest in Peril"
+      }
+    ],
+    "difficulty": 3,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 70
+      }
+    ]
   },
   {
     "id": "quest_holy_grail",
     "name": "Holy Grail",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, short.\nStart: Talk to King Arthur in Camelot.\nHardest fight: Black Knight Titan (level 120).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Holy_Grail",
     "priority": 5,
@@ -1668,13 +2043,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Merlin's Crystal"
       }
+    ],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 50
+      }
     ]
   },
   {
     "id": "quest_horror_from_the_deep",
     "name": "Horror from the Deep",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, short.\nStart: Talk to Larrissa outside the Lighthouse north of Barbarian Outpost.\nHardest fight: Dagannoth Mother (level 100).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Horror_from_the_Deep",
     "priority": 5,
@@ -1688,13 +2071,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Alfred Grimhand's Barcrawl"
       }
+    ],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 50
+      }
     ]
   },
   {
     "id": "quest_icthlarin_s_little_helper",
     "name": "Icthlarin's Little Helper",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, medium.\nStart: Talk to the wanderer in the camp west of the Agility Pyramid.\nHardest fight: Possessed Priest (level 91).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Icthlarin's_Little_Helper",
     "priority": 5,
@@ -1703,23 +2094,33 @@
         "type": "QUEST_COMPLETE",
         "value": "Gertrude's Cat"
       }
+    ],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 50
+      }
     ]
   },
   {
     "id": "quest_imp_catcher",
     "name": "Imp Catcher",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Novice quest, short. Free to play.\nStart: Talk to Wizard Mizgog on the top floor of the Wizards' Tower.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Imp_Catcher",
     "priority": 5,
-    "requirements": []
+    "requirements": [],
+    "difficulty": 1,
+    "freeToPlay": true
   },
   {
     "id": "quest_in_aid_of_the_myreque",
     "name": "In Aid of the Myreque",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, medium.\nStart: Talk to Veliaf Hurtz in the Myreque Hideout below the Canifis pub.\nHardest fight: Vampyre Juvinates (level 75).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/In_Aid_of_the_Myreque",
     "priority": 5,
@@ -1748,13 +2149,21 @@
         "type": "QUEST_COMPLETE",
         "value": "In Search of the Myreque"
       }
+    ],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 45
+      }
     ]
   },
   {
     "id": "quest_in_search_of_the_myreque",
     "name": "In Search of the Myreque",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, short.\nStart: Talk to Vanstrom Klause at the Hair of the Dog tavern in Canifis.\nHardest fight: Skeleton Hellhound (level 97).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/In_Search_of_the_Myreque",
     "priority": 5,
@@ -1768,13 +2177,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Nature Spirit"
       }
+    ],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 45
+      }
     ]
   },
   {
     "id": "quest_jungle_potion",
     "name": "Jungle Potion",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Novice quest, short.\nStart: Talk to Trufitus in Tai Bwo Wannai.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Jungle_Potion",
     "priority": 5,
@@ -1788,13 +2205,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Druidic Ritual"
       }
+    ],
+    "difficulty": 1,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 20
+      }
     ]
   },
   {
     "id": "quest_king_s_ransom",
     "name": "King's Ransom",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Experienced quest, medium.\nStart: Talk to the Gossip outside Sinclair Mansion.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/King's_Ransom",
     "priority": 5,
@@ -1825,23 +2250,29 @@
         "type": "QUEST_COMPLETE",
         "value": "One Small Favour"
       }
-    ]
+    ],
+    "difficulty": 3
   },
   {
     "id": "quest_knight_waves_training_grounds",
     "name": "Knight Waves Training Grounds",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Quest.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Knight_Waves_Training_Grounds",
     "priority": 5,
-    "requirements": []
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "King's Ransom"
+      }
+    ]
   },
   {
     "id": "quest_lair_of_tarn_razorlor",
     "name": "Lair of Tarn Razorlor",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Experienced quest, medium.\nStart: Enter the Lair of Tarn Razorlor.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Lair_of_Tarn_Razorlor",
     "priority": 5,
@@ -1851,13 +2282,21 @@
         "value": "SLAYER",
         "threshold": 40
       }
+    ],
+    "difficulty": 3,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 50
+      }
     ]
   },
   {
     "id": "quest_land_of_the_goblins",
     "name": "Land of the Goblins",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Experienced quest, medium.\nStart: Talk to Grubfoot in the Dorgesh-Kaan mine.\nHardest fight: Strongbones (level 184).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Land_of_the_Goblins",
     "priority": 5,
@@ -1890,13 +2329,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Fishing Contest"
       }
+    ],
+    "difficulty": 3,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 65
+      }
     ]
   },
   {
     "id": "quest_legends_quest",
     "name": "Legends' Quest",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Master quest, long.\nStart: Talk to the Legends' Guards just outside of the Legends' Guild.\nHardest fight: Nezikchened (level 187).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Legends'_Quest",
     "priority": 5,
@@ -1976,13 +2423,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Waterfall Quest"
       }
+    ],
+    "difficulty": 4,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 65
+      }
     ]
   },
   {
     "id": "quest_lost_city",
     "name": "Lost City",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, short.\nStart: Talk to the warrior in the north-western corner of the Lumbridge Swamp.\nHardest fight: Tree Spirit (level 101).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Lost_City",
     "priority": 5,
@@ -1997,13 +2452,21 @@
         "value": "WOODCUTTING",
         "threshold": 36
       }
+    ],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 45
+      }
     ]
   },
   {
     "id": "quest_lunar_diplomacy",
     "name": "Lunar Diplomacy",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Experienced quest, long.\nStart: Talk to Lokar Searunner at the westernmost dock of Rellekka.\nHardest fight: Suqah (level 111).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Lunar_Diplomacy",
     "priority": 5,
@@ -2059,13 +2522,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Shilo Village"
       }
+    ],
+    "difficulty": 3,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 50
+      }
     ]
   },
   {
     "id": "quest_mage_arena_i",
     "name": "Mage Arena I",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Experienced quest, short.\nStart: Speak to Kolodion at the Mage Arena bank located in level 53 Wilderness.\nHardest fight: Kolodion in the form of a Black Demon (level 112).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Mage_Arena_I",
     "priority": 5,
@@ -2075,13 +2546,21 @@
         "value": "MAGIC",
         "threshold": 60
       }
+    ],
+    "difficulty": 3,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 55
+      }
     ]
   },
   {
     "id": "quest_making_friends_with_my_arm",
     "name": "Making Friends with My Arm",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Master quest, medium.\nStart: Talk to Burntmeat in the Troll Stronghold's kitchen.\nHardest fight: Mother (level 198).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Making_Friends_with_My_Arm",
     "priority": 5,
@@ -2122,13 +2601,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Romeo & Juliet"
       }
+    ],
+    "difficulty": 4,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 65
+      }
     ]
   },
   {
     "id": "quest_making_history",
     "name": "Making History",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, short.\nStart: Talk to Jorral in the outpost north-west of West Ardougne.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Making_History",
     "priority": 5,
@@ -2141,33 +2628,44 @@
         "type": "QUEST_COMPLETE",
         "value": "The Restless Ghost"
       }
-    ]
+    ],
+    "difficulty": 2
   },
   {
     "id": "quest_merlin_s_crystal",
     "name": "Merlin's Crystal",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, short.\nStart: Talk to King Arthur in Camelot.\nHardest fight: Sir Mordred (level 39).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Merlin's_Crystal",
     "priority": 5,
-    "requirements": []
+    "requirements": [],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 20
+      }
+    ]
   },
   {
     "id": "quest_misthalin_mystery",
     "name": "Misthalin Mystery",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Novice quest, short. Free to play.\nStart: Talk to Abigale or Hewey in the south-eastern corner of Lumbridge Swamp, near the fishing spots.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Misthalin_Mystery",
     "priority": 5,
-    "requirements": []
+    "requirements": [],
+    "difficulty": 1,
+    "freeToPlay": true
   },
   {
     "id": "quest_monkey_madness_i",
     "name": "Monkey Madness I",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Master quest, long.\nStart: Talk to King Narnode Shareen in the Grand Tree.\nHardest fight: Jungle Demon (level 195).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Monkey_Madness_I",
     "priority": 5,
@@ -2180,13 +2678,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Tree Gnome Village"
       }
+    ],
+    "difficulty": 4,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 65
+      }
     ]
   },
   {
     "id": "quest_monkey_madness_ii",
     "name": "Monkey Madness II",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Grandmaster quest, very long.\nStart: Talk to King Narnode Shareen in the Grand Tree.\nHardest fight: Glough (level 431).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Monkey_Madness_II",
     "priority": 5,
@@ -2241,13 +2747,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Watchtower"
       }
+    ],
+    "difficulty": 5,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 90
+      }
     ]
   },
   {
     "id": "quest_mountain_daughter",
     "name": "Mountain Daughter",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, medium.\nStart: Talk to Hamal the Chieftain in the Mountain Camp east of Rellekka (to access the camp, see below).\nHardest fight: Kendal (level 70).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Mountain_Daughter",
     "priority": 5,
@@ -2257,13 +2771,21 @@
         "value": "AGILITY",
         "threshold": 20
       }
+    ],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 40
+      }
     ]
   },
   {
     "id": "quest_mourning_s_end_part_i",
     "name": "Mourning's End Part I",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Master quest, medium.\nStart: Talk to Eluned inside the elven woods of Isafdar.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Mourning's_End_Part_I",
     "priority": 5,
@@ -2290,13 +2812,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Sheep Herder"
       }
+    ],
+    "difficulty": 4,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 60
+      }
     ]
   },
   {
     "id": "quest_mourning_s_end_part_ii",
     "name": "Mourning's End Part II",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Master quest, long.\nStart: Talk to Arianwyn in Lletya.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Mourning's_End_Part_II",
     "priority": 5,
@@ -2305,23 +2835,32 @@
         "type": "QUEST_COMPLETE",
         "value": "Mourning's End Part I"
       }
+    ],
+    "difficulty": 4,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 65
+      }
     ]
   },
   {
     "id": "quest_murder_mystery",
     "name": "Murder Mystery",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Novice quest, short.\nStart: Talk to any guard around the Sinclair Mansion, north of Seers' Village and Camelot.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Murder_Mystery",
     "priority": 5,
-    "requirements": []
+    "requirements": [],
+    "difficulty": 1
   },
   {
     "id": "quest_my_arm_s_big_adventure",
     "name": "My Arm's Big Adventure",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Experienced quest, medium.\nStart: Talk to Burntmeat in the Troll Stronghold kitchen.\nHardest fight: Giant Roc (level 172).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/My_Arm's_Big_Adventure",
     "priority": 5,
@@ -2348,13 +2887,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Jungle Potion"
       }
+    ],
+    "difficulty": 3,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 55
+      }
     ]
   },
   {
     "id": "quest_nature_spirit",
     "name": "Nature Spirit",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, short.\nStart: Talk to Drezel in the basement of the Paterdomus Temple by the northern end of the River Salve.\nHardest fight: Ghasts (level 30).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Nature_Spirit",
     "priority": 5,
@@ -2367,13 +2914,21 @@
         "type": "QUEST_COMPLETE",
         "value": "The Restless Ghost"
       }
+    ],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 20
+      }
     ]
   },
   {
     "id": "quest_olaf_s_quest",
     "name": "Olaf's Quest",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, short.\nStart: Talk to Olaf Hradson east of Rellekka, just south of the Rellekka Hunter area.\nHardest fight: Ulfric (level 100).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Olaf's_Quest",
     "priority": 5,
@@ -2392,13 +2947,21 @@
         "type": "QUEST_COMPLETE",
         "value": "The Fremennik Trials"
       }
+    ],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 50
+      }
     ]
   },
   {
     "id": "quest_one_small_favour",
     "name": "One Small Favour",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Experienced quest, long.\nStart: Talk to Yanni Salika in Shilo Village.\nHardest fight: Slagilith (level 92).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/One_Small_Favour",
     "priority": 5,
@@ -2431,23 +2994,32 @@
         "type": "QUEST_COMPLETE",
         "value": "Shilo Village"
       }
+    ],
+    "difficulty": 3,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 45
+      }
     ]
   },
   {
     "id": "quest_pandemonium",
     "name": "Pandemonium",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Novice quest, short.\nStart: Talk to Will and Anne on the docks of Port Sarim.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Pandemonium",
     "priority": 5,
-    "requirements": []
+    "requirements": [],
+    "difficulty": 1
   },
   {
     "id": "quest_perilous_moons",
     "name": "Perilous Moons",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Master quest, medium.\nStart: Talk to Zuma or Attala at the entrance to Cam Torum.\nHardest fight: Blue Moon (level 329).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Perilous_Moons",
     "priority": 5,
@@ -2481,63 +3053,99 @@
         "type": "QUEST_COMPLETE",
         "value": "Twilight's Promise"
       }
+    ],
+    "difficulty": 4,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 75
+      }
     ]
   },
   {
     "id": "quest_pirate_s_treasure",
     "name": "Pirate's Treasure",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Novice quest, very short. Free to play.\nStart: Talk to Redbeard Frank at the northernmost dock at Port Sarim, just outside The Rusty Anchor.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Pirate's_Treasure",
     "priority": 5,
-    "requirements": []
+    "requirements": [],
+    "difficulty": 1,
+    "freeToPlay": true
   },
   {
     "id": "quest_plague_city",
     "name": "Plague City",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Novice quest, very short.\nStart: Talk to Edmond in the most north-western house of East Ardougne.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Plague_City",
     "priority": 5,
-    "requirements": []
+    "requirements": [],
+    "difficulty": 1
   },
   {
     "id": "quest_priest_in_peril",
     "name": "Priest in Peril",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Novice quest, short.\nStart: Talk to King Roald in the Varrock Palace.\nHardest fight: Temple guardian dog (level 30).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Priest_in_Peril",
     "priority": 5,
-    "requirements": []
+    "requirements": [],
+    "difficulty": 1,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 15
+      }
+    ]
   },
   {
     "id": "quest_prince_ali_rescue",
     "name": "Prince Ali Rescue",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Novice quest, short. Free to play.\nStart: Talk to Hassan in the palace at Al Kharid.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Prince_Ali_Rescue",
     "priority": 5,
-    "requirements": []
+    "requirements": [],
+    "difficulty": 1,
+    "freeToPlay": true,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 10
+      }
+    ]
   },
   {
     "id": "quest_rag_and_bone_man_i",
     "name": "Rag and Bone Man I",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Novice quest, short.\nStart: Talk to the Odd Old Man in Silvarea north-east of Varrock, by the Limestone Mine.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Rag_and_Bone_Man_I",
     "priority": 5,
-    "requirements": []
+    "requirements": [],
+    "difficulty": 1,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 15
+      }
+    ]
   },
   {
     "id": "quest_rag_and_bone_man_ii",
     "name": "Rag and Bone Man II",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Experienced quest, medium.\nStart: Talk to the Odd Old Man in Silvarea north-east of Varrock, by the Limestone Mine.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Rag_and_Bone_Man_II",
     "priority": 5,
@@ -2560,13 +3168,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Skippy and the Mogres"
       }
+    ],
+    "difficulty": 3,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 40
+      }
     ]
   },
   {
     "id": "quest_recipe_for_disaster",
     "name": "Recipe for Disaster",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Quest, very long.\nStart: Talk to the Cook in the kitchen of Lumbridge Castle.\nHardest fight: Black dragon (level 227).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Recipe_for_Disaster",
     "priority": 5,
@@ -2699,7 +3315,7 @@
     "id": "quest_recipe_for_disaster_another_cook_s_quest",
     "name": "Recipe for Disaster - Another Cook's Quest",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Part of Recipe for Disaster, short.\nStart: Talk to the Cook in Lumbridge Castle's kitchen.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Recipe_for_Disaster_-_Another_Cook's_Quest",
     "priority": 5,
@@ -2719,7 +3335,7 @@
     "id": "quest_recipe_for_disaster_culinaromancer",
     "name": "Recipe for Disaster - Culinaromancer",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Part of Recipe for Disaster, short.\nStart: Release each member of the council from the Culinaromancer's spell.\nHardest fight: Flambeed (level 149).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Recipe_for_Disaster_-_Culinaromancer",
     "priority": 5,
@@ -2731,11 +3347,43 @@
       },
       {
         "type": "QUEST_COMPLETE",
-        "value": "Recipe for Disaster - King Awowogei"
+        "value": "Desert Treasure I"
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Horror from the Deep"
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Recipe for Disaster - Evil Dave"
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Recipe for Disaster - Wartface & Bentnoze"
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Recipe for Disaster - Lumbridge Guide"
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Recipe for Disaster - Mountain Dwarf"
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Recipe for Disaster - Pirate Pete"
       },
       {
         "type": "QUEST_COMPLETE",
         "value": "Recipe for Disaster - Sir Amik Varze"
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Recipe for Disaster - Skrach Uglogwee"
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Recipe for Disaster - King Awowogei"
       }
     ]
   },
@@ -2743,7 +3391,7 @@
     "id": "quest_recipe_for_disaster_evil_dave",
     "name": "Recipe for Disaster - Evil Dave",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Part of Recipe for Disaster, medium.\nStart: Inspect Evil Dave in the Lumbridge Castle dining room.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Recipe_for_Disaster_-_Evil_Dave",
     "priority": 5,
@@ -2752,6 +3400,18 @@
         "type": "SKILL_LEVEL",
         "value": "COOKING",
         "threshold": 25
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Gertrude's Cat"
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Recipe for Disaster - Another Cook's Quest"
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Shadow of the Storm"
       }
     ]
   },
@@ -2759,7 +3419,7 @@
     "id": "quest_recipe_for_disaster_king_awowogei",
     "name": "Recipe for Disaster - King Awowogei",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Part of Recipe for Disaster, long.\nStart: Inspect Awowogei in the Lumbridge Castle dining room.\nHardest fight: Monkey guard (level 167).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Recipe_for_Disaster_-_King_Awowogei",
     "priority": 5,
@@ -2775,17 +3435,19 @@
         "threshold": 70
       },
       {
-        "type": "SKILL_LEVEL",
-        "value": "CRAFTING",
-        "threshold": 48
-      },
-      {
         "type": "QUEST_COMPLETE",
         "value": "Monkey Madness I"
       },
       {
         "type": "QUEST_COMPLETE",
-        "value": "Recipe for Disaster"
+        "value": "Recipe for Disaster - Another Cook's Quest"
+      }
+    ],
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 65
       }
     ]
   },
@@ -2793,7 +3455,7 @@
     "id": "quest_recipe_for_disaster_lumbridge_guide",
     "name": "Recipe for Disaster - Lumbridge Guide",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Part of Recipe for Disaster, short.\nStart: Inspect the Lumbridge Guide in the Lumbridge Castle dining room.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Recipe_for_Disaster_-_Lumbridge_Guide",
     "priority": 5,
@@ -2802,6 +3464,53 @@
         "type": "SKILL_LEVEL",
         "value": "COOKING",
         "threshold": 40
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Big Chompy Bird Hunting"
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Biohazard"
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Demon Slayer"
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Murder Mystery"
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Nature Spirit"
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Recipe for Disaster - Another Cook's Quest"
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Witch's House"
+      }
+    ]
+  },
+  {
+    "id": "quest_recipe_for_disaster_mountain_dwarf",
+    "name": "Recipe for Disaster - Mountain Dwarf",
+    "category": "QUEST",
+    "description": "Part of Recipe for Disaster, short.\nStart: Inspect the frozen dwarf in the Lumbridge Castle dining room.",
+    "reasonTemplate": "You meet the requirements for this quest",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Recipe_for_Disaster_-_Mountain_Dwarf",
+    "priority": 5,
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Recipe for Disaster - Another Cook's Quest"
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Fishing Contest"
       }
     ]
   },
@@ -2809,7 +3518,7 @@
     "id": "quest_recipe_for_disaster_pirate_pete",
     "name": "Recipe for Disaster - Pirate Pete",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Part of Recipe for Disaster, medium.\nStart: Inspect Pirate Pete in the Lumbridge Castle dining room.\nHardest fight: Mudskippers (level 30).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Recipe_for_Disaster_-_Pirate_Pete",
     "priority": 5,
@@ -2829,7 +3538,7 @@
     "id": "quest_recipe_for_disaster_sir_amik_varze",
     "name": "Recipe for Disaster - Sir Amik Varze",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Part of Recipe for Disaster, medium.\nStart: Inspect Sir Amik Varze in the Lumbridge Castle dining room.\nHardest fight: Black dragon (level 227).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Recipe_for_Disaster_-_Sir_Amik_Varze",
     "priority": 5,
@@ -2841,11 +3550,38 @@
       },
       {
         "type": "QUEST_COMPLETE",
-        "value": "Recipe for Disaster"
+        "value": "Legends' Quest"
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Family Crest"
       },
       {
         "type": "QUEST_COMPLETE",
         "value": "Heroes' Quest"
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Recipe for Disaster - Another Cook's Quest"
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Shilo Village"
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Underground Pass"
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Waterfall Quest"
+      }
+    ],
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 70
       }
     ]
   },
@@ -2853,7 +3589,7 @@
     "id": "quest_recipe_for_disaster_skrach_uglogwee",
     "name": "Recipe for Disaster - Skrach Uglogwee",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Part of Recipe for Disaster, medium.\nStart: Inspect Skrach Uglogwee in the Lumbridge Castle dining room.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Recipe_for_Disaster_-_Skrach_Uglogwee",
     "priority": 5,
@@ -2867,6 +3603,33 @@
         "type": "SKILL_LEVEL",
         "value": "FIREMAKING",
         "threshold": 20
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Big Chompy Bird Hunting"
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Recipe for Disaster - Another Cook's Quest"
+      }
+    ]
+  },
+  {
+    "id": "quest_recipe_for_disaster_wartface_bentnoze",
+    "name": "Recipe for Disaster - Wartface & Bentnoze",
+    "category": "QUEST",
+    "description": "Part of Recipe for Disaster, short.\nStart: Inspect one of the goblin generals in the Lumbridge Castle dining room.",
+    "reasonTemplate": "You meet the requirements for this quest",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Recipe_for_Disaster_-_Wartface_&_Bentnoze",
+    "priority": 5,
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Recipe for Disaster - Another Cook's Quest"
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Goblin Diplomacy"
       }
     ]
   },
@@ -2874,7 +3637,7 @@
     "id": "quest_recruitment_drive",
     "name": "Recruitment Drive",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Novice quest, short.\nStart: Talk to Sir Amik Varze on the ground floor of the White Knights' Castle's western tower in Falador.\nHardest fight: Sir Leye (level 20).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Recruitment_Drive",
     "priority": 5,
@@ -2887,13 +3650,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Druidic Ritual"
       }
+    ],
+    "difficulty": 1,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 10
+      }
     ]
   },
   {
     "id": "quest_regicide",
     "name": "Regicide",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Experienced quest, long.\nStart: Talk to King Lathas on the ground floor of Ardougne Castle.\nHardest fight: Tyras guard (level 110).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Regicide",
     "priority": 5,
@@ -2912,23 +3683,33 @@
         "type": "QUEST_COMPLETE",
         "value": "Underground Pass"
       }
+    ],
+    "difficulty": 3,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 60
+      }
     ]
   },
   {
     "id": "quest_romeo_juliet",
     "name": "Romeo & Juliet",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Novice quest, short. Free to play.\nStart: Talk to Romeo in Varrock Square.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Romeo_&_Juliet",
     "priority": 5,
-    "requirements": []
+    "requirements": [],
+    "difficulty": 1,
+    "freeToPlay": true
   },
   {
     "id": "quest_roving_elves",
     "name": "Roving Elves",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Experienced quest, short.\nStart: Talk to Islwyn inside the elven woods of Isafdar.\nHardest fight: Moss Guardian (level 84).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Roving_Elves",
     "priority": 5,
@@ -2946,13 +3727,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Waterfall Quest"
       }
+    ],
+    "difficulty": 3,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 60
+      }
     ]
   },
   {
     "id": "quest_royal_trouble",
     "name": "Royal Trouble",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Experienced quest, medium.\nStart: Talk to Advisor Ghrim in Miscellania Castle.\nHardest fight: Giant Sea Snake (level 149).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Royal_Trouble",
     "priority": 5,
@@ -2971,13 +3760,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Throne of Miscellania"
       }
+    ],
+    "difficulty": 3,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 50
+      }
     ]
   },
   {
     "id": "quest_rum_deal",
     "name": "Rum Deal",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Experienced quest, medium.\nStart: Talk to Pirate Pete on the dock north of Port Phasmatys.\nHardest fight: Evil spirit (level 150).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Rum_Deal",
     "priority": 5,
@@ -3015,23 +3812,33 @@
         "type": "QUEST_COMPLETE",
         "value": "Priest in Peril"
       }
+    ],
+    "difficulty": 3,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 50
+      }
     ]
   },
   {
     "id": "quest_rune_mysteries",
     "name": "Rune Mysteries",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Novice quest, short. Free to play.\nStart: Talk to Duke Horacio on the ground floor of Lumbridge Castle.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Rune_Mysteries",
     "priority": 5,
-    "requirements": []
+    "requirements": [],
+    "difficulty": 1,
+    "freeToPlay": true
   },
   {
     "id": "quest_scorpion_catcher",
     "name": "Scorpion Catcher",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, short.\nStart: Talk to Thormac at the top floor of the Sorcerer's Tower, south-east of the Ranging Guild.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Scorpion_Catcher",
     "priority": 5,
@@ -3045,13 +3852,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Alfred Grimhand's Barcrawl"
       }
+    ],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 40
+      }
     ]
   },
   {
     "id": "quest_scrambled",
     "name": "Scrambled!",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, short.\nStart: Talk to Alan at the temple of Tal Teok north of Tal Teklan.\nHardest fight: Red dragon (level 106).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Scrambled!",
     "priority": 5,
@@ -3075,13 +3890,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Children of the Sun"
       }
+    ],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 50
+      }
     ]
   },
   {
     "id": "quest_sea_slug",
     "name": "Sea Slug",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, short.\nStart: Talk to Caroline just north of Witchaven.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Sea_Slug",
     "priority": 5,
@@ -3091,13 +3914,14 @@
         "value": "FIREMAKING",
         "threshold": 30
       }
-    ]
+    ],
+    "difficulty": 2
   },
   {
     "id": "quest_secrets_of_the_north",
     "name": "Secrets of the North",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Master quest, medium.\nStart: Talk to the guard outside of the Carnillean Mansion in the south-western corner of East Ardougne.\nHardest fight: Strange Creature (level 368).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Secrets_of_the_North",
     "priority": 5,
@@ -3133,13 +3957,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Hazeel Cult"
       }
+    ],
+    "difficulty": 4,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 85
+      }
     ]
   },
   {
     "id": "quest_shades_of_mort_ton",
     "name": "Shades of Mort'ton",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, short.\nStart: Search the shelf in the southern-western house of Mort'ton.\nHardest fight: Loar Shades (level 40).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Shades_of_Mort'ton",
     "priority": 5,
@@ -3163,13 +3995,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Priest in Peril"
       }
+    ],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 25
+      }
     ]
   },
   {
     "id": "quest_shadow_of_the_storm",
     "name": "Shadow of the Storm",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, medium.\nStart: Talk to Father Reen south of Al Kharid bank.\nHardest fight: Agrith-Naar (level 100).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Shadow_of_the_Storm",
     "priority": 5,
@@ -3187,43 +4027,63 @@
         "type": "QUEST_COMPLETE",
         "value": "Demon Slayer"
       }
+    ],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 50
+      }
     ]
   },
   {
     "id": "quest_sheep_herder",
     "name": "Sheep Herder",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Novice quest, short.\nStart: Talk to Councillor Halgrive outside of the East Ardougne church.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Sheep_Herder",
     "priority": 5,
-    "requirements": []
+    "requirements": [],
+    "difficulty": 1
   },
   {
     "id": "quest_sheep_shearer",
     "name": "Sheep Shearer",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Novice quest, very short. Free to play.\nStart: Talk to Fred the Farmer in the house by the sheep pen north of Lumbridge Castle.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Sheep_Shearer",
     "priority": 5,
-    "requirements": []
+    "requirements": [],
+    "difficulty": 1,
+    "freeToPlay": true
   },
   {
     "id": "quest_shield_of_arrav",
     "name": "Shield of Arrav",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Novice quest, short. Free to play.\nStart: Talk to Reldo in the Varrock library, located within the northern end of Varrock Castle.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Shield_of_Arrav",
     "priority": 5,
-    "requirements": []
+    "requirements": [],
+    "difficulty": 1,
+    "freeToPlay": true,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 10
+      }
+    ]
   },
   {
     "id": "quest_shilo_village",
     "name": "Shilo Village",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, medium.\nStart: Talk to Mosol Rei outside of Shilo Village in the south part of Karamja.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Shilo_Village",
     "priority": 5,
@@ -3242,13 +4102,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Jungle Potion"
       }
+    ],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 45
+      }
     ]
   },
   {
     "id": "quest_sins_of_the_father",
     "name": "Sins of the Father",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Master quest, long.\nStart: Talk to Veliaf Hurtz outside the church in Slepe.\nHardest fight: Vanstrom Klause (level 459).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Sins_of_the_Father",
     "priority": 5,
@@ -3296,13 +4164,21 @@
         "type": "QUEST_COMPLETE",
         "value": "A Taste of Hope"
       }
+    ],
+    "difficulty": 4,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 95
+      }
     ]
   },
   {
     "id": "quest_skippy_and_the_mogres",
     "name": "Skippy and the Mogres",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Novice quest, very short.\nStart: Speak to Skippy located south-east of the town of Rimmington.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Skippy_and_the_Mogres",
     "priority": 5,
@@ -3312,13 +4188,14 @@
         "value": "COOKING",
         "threshold": 20
       }
-    ]
+    ],
+    "difficulty": 1
   },
   {
     "id": "quest_sleeping_giants",
     "name": "Sleeping Giants",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, very short.\nStart: Talk to Kovac at the Giants' Plateau, east of Al Kharid.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Sleeping_Giants",
     "priority": 5,
@@ -3328,13 +4205,14 @@
         "value": "SMITHING",
         "threshold": 15
       }
-    ]
+    ],
+    "difficulty": 2
   },
   {
     "id": "quest_song_of_the_elves",
     "name": "Song of the Elves",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Grandmaster quest, very long.\nStart: Talk to Edmond in East Ardougne, at his home north of the Flying Horse Inn.\nHardest fight: Fragment of Seren (level 494).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Song_of_the_Elves",
     "priority": 5,
@@ -3391,13 +4269,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Druidic Ritual"
       }
+    ],
+    "difficulty": 5,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 95
+      }
     ]
   },
   {
     "id": "quest_spirits_of_the_elid",
     "name": "Spirits of the Elid",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, short.\nStart: Talk to Awusah the Mayor in Nardah.\nHardest fight: Black golem (level 75).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Spirits_of_the_Elid",
     "priority": 5,
@@ -3422,13 +4308,21 @@
         "value": "THIEVING",
         "threshold": 37
       }
+    ],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 40
+      }
     ]
   },
   {
     "id": "quest_swan_song",
     "name": "Swan Song",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Master quest, medium.\nStart: Talk to Herman Caranos in the Piscatoris Fishing Colony, accessed via a boat trip from the river to the west of the Tree Gnome Stronghold.\nHardest fight: Sea Troll Queen (level 170).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Swan_Song",
     "priority": 5,
@@ -3476,13 +4370,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Garden of Tranquillity"
       }
+    ],
+    "difficulty": 4,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 60
+      }
     ]
   },
   {
     "id": "quest_tai_bwo_wannai_trio",
     "name": "Tai Bwo Wannai Trio",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, medium.\nStart: Talk to Timfraku in his house in Tai Bwo Wannai.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Tai_Bwo_Wannai_Trio",
     "priority": 5,
@@ -3506,13 +4408,14 @@
         "type": "QUEST_COMPLETE",
         "value": "Jungle Potion"
       }
-    ]
+    ],
+    "difficulty": 2
   },
   {
     "id": "quest_tale_of_the_righteous",
     "name": "Tale of the Righteous",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, short.\nStart: Talk to Phileas Rimor in his house west of The Cloak and Stagger tavern in Shayzien.\nHardest fight: Corrupt Lizardman (level 46).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Tale_of_the_Righteous",
     "priority": 5,
@@ -3531,13 +4434,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Client of Kourend"
       }
+    ],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 20
+      }
     ]
   },
   {
     "id": "quest_tears_of_guthix",
     "name": "Tears of Guthix",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, very short.\nStart: Talk to Juna, deep inside the Lumbridge Swamp Caves.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Tears_of_Guthix",
     "priority": 5,
@@ -3570,13 +4481,14 @@
         "type": "QUEST_COMPLETE",
         "value": "Waterfall Quest"
       }
-    ]
+    ],
+    "difficulty": 2
   },
   {
     "id": "quest_temple_of_ikov",
     "name": "Temple of Ikov",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, medium.\nStart: Talk to Lucien at the Flying Horse Inn in the north-western corner of East Ardougne.\nHardest fight: Fire Warrior of Lesarkus (level 84).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Temple_of_Ikov",
     "priority": 5,
@@ -3591,13 +4503,21 @@
         "value": "THIEVING",
         "threshold": 42
       }
+    ],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 45
+      }
     ]
   },
   {
     "id": "quest_temple_of_the_eye",
     "name": "Temple of the Eye",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, short.\nStart: Talk to Wizard Persten north of Al Kharid, near the gate from Lumbridge.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Temple_of_the_Eye",
     "priority": 5,
@@ -3611,13 +4531,14 @@
         "type": "QUEST_COMPLETE",
         "value": "Enter the Abyss"
       }
-    ]
+    ],
+    "difficulty": 2
   },
   {
     "id": "quest_the_ascent_of_arceuus",
     "name": "The Ascent of Arceuus",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, short.\nStart: Talk to Mori in Arceuus.\nHardest fight: Trapped Soul (level 30).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/The_Ascent_of_Arceuus",
     "priority": 5,
@@ -3631,13 +4552,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Client of Kourend"
       }
+    ],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 15
+      }
     ]
   },
   {
     "id": "quest_the_blood_moon_rises",
     "name": "The Blood Moon Rises",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Grandmaster quest, very long.\nStart: Talk to Sarius Guile in the Icyene Graveyard.\nHardest fight: Lowerniel Drakan (level 1063).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/The_Blood_Moon_Rises",
     "priority": 5,
@@ -3700,13 +4629,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Sins of the Father"
       }
+    ],
+    "difficulty": 5,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 110
+      }
     ]
   },
   {
     "id": "quest_the_curse_of_arrav",
     "name": "The Curse of Arrav",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Master quest, medium.\nStart: Talk to Elias White at the Uzer Oasis.\nHardest fight: Arrav (level 339).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/The_Curse_of_Arrav",
     "priority": 5,
@@ -3749,13 +4686,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Troll Romance"
       }
+    ],
+    "difficulty": 4,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 85
+      }
     ]
   },
   {
     "id": "quest_the_depths_of_despair",
     "name": "The Depths of Despair",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, short.\nStart: Talk to Lord Kandur Hosidius at his home in Hosidius, north-west of the Vinery.\nHardest fight: Sand Snake (level 36).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/The_Depths_of_Despair",
     "priority": 5,
@@ -3769,13 +4714,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Client of Kourend"
       }
+    ],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 15
+      }
     ]
   },
   {
     "id": "quest_the_dig_site",
     "name": "The Dig Site",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, medium.\nStart: Talk to an examiner in the Exam Centre south of the Digsite.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/The_Dig_Site",
     "priority": 5,
@@ -3799,13 +4752,14 @@
         "type": "QUEST_COMPLETE",
         "value": "Druidic Ritual"
       }
-    ]
+    ],
+    "difficulty": 2
   },
   {
     "id": "quest_the_eyes_of_glouphrie",
     "name": "The Eyes of Glouphrie",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, medium.\nStart: Talk to Brimstail in his cave south-west side of the Tree Gnome Stronghold, directly west of the bank near the Stronghold Slayer Cave.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/The_Eyes_of_Glouphrie",
     "priority": 5,
@@ -3824,13 +4778,14 @@
         "type": "QUEST_COMPLETE",
         "value": "The Grand Tree"
       }
-    ]
+    ],
+    "difficulty": 2
   },
   {
     "id": "quest_the_feud",
     "name": "The Feud",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, medium.\nStart: Talk to Ali Morrisane east of the Gem Trader in northern Al Kharid.\nHardest fight: Tough Guy (level 75).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/The_Feud",
     "priority": 5,
@@ -3840,13 +4795,21 @@
         "value": "THIEVING",
         "threshold": 30
       }
+    ],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 40
+      }
     ]
   },
   {
     "id": "quest_the_final_dawn",
     "name": "The Final Dawn",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Master quest, long.\nStart: Talk to Servius in the Sunrise Palace.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/The_Final_Dawn",
     "priority": 5,
@@ -3874,13 +4837,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Perilous Moons"
       }
+    ],
+    "difficulty": 4,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 85
+      }
     ]
   },
   {
     "id": "quest_the_forsaken_tower",
     "name": "The Forsaken Tower",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, short.\nStart: Talk to Lady Vulcana Lovakengj in Lovakengj.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/The_Forsaken_Tower",
     "priority": 5,
@@ -3889,13 +4860,14 @@
         "type": "QUEST_COMPLETE",
         "value": "Client of Kourend"
       }
-    ]
+    ],
+    "difficulty": 2
   },
   {
     "id": "quest_the_fremennik_exiles",
     "name": "The Fremennik Exiles",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Master quest, medium.\nStart: Talk to Brundt the Chieftain in Rellekka.\nHardest fight: Jormungand (level 363).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/The_Fremennik_Exiles",
     "priority": 5,
@@ -3946,13 +4918,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Heroes' Quest"
       }
+    ],
+    "difficulty": 4,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 80
+      }
     ]
   },
   {
     "id": "quest_the_fremennik_isles",
     "name": "The Fremennik Isles",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Experienced quest, medium.\nStart: Talk to Mord Gunnars at the northernmost dock of Rellekka.\nHardest fight: Ice Troll King (level 122).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/The_Fremennik_Isles",
     "priority": 5,
@@ -3966,23 +4946,39 @@
         "type": "QUEST_COMPLETE",
         "value": "The Fremennik Trials"
       }
+    ],
+    "difficulty": 3,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 50
+      }
     ]
   },
   {
     "id": "quest_the_fremennik_trials",
     "name": "The Fremennik Trials",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, medium.\nStart: Talk to Brundt the Chieftain in the Rellekka longhall.\nHardest fight: Draugen (level 69).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/The_Fremennik_Trials",
     "priority": 5,
-    "requirements": []
+    "requirements": [],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 40
+      }
+    ]
   },
   {
     "id": "quest_the_frozen_door",
     "name": "The Frozen Door",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Master quest, short.\nStart: Receive an important letter from a messenger.\nHardest fight: K'ril Tsutsaroth (level 650).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/The_Frozen_Door",
     "priority": 5,
@@ -4011,13 +5007,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Desert Treasure I"
       }
+    ],
+    "difficulty": 4,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 90
+      }
     ]
   },
   {
     "id": "quest_the_garden_of_death",
     "name": "The Garden of Death",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, short.\nStart: Search the tent at the campsite found east of the chasm at the southern end of the Kebos Lowlands.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/The_Garden_of_Death",
     "priority": 5,
@@ -4027,13 +5031,21 @@
         "value": "FARMING",
         "threshold": 20
       }
+    ],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 20
+      }
     ]
   },
   {
     "id": "quest_the_general_s_shadow",
     "name": "The General's Shadow",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Experienced quest, medium.\nStart: Speak to the ghost of General Khazard roaming around the woods south-east of Rellekka.\nHardest fight: Ghost of Bouncer (level 160).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/The_General's_Shadow",
     "priority": 5,
@@ -4041,6 +5053,18 @@
       {
         "type": "QUEST_COMPLETE",
         "value": "Desert Treasure I"
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Fight Arena"
+      }
+    ],
+    "difficulty": 3,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 60
       }
     ]
   },
@@ -4048,7 +5072,7 @@
     "id": "quest_the_giant_dwarf",
     "name": "The Giant Dwarf",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, medium.\nStart: Talk to the Dwarven Boatman by the underground River Kelda, accessible through the Keldagrim entrance east of Rellekka, in the cave beyond the statues.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/The_Giant_Dwarf",
     "priority": 5,
@@ -4073,13 +5097,14 @@
         "value": "THIEVING",
         "threshold": 14
       }
-    ]
+    ],
+    "difficulty": 2
   },
   {
     "id": "quest_the_golem",
     "name": "The Golem",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, short.\nStart: Talk to the clay golem in the ruins of Uzer, east of the Shantay Pass in the Kharidian Desert.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/The_Golem",
     "priority": 5,
@@ -4094,13 +5119,14 @@
         "value": "THIEVING",
         "threshold": 25
       }
-    ]
+    ],
+    "difficulty": 2
   },
   {
     "id": "quest_the_grand_tree",
     "name": "The Grand Tree",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, medium.\nStart: Talk to King Narnode Shareen in the Grand Tree.\nHardest fight: Black demon (level 172).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/The_Grand_Tree",
     "priority": 5,
@@ -4110,13 +5136,21 @@
         "value": "AGILITY",
         "threshold": 25
       }
+    ],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 50
+      }
     ]
   },
   {
     "id": "quest_the_great_brain_robbery",
     "name": "The Great Brain Robbery",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Experienced quest, medium.\nStart: Talk to Brother Tranquility in Mos Le'Harmless.\nHardest fight: Barrelchest (level 190).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/The_Great_Brain_Robbery",
     "priority": 5,
@@ -4148,13 +5182,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Recipe for Disaster - Pirate Pete"
       }
+    ],
+    "difficulty": 3,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 60
+      }
     ]
   },
   {
     "id": "quest_the_hand_in_the_sand",
     "name": "The Hand in the Sand",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, short.\nStart: Talk to Bert in Yanille, near the sand pit.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/The_Hand_in_the_Sand",
     "priority": 5,
@@ -4169,13 +5211,14 @@
         "value": "THIEVING",
         "threshold": 17
       }
-    ]
+    ],
+    "difficulty": 2
   },
   {
     "id": "quest_the_heart_of_darkness",
     "name": "The Heart of Darkness",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Experienced quest, medium.\nStart: Talk to Prince Itzla Arkan at the Teomat.\nHardest fight: Amoxliatl (level 263).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/The_Heart_of_Darkness",
     "priority": 5,
@@ -4204,23 +5247,40 @@
         "type": "QUEST_COMPLETE",
         "value": "Twilight's Promise"
       }
+    ],
+    "difficulty": 3,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 65
+      }
     ]
   },
   {
     "id": "quest_the_ides_of_milk",
     "name": "The Ides of Milk",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Novice quest, short. Free to play.\nStart: Talk to Cassius by the Lumbridge pond.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/The_Ides_of_Milk",
     "priority": 5,
-    "requirements": []
+    "requirements": [],
+    "difficulty": 1,
+    "freeToPlay": true,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 15
+      }
+    ]
   },
   {
     "id": "quest_the_knight_s_sword",
     "name": "The Knight's Sword",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, short. Free to play.\nStart: Talk to the squire in the courtyard of the White Knights' Castle in Falador.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/The_Knight's_Sword",
     "priority": 5,
@@ -4230,13 +5290,22 @@
         "value": "MINING",
         "threshold": 10
       }
+    ],
+    "difficulty": 2,
+    "freeToPlay": true,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 20
+      }
     ]
   },
   {
     "id": "quest_the_lost_tribe",
     "name": "The Lost Tribe",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, short.\nStart: Talk to Sigmund in Lumbridge Castle.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/The_Lost_Tribe",
     "priority": 5,
@@ -4264,13 +5333,14 @@
         "type": "QUEST_COMPLETE",
         "value": "Rune Mysteries"
       }
-    ]
+    ],
+    "difficulty": 2
   },
   {
     "id": "quest_the_path_of_glouphrie",
     "name": "The Path of Glouphrie",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Experienced quest, medium.\nStart: Speak to King Bolren in the Tree Gnome Village.\nHardest fight: Warped Terrorbirds (level 138).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/The_Path_of_Glouphrie",
     "priority": 5,
@@ -4312,13 +5382,14 @@
         "type": "QUEST_COMPLETE",
         "value": "Tree Gnome Village"
       }
-    ]
+    ],
+    "difficulty": 3
   },
   {
     "id": "quest_the_queen_of_thieves",
     "name": "The Queen of Thieves",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, very short.\nStart: Talk to Tomas Lawry outside the Port Piscarilius bank.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/The_Queen_of_Thieves",
     "priority": 5,
@@ -4332,23 +5403,33 @@
         "type": "QUEST_COMPLETE",
         "value": "Client of Kourend"
       }
-    ]
+    ],
+    "difficulty": 2
   },
   {
     "id": "quest_the_restless_ghost",
     "name": "The Restless Ghost",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Novice quest, short. Free to play.\nStart: Talk to Father Aereck in the chapel south-east of Lumbridge Castle.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/The_Restless_Ghost",
     "priority": 5,
-    "requirements": []
+    "requirements": [],
+    "difficulty": 1,
+    "freeToPlay": true,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 10
+      }
+    ]
   },
   {
     "id": "quest_the_slug_menace",
     "name": "The Slug Menace",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, medium.\nStart: Talk to Sir Tiffy Cashien in Falador Park.\nHardest fight: Slug Prince (level 62).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/The_Slug_Menace",
     "priority": 5,
@@ -4381,13 +5462,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Sea Slug"
       }
+    ],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 35
+      }
     ]
   },
   {
     "id": "quest_the_tourist_trap",
     "name": "The Tourist Trap",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, medium.\nStart: Talk to Irena by the Shantay Pass, south of Al Kharid.\nHardest fight: Mercenary Captain (level 47).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/The_Tourist_Trap",
     "priority": 5,
@@ -4402,13 +5491,21 @@
         "value": "SMITHING",
         "threshold": 20
       }
+    ],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 20
+      }
     ]
   },
   {
     "id": "quest_throne_of_miscellania",
     "name": "Throne of Miscellania",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Experienced quest, medium.\nStart: Talk to King Vargas in the Miscellania Castle.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Throne_of_Miscellania",
     "priority": 5,
@@ -4421,13 +5518,14 @@
         "type": "QUEST_COMPLETE",
         "value": "The Fremennik Trials"
       }
-    ]
+    ],
+    "difficulty": 3
   },
   {
     "id": "quest_tower_of_life",
     "name": "Tower of Life",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Novice quest, medium.\nStart: Talk to Effigy at the Tower of Life just east of the Ardougne Monastery.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Tower_of_Life",
     "priority": 5,
@@ -4437,23 +5535,32 @@
         "value": "CONSTRUCTION",
         "threshold": 10
       }
-    ]
+    ],
+    "difficulty": 1
   },
   {
     "id": "quest_tree_gnome_village",
     "name": "Tree Gnome Village",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, short.\nStart: Talk to King Bolren at the centre of the Tree Gnome Village maze.\nHardest fight: Khazard warlord (level 112).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Tree_Gnome_Village",
     "priority": 5,
-    "requirements": []
+    "requirements": [],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 45
+      }
+    ]
   },
   {
     "id": "quest_tribal_totem",
     "name": "Tribal Totem",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, very short.\nStart: Talk to Kangai Mau at The Shrimp and Parrot restaurant in Brimhaven.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Tribal_Totem",
     "priority": 5,
@@ -4463,13 +5570,14 @@
         "value": "THIEVING",
         "threshold": 21
       }
-    ]
+    ],
+    "difficulty": 2
   },
   {
     "id": "quest_troll_romance",
     "name": "Troll Romance",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, short.\nStart: Talk to Ug at the Troll Stronghold.\nHardest fight: Arrg (level 113).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Troll_Romance",
     "priority": 5,
@@ -4483,13 +5591,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Troll Stronghold"
       }
+    ],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 50
+      }
     ]
   },
   {
     "id": "quest_troll_stronghold",
     "name": "Troll Stronghold",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, short.\nStart: Talk to Denulth in Burthorpe.\nHardest fight: Troll General (level 113).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Troll_Stronghold",
     "priority": 5,
@@ -4503,13 +5619,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Death Plateau"
       }
+    ],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 50
+      }
     ]
   },
   {
     "id": "quest_troubled_tortugans",
     "name": "Troubled Tortugans",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Experienced quest, medium.\nStart: Talk to the injured tortugan on a Remote Island in the Unquiet Ocean.\nHardest fight: Shellbane gryphon (level 235).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Troubled_Tortugans",
     "priority": 5,
@@ -4548,13 +5672,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Pandemonium"
       }
+    ],
+    "difficulty": 3,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 60
+      }
     ]
   },
   {
     "id": "quest_twilight_s_promise",
     "name": "Twilight's Promise",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, short.\nStart: Talk to Ennius Tullus or Furia Tullus in front of the Sunrise Palace.\nHardest fight: Knight of Varlamore (level 81).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Twilight's_Promise",
     "priority": 5,
@@ -4563,13 +5695,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Children of the Sun"
       }
+    ],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 40
+      }
     ]
   },
   {
     "id": "quest_underground_pass",
     "name": "Underground Pass",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Experienced quest, long.\nStart: Talk to King Lathas on the ground floor of Ardougne Castle.\nHardest fight: Kalrag (level 89).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Underground_Pass",
     "priority": 5,
@@ -4583,23 +5723,40 @@
         "type": "QUEST_COMPLETE",
         "value": "Biohazard"
       }
+    ],
+    "difficulty": 3,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 60
+      }
     ]
   },
   {
     "id": "quest_vampyre_slayer",
     "name": "Vampyre Slayer",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, very short. Free to play.\nStart: Talk to Morgan in his house in Draynor Village, just north of Ned's house.\nHardest fight: Count Draynor (level 34).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Vampyre_Slayer",
     "priority": 5,
-    "requirements": []
+    "requirements": [],
+    "difficulty": 2,
+    "freeToPlay": true,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 20
+      }
+    ]
   },
   {
     "id": "quest_wanted",
     "name": "Wanted!",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, medium.\nStart: Talk to Sir Tiffy Cashien in Falador Park.\nHardest fight: Black Knight (level 32).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Wanted!",
     "priority": 5,
@@ -4625,13 +5782,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Enter the Abyss"
       }
+    ],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 15
+      }
     ]
   },
   {
     "id": "quest_watchtower",
     "name": "Watchtower",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, medium.\nStart: Talk to the Watchtower Wizard in the Watchtower north of Yanille; you must climb the trellis on the north side of the tower.\nHardest fight: Gorad (level 68).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Watchtower",
     "priority": 5,
@@ -4661,23 +5826,39 @@
         "value": "THIEVING",
         "threshold": 15
       }
+    ],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 35
+      }
     ]
   },
   {
     "id": "quest_waterfall_quest",
     "name": "Waterfall Quest",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, short.\nStart: Talk to Almera in her house north-east of Baxtorian Falls.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Waterfall_Quest",
     "priority": 5,
-    "requirements": []
+    "requirements": [],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 25
+      }
+    ]
   },
   {
     "id": "quest_what_lies_below",
     "name": "What Lies Below",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, short.\nStart: Talk to Rat Burgiss south of Varrock.\nHardest fight: King Roald (level 47).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/What_Lies_Below",
     "priority": 5,
@@ -4691,13 +5872,21 @@
         "type": "QUEST_COMPLETE",
         "value": "Rune Mysteries"
       }
+    ],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 30
+      }
     ]
   },
   {
     "id": "quest_while_guthix_sleeps",
     "name": "While Guthix Sleeps",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Grandmaster quest, very long.\nStart: Talk to Ivy Sophista in Taverley.\nHardest fight: Balance Elemental (level 524).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/While_Guthix_Sleeps",
     "priority": 5,
@@ -4782,43 +5971,63 @@
         "type": "QUEST_COMPLETE",
         "value": "A Tail of Two Cats"
       }
+    ],
+    "difficulty": 5,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 95
+      }
     ]
   },
   {
     "id": "quest_witch_s_house",
     "name": "Witch's House",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, very short.\nStart: Talk to the boy near the gate entrance of Taverley.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Witch's_House",
     "priority": 5,
-    "requirements": []
+    "requirements": [],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 35
+      }
+    ]
   },
   {
     "id": "quest_witch_s_potion",
     "name": "Witch's Potion",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Novice quest, very short. Free to play.\nStart: Talk to Hetty in her house in Rimmington, south of Falador and west of Port Sarim.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Witch's_Potion",
     "priority": 5,
-    "requirements": []
+    "requirements": [],
+    "difficulty": 1,
+    "freeToPlay": true
   },
   {
     "id": "quest_x_marks_the_spot",
     "name": "X Marks the Spot",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Novice quest, very short. Free to play.\nStart: Talk to Veos in The Sheared Ram in Lumbridge.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/X_Marks_the_Spot",
     "priority": 5,
-    "requirements": []
+    "requirements": [],
+    "difficulty": 1,
+    "freeToPlay": true
   },
   {
     "id": "quest_zogre_flesh_eaters",
     "name": "Zogre Flesh Eaters",
     "category": "QUEST",
-    "description": "Quest",
+    "description": "Intermediate quest, short.\nStart: Talk to Grish in Jiggig, just south of Castle Wars.\nHardest fight: Slash Bash (level 111).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Zogre_Flesh_Eaters",
     "priority": 5,
@@ -4845,6 +6054,14 @@
       {
         "type": "QUEST_COMPLETE",
         "value": "Jungle Potion"
+      }
+    ],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 45
       }
     ]
   },
@@ -5842,13 +7059,18 @@
     "recommended": [
       {
         "type": "SKILL_LEVEL",
+        "value": "RANGED",
+        "threshold": 80
+      },
+      {
+        "type": "SKILL_LEVEL",
         "value": "DEFENCE",
-        "threshold": 70
+        "threshold": 80
       },
       {
         "type": "SKILL_LEVEL",
         "value": "HITPOINTS",
-        "threshold": 70
+        "threshold": 80
       },
       {
         "type": "SKILL_LEVEL",
@@ -6297,7 +7519,6 @@
           "Hands: void knight gloves",
           "Weapon: twisted bow plus toxic blowpipe",
           "Ammo: seeking dragon arrows then dragon arrows",
-          "Shield: twisted buckler",
           "Neck: rupture then anguish",
           "Cape: Dizana's quiver then Ava's assembler",
           "Avernic treads (max)"
@@ -9790,7 +11011,8 @@
         "value": "PRAYER",
         "threshold": 40
       }
-    ]
+    ],
+    "freeToPlay": true
   },
   {
     "id": "pvm_bryophyta",
@@ -9889,7 +11111,8 @@
         "value": "PRAYER",
         "threshold": 37
       }
-    ]
+    ],
+    "freeToPlay": true
   },
   {
     "id": "pvm_brutus",
@@ -12421,7 +13644,8 @@
     "supplies": [
       "Nothing - items cannot be brought in",
       "Ring of dueling or the Minigame teleport, to reach Ferox Enclave without the Wilderness"
-    ]
+    ],
+    "freeToPlay": true
   },
   {
     "id": "minigame_tithe_farm",
@@ -12589,7 +13813,7 @@
       }
     ],
     "supplies": [
-      "Rune platebody and rune platelegs to animate",
+      "Rune full helm, platebody and platelegs to animate",
       "Sharks or monkfish",
       "Games necklace"
     ],

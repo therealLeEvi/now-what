@@ -196,6 +196,37 @@ public class PlayerState
 	private String slayerTask;
 	private int slayerTaskRemaining;
 
+	private boolean ironman;
+	private boolean freeToPlay;
+
+	/**
+	 * An ironman of any kind, group ones included: none of them can use the
+	 * Grand Exchange, which is the one thing a plan needs to know about them.
+	 */
+	public boolean isIronman()
+	{
+		return ironman;
+	}
+
+	public void setIronman(boolean ironman)
+	{
+		this.ironman = ironman;
+	}
+
+	/**
+	 * An account with no membership. False until it is known otherwise, so a
+	 * member is never shown a cut-down list because a value had not arrived.
+	 */
+	public boolean isFreeToPlay()
+	{
+		return freeToPlay;
+	}
+
+	public void setFreeToPlay(boolean freeToPlay)
+	{
+		this.freeToPlay = freeToPlay;
+	}
+
 	/** The assigned Slayer task and how many are left to kill; a null name for none. */
 	public void setSlayerTask(String name, int remaining)
 	{

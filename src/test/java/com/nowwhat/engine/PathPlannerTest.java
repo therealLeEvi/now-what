@@ -1,5 +1,6 @@
 package com.nowwhat.engine;
 
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
@@ -14,8 +15,10 @@ import com.nowwhat.model.PlayerState;
 import com.nowwhat.model.Requirement;
 import com.nowwhat.model.TrainingMethod;
 import com.nowwhat.model.TrainingMethod.Intensity;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.List;
 import org.junit.Test;
 
 public class PathPlannerTest
@@ -783,5 +786,172 @@ public class PathPlannerTest
 		Path fromNothing = planner.plan(
 			Goal.itemQuantity("WHOLE", 1, "Whole", false).ignoringWhatIsOwned(), state);
 		assertEquals(fromNothing.getSteps().toString(), 3, fromNothing.getSteps().size());
+	}
+
+	/**
+	 * An either-or requirement the player already meets is not a step. A
+	 * dragon defender opened with "Attack level 99" for an account whose Attack
+	 * and Strength already made the 130 that is the third way in.
+	 */
+	@Test
+	public void anEitherOrRequirementAlreadyMetIsLeftOutOfAnItemPlan()
+	{
+		ItemSource defender = new ItemSource("DEFENDER", "Dragon defender", ItemSource.SourceType.MONSTER_DROP,
+			"Cyclopes", null, 100, Requirement.anyOf(
+				new Requirement(Requirement.Type.SKILL_LEVEL, "ATTACK", 99),
+				new Requirement(Requirement.Type.SKILL_LEVEL, "STRENGTH", 99),
+				new Requirement(Requirement.Type.COMBINED_SKILL_LEVEL, "ATTACK,STRENGTH", 130)),
+			Collections.emptyList());
+		PathPlanner planner = new PathPlanner(Collections.emptyList(),
+			new PrerequisiteResolver(Collections.emptyList()),
+			TrainingMethodDatabase.of(Collections.emptyList()),
+			ItemSourceDatabase.of(Arrays.asList(defender)));
+
+		PlayerState state = new PlayerState();
+		state.setSkillLevel("ATTACK", 70);
+		state.setSkillLevel("STRENGTH", 75);
+		Path met = planner.plan(Goal.itemQuantity("DEFENDER", 1, "Dragon defender", false), state);
+		assertEquals(met.getSteps().toString(), 1, met.getSteps().size());
+		assertEquals(PathStep.Type.KILL_BOSS, met.getSteps().get(0).getType());
+
+		// Unmet, it is a choice with the nearest way in first: 130 between two
+		// skills is closer to a new account than 99 in one.
+		Path unmet = planner.plan(Goal.itemQuantity("DEFENDER", 1, "Dragon defender", false),
+			new PlayerState());
+		assertEquals(unmet.getSteps().toString(), 2, unmet.getSteps().size());
+		assertTrue(unmet.getSteps().get(0).getAlternatives().get(0).getTitle(),
+			unmet.getSteps().get(0).getAlternatives().get(0).getTitle().contains("130"));
+	}
+
+	/**
+	 * An item behind a quest gets that quest's own chain, the way an activity
+	 * behind the same quest always has. It used to be one line, "Complete
+	 * Monkey Madness I", whatever that quest needed first.
+	 */
+	@Test
+	public void anItemBehindAQuestIsPlannedThroughThatQuestsOwnRequirements()
+	{
+		Activity first = new Activity("q1", "The Grand Tree", Activity.Category.QUEST, Arrays.asList(
+			new Requirement(Requirement.Type.SKILL_LEVEL, "AGILITY", 25)));
+		Activity second = new Activity("q2", "Monkey Madness I", Activity.Category.QUEST, Arrays.asList(
+			new Requirement(Requirement.Type.QUEST_COMPLETE, "The Grand Tree", 0)));
+		ItemSource scimitar = new ItemSource("SCIM", "Dragon scimitar", ItemSource.SourceType.GE_BUY,
+			null, null, null, new Requirement(Requirement.Type.QUEST_COMPLETE, "Monkey Madness I", 0),
+			Collections.emptyList());
+		List<Activity> quests = Arrays.asList(first, second);
+		PathPlanner planner = new PathPlanner(quests, new PrerequisiteResolver(quests),
+			TrainingMethodDatabase.of(Arrays.asList(
+				new TrainingMethod("AGILITY", 1, 99, "Course", 10000, null, null, Intensity.NORMAL))),
+			ItemSourceDatabase.of(Arrays.asList(scimitar)));
+
+		Path path = planner.plan(Goal.itemQuantity("SCIM", 1, "Dragon scimitar", false), new PlayerState());
+
+		List<String> titles = new ArrayList<>();
+		for (PathStep step : path.getSteps())
+		{
+			titles.add(step.getType() + ":" + step.getTitle());
+		}
+		assertEquals(titles.toString(), 4, titles.size());
+		assertEquals("TRAIN_SKILL:Agility 1 \u2192 25", titles.get(0));
+		assertEquals("DO_QUEST:The Grand Tree", titles.get(1));
+		assertEquals("DO_QUEST:Monkey Madness I", titles.get(2));
+		assertEquals("ACQUIRE_ITEM:Buy 1x Dragon scimitar", titles.get(3));
+
+		// With the quest finished there is nothing left of it in the plan.
+		PlayerState done = new PlayerState();
+		done.addCompletedQuest("Monkey Madness I");
+		Path after = planner.plan(Goal.itemQuantity("SCIM", 1, "Dragon scimitar", false), done);
+		assertEquals(after.getSteps().toString(), 1, after.getSteps().size());
+	}
+
+	/**
+	 * A quest reward names its quest. Barrows gloves planned as "Complete quest
+	 * for Barrows gloves", which is not something a player can look up.
+	 */
+	@Test
+	public void aQuestRewardNamesTheQuestAndEndsInCollectingTheItem()
+	{
+		Activity quest = new Activity("q", "Recipe for Disaster", Activity.Category.QUEST,
+			Arrays.asList(new Requirement(Requirement.Type.QUEST_POINTS, null, 175)));
+		ItemSource gloves = new ItemSource("GLOVES", "Barrows gloves", ItemSource.SourceType.QUEST_REWARD,
+			"Recipe for Disaster", null, null, null, Collections.emptyList());
+		List<Activity> quests = Arrays.asList(quest);
+		PathPlanner planner = new PathPlanner(quests, new PrerequisiteResolver(quests),
+			TrainingMethodDatabase.of(Collections.emptyList()),
+			ItemSourceDatabase.of(Arrays.asList(gloves)));
+
+		Path path = planner.plan(Goal.itemQuantity("GLOVES", 1, "Barrows gloves", false), new PlayerState());
+
+		List<String> titles = new ArrayList<>();
+		for (PathStep step : path.getSteps())
+		{
+			titles.add(step.getTitle());
+		}
+		assertEquals(Arrays.asList("175 Quest Points", "Recipe for Disaster", "Collect 1x Barrows gloves"),
+			titles);
+	}
+
+	/** An ironman cannot buy it, so the step must not say "buy". */
+	@Test
+	public void anIronmanIsNotToldToBuyOnTheGrandExchange()
+	{
+		ItemSource shield = new ItemSource("SHIELD", "Spirit shield", ItemSource.SourceType.GE_BUY,
+			"Grand Exchange; also dropped by the Corporeal Beast", null, null, null,
+			Collections.emptyList());
+		ItemSource thread = new ItemSource("THREAD", "Thread", ItemSource.SourceType.GE_BUY,
+			"Grand Exchange", null, null, null, Collections.emptyList());
+		PathPlanner planner = new PathPlanner(Collections.emptyList(),
+			new PrerequisiteResolver(Collections.emptyList()),
+			TrainingMethodDatabase.of(Collections.emptyList()),
+			ItemSourceDatabase.of(Arrays.asList(shield, thread)));
+		PlayerState ironman = new PlayerState();
+		ironman.setIronman(true);
+
+		PathStep step = planner.plan(Goal.itemQuantity("SHIELD", 1, "Spirit shield", false), ironman)
+			.getSteps().get(0);
+		assertEquals("Get 1x Spirit shield", step.getTitle());
+		assertEquals("Ironmen cannot buy this on the Grand Exchange. Dropped by the Corporeal Beast.",
+			step.getDetail());
+
+		step = planner.plan(Goal.itemQuantity("THREAD", 1, "Thread", false), ironman).getSteps().get(0);
+		assertEquals("Get 1x Thread", step.getTitle());
+		assertTrue(step.getDetail(), step.getDetail().contains("wiki page"));
+
+		// Anyone else is still sent to buy it.
+		step = planner.plan(Goal.itemQuantity("THREAD", 1, "Thread", false), new PlayerState())
+			.getSteps().get(0);
+		assertEquals("Buy 1x Thread", step.getTitle());
+	}
+
+	/** A level a quest on the way asks for says which quest; one the goal asks for does not. */
+	@Test
+	public void aTrainingStepSaysWhichQuestItIsFor()
+	{
+		Activity dig = new Activity("q1", "The Dig Site", Activity.Category.QUEST, Arrays.asList(
+			new Requirement(Requirement.Type.SKILL_LEVEL, "AGILITY", 10)));
+		Activity treasure = new Activity("q2", "Desert Treasure I", Activity.Category.QUEST, Arrays.asList(
+			new Requirement(Requirement.Type.QUEST_COMPLETE, "The Dig Site", 0),
+			new Requirement(Requirement.Type.SKILL_LEVEL, "THIEVING", 53)));
+		List<Activity> quests = Arrays.asList(dig, treasure);
+		PathPlanner planner = new PathPlanner(quests, new PrerequisiteResolver(quests),
+			TrainingMethodDatabase.of(Arrays.asList(
+				new TrainingMethod("AGILITY", 1, 99, "Course", 10000, null, null, Intensity.NORMAL),
+				new TrainingMethod("THIEVING", 1, 99, "Stalls", 10000, null, null, Intensity.NORMAL))),
+			ItemSourceDatabase.of(Collections.emptyList()));
+
+		Path path = planner.plan(Goal.activity("q2", "Desert Treasure I", false), new PlayerState());
+
+		for (PathStep step : path.getSteps())
+		{
+			if ("AGILITY".equals(step.getSkill()))
+			{
+				assertEquals("The Dig Site", step.getNeededFor());
+			}
+			if ("THIEVING".equals(step.getSkill()))
+			{
+				assertNull(step.getNeededFor());
+			}
+		}
+		assertTrue(path.getSteps().stream().anyMatch(step -> "AGILITY".equals(step.getSkill())));
 	}
 }

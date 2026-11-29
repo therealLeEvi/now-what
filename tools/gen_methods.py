@@ -11,7 +11,7 @@ OUT = []
 
 
 def m(skill, lo, hi, name, xp, notes=None, url=None, tick=False, pvp=False, quests=None,
-      attention=None, activity=None, xp_each=None, consumes=None):
+      attention=None, activity=None, xp_each=None, consumes=None, alongside=False):
     d = collections.OrderedDict()
     d["skill"] = skill
     d["minLevel"] = lo
@@ -40,6 +40,10 @@ def m(skill, lo, hi, name, xp, notes=None, url=None, tick=False, pvp=False, ques
         d["intensity"] = "TICK_MANIPULATION"
     if pvp:
         d["risk"] = "PVP"
+    if alongside:
+        # Done alongside the real training, not as it. Between methods that tie
+        # on rate (those with none), this one is listed after the others.
+        d["alongside"] = True
     if attention:
         # AFK / ORDINARY / DEMANDING. Omitted means "not judged yet", which the
         # panel renders as no label at all - see TrainingMethod.Attention. Tick
@@ -59,7 +63,8 @@ m("AGILITY", 20, 47, "Brimhaven Agility Arena", 30000,
 m("AGILITY", 30, 99, "Agility Pyramid", 25000,
   "Slower, but the only course that pays you while you run it", A)
 m("AGILITY", 47, 62, "Wilderness Agility Course", 50000,
-  "Fastest in this bracket, but player killers camp the obstacles. Bring nothing you mind losing.",
+  "Needs 52 Agility to enter; a summer pie boosts you in from 47. Player killers camp the "
+  "obstacles, so bring nothing you mind losing.",
   A, pvp=True)
 m("AGILITY", 52, 62, "Hallowed Sepulchre (floor 1)", 45000,
   "Requires Sins of the Father; the safe answer to the same bracket as the Wilderness course", HS)
@@ -73,7 +78,7 @@ m("AGILITY", 80, 90, "Rellekka rooftop", 50000, "Marks of Grace toward the grace
 m("AGILITY", 87, 99, "Hallowed Sepulchre (floor 5)", 98000,
   "Fastest Agility in the game and entirely safe", HS)
 m("AGILITY", 90, 99, "Ardougne rooftop", 66000,
-  "Best rooftop rate; the Ardougne hard diary speeds it up further", A)
+  "Best rooftop rate; the elite Ardougne diary adds more marks of grace", A)
 
 # ---------------------------------------------------------------- THIEVING
 T = W + "Thieving_training"
@@ -85,7 +90,7 @@ m("THIEVING", 36, 45, "Stealing from Aldarin villa chests", 60000,
 m("THIEVING", 45, 65, "Blackjacking bandits (Pollnivneach)", 99000,
   "Very click-intensive; the rate more than doubles by level 65", BJ)
 m("THIEVING", 49, 65, "Stealing artefacts (Port Piscarilius)", 150000,
-  "Needs Piscarilius favour; far calmer than blackjacking", T)
+  "Far calmer than blackjacking; Kourend favour is no longer needed", T)
 m("THIEVING", 55, 60, "Pickpocketing Knights of Ardougne", 86000,
   "Safe and low-setup. Over 55-99: ~200 dodgy necklaces, ~16k hitpoints healed, ~7.6M coins.",
   T)
@@ -135,7 +140,7 @@ m("FARMING", 15, 99, "Tree runs (regular, fruit and hardwood trees)", None,
   W + "Farming_runs", activity="skilling_tree_runs")
 m("FARMING", 9, 99, "Herb runs", None,
   "Far less xp than a tree run, but among the best passive income in the game.",
-  W + "Farming_runs", activity="skilling_herb_runs")
+  W + "Farming_runs", activity="skilling_herb_runs", alongside=True)
 
 # ---------------------------------------------------------------- MAGIC
 MG = W + "Magic_training"
@@ -153,7 +158,8 @@ m("MAGIC", 55, 80, "Tele-alching at Camelot", 144000,
 m("MAGIC", 70, 99, "Ice Bursting maniacal monkeys", 310000,
   "Requires Monkey Madness II; roughly 400k once Ice Barrage unlocks at 94", MG)
 m("MAGIC", 70, 99, "Ice Bursting zombie pirates", 330000,
-  "As fast as maniacal monkeys, and it pays for itself. You are a target the whole time.",
+  "Needs Desert Treasure I for the spell. As fast as maniacal monkeys and it pays for itself, "
+  "but you are a target the whole time.",
   MG, pvp=True)
 m("MAGIC", 80, 99, "Stun-alching", 256000,
   "Fastest non-combat Magic, at a punishing click rate", MG)
@@ -182,15 +188,17 @@ m("SMITHING", 40, 99, "Blast Furnace (gold bars, goldsmith gauntlets)", 380000,
 # ---------------------------------------------------------------- RANGED
 R = W + "Ranged_training"
 m("RANGED", 1, 45, "Dwarf multicannon on ogres or similar", 40000,
-  "Fastest option before chinning unlocks", R)
+  "Needs Dwarf Cannon, a cannon and a supply of cannonballs; the fastest option before "
+  "chinning unlocks", R)
 m("RANGED", 1, 99, "Gemstone crab", 30000,
-  "Fully idle; far slower than chinning but costs nothing and needs no attention", R)
+  "Needs Children of the Sun. Fully idle; far slower than chinning but costs nothing and "
+  "needs no attention", R)
 m("RANGED", 45, 55, "Chinning maniacal monkeys (grey chinchompas)", 290000,
   "Requires Monkey Madness II chapter II; chins are consumed, so this is expensive", R)
 m("RANGED", 55, 65, "Chinning maniacal monkeys (red chinchompas)", 430000,
   "Expensive — budget for the chins before you start", R)
 m("RANGED", 65, 99, "Chinning maniacal monkeys (black chinchompas)", 690000,
-  "The fastest xp/hr in the game, priced accordingly. Near 1M/hr at 99 with Rigour and void.", R)
+  "The fastest Ranged xp there is, priced accordingly. Near 1M/hr at 99 with Rigour and void.", R)
 m("RANGED", 70, 99, "Nightmare Zone (venator bow)", 140000,
   "Largely AFK, and a fraction of the cost of chinning", W + "Nightmare_Zone")
 m("RANGED", 80, 99, "Venator bow at maniacal monkeys", 140000,
@@ -208,8 +216,9 @@ m("MINING", 40, 99, "Gem rocks (Shilo Village)", 46000,
   "Requires the medium Karamja diary; the gems are worth real money", MI)
 m("MINING", 45, 99, "3-tick granite power-mining", 120000,
   "Requires precise drop-and-reclick timing every game tick; very click intensive", MI, tick=True)
-m("MINING", 45, 99, "Calcified rocks (Lovakengj)", 40000,
-  "Requires Lovakengj favour; the ore feeds the Blast Mine minigame itself", MI)
+m("MINING", 41, 99, "Calcified rocks (Cam Torum)", 40000,
+  "Needs Perilous Moons started, to reach Cam Torum. Gives blessed bone shards for Prayer "
+  "instead of ore.", W + "Calcified_rocks")
 m("MINING", 60, 99, "Crashed stars", 26000,
   "Very low effort; stardust charges the celestial ring", MI)
 m("MINING", 70, 99, "Volcanic Mine", 84000,
@@ -327,7 +336,7 @@ for sk in ("ATTACK", "STRENGTH", "DEFENCE"):
     m(sk, 20, 99, "Sand or ammonite crabs", 30000,
       "Fully AFK — the default when you want to do something else at the same time", ML)
     m(sk, 30, 55, "Gemstone crab (Tlati Rainforest)", 50000,
-      "Infinite health and low accuracy, so no food is needed", ML)
+      "Needs Children of the Sun. Infinite health and low accuracy, so no food is needed", ML)
     m(sk, 40, 99, "Slayer tasks", 35000,
       "Slower per hour, but it trains Slayer at the same time and pays for itself in drops", W + "Slayer")
     m(sk, 55, 75, "Sulphur naguas (Neypotzli)", 75000,
@@ -381,12 +390,12 @@ m("FLETCHING", 1, 99, "Darts", 21000,
   "Zero-time training — fletch while doing something else entirely", FL)
 m("FLETCHING", 20, 40, "Oak and willow longbows", 18000, "Roughly break-even", FL)
 m("FLETCHING", 40, 99, "Battlestaves (celastrus bark)", 110000,
-  "Fastest Fletching for most of the game; the bark comes from your own farming patch", FL,
+  "Faster than bows through this range, and one bark makes one staff", FL,
   xp_each=80, consumes=[("Celastrus bark", 1)])
 m("FLETCHING", 70, 85, "Yew longbows (u)", 75000,
   "Cheaper than battlestaves and can turn a profit strung", FL,
   xp_each=75, consumes=[("Yew logs", 1)])
-m("FLETCHING", 92, 99, "Redwood shields", 168000, "Fastest late-game option", FL,
+m("FLETCHING", 92, 99, "Redwood shields", 168000, "A late-game alternative to bows", FL,
   xp_each=216, consumes=[("Redwood logs", 2)])
 
 # ---------------------------------------------------------------- FIREMAKING
@@ -446,12 +455,30 @@ m("RUNECRAFT", 75, 85, "Lava runes", 77600,
   "With the giant pouch; a colossal pouch is worth about 2k/hr more here", RC)
 m("RUNECRAFT", 85, 99, "Lava runes", 100800,
   "With a colossal pouch from Guardians of the Rift — the pouch matters more than the level", RC)
-m("RUNECRAFT", 27, 99, "Guardians of the Rift", 30000,
-  "Passive Mining and Crafting xp, plus the Raiments of the Eye and the colossal pouch",
-  W + "Guardians_of_the_Rift", activity="minigame_guardians_of_the_rift")
-m("RUNECRAFT", 44, 99, "Ourania (ZMI) altar", 35000,
-  "No quest requirements, profitable, and no combat risk; climbs steeply once you have pouches",
-  W + "Ourania_Altar")
+# Both of these climb with level, and one flat figure quoted from the bottom
+# made them look half as good as they are to anyone past 75: 30k for Guardians
+# at 88 Runecraft, where the wiki's table says 65k. Bracketed from the tables in
+# the Runecraft training guide, read 2026-11-29. The guide's 85+ Guardians rate
+# assumes a small coordinated team, which the note says.
+GOTR = W + "Guardians_of_the_Rift"
+m("RUNECRAFT", 27, 50, "Guardians of the Rift", 25000,
+  "Needs Temple of the Eye. Passive Mining and Crafting xp, plus the Raiments of the Eye and "
+  "the colossal pouch. The 85+ rate assumes a small coordinated team.",
+  GOTR, activity="minigame_guardians_of_the_rift")
+m("RUNECRAFT", 50, 75, "Guardians of the Rift", 40000, None, GOTR,
+  activity="minigame_guardians_of_the_rift")
+m("RUNECRAFT", 75, 85, "Guardians of the Rift", 50000, None, GOTR,
+  activity="minigame_guardians_of_the_rift")
+m("RUNECRAFT", 85, 99, "Guardians of the Rift", 65000, None, GOTR,
+  activity="minigame_guardians_of_the_rift")
+ZMI = W + "Ourania_Altar"
+m("RUNECRAFT", 44, 50, "Ourania (ZMI) altar", 32000,
+  "No quest requirements, profitable, and no combat risk; the rate climbs with each pouch",
+  ZMI)
+m("RUNECRAFT", 50, 70, "Ourania (ZMI) altar", 42000, None, ZMI)
+m("RUNECRAFT", 70, 75, "Ourania (ZMI) altar", 45000, None, ZMI)
+m("RUNECRAFT", 75, 85, "Ourania (ZMI) altar", 57000, None, ZMI)
+m("RUNECRAFT", 85, 99, "Ourania (ZMI) altar", 72000, None, ZMI)
 m("RUNECRAFT", 77, 99, "Blood runes (Arceuus)", 36000,
   "Best gp/hr in the skill, with passive Mining and Crafting xp", RC)
 m("RUNECRAFT", 82, 99, "Double astral runes", 42000,
@@ -463,7 +490,8 @@ CH = W + "Chinchompa_hunting"
 RU = W + "Rumour"
 m("HUNTER", 1, 15, "Bird snaring (crimson swifts / Feldip weasels)", 13000, None, HU)
 m("HUNTER", 9, 44, "Bird house runs (Fossil Island)", 25000,
-  "Passive: a few minutes every 50. Run it alongside other training; scales with birdhouse tier.",
+  "Needs Bone Voyage. Passive: a few minutes every 50. Run it alongside other training; "
+  "scales with birdhouse tier.",
   W + "Bird_house_trapping")
 m("HUNTER", 15, 21, "Butterfly netting (ruby harvests)", 20000, None, HU)
 m("HUNTER", 21, 39, "Box trapping (red crabs)", 31000, "Two traps until level 40", HU)
@@ -500,6 +528,19 @@ m("CONSTRUCTION", 74, 99, "Oak dungeon doors", 550000,
   xp_each=600, consumes=[("Oak plank", 10)])
 m("CONSTRUCTION", 77, 99, "Gnome benches (superior garden)", 1100000,
   "Fastest xp/hr of any skill in the game; needs a demon butler", CN)
+# The cheaper, calmer route the guide lists for the whole skill, missing here
+# until a review in November 2026. Rates are the bottom of the wiki's range for
+# each contract tier without a plank sack (Construction training, "Levels 1-99:
+# Mahogany Homes", read 2026-11-29).
+MH = W + "Mahogany_Homes"
+m("CONSTRUCTION", 1, 20, "Mahogany Homes (beginner contracts)", 35000,
+  "Repair furniture in NPC houses for contracts. Far cheaper per xp than building in your "
+  "own house, and you only need planks, steel bars, a hammer and a saw.", MH)
+m("CONSTRUCTION", 20, 50, "Mahogany Homes (novice contracts)", 80000,
+  "Oak planks; start from Amy in Falador", MH)
+m("CONSTRUCTION", 50, 70, "Mahogany Homes (adept contracts)", 130000, "Teak planks", MH)
+m("CONSTRUCTION", 70, 99, "Mahogany Homes (expert contracts)", 185000,
+  "Mahogany planks; a plank sack lifts this to about 240k", MH)
 
 # ---------------------------------------------------------------- SAILING
 # From the wiki's Sailing training guide, read 2026-11-15. The guide marks
@@ -625,7 +666,7 @@ ATTENTION = {
     },
     "MINING": {
         "Copper and tin ore": ORD, "Iron ore (power mining)": ORD, "Motherlode Mine": AFK,
-        "Gem rocks (Shilo Village)": ORD, "Calcified rocks (Lovakengj)": AFK,
+        "Gem rocks (Shilo Village)": ORD, "Calcified rocks (Cam Torum)": AFK,
         "Crashed stars": AFK, "Volcanic Mine": DEM, "Blast Mine": ORD, "Amethyst": AFK,
     },
     "CRAFTING": {
@@ -689,6 +730,8 @@ ATTENTION = {
         "Planks, crude chairs and oak repair benches": ORD, "Oak larders": DEM,
         "Mahogany tables": DEM, "Oak dungeon doors": DEM,
         "Gnome benches (superior garden)": DEM,
+        "Mahogany Homes (beginner contracts)": ORD, "Mahogany Homes (novice contracts)": ORD,
+        "Mahogany Homes (adept contracts)": ORD, "Mahogany Homes (expert contracts)": ORD,
     },
     "SAILING": {
         "Pandemonium (quest)": ORD, "Sea charting, with courier tasks on the way": ORD,
@@ -696,6 +739,320 @@ ATTENTION = {
     },
 }
 ATTENTION["STRENGTH"] = ATTENTION["DEFENCE"] = ATTENTION["ATTACK"]
+
+# ---------------------------------------------------------------- free to play
+# What a free player can train on. The table above is the members' game: past
+# level 30 or 40 nearly every row in a free skill was members only, so a free
+# account's plan had nothing to offer. These are the wiki's free-to-play
+# training guides, read 2026-11-29; a rate is the guide's own figure for the
+# bottom of the range, and None where the guide gives none (the melee and
+# Woodcutting guides give almost no hourly figures at all).
+F2P = "Free-to-play_"
+_members_rows = len(OUT)
+for sk in ("ATTACK", "STRENGTH", "DEFENCE"):
+    FM_ = W + F2P + "melee_training"
+    m(sk, 20, 40, "Barbarians or giant frogs", None,
+      "Barbarian Village, or the giant frogs in Lumbridge Swamp. Wear your best armour.",
+      FM_, attention="ORDINARY")
+    m(sk, 40, 60, "Flesh Crawlers (Stronghold of Security)", None,
+      "Second level of the Stronghold of Security, under Barbarian Village. They attack on "
+      "sight whatever your level, so it is close to hands-off; bring food.", FM_, attention="AFK")
+    m(sk, 60, 99, "Giant spiders (Stronghold of Security)", None,
+      "Third level of the Stronghold of Security. Bring food.", FM_, attention="ORDINARY")
+FR_ = W + F2P + "Ranged_training"
+m("RANGED", 1, 20, "Chickens, cows and goblins", None,
+  "Lowe's Archery Emporium in Varrock sells a shortbow and bronze arrows. The cows east of "
+  "Lumbridge can be shot from behind the fence, where they cannot reach you. Use the Rapid "
+  "style.", FR_, attention="ORDINARY")
+m("RANGED", 20, 57, "Barbarians, then giant frogs", None,
+  "Barbarian Village to 26, from a safe spot by its western exit, then the giant frogs in "
+  "Lumbridge Swamp south of the castle.", FR_, attention="ORDINARY")
+m("RANGED", 57, 99, "Moss giants (Varrock Sewers)", 35000,
+  "From a safe spot; bring a slashing weapon or a knife for the web on the way. The wiki "
+  "records 35-37k an hour at level 72.", FR_, attention="ORDINARY")
+m("PRAYER", 30, 99, "Burying big bones", 43500,
+  "Buy them on the Grand Exchange and bury them at a bank. Giant frogs and hill giants drop "
+  "them if you would rather collect your own.", W + F2P + "Prayer_training",
+  attention="ORDINARY", xp_each=15, consumes=[("Big bones", 1)])
+m("WOODCUTTING", 30, 99, "Willow trees", None,
+  "South-west of Draynor Village bank, or at Port Sarim. The standard free-to-play tree all "
+  "the way up; drop the logs.", W + F2P + "Woodcutting_training", attention="AFK")
+m("FISHING", 47, 99, "Fly fishing (trout and salmon)", 30000, None, FI)
+m("MINING", 45, 99, "Iron ore at Al Kharid Mine", 50000,
+  "Stand between the three iron rocks and drop the ore. The scorpions there attack players "
+  "at low combat levels.", W + F2P + "Mining_training", attention="ORDINARY")
+FS_ = W + F2P + "Smithing_training"
+m("SMITHING", 33, 48, "Platebodies at the Varrock anvil", 100000,
+  "Buy bars and smith platebodies at the anvil south of Varrock west bank: iron from 33, "
+  "steel from 48, mithril from 68 and adamant from 88. Costs money at every tier.",
+  FS_, attention="ORDINARY")
+m("SMITHING", 48, 68, "Platebodies at the Varrock anvil", 150000, None, FS_)
+m("SMITHING", 68, 88, "Platebodies at the Varrock anvil", 200000, None, FS_)
+m("SMITHING", 88, 99, "Platebodies at the Varrock anvil", 250000, None, FS_)
+m("CRAFTING", 54, 99, "Cutting diamonds", 290000, None, C,
+  xp_each=107.5, consumes=[("Uncut diamond", 1)])
+FF_ = W + F2P + "Firemaking_training"
+m("FIREMAKING", 50, 60, "Burning maple logs", 200000,
+  "The wiki's figure for 1,485 logs an hour, which takes a clean line every time; expect "
+  "less.", FF_, attention="ORDINARY", xp_each=135, consumes=[("Maple logs", 1)])
+m("FIREMAKING", 60, 99, "Burning yew logs", 300000,
+  "The wiki's figure for 1,485 logs an hour, which takes a clean line every time; expect "
+  "less.", FF_, attention="ORDINARY", xp_each=202.5, consumes=[("Yew logs", 1)])
+m("RUNECRAFT", 23, 99, "Body runes", None,
+  "Carry essence from Edgeville bank to the Body Altar near Barbarian Village. Slow: the "
+  "wiki puts it near 20k an hour even with teleports back.", W + F2P + "Runecraft_training",
+  attention="ORDINARY")
+
+# Shown to a free account only. To a member they are a slower or dearer way to
+# do what the rows above already cover, and some of them quote a faster rate
+# than the method a member is better sent to (burning yew logs against
+# Wintertodt), so they would have taken over the members' plans.
+for x in OUT[_members_rows:]:
+    x["freeOnly"] = True
+
+FREE = {
+    "ATTACK": ["Low-level monsters (chickens, cows, Al Kharid warriors)", "Barbarians or giant frogs",
+               "Flesh Crawlers (Stronghold of Security)", "Giant spiders (Stronghold of Security)"],
+    "HITPOINTS": ["Comes naturally from any combat training"],
+    "RANGED": ["Chickens, cows and goblins", "Barbarians, then giant frogs",
+               "Moss giants (Varrock Sewers)"],
+    "MAGIC": ["Enchanting jewellery / spells on crabs", "Low Level Alchemy", "Superheat Item",
+              "High Level Alchemy (passive)"],
+    "PRAYER": ["Burying bones / Ectofuntus", "Burying big bones"],
+    "WOODCUTTING": ["Regular trees", "Oak trees", "Willow trees"],
+    "FISHING": ["Net fishing (shrimp and anchovies)", "Fly fishing (trout and salmon)"],
+    "MINING": ["Copper and tin ore", "Iron ore (power mining)", "Iron ore at Al Kharid Mine"],
+    "SMITHING": ["Smithing bronze through steel at an anvil", "Platebodies at the Varrock anvil"],
+    "COOKING": ["Cooking shrimp, trout and salmon", "Cooking lobsters", "Jugs of wine"],
+    "FIREMAKING": ["Burning regular and oak logs", "Burning willow and maple logs",
+                   "Burning maple logs", "Burning yew logs"],
+    "CRAFTING": ["Leather crafting (gloves through chaps)", "Cutting sapphires", "Cutting emeralds",
+                 "Cutting rubies", "Cutting diamonds"],
+    "RUNECRAFT": ["Talisman tiaras", "Body runes"],
+}
+FREE["STRENGTH"] = FREE["DEFENCE"] = FREE["ATTACK"]
+for skill, names in FREE.items():
+    for name in names:
+        rows = [x for x in OUT if x["skill"] == skill and x["name"] == name]
+        assert rows, "free-to-play table names no method: %s / %s" % (skill, name)
+        for x in rows:
+            x["freeToPlay"] = True
+
+# ---------------------------------------------------------------- how to start
+# The first method of a skill named what to train on and stopped: "Copper and
+# tin ore", with no word on where the rocks are or where a pickaxe comes from.
+# That is all a player needs to be told once they have played for a month and
+# exactly what a new one does not know. Each line below is from the wiki page
+# for the shop, tutor, mine or guide it names, read 2026-11-29.
+START = {
+    ("AGILITY", "Gnome Stronghold / Draynor rooftop"):
+        "The Gnome Stronghold course is south of the Grand Tree, north-west of East Ardougne, "
+        "and has no requirements: walk in and start. The Draynor rooftop course also opens at "
+        "level 1, by the rough wall north of Draynor's bank.",
+    ("THIEVING", "Pickpocketing men, farmers and master farmers"):
+        "Pickpocket the men and women around Lumbridge Castle to level 5, about 49 successes, "
+        "then steal from the bakery stall in East Ardougne market. Quests skip most of this "
+        "bracket outright.",
+    ("MAGIC", "Enchanting jewellery / spells on crabs"):
+        "Witch's Potion and Imp Catcher take you from 1 to 10 between them. Otherwise cast "
+        "your strongest strike spell on the cows around Lumbridge, or on sand crabs.",
+    ("SMITHING", "Smithing bronze through steel at an anvil"):
+        "The Knight's Sword takes you from 1 to 29 on its own. Otherwise smelt bars at a "
+        "furnace and hammer them at an anvil. Lumbridge has both north of the castle, but "
+        "that anvil only makes bronze; the one south of Varrock west bank makes everything. "
+        "Bring a hammer, sold at the Lumbridge General Store. The rate climbs steeply as "
+        "better bars unlock.",
+    ("MINING", "Copper and tin ore"):
+        "The East Lumbridge Swamp mine is built for new players: follow the path south from "
+        "the Lumbridge graveyard. The mining tutor there gives a bronze pickaxe free, and "
+        "Bob's Brilliant Axes in Lumbridge sells one. Doric's Quest takes you from 1 to 10.",
+    ("CRAFTING", "Leather crafting (gloves through chaps)"):
+        "Needle and thread come from Dommik's Crafting Store in Al Kharid. Make leather "
+        "gloves, then boots, cowls, vambraces, bodies and chaps as each unlocks.",
+    ("WOODCUTTING", "Regular trees"):
+        "Any ordinary tree will do: west of Lumbridge Castle or outside Draynor Manor. Bob's "
+        "Brilliant Axes in Lumbridge sells a bronze axe, and the woodcutting tutor in "
+        "Lumbridge gives one free.",
+    ("FISHING", "Net fishing (shrimp and anchovies)"):
+        "Net shrimps on the east shore of Lumbridge Swamp. The fishing tutor there gives a "
+        "small fishing net free, and Gerrant's Fishy Business in Port Sarim sells one for 5 "
+        "coins.",
+    ("ATTACK", "Low-level monsters (chickens, cows, Al Kharid warriors)"):
+        "Start on the chickens and cows north-east of Lumbridge, across the River Lum; "
+        "chickens need no food at all. Quests skip most of this bracket.",
+    ("PRAYER", "Burying bones / Ectofuntus"):
+        "Bury every bone you pick up; the chicken coop and cow field north-east of Lumbridge "
+        "are where most players start. The Restless Ghost takes you from 1 to 9, and quests "
+        "cover most of this bracket faster than burying does.",
+    ("COOKING", "Cooking shrimp, trout and salmon"):
+        "Cook's Assistant gets you to level 4 and opens the range in Lumbridge Castle's "
+        "kitchen, which burns less. Cook raw beef from the cow field or the shrimps you net; "
+        "an axe and a tinderbox make a fire anywhere.",
+    ("FLETCHING", "Arrow shafts and shortbows"):
+        "Use a knife on ordinary logs to cut arrow shafts until level 5, then shortbows. The "
+        "Lumbridge General Store sells a knife, and one lies behind Bob's Brilliant Axes.",
+    ("FIREMAKING", "Burning regular and oak logs"):
+        "Use a tinderbox on logs. The Lumbridge General Store sells a tinderbox and the "
+        "woodcutting tutor in Lumbridge gives one free; cut the logs yourself or buy them.",
+    ("SLAYER", "Tasks from your assigned Slayer master"):
+        "Start with Turael in Burthorpe, in the house just south of the general store: he has "
+        "no requirements and gives the easiest tasks. Not an hourly grind. Better masters "
+        "(Nieve, Duradel) unlock better tasks and more points.",
+    ("HUNTER", "Bird snaring (crimson swifts / Feldip weasels)"):
+        "The Natural History Quiz in the basement of Varrock Museum (speak to Orlando Smith) "
+        "gives 1,000 xp, enough for level 9 before you catch anything. Bird snares are sold "
+        "at Aleck's Hunter Emporium in Yanille.",
+    ("CONSTRUCTION", "Mahogany Homes (beginner contracts)"):
+        "You need a house first: an estate agent sells one for 1,000 coins (there is one in "
+        "Varrock and one in Falador), or do Daddy's Home, which gives the house and level 8. "
+        "Then speak to Amy in Falador, just south of the park. You repair furniture in other "
+        "people's houses, far cheaper per xp than building in your own; bring planks, a "
+        "hammer, a saw and sometimes a steel bar.",
+    ("CONSTRUCTION", "Planks, crude chairs and oak repair benches"):
+        "You need a house first: 1,000 coins at an estate agent (Varrock, Falador), or the "
+        "Daddy's Home quest, which also gives level 8.",
+}
+_low = "Low-level monsters (chickens, cows, Al Kharid warriors)"
+START[("STRENGTH", _low)] = START[("DEFENCE", _low)] = START[("ATTACK", _low)]
+for (skill, name), text in START.items():
+    rows = [x for x in OUT if x["skill"] == skill and x["name"] == name]
+    assert rows, "start text names no method: %s / %s" % (skill, name)
+    lowest = min(rows, key=lambda x: x["minLevel"])
+    lowest["notes"] = text
+
+# ---------------------------------------------------------------- what a method needs
+# A quest or level a method cannot be used without, as data. These were
+# sentences in the notes ("Requires Sins of the Father"), which the planner
+# cannot read: the fastest method headed its range whether or not the player
+# could use it. Only a quest that must be finished is here. One that only has
+# to be started (Perilous Moons for Cam Torum, Monkey Madness II's second
+# chapter for chinning) stays in its note, because the plugin can only see a
+# quest as finished and would hold the method back too long.
+def Q(quest):
+    return collections.OrderedDict([("type", "QUEST_COMPLETE"), ("value", quest)])
+
+
+def L(skill, level):
+    return collections.OrderedDict([("type", "SKILL_LEVEL"), ("value", skill), ("threshold", level)])
+
+
+# method name, or the start of one -> what it needs, and its note with that taken out
+NEEDS = [
+    ("Hallowed Sepulchre", [Q("Sins of the Father")],
+     {"Requires Sins of the Father; the safe answer to the same bracket as the Wilderness course":
+      "The safe answer to the same bracket as the Wilderness course"}),
+    ("Prifddinas rooftop", [Q("Song of the Elves")], {"Requires Song of the Elves": None}),
+    ("Pickpocketing vyres", [Q("Sins of the Father")],
+     {"Requires Sins of the Father; good profit alongside the xp": "Good profit alongside the xp"}),
+    ("Ice Bursting maniacal monkeys", [Q("Monkey Madness II"), Q("Desert Treasure I")],
+     {"Requires Monkey Madness II; roughly 400k once Ice Barrage unlocks at 94":
+      "Roughly 400k once Ice Barrage unlocks at 94"}),
+    ("Ice Bursting zombie pirates", [Q("Desert Treasure I")],
+     {"Needs Desert Treasure I for the spell. As fast as maniacal monkeys and it pays for itself, "
+      "but you are a target the whole time.":
+      "As fast as maniacal monkeys and it pays for itself, but you are a target the whole time."}),
+    ("Plank Make", [Q("Dream Mentor")],
+     {"Near-AFK and profitable; requires Dream Mentor. An earth staff covers the earth runes.":
+      "Near-AFK and profitable. An earth staff covers the earth runes."}),
+    ("Giants' Foundry", [Q("Sleeping Giants")],
+     {"Requires Sleeping Giants; low cost and low attention": "Low cost and low attention"}),
+    ("Blast Furnace (gold bars", [Q("Family Crest")],
+     {"By far the fastest Smithing; needs goldsmith gauntlets, ice gloves and Family Crest":
+      "By far the fastest Smithing; wear the goldsmith gauntlets the quest gives, and ice gloves"}),
+    ("Dwarf multicannon", [Q("Dwarf Cannon")],
+     {"Needs Dwarf Cannon, a cannon and a supply of cannonballs; the fastest option before "
+      "chinning unlocks":
+      "Takes a cannon and a supply of cannonballs; the fastest option before chinning unlocks"}),
+    ("Gemstone crab", [Q("Children of the Sun")],
+     {"Needs Children of the Sun. Fully idle; far slower than chinning but costs nothing and "
+      "needs no attention":
+      "Fully idle; far slower than chinning but costs nothing and takes no attention",
+      "Needs Children of the Sun. Infinite health and low accuracy, so no food is needed":
+      "Infinite health and low accuracy, so no food is needed"}),
+    ("Maniacal monkeys (Ape Atoll)", [Q("Monkey Madness II")],
+     {"Requires Monkey Madness II; prayer potion drops sustain Piety":
+      "Prayer potion drops sustain Piety"}),
+    ("Superglass Make", [Q("Lunar Diplomacy")],
+     {"Requires Lunar Diplomacy; profitable and calmer than d'hide":
+      "Profitable and calmer than d'hide"}),
+    ("Sulliuscep", [Q("Bone Voyage")],
+     {"Needs Bone Voyage, and you walk a six-spot cycle across the Tar Swamp":
+      "You walk a six-spot cycle across the Tar Swamp"}),
+    ("Camphor trees", [L("SAILING", 45)],
+     {"Needs 45 Sailing and Troubled Tortugans started; a plain tree, no cycle to walk":
+      "Troubled Tortugans has to be started; a plain tree, no cycle to walk"}),
+    ("Bloodwood trees", [Q("The Blood Moon Rises")],
+     {"Fastest without tick manipulation, but a two-tick cycle across three trees to reach it; "
+      "needs The Blood Moon Rises":
+      "Fastest without tick manipulation, but a two-tick cycle across three trees to reach it"}),
+    ("Ironwood trees", [L("SAILING", 72)],
+     {"Needs 72 Sailing; a steady rate for very little input - each tree lasts four minutes":
+      "A steady rate for very little input - each tree lasts four minutes"}),
+    ("Rosewood trees", [L("SAILING", 79)],
+     {"Needs 79 Sailing; drop the logs, there is no bank on the isle":
+      "Drop the logs, there is no bank on the isle"}),
+    ("Drift net fishing", [Q("Bone Voyage")],
+     {"Trains Hunter at the same time; requires Bone Voyage": "Trains Hunter at the same time"}),
+    ("Leechfin fishing", [Q("The Blood Moon Rises")],
+     {"Requires The Blood Moon Rises; fastest normal-pace Fishing but very click heavy":
+      "Fastest normal-pace Fishing but very click heavy"}),
+    ("Sulphur naguas", [L("SLAYER", 48)],
+     {"Requires 48 Slayer; restores prayer and the drops are worth keeping":
+      "Restores prayer and the drops are worth keeping"}),
+    ("Karambwan at the Hosidius kitchen", [Q("Tai Bwo Wannai Trio")],
+     {"Requires Tai Bwo Wannai Trio; the kitchen's burn reduction does the work":
+      "The kitchen's burn reduction does the work"}),
+    ("1-tick karambwan", [Q("Tai Bwo Wannai Trio")], {}),
+    ("Mastering Mixology", [Q("Children of the Sun")],
+     {"Requires Children of the Sun; slower, but it pays in reward points rather than costing gp":
+      "Slower, but it pays in reward points rather than costing gp"}),
+    ("Guardians of the Rift", [Q("Temple of the Eye")],
+     {"Needs Temple of the Eye. Passive Mining and Crafting xp, plus the Raiments of the Eye and "
+      "the colossal pouch. The 85+ rate assumes a small coordinated team.":
+      "Passive Mining and Crafting xp, plus the Raiments of the Eye and the colossal pouch. "
+      "The 85+ rate assumes a small coordinated team."}),
+    ("Double astral runes", [Q("Lunar Diplomacy")],
+     {"Requires Lunar Diplomacy; strong profit alongside the xp": "Strong profit alongside the xp"}),
+    ("Bird house runs", [Q("Bone Voyage")],
+     {"Needs Bone Voyage. Passive: a few minutes every 50. Run it alongside other training; "
+      "scales with birdhouse tier.":
+      "Passive: a few minutes every 50. Run it alongside other training; scales with birdhouse "
+      "tier."}),
+    ("Carnivorous (red) chinchompas", [Q("Eagles' Peak")],
+     {"The safe alternative to black chins. Needs Eagles' Peak; faster once five traps unlock at 80.":
+      "The safe alternative to black chins; faster once five traps unlock at 80."}),
+    ("Courier tasks: Summer Shore route", [Q("Troubled Tortugans")],
+     {"Needs Troubled Tortugans. About nine deliveries an hour of 2,000-2,500 xp each; bring "
+      "20,000 coins to recover your boat.":
+      "About nine deliveries an hour of 2,000-2,500 xp each; bring 20,000 coins to recover "
+      "your boat."}),
+    ("Courier tasks: Prifddinas route", [Q("Song of the Elves")],
+     {"Needs Song of the Elves. Aldarin, Port Tyras and Deepfin Point to Prifddinas.":
+      "Aldarin, Port Tyras and Deepfin Point to Prifddinas."}),
+]
+for prefix, needed, notes in NEEDS:
+    rows = [x for x in OUT if x["name"].startswith(prefix)]
+    assert rows, "requirement table names no method: " + prefix
+    fixed = set()
+    for x in rows:
+        x["requirements"] = needed
+        old = x.get("notes")
+        if old in notes:
+            fixed.add(old)
+            if notes[old]:
+                x["notes"] = notes[old]
+            else:
+                del x["notes"]
+        elif old:
+            for req in needed:
+                if req["type"] == "QUEST_COMPLETE":
+                    assert req["value"] not in old, "note still names its quest: %s / %s" % (
+                        x["name"], old)
+    assert fixed == set(notes), "note not found for %s: %s" % (prefix, set(notes) - fixed)
+# Herblore cannot be trained at all before Druidic Ritual.
+for x in OUT:
+    if x["skill"] == "HERBLORE":
+        x["requirements"] = [Q("Druidic Ritual")] + list(x.get("requirements", []))
 
 _used = set()
 _judged = set((x["skill"], x["name"]) for x in OUT if x.get("attention"))

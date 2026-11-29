@@ -183,15 +183,85 @@ public class SuggestionEngineTest
 		assertEquals("kraken", result.get(0).getId());
 	}
 
-	/** A quest is one thing to do, so it stays close however far the levels inside it are. */
+	/** A quest the player can start is one thing to do, so what is behind it is close. */
 	@Test
-	public void aMissingQuestStillCountsAsAlmost()
+	public void aMissingQuestThatCanBeStartedCountsAsAlmost()
 	{
 		Activity zulrah = new Activity("zulrah", "Zulrah", Activity.Category.PVM, Arrays.asList(
 			new Requirement(Requirement.Type.QUEST_COMPLETE, "Regicide", 0)));
+		Activity regicide = new Activity("regicide", "Regicide", Activity.Category.QUEST,
+			Arrays.asList(new Requirement(Requirement.Type.SKILL_LEVEL, "AGILITY", 56)));
+		state.setSkillLevel("AGILITY", 60);
 
-		assertEquals(1, engine.getAlmostAvailable(Arrays.asList(zulrah), state).size());
-		assertEquals("Needs Regicide done first", engine.whatIsMissing(zulrah, state));
+		List<Activity> almost = engine.getAlmostAvailable(Arrays.asList(zulrah, regicide), state);
+
+		assertEquals(1, almost.size());
+		assertEquals("zulrah", almost.get(0).getId());
+		assertEquals("Needs Regicide done first, which you can start now",
+			engine.whatIsMissing(zulrah, state));
+	}
+
+	/**
+	 * One missing quest used to count as close however far away the quest was.
+	 * A quest the player cannot start yet is not a short step.
+	 */
+	@Test
+	public void aMissingQuestThatCannotBeStartedIsNotAlmost()
+	{
+		Activity zulrah = new Activity("zulrah", "Zulrah", Activity.Category.PVM, Arrays.asList(
+			new Requirement(Requirement.Type.QUEST_COMPLETE, "Regicide", 0)));
+		Activity regicide = new Activity("regicide", "Regicide", Activity.Category.QUEST,
+			Arrays.asList(new Requirement(Requirement.Type.SKILL_LEVEL, "AGILITY", 56)));
+		state.setSkillLevel("AGILITY", 20);
+
+		assertTrue(engine.getAlmostAvailable(Arrays.asList(zulrah, regicide), state).isEmpty());
+	}
+
+	@Test
+	public void aFreePlayerIsOnlyOfferedFreeContent()
+	{
+		Activity members = new Activity("m", "Members thing", Activity.Category.PVM, Arrays.asList());
+		Activity free = new Activity("f", "Free thing", Activity.Category.PVM, Arrays.asList())
+			.asFreeToPlay();
+		state.setFreeToPlay(true);
+
+		List<Activity> offered = engine.getAvailableNow(Arrays.asList(members, free), state);
+
+		assertEquals(1, offered.size());
+		assertEquals("f", offered.get(0).getId());
+	}
+
+	@Test
+	public void easierQuestsComeBeforeHarderOnes()
+	{
+		Activity hard = new Activity("h", "Hard", Activity.Category.QUEST, Arrays.asList(), 5)
+			.withDifficulty(4);
+		Activity easy = new Activity("e", "Easy", Activity.Category.QUEST, Arrays.asList(), 5)
+			.withDifficulty(1);
+
+		List<Activity> offered = engine.getAvailableNow(Arrays.asList(hard, easy), state);
+
+		assertEquals("e", offered.get(0).getId());
+	}
+
+	/** Untried before tried, and among the untried the one nearest the player's level. */
+	@Test
+	public void aFightNotYetTriedComesBeforeOneAlreadyDone()
+	{
+		Activity done = new Activity("d", "Done Boss", Activity.Category.PVM, Arrays.asList(
+			new Requirement(Requirement.Type.SKILL_LEVEL, "SLAYER", 90)), 6);
+		Activity low = new Activity("l", "Low Boss", Activity.Category.PVM, Arrays.asList(
+			new Requirement(Requirement.Type.SKILL_LEVEL, "SLAYER", 10)), 6);
+		Activity high = new Activity("g", "High Boss", Activity.Category.PVM, Arrays.asList(
+			new Requirement(Requirement.Type.SKILL_LEVEL, "SLAYER", 80)), 6);
+		state.setSkillLevel("SLAYER", 95);
+		state.setBossKillCount("Done Boss", 40);
+
+		List<Activity> offered = engine.getAvailableNow(Arrays.asList(done, low, high), state);
+
+		assertEquals("g", offered.get(0).getId());
+		assertEquals("l", offered.get(1).getId());
+		assertEquals("d", offered.get(2).getId());
 	}
 
 	@Test

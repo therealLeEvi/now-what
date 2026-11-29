@@ -6,14 +6,16 @@
     "gameItemId": 20997,
     "type": "MONSTER_DROP",
     "detail": "Chambers of Xeric",
-    "estimatedKc": 500,
+    "estimatedKc": 868,
     "skillRequirement": {
       "type": "SKILL_LEVEL",
       "value": "RANGED",
       "threshold": 75,
       "hint": "Raid-entry benchmark; CoX also wants 70s-80s melee stats and 78 Herblore for overloads."
     },
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Twisted_bow"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Twisted_bow",
+    "attemptUnit": "raids",
+    "note": "Assumes 30,000 points a raid, a typical solo. The chance rises with the points you score, and in a team the drop goes to one player"
   },
   {
     "id": "SCYTHE_OF_VITUR",
@@ -22,14 +24,16 @@
     "gameItemId": 22325,
     "type": "MONSTER_DROP",
     "detail": "Theatre of Blood",
-    "estimatedKc": 300,
+    "estimatedKc": 173,
     "skillRequirement": {
       "type": "SKILL_LEVEL",
       "value": "ATTACK",
       "threshold": 80,
       "hint": "ToB expects high combat stats and strong gear."
     },
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Scythe_of_vitur"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Scythe_of_vitur",
+    "attemptUnit": "raids",
+    "note": "For the whole team in a raid with no deaths. One player receives it, so in a team of four expect about four times as many"
   },
   {
     "id": "DRAGON_CLAWS",
@@ -38,8 +42,10 @@
     "gameItemId": 13652,
     "type": "MONSTER_DROP",
     "detail": "Chambers of Xeric",
-    "estimatedKc": 150,
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Dragon_claws"
+    "estimatedKc": 578,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Dragon_claws",
+    "attemptUnit": "raids",
+    "note": "Assumes 30,000 points a raid, a typical solo. The chance rises with the points you score, and in a team the drop goes to one player"
   },
   {
     "id": "KODAI_WAND",
@@ -48,8 +54,10 @@
     "gameItemId": 21006,
     "type": "MONSTER_DROP",
     "detail": "Chambers of Xeric",
-    "estimatedKc": 300,
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Kodai_wand"
+    "estimatedKc": 868,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Kodai_wand",
+    "attemptUnit": "raids",
+    "note": "Assumes 30,000 points a raid, a typical solo. The chance rises with the points you score, and in a team the drop goes to one player"
   },
   {
     "id": "ELDER_MAUL",
@@ -58,8 +66,10 @@
     "gameItemId": 21003,
     "type": "MONSTER_DROP",
     "detail": "Chambers of Xeric",
-    "estimatedKc": 300,
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Elder_maul"
+    "estimatedKc": 868,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Elder_maul",
+    "attemptUnit": "raids",
+    "note": "Assumes 30,000 points a raid, a typical solo. The chance rises with the points you score, and in a team the drop goes to one player"
   },
   {
     "id": "ANCESTRAL_ROBE_TOP",
@@ -68,8 +78,10 @@
     "gameItemId": 21021,
     "type": "MONSTER_DROP",
     "detail": "Chambers of Xeric",
-    "estimatedKc": 350,
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Ancestral_robe_top"
+    "estimatedKc": 434,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ancestral_robe_top",
+    "attemptUnit": "raids",
+    "note": "Assumes 30,000 points a raid, a typical solo. The chance rises with the points you score, and in a team the drop goes to one player"
   },
   {
     "id": "AVERNIC_DEFENDER",
@@ -78,7 +90,9 @@
     "gameItemId": 22477,
     "type": "MONSTER_DROP",
     "detail": "Theatre of Blood",
-    "estimatedKc": 60,
+    "note": "For the whole team in a raid with no deaths. One player receives it, so in a team of four expect about four times as many",
+    "estimatedKc": 22,
+    "attemptUnit": "raids",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Avernic_defender_hilt"
   },
   {
@@ -438,8 +452,10 @@
     "gameItemId": 21012,
     "type": "MONSTER_DROP",
     "detail": "Chambers of Xeric",
-    "estimatedKc": 150,
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Dragon_hunter_crossbow"
+    "estimatedKc": 434,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Dragon_hunter_crossbow",
+    "attemptUnit": "raids",
+    "note": "Assumes 30,000 points a raid, a typical solo. The chance rises with the points you score, and in a team the drop goes to one player"
   },
   {
     "id": "TWISTED_BUCKLER",
@@ -448,8 +464,10 @@
     "gameItemId": 21000,
     "type": "MONSTER_DROP",
     "detail": "Chambers of Xeric",
-    "estimatedKc": 250,
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Twisted_buckler"
+    "estimatedKc": 434,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Twisted_buckler",
+    "attemptUnit": "raids",
+    "note": "Assumes 30,000 points a raid, a typical solo. The chance rises with the points you score, and in a team the drop goes to one player"
   },
   {
     "id": "DINHS_BULWARK",
@@ -458,8 +476,10 @@
     "gameItemId": 21015,
     "type": "MONSTER_DROP",
     "detail": "Chambers of Xeric",
-    "estimatedKc": 150,
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Dinh's_bulwark"
+    "estimatedKc": 578,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Dinh's_bulwark",
+    "attemptUnit": "raids",
+    "note": "Assumes 30,000 points a raid, a typical solo. The chance rises with the points you score, and in a team the drop goes to one player"
   },
   {
     "id": "ANCESTRAL_ROBE_BOTTOM",
@@ -468,8 +488,10 @@
     "gameItemId": 21024,
     "type": "MONSTER_DROP",
     "detail": "Chambers of Xeric",
-    "estimatedKc": 350,
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Ancestral_robe_bottom"
+    "estimatedKc": 434,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ancestral_robe_bottom",
+    "attemptUnit": "raids",
+    "note": "Assumes 30,000 points a raid, a typical solo. The chance rises with the points you score, and in a team the drop goes to one player"
   },
   {
     "id": "ANCESTRAL_HAT",
@@ -478,8 +500,10 @@
     "gameItemId": 21018,
     "type": "MONSTER_DROP",
     "detail": "Chambers of Xeric",
-    "estimatedKc": 350,
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Ancestral_hat"
+    "estimatedKc": 434,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ancestral_hat",
+    "attemptUnit": "raids",
+    "note": "Assumes 30,000 points a raid, a typical solo. The chance rises with the points you score, and in a team the drop goes to one player"
   },
   {
     "id": "DEXTEROUS_PRAYER_SCROLL",
@@ -488,8 +512,10 @@
     "gameItemId": 21034,
     "type": "MONSTER_DROP",
     "detail": "Chambers of Xeric",
-    "estimatedKc": 75,
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Dexterous_prayer_scroll"
+    "estimatedKc": 124,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Dexterous_prayer_scroll",
+    "attemptUnit": "raids",
+    "note": "Assumes 30,000 points a raid, a typical solo. The chance rises with the points you score, and in a team the drop goes to one player"
   },
   {
     "id": "ARCANE_PRAYER_SCROLL",
@@ -498,8 +524,10 @@
     "gameItemId": 21079,
     "type": "MONSTER_DROP",
     "detail": "Chambers of Xeric",
-    "estimatedKc": 75,
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Arcane_prayer_scroll"
+    "estimatedKc": 124,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Arcane_prayer_scroll",
+    "attemptUnit": "raids",
+    "note": "Assumes 30,000 points a raid, a typical solo. The chance rises with the points you score, and in a team the drop goes to one player"
   },
   {
     "id": "GHRAZI_RAPIER",
@@ -508,8 +536,10 @@
     "gameItemId": 22324,
     "type": "MONSTER_DROP",
     "detail": "Theatre of Blood",
-    "estimatedKc": 120,
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Ghrazi_rapier"
+    "estimatedKc": 86,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ghrazi_rapier",
+    "attemptUnit": "raids",
+    "note": "For the whole team in a raid with no deaths. One player receives it, so in a team of four expect about four times as many"
   },
   {
     "id": "SANGUINESTI_STAFF",
@@ -518,8 +548,10 @@
     "gameItemId": 22323,
     "type": "MONSTER_DROP",
     "detail": "Theatre of Blood",
-    "estimatedKc": 120,
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Sanguinesti_staff"
+    "estimatedKc": 86,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Sanguinesti_staff",
+    "attemptUnit": "raids",
+    "note": "For the whole team in a raid with no deaths. One player receives it, so in a team of four expect about four times as many"
   },
   {
     "id": "JUSTICIAR_FACEGUARD",
@@ -528,8 +560,10 @@
     "gameItemId": 22326,
     "type": "MONSTER_DROP",
     "detail": "Theatre of Blood",
-    "estimatedKc": 150,
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Justiciar_faceguard"
+    "estimatedKc": 86,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Justiciar_faceguard",
+    "attemptUnit": "raids",
+    "note": "For the whole team in a raid with no deaths. One player receives it, so in a team of four expect about four times as many"
   },
   {
     "id": "JUSTICIAR_CHESTGUARD",
@@ -538,8 +572,10 @@
     "gameItemId": 22327,
     "type": "MONSTER_DROP",
     "detail": "Theatre of Blood",
-    "estimatedKc": 150,
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Justiciar_chestguard"
+    "estimatedKc": 86,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Justiciar_chestguard",
+    "attemptUnit": "raids",
+    "note": "For the whole team in a raid with no deaths. One player receives it, so in a team of four expect about four times as many"
   },
   {
     "id": "JUSTICIAR_LEGGUARDS",
@@ -548,8 +584,10 @@
     "gameItemId": 22328,
     "type": "MONSTER_DROP",
     "detail": "Theatre of Blood",
-    "estimatedKc": 150,
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Justiciar_legguards"
+    "estimatedKc": 86,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Justiciar_legguards",
+    "attemptUnit": "raids",
+    "note": "For the whole team in a raid with no deaths. One player receives it, so in a team of four expect about four times as many"
   },
   {
     "id": "OSMUMTENS_FANG",
@@ -1823,7 +1861,8 @@
       "type": "QUEST_COMPLETE",
       "value": "The Frozen Door"
     },
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Ancient_hilt"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ancient_hilt",
+    "note": "For the whole team each kill. One player receives it, weighted by damage dealt, so your own wait is longer in a bigger team"
   },
   {
     "id": "NIHIL_HORN",
@@ -1837,7 +1876,8 @@
       "type": "QUEST_COMPLETE",
       "value": "The Frozen Door"
     },
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Nihil_horn"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Nihil_horn",
+    "note": "For the whole team each kill. One player receives it, weighted by damage dealt, so your own wait is longer in a bigger team"
   },
   {
     "id": "TORVA_FULL_HELM_DAMAGED",
@@ -1851,7 +1891,8 @@
       "type": "QUEST_COMPLETE",
       "value": "The Frozen Door"
     },
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Torva_full_helm"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Torva_full_helm",
+    "note": "For the whole team each kill. One player receives it, weighted by damage dealt, so your own wait is longer in a bigger team"
   },
   {
     "id": "TORVA_PLATEBODY_DAMAGED",
@@ -1865,7 +1906,8 @@
       "type": "QUEST_COMPLETE",
       "value": "The Frozen Door"
     },
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Torva_platebody"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Torva_platebody",
+    "note": "For the whole team each kill. One player receives it, weighted by damage dealt, so your own wait is longer in a bigger team"
   },
   {
     "id": "TORVA_PLATELEGS_DAMAGED",
@@ -1879,7 +1921,8 @@
       "type": "QUEST_COMPLETE",
       "value": "The Frozen Door"
     },
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Torva_platelegs"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Torva_platelegs",
+    "note": "For the whole team each kill. One player receives it, weighted by damage dealt, so your own wait is longer in a bigger team"
   },
   {
     "id": "ZARYTE_VAMBRACES",
@@ -1893,7 +1936,8 @@
       "type": "QUEST_COMPLETE",
       "value": "The Frozen Door"
     },
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Zaryte_vambraces"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Zaryte_vambraces",
+    "note": "For the whole team each kill. One player receives it, weighted by damage dealt, so your own wait is longer in a bigger team"
   },
   {
     "id": "VENATOR_SHARD",

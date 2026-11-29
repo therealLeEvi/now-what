@@ -57,6 +57,13 @@ class PlanView
 	 * thing wrong with it.
 	 */
 	private boolean showFinishedSteps;
+	/** An account that cannot use the Grand Exchange: shopping lists are not priced for it. */
+	private boolean ironman;
+
+	void setIronman(boolean ironman)
+	{
+		this.ironman = ironman;
+	}
 	/**
 	 * Option titles the player has picked, so a step with a choice can collapse
 	 * to the one they chose instead of listing five every time.
@@ -355,6 +362,14 @@ class PlanView
 					steps = left;
 				}
 			}
+			String summary = summary(steps);
+			if (summary != null)
+			{
+				JLabel line = kit.resultLine(summary, DETAIL, 0);
+				line.setFont(SMALL_FONT);
+				line.setBorder(new EmptyBorder(4, 0, 2, 0));
+				stack(pathResultContainer, line);
+			}
 			if (steps.isEmpty() && done > 0 && !showFinishedSteps)
 			{
 				stack(pathResultContainer, kit.resultLine("Every step in this plan is behind you "
@@ -464,6 +479,87 @@ class PlanView
 		});
 	}
 
+	/**
+	 * A long plan in one sentence, and where to begin: "In this plan: 3 skills
+	 * to train, 4 quests and 2 things to get. Start with Agility 52 to 60."
+	 * <p>
+	 * A plan of twenty steps opened on step one with nothing to say how much
+	 * was coming or that the top was the place to start. Null for a plan short
+	 * enough to take in at a glance.
+	 */
+	static String summary(List<PathStep> steps)
+	{
+		Set<String> skills = new LinkedHashSet<>();
+		Set<String> quests = new LinkedHashSet<>();
+		Set<String> diaries = new LinkedHashSet<>();
+		int errands = 0;
+		PathStep first = null;
+		int count = 0;
+		for (PathStep step : steps)
+		{
+			if (step.isTarget())
+			{
+				continue;
+			}
+			count++;
+			if (first == null)
+			{
+				first = step;
+			}
+			switch (step.getType())
+			{
+				case TRAIN_SKILL:
+					if (step.getSkill() != null)
+					{
+						skills.add(step.getSkill());
+					}
+					break;
+				case DO_QUEST:
+					quests.add(step.getTitle());
+					break;
+				case DO_DIARY:
+					diaries.add(step.getTitle());
+					break;
+				case ACQUIRE_ITEM:
+				case KILL_BOSS:
+					errands++;
+					break;
+				default:
+					break;
+			}
+		}
+		if (count < 4 || first == null)
+		{
+			return null;
+		}
+		List<String> parts = new ArrayList<>();
+		if (!skills.isEmpty())
+		{
+			parts.add(skills.size() + (skills.size() == 1 ? " skill" : " skills") + " to train");
+		}
+		if (!quests.isEmpty())
+		{
+			parts.add(quests.size() + (quests.size() == 1 ? " quest" : " quests"));
+		}
+		if (!diaries.isEmpty())
+		{
+			parts.add(diaries.size() + (diaries.size() == 1 ? " diary tier" : " diary tiers"));
+		}
+		if (errands > 0)
+		{
+			parts.add(errands + (errands == 1 ? " thing" : " things") + " to get");
+		}
+		// One skill and nothing else is a list of brackets, not a plan to sum up.
+		if (parts.isEmpty() || (parts.size() == 1 && skills.size() == 1))
+		{
+			return null;
+		}
+		String list = parts.size() == 1 ? parts.get(0)
+			: String.join(", ", parts.subList(0, parts.size() - 1)) + " and " + parts.get(parts.size() - 1);
+		String start = first.getTitle().replace(" \u2192 ", " to ");
+		return "In this plan: " + list + ". Start at the top, with " + start + ".";
+	}
+
 	/** True when the plan has steps on the way to its goal and every one is only recommended. */
 	private static boolean onlyRecommendedInTheWay(Path path)
 	{
@@ -498,7 +594,11 @@ class PlanView
 			return null;
 		}
 		Activity.Category category = activity.getCategory();
-		if (category == Activity.Category.QUEST || category == Activity.Category.DIARY)
+		// A diary tier's description is a label and nothing more. A quest's
+		// used to be too; it now says where the quest starts, how long it is
+		// and what has to be fought, which is worth a player's reading before
+		// Quest Helper takes them through it.
+		if (category == Activity.Category.DIARY || "Quest".equals(activity.getHowTo().trim()))
 		{
 			return null;
 		}
@@ -786,6 +886,14 @@ class PlanView
 		JLabel stepTitle = kit.resultLine(step.getTitle(), PRIMARY, 0);
 		stepTitle.setFont(STEP_TITLE_FONT);
 		stack(pathResultContainer, stepTitle);
+		if (step.getNeededFor() != null && !doneActivities.contains(step.getNeededFor()))
+		{
+			// Which quest wants this. A plan of nine skills and a dozen quests
+			// read as two unrelated lists without it.
+			JLabel why = kit.resultLine("For " + step.getNeededFor(), SUBTLE, 0);
+			why.setFont(SMALL_FONT);
+			stack(pathResultContainer, why);
+		}
 
 		if (!step.hasChoice())
 		{
@@ -1085,6 +1193,7 @@ class PlanView
 		{
 			mergedStep.asRecommended();
 		}
+		mergedStep.neededFor(first.getNeededFor());
 
 		stack(pathResultContainer, kit.hairline());
 		stack(pathResultContainer, kit.microLabel(stepCaption(number, mergedStep), SUBTLE, 11));
@@ -1430,7 +1539,7 @@ class PlanView
 		{
 			allMade &= MADE_NOT_BOUGHT.contains(line.getItem().toLowerCase(java.util.Locale.ROOT));
 		}
-		stack(card, kit.microLabel(allMade ? "Make" : "Buy", SUBTLE, 6, 12));
+		stack(card, kit.microLabel(allMade ? "Make" : ironman ? "Gather" : "Buy", SUBTLE, 6, 12));
 		GearView.Pictured pictured = new GearView.Pictured();
 		// What the list comes to at the Grand Exchange. A plan that says 23,423
 		// bones has told you how many and not whether you can afford them, and
@@ -1481,7 +1590,20 @@ class PlanView
 			line.setFont(SMALL_FONT);
 			stack(card, line);
 		}
-		if (priced && !pending)
+		if (ironman)
+		{
+			if (!allMade)
+			{
+				// A Grand Exchange total means nothing to an account that
+				// cannot use it; what matters is that the list is theirs to fill.
+				JLabel own = kit.resultLine("As an ironman you gather or make these yourself.",
+					DETAIL, 0);
+				own.setFont(SMALL_FONT);
+				own.setBorder(new EmptyBorder(4, 0, 1, 0));
+				stack(card, own);
+			}
+		}
+		else if (priced && !pending)
 		{
 			// Rounded, unlike the counts: a price moves by the hour, and the
 			// digits of one would claim more than is known.
