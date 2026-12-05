@@ -162,6 +162,8 @@ public class NowWhatPanel extends PluginPanel
 	private SearchPicker<Activity> questPicker;
 	/** Quests, diary tiers and the like the player has finished, by name. */
 	private Set<String> finished = java.util.Collections.emptySet();
+	/** Quests the player has begun and not finished, by name. */
+	private Set<String> started = java.util.Collections.emptySet();
 	private boolean freeToPlay;
 	private Map<String, Integer> killCounts = java.util.Collections.emptyMap();
 	/** Wrapped lines, links and the other small pieces every screen is built from. */
@@ -618,7 +620,7 @@ public class NowWhatPanel extends PluginPanel
 		block.add(kit.linkRow(java.util.Arrays.asList(credit, licence)));
 
 		// On its own line: it is the one link here a player may be looking for.
-		JLabel report = kit.actionLink("Report a problem \u2197", () -> PanelKit.openUrl(ISSUES_URL));
+		JLabel report = kit.actionLink("Report a problem or idea \u2197", () -> PanelKit.openUrl(ISSUES_URL));
 		report.setToolTipText("<html>Wrong data, a missing item or an idea?<br>Opens the plugin's "
 			+ "issue page on GitHub.</html>");
 		block.add(Box.createVerticalStrut(4));
@@ -1237,6 +1239,12 @@ public class NowWhatPanel extends PluginPanel
 						return false;
 					}
 					break;
+				case QUEST_STARTED:
+					if (!finished.contains(req.getValue()) && !started.contains(req.getValue()))
+					{
+						return false;
+					}
+					break;
 				case SKILL_LEVEL:
 				{
 					Integer level = levels.get(req.getValue().toUpperCase(Locale.ROOT));
@@ -1538,6 +1546,12 @@ public class NowWhatPanel extends PluginPanel
 	 *                           activity with a done state that the player has
 	 *                           reached
 	 */
+	/** Quests in progress, which is all some training methods ask of a quest. */
+	public void setStartedQuests(Set<String> startedQuests)
+	{
+		started = startedQuests == null ? java.util.Collections.emptySet() : startedQuests;
+	}
+
 	public void setProgress(Map<String, Integer> currentLevels, Set<String> finishedActivities)
 	{
 		levels = currentLevels == null ? java.util.Collections.emptyMap() : currentLevels;

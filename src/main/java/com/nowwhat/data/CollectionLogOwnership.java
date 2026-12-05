@@ -20,7 +20,8 @@ import java.util.function.IntUnaryOperator;
  * that can only be made from it, proves the slot is filled. The reverse does not
  * hold, and this does not pretend it does: a player who got the drop and sold it
  * still sees the suggestion, and so does one whose bank has not been opened
- * since the plugin was installed.
+ * since the plugin was installed. {@link CollectionLogReader} covers some of
+ * those, from what the log says when it is searched or added to.
  */
 public final class CollectionLogOwnership
 {

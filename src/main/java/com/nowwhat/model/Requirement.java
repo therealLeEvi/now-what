@@ -18,6 +18,13 @@ public class Requirement
 		SKILL_LEVEL,
 		/** value = quest name exactly as it appears in the RuneLite Quest enum */
 		QUEST_COMPLETE,
+		/**
+		 * value = quest name, as for QUEST_COMPLETE. Met once the quest is in
+		 * progress or finished. A good many diary tasks and a few training
+		 * methods only need a quest begun (Fairytale II for the fairy rings),
+		 * and asking for the whole quest held them back far too long.
+		 */
+		QUEST_STARTED,
 		/** value = "REGION_TIER" e.g. "ARDOUGNE_MEDIUM" */
 		DIARY_COMPLETE,
 		/** value = combat achievement tier key, e.g. "CA_GRANDMASTER" (matches the activity id) */
@@ -28,6 +35,12 @@ public class Requirement
 		QUEST_POINTS,
 		/** value = combat level, threshold = minimum combat level */
 		COMBAT_LEVEL,
+		/**
+		 * threshold = minimum total level, every skill added up. Competitive
+		 * Last Man Standing is behind one, and it used to be a sentence in
+		 * the description that nothing checked.
+		 */
+		TOTAL_LEVEL,
 		/**
 		 * value = comma-separated skill names (e.g. "ATTACK,STRENGTH"),
 		 * threshold = minimum sum of those skills' levels. Real gates like

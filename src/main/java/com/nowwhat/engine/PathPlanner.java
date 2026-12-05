@@ -73,9 +73,7 @@ public class PathPlanner
 				alreadyComplete = current >= goal.getTargetLevel();
 				if (!alreadyComplete)
 				{
-					steps.addAll(skillPathPlanner.plan(goal.getSkillName(), current, goal.getTargetLevel(),
-						trainingMethodDatabase.getMethodsFor(goal.getSkillName()),
-						goal.isAllowTickManipulation(), warnings, state.getSkillXp(goal.getSkillName()), state));
+					steps.addAll(train(goal.getSkillName(), current, goal.getTargetLevel(), goal.isAllowTickManipulation(), warnings, state, steps));
 				}
 				break;
 			}
@@ -160,9 +158,7 @@ public class PathPlanner
 					}
 					for (Activity prereq : chain.getRequiredActivitiesInOrder())
 					{
-						steps.add(new PathStep(stepTypeFor(prereq.getCategory()), prereq.getName(),
-							prereq.getCategory() + (prereq.getDescription() != null ? " \u2014 " + prereq.getDescription() : ""),
-							prereq.getWikiUrl()));
+						steps.add(activityStep(prereq, null, chain.isStartOnly(prereq)));
 					}
 					warnings.addAll(chain.getUnresolvedReferences());
 					planRecommended(target, chain.getStandaloneRequirements(), state, steps, warnings,
@@ -175,7 +171,8 @@ public class PathPlanner
 					CombatAchievementTier tier = CombatAchievementTier.fromKey(target.getId());
 					if (tier != null)
 					{
-						steps.add(combatAchievementPointsStep(tier, state.getCombatAchievementPoints()));
+						steps.add(combatAchievementPointsStep(tier, state.getCombatAchievementPoints(),
+							state.isQuestComplete("While Guthix Sleeps")));
 					}
 					// Nothing was produced by the chain walk, so every requirement is
 					// already satisfied - the activity just isn't the kind of thing
@@ -229,9 +226,7 @@ public class PathPlanner
 						+ XpTable.formatXp(total) + " xp in all \u2014 cheapest first.");
 					for (Shortfall sf : shortfalls)
 					{
-						steps.addAll(skillPathPlanner.plan(sf.skill, sf.from, sf.to,
-							trainingMethodDatabase.getMethodsFor(sf.skill),
-							goal.isAllowTickManipulation(), warnings, state.getSkillXp(sf.skill), state));
+						steps.addAll(train(sf.skill, sf.from, sf.to, goal.isAllowTickManipulation(), warnings, state, steps));
 					}
 				}
 				break;
@@ -355,9 +350,7 @@ public class PathPlanner
 
 				for (Shortfall sf : picked)
 				{
-					steps.addAll(skillPathPlanner.plan(sf.skill, sf.from, sf.to,
-						trainingMethodDatabase.getMethodsFor(sf.skill),
-						goal.isAllowTickManipulation(), warnings, state.getSkillXp(sf.skill), state));
+					steps.addAll(train(sf.skill, sf.from, sf.to, goal.isAllowTickManipulation(), warnings, state, steps));
 				}
 				break;
 			}
@@ -492,8 +485,7 @@ public class PathPlanner
 				{
 					continue;
 				}
-				extra.addAll(skillPathPlanner.plan(rec.getValue(), from, rec.getThreshold(),
-					trainingMethodDatabase.getMethodsFor(rec.getValue()), allowTickManipulation, warnings, state.getSkillXp(rec.getValue()), state));
+				extra.addAll(train(rec.getValue(), from, rec.getThreshold(), allowTickManipulation, warnings, state, steps));
 			}
 			else
 			{
@@ -539,10 +531,19 @@ public class PathPlanner
 			}
 			for (Activity prereq : chain.getRequiredActivitiesInOrder())
 			{
-				steps.add(activityStep(prereq, null));
+				steps.add(activityStep(prereq, null, chain.isStartOnly(prereq)));
 			}
 			warnings.addAll(chain.getUnresolvedReferences());
-			steps.add(activityStep(gate, null));
+			steps.add(activityStep(gate, null, req.getType() == Requirement.Type.QUEST_STARTED));
+			return;
+		}
+
+		if (req.getType() == Requirement.Type.TOTAL_LEVEL)
+		{
+			// The plan a total level goal gets: the cheapest next level each time.
+			Path total = plan(Goal.totalLevel(req.getThreshold(), allowTickManipulation), state);
+			steps.addAll(total.getSteps());
+			warnings.addAll(total.getWarnings());
 			return;
 		}
 
@@ -553,8 +554,7 @@ public class PathPlanner
 			{
 				return; // already met, nothing to plan
 			}
-			List<PathStep> skillSteps = skillPathPlanner.plan(req.getValue(), current, req.getThreshold(),
-				trainingMethodDatabase.getMethodsFor(req.getValue()), allowTickManipulation, warnings, state.getSkillXp(req.getValue()), state);
+			List<PathStep> skillSteps = train(req.getValue(), current, req.getThreshold(), allowTickManipulation, warnings, state, steps);
 			if (skillSteps.isEmpty() && req.getHint() != null)
 			{
 				// Fall back to the authored hint if we have no structured method data for this skill.
@@ -624,6 +624,79 @@ public class PathPlanner
 		steps.add(new PathStep(PathStep.Type.INFO, describeRequirement(req), req.getHint(), null));
 	}
 
+	/** Skills whose methods are being unlocked, so one cannot send the plan round in a circle. */
+	private final ThreadLocal<Set<String>> unlocking = ThreadLocal.withInitial(java.util.HashSet::new);
+
+	/**
+	 * The training steps for a level range, with whatever the method leading
+	 * each one needs put in front of it.
+	 * <p>
+	 * A method behind a quest steps aside for one the player can use. Where
+	 * there is no such method - all of Herblore before Druidic Ritual - the
+	 * plan used to open on a method the player could not use and leave the
+	 * quest as a word in its note. Now the quest is a step, with its own chain.
+	 *
+	 * @param sofar the plan up to here, so a quest already in it is not repeated
+	 */
+	private List<PathStep> train(String skill, int from, int to, boolean allowTickManipulation,
+		List<String> warnings, PlayerState state, List<PathStep> sofar)
+	{
+		List<PathStep> planned = skillPathPlanner.plan(skill, from, to,
+			trainingMethodDatabase.getMethodsFor(skill), allowTickManipulation, warnings,
+			state.getSkillXp(skill), state);
+		if (!unlocking.get().add(skill))
+		{
+			return planned;
+		}
+		try
+		{
+			List<PathStep> out = new ArrayList<>();
+			Set<String> asked = new java.util.HashSet<>();
+			for (PathStep step : planned)
+			{
+				PathStep.Option lead = step.getAlternatives().isEmpty() ? null : step.getAlternatives().get(0);
+				for (Requirement req : lead == null ? java.util.Collections.<Requirement>emptyList() : lead.getWaiting())
+				{
+					if (!asked.add(req.getType() + ":" + req.getValue() + ":" + req.getThreshold()))
+					{
+						continue;
+					}
+					List<PathStep> gate = new ArrayList<>();
+					expandStandaloneRequirement(req, state, gate, warnings, allowTickManipulation);
+					for (PathStep unlock : gate)
+					{
+						if (!holds(sofar, unlock) && !holds(out, unlock))
+						{
+							if (unlock.getNeededFor() == null)
+							{
+								unlock.neededFor(lead.getTitle());
+							}
+							out.add(unlock);
+						}
+					}
+				}
+				out.add(step);
+			}
+			return out;
+		}
+		finally
+		{
+			unlocking.get().remove(skill);
+		}
+	}
+
+	private static boolean holds(List<PathStep> steps, PathStep step)
+	{
+		for (PathStep other : steps)
+		{
+			if (other.getType() == step.getType() && other.getTitle().equals(step.getTitle()))
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
 	/** Says on every step added since {@code from} what it is needed for, unless it already says. */
 	private static void markNeededFor(List<PathStep> steps, int from, String what)
 	{
@@ -679,6 +752,20 @@ public class PathPlanner
 	}
 
 	/** A quest, diary tier or similar as a step of a plan, the way an activity goal lists it. */
+	private static PathStep activityStep(Activity activity, String hint, boolean startOnly)
+	{
+		if (!startOnly)
+		{
+			return activityStep(activity, hint);
+		}
+		// "Start", in the title, because the plan would otherwise send the
+		// player through a whole quest for a fairy ring.
+		String detail = "Only has to be started, not finished."
+			+ (activity.getDescription() != null ? "\n" + activity.getDescription() : "");
+		return new PathStep(stepTypeFor(activity.getCategory()), "Start " + activity.getName(),
+			hint != null ? hint : detail, activity.getWikiUrl());
+	}
+
 	private static PathStep activityStep(Activity activity, String hint)
 	{
 		String detail = activity.getCategory()
@@ -699,9 +786,38 @@ public class PathPlanner
 				// one to an account at level 1, when it is plainly the nearer.
 				return Math.max(0, req.getThreshold() - combined(req, state))
 					/ req.getValue().split(",").length;
+			case TOTAL_LEVEL:
+				// Per skill, for the same reason.
+				return Math.max(0, req.getThreshold() - totalLevel(state)) / (PLANNABLE_SKILLS.size() + 1);
+			case QUEST_POINTS:
+				// Ten points to a level: a handful of short quests is far less
+				// work than a level in every skill, and 30 Quest points must
+				// not rank behind 200 total levels because 30 is the bigger
+				// number per skill.
+				return Math.max(0, req.getThreshold() - state.getQuestPoints()) / 10;
 			default:
 				return Integer.MAX_VALUE;
 		}
+	}
+
+	/** The skills a plan can train: every skill but Hitpoints. */
+	static List<String> plannableSkills()
+	{
+		return PLANNABLE_SKILLS;
+	}
+
+	/**
+	 * Every skill added up, as the game's own total: the skills a plan can
+	 * train, and Hitpoints. A skill the state has no level for counts as 1.
+	 */
+	static int totalLevel(PlayerState state)
+	{
+		int total = state.getSkillLevel("HITPOINTS");
+		for (String skill : PLANNABLE_SKILLS)
+		{
+			total += state.getSkillLevel(skill);
+		}
+		return total;
 	}
 
 	/** "You have 72." for a level requirement, null for anything else. */
@@ -713,6 +829,10 @@ public class PathPlanner
 				return "You have " + state.getSkillLevel(req.getValue()) + ".";
 			case COMBINED_SKILL_LEVEL:
 				return "You have " + combined(req, state) + ".";
+			case TOTAL_LEVEL:
+				return "You have " + format(totalLevel(state)) + ".";
+			case QUEST_POINTS:
+				return "You have " + state.getQuestPoints() + ".";
 			default:
 				return null;
 		}
@@ -736,7 +856,7 @@ public class PathPlanner
 	 * from the tier's own tasks. Lower-tier tasks still count toward the total,
 	 * and they are usually the quicker points, which the detail says.
 	 */
-	static PathStep combatAchievementPointsStep(CombatAchievementTier tier, int points)
+	static PathStep combatAchievementPointsStep(CombatAchievementTier tier, int points, boolean ghommalGone)
 	{
 		String where = "Find them in the Character Summary tab, then Combat Achievements, "
 			+ "filtered to " + tier.getLabel() + " and Incomplete.";
@@ -756,7 +876,11 @@ public class PathPlanner
 			return new PathStep(PathStep.Type.DO_ACTIVITY,
 				"Claim the " + tier.getLabel() + " tier rewards",
 				"You have " + format(points) + " points, past the " + format(tier.getPointsToUnlock())
-					+ " this tier needs. Speak to Ghommal at the Warriors' Guild for the rewards.",
+					+ " this tier needs. Speak to "
+					// Ghommal dies in While Guthix Sleeps, and Laidee Gnonock
+					// takes the door and the rewards from then on.
+					+ (ghommalGone ? "Laidee Gnonock" : "Ghommal")
+					+ " at the door of the Warriors' Guild for the rewards.",
 				"https://oldschool.runescape.wiki/w/Combat_Achievements#Rewards");
 		}
 
@@ -955,10 +1079,14 @@ public class PathPlanner
 				return req.getThreshold() + " Quest Points";
 			case COMBAT_LEVEL:
 				return "Combat level " + req.getThreshold();
+			case TOTAL_LEVEL:
+				return "Total level " + format(req.getThreshold());
 			case COMBAT_ACHIEVEMENT_TIER:
 				return "Combat Achievements: " + req.getValue() + " tier";
 			case QUEST_COMPLETE:
 				return "Complete " + req.getValue();
+			case QUEST_STARTED:
+				return "Start " + req.getValue();
 			case DIARY_COMPLETE:
 				return req.getValue() + " diary";
 			case COMBINED_SKILL_LEVEL:

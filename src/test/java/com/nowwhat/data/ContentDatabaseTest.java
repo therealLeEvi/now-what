@@ -414,7 +414,8 @@ public class ContentDatabaseTest
 		List<String> dangling = new ArrayList<>();
 		forEachRequirement((activity, req) ->
 		{
-			if (req.getType() == Requirement.Type.QUEST_COMPLETE && !questNames.contains(req.getValue()))
+			if ((req.getType() == Requirement.Type.QUEST_COMPLETE
+				|| req.getType() == Requirement.Type.QUEST_STARTED) && !questNames.contains(req.getValue()))
 			{
 				dangling.add(activity.getId() + " -> \"" + req.getValue() + "\"");
 			}
@@ -554,7 +555,8 @@ public class ContentDatabaseTest
 		{
 			for (Requirement req : method.getRequirements())
 			{
-				if (req.getType() == Requirement.Type.QUEST_COMPLETE && !questNames.contains(req.getValue()))
+				if ((req.getType() == Requirement.Type.QUEST_COMPLETE
+					|| req.getType() == Requirement.Type.QUEST_STARTED) && !questNames.contains(req.getValue()))
 				{
 					dangling.add(method.getName() + " -> " + req.getValue());
 				}

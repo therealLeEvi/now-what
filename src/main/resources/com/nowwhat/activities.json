@@ -1234,7 +1234,7 @@
         "value": "Client of Kourend"
       },
       {
-        "type": "QUEST_COMPLETE",
+        "type": "QUEST_STARTED",
         "value": "Barbarian Training"
       }
     ],
@@ -3294,7 +3294,7 @@
         "value": "Shadow of the Storm"
       },
       {
-        "type": "QUEST_COMPLETE",
+        "type": "QUEST_STARTED",
         "value": "Legends' Quest"
       },
       {
@@ -3549,7 +3549,7 @@
         "threshold": 107
       },
       {
-        "type": "QUEST_COMPLETE",
+        "type": "QUEST_STARTED",
         "value": "Legends' Quest"
       },
       {
@@ -5051,7 +5051,7 @@
     "priority": 5,
     "requirements": [
       {
-        "type": "QUEST_COMPLETE",
+        "type": "QUEST_STARTED",
         "value": "Desert Treasure I"
       },
       {
@@ -13636,11 +13636,32 @@
     "id": "minigame_last_man_standing",
     "name": "Last Man Standing",
     "category": "MINIGAME",
-    "description": "Safe PvP in the Ferox Enclave: nothing is lost on death, and you bring nothing in, since the game hands out the gear. Points come from competitive games only, up to 9 a game by placement and kills, and placement points need at least one kill. Competitive needs 750 total level and 30 Quest points, or 1,500 total level. 75 points buys a rune pouch note.",
+    "description": "Safe PvP in the Ferox Enclave: nothing is lost on death, and you bring nothing in, since the game hands out the gear. Points come from competitive games only, up to 9 a game by placement and kills, and placement points need at least one kill. Competitive is on members' worlds and needs 750 total level and 30 Quest points, or 1,500 total level. Casual games need nothing and pay nothing. 75 points buys a rune pouch note.",
     "reasonTemplate": "Available to you now",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Last_Man_Standing",
     "priority": 4,
-    "requirements": [],
+    "requirements": [
+      {
+        "type": "TOTAL_LEVEL",
+        "value": "TOTAL_LEVEL",
+        "threshold": 750
+      },
+      {
+        "type": "ANY_OF",
+        "anyOf": [
+          {
+            "type": "QUEST_POINTS",
+            "value": "QUEST_POINTS",
+            "threshold": 30
+          },
+          {
+            "type": "TOTAL_LEVEL",
+            "value": "TOTAL_LEVEL",
+            "threshold": 1500
+          }
+        ]
+      }
+    ],
     "supplies": [
       "Nothing - items cannot be brought in",
       "Ring of dueling or the Minigame teleport, to reach Ferox Enclave without the Wilderness"
@@ -14061,11 +14082,11 @@
         "value": "Underground Pass"
       },
       {
-        "type": "QUEST_COMPLETE",
+        "type": "QUEST_STARTED",
         "value": "Fairytale II - Cure a Queen"
       },
       {
-        "type": "QUEST_COMPLETE",
+        "type": "QUEST_STARTED",
         "value": "Sea Slug"
       },
       {
@@ -14211,11 +14232,11 @@
         "value": "Watchtower"
       },
       {
-        "type": "QUEST_COMPLETE",
+        "type": "QUEST_STARTED",
         "value": "Fairytale II - Cure a Queen"
       },
       {
-        "type": "QUEST_COMPLETE",
+        "type": "QUEST_STARTED",
         "value": "Sea Slug"
       }
     ]
@@ -14365,11 +14386,11 @@
         "value": "Watchtower"
       },
       {
-        "type": "QUEST_COMPLETE",
+        "type": "QUEST_STARTED",
         "value": "Fairytale II - Cure a Queen"
       },
       {
-        "type": "QUEST_COMPLETE",
+        "type": "QUEST_STARTED",
         "value": "Sea Slug"
       }
     ]
@@ -14389,7 +14410,7 @@
         "threshold": 5
       },
       {
-        "type": "QUEST_COMPLETE",
+        "type": "QUEST_STARTED",
         "value": "Icthlarin's Little Helper"
       }
     ]
@@ -15321,7 +15342,7 @@
         "threshold": 16
       },
       {
-        "type": "QUEST_COMPLETE",
+        "type": "QUEST_STARTED",
         "value": "Elemental Workshop I"
       }
     ]
@@ -15400,11 +15421,11 @@
         "value": "Alfred Grimhand's Barcrawl"
       },
       {
-        "type": "QUEST_COMPLETE",
+        "type": "QUEST_STARTED",
         "value": "Waterfall Quest"
       },
       {
-        "type": "QUEST_COMPLETE",
+        "type": "QUEST_STARTED",
         "value": "Fairytale II - Cure a Queen"
       },
       {
@@ -15503,11 +15524,11 @@
         "threshold": 60
       },
       {
-        "type": "QUEST_COMPLETE",
+        "type": "QUEST_STARTED",
         "value": "Desert Treasure I"
       },
       {
-        "type": "QUEST_COMPLETE",
+        "type": "QUEST_STARTED",
         "value": "Fairytale II - Cure a Queen"
       },
       {
@@ -16648,7 +16669,7 @@
         "value": "Lair of Tarn Razorlor"
       },
       {
-        "type": "QUEST_COMPLETE",
+        "type": "QUEST_STARTED",
         "value": "In Aid of the Myreque"
       }
     ]
@@ -16733,7 +16754,7 @@
         "value": "Lair of Tarn Razorlor"
       },
       {
-        "type": "QUEST_COMPLETE",
+        "type": "QUEST_STARTED",
         "value": "The Great Brain Robbery"
       }
     ]
@@ -16806,7 +16827,7 @@
         "value": "Shades of Mort'ton"
       },
       {
-        "type": "QUEST_COMPLETE",
+        "type": "QUEST_STARTED",
         "value": "The Great Brain Robbery"
       }
     ]
@@ -17381,11 +17402,11 @@
         "value": "Monkey Madness I"
       },
       {
-        "type": "QUEST_COMPLETE",
+        "type": "QUEST_STARTED",
         "value": "Regicide"
       },
       {
-        "type": "QUEST_COMPLETE",
+        "type": "QUEST_STARTED",
         "value": "Mourning's End Part I"
       }
     ]
@@ -17530,11 +17551,11 @@
         "value": "Underground Pass"
       },
       {
-        "type": "QUEST_COMPLETE",
+        "type": "QUEST_STARTED",
         "value": "Regicide"
       },
       {
-        "type": "QUEST_COMPLETE",
+        "type": "QUEST_STARTED",
         "value": "Mourning's End Part I"
       }
     ]

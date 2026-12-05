@@ -78,9 +78,16 @@ public class TrainingMethod
 	{
 		private String item;
 		private double each = 1;
+		/** How to come by it without buying it, for an ironman; null when not recorded. */
+		private String gather;
 
 		public Consumed()
 		{
+		}
+
+		public String getGather()
+		{
+			return gather;
 		}
 
 		public Consumed(String item, double each)

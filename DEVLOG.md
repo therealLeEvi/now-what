@@ -2213,7 +2213,8 @@ Farming guide's level 1 section is a list of links. The notes follow the wiki.
 
 - Nothing here was run in a live client. The two values behind account type
   are read the way RuneLite documents them and have not been seen against a
-  real ironman or a real free account.
+  real ironman or a real free account. (2026-12-04: a free account on a free
+  world was read as free to play in the dev client. Ironman is still unseen.)
 - Ironman plans avoid the Grand Exchange in item steps only. A training
   method that assumes bought supplies still assumes them; it says "Gather"
   and leaves the gathering to the player.
@@ -2238,10 +2239,93 @@ who would rather shear a sheep.
   altar instead of pointing at the wiki. Soul runes are the one left without.
 - The price line cannot be seen outside a client; `paneltext` has no prices.
 
+## Started quests, quests behind methods, and supplies for ironmen (2026-12-04)
+
+Four of the things left open after the eight design points.
+
+**A quest that only has to be started.** `QUEST_STARTED`, met by a quest in
+progress or finished (`PlayerState.isQuestStarted`; the plugin now records
+`IN_PROGRESS` as well as `FINISHED`). The wiki's "(started)" on a diary
+requirement becomes one: 19 requirements over 12 diary tiers, Fairytale II for
+the fairy rings being the usual one. In a plan the quest is walked like any
+other, since what a quest asks for is what it takes to begin it, and its step
+reads "Start Icthlarin's Little Helper" with "Only has to be started, not
+finished." under it. If anything else on the chain needs the whole quest, it is
+an ordinary quest step. "(partial)" is further in than started, which the
+client does not tell us, so those five stay full quest requirements. Two
+methods use it too: Calcified rocks (Perilous Moons) and Camphor trees
+(Troubled Tortugans).
+
+**A quest every method waits on is a step.** A method behind a quest steps
+aside for one the player can use. Where there was no such method, the plan
+opened on one they could not use: all of Herblore before Druidic Ritual.
+`PathPlanner.train` now puts what the leading method needs in front of the
+range, once, with its own chain. A method that is merely faster and locked is
+left as an alternative, and its box has a link, "Plan Sins of the Father",
+that opens that quest's own plan.
+
+Looking at every skill for a new account turned up the same hole twice more:
+Ranged below 45 was a cannon or a crab, both behind quests, and Fishing 47 to
+58 was drift nets behind Bone Voyage. The free-to-play rows cover both, and
+were hidden from members. A member is now shown them wherever they could use
+none of the members' methods (`SkillPathPlanner`), so those plans open on
+chickens and fly fishing rather than on a quest.
+
+**An ironman is told how to come by supplies.** Each thing a method uses up
+carries a line from its wiki page (`GATHER` in `gen_methods.py`, 31 items):
+"Superior dragon bones: Dropped by Vorkath every kill, and sometimes by frost
+dragons." Shown under the list only for an ironman.
+
+**"Item" over an item step.** The caption read "Get" above "Buy 1x Ball of
+wool", two instructions for one step.
+
+## The rest of the weak list (2026-12-04)
+
+Done the same day, on top of the section above and shipped with it.
+
+**A total level is a requirement.** `TOTAL_LEVEL`, every skill added up
+(`PathPlanner.totalLevel`). Last Man Standing is the one user: the wiki's
+"750 total and 30 Quest points, or 1,500 total" is written as 750, and either
+30 Quest points or 1,500, which is the same thing and fits the one level of
+either-or the model has. A plan towards it gets the plan a total level goal
+gets, the cheapest next level each time. Casual games need nothing and pay
+nothing, so the gate sits on the rewards, and the description says so.
+Where a choice is between Quest points and levels, ten points count as one
+level per skill, so 30 Quest points is offered ahead of 200 total levels.
+
+**A quest can need another quest only started.** `audit_quests.py` now records
+where the wiki's infobox says "Started": Recipe for Disaster and its Sir Amik
+Varze part (Legends' Quest), The General's Shadow (Desert Treasure I) and
+Dragon Slayer II (Barbarian Training). The last two words are generous: the
+wiki means the pyre ship part begun, and Legends' Quest far enough to enter
+the Kharazi Jungle, which the client cannot tell from "started". It is still
+far closer than asking for the whole of either.
+
+**"Surprise me" knows a quest in progress.** The panel is handed the started
+quests as well as the finished ones, so a method that only needs a quest begun
+is rolled for an account that has begun it.
+
+**The collection log is listened to.** `CollectionLogReader`. Two things the
+game says on its own: the chat line "New item added to your collection log:
+..." as a drop lands, and script 4100, run once per obtained item with its id
+when the log is searched (the reading WikiSync is built on). Either marks the
+goal filled and saves it in the account's RuneLite profile, so the whip that
+was sold and the pet left in the house stop being suggested. The plugin does
+not open the log, press Search or run a script: it only hears a search the
+player makes, or one another plugin makes for them. Not seen in a live client
+yet. Ownership (`CollectionLogOwnership`) still covers everyone else.
+
+**Two free-to-play rates.** The Woodcutting guide does have a table for
+willows (20-28k at 30, 28-35k at 40, 34-45k at 60, 45-56k at 80), so the one
+row is four, each at the bottom of its band. Body runes take the guide's 20k,
+which is its figure with a skull sceptre, a Falador teleport and energy
+potions; the note says running is slower. The free melee rows and Ranged
+below 57 stay without a rate: the guides give none, and none is made up.
+
 ## Where this stands
 
 Everything below is in git and building. Last brought up to date on
-2026-11-29.
+2026-12-04.
 
 **Renamed to Now What on 2026-11-03.** Another plugin called Next Step, with the
 same `com.nextstep.NextStepPlugin` class, was already on the Plugin Hub. The
@@ -2268,12 +2352,12 @@ this section is history and still uses the old names.
 
 ### Known gaps, in rough priority order
 
-1. **Collection log is not read.** No varbit exists; the game sends it a page
-   at a time as the player browses the log. Needs interface scraping via
-   `ScriptID.COLLECTION_DRAW_LIST`, persistence, and a "never looked" state
-   carried into the UI so an unopened tab isn't reported as "not obtained".
-   Since 2026-11-29 a collection log goal is at least marked done when the
-   player owns the item (`CollectionLogOwnership`).
+1. **The collection log is heard, not read.** Since 2026-12-04 a goal is
+   marked done from the "New item added" chat line or from a search of the
+   log (`CollectionLogReader`), and since 2026-11-29 from owning the item
+   (`CollectionLogOwnership`). A drop from before the plugin was installed,
+   since sold, on an account that never searches its log, is still missed.
+   Unverified in a live client.
 2. ~~Boss kill counts are not read.~~ Read since 2026-11-28, from the counts
    RuneLite's Chat Commands plugin saves. Only fights it has seen a kill
    message for have one.
@@ -2283,12 +2367,11 @@ this section is history and still uses the old names.
    Re-run `tools/audit_quests.py` after a quest release.
 4. **No content gates on gear.** A loadout now shows which of its items the
    player owns, but `ITEM_OWNED` is still used by no requirement.
-5. **"(started)" quest requirements are over-required** on diaries — needs a
-   `QUEST_STARTED` requirement type. The same gap is why a training method
-   that only needs a quest started keeps that in its note.
-6. **There is no total-level requirement type**, so Last Man Standing's entry
-   requirement (750 total and 30 Quest points, or 1,500 total) is only in its
-   description and is not enforced by the planner.
+5. ~~"(started)" quest requirements are over-required.~~ `QUEST_STARTED`
+   since 2026-12-04, between quests as well. "(partial)" ones still ask
+   for the whole quest.
+6. ~~There is no total-level requirement type.~~ `TOTAL_LEVEL` since
+   2026-12-04, used by Last Man Standing.
 7. **Combat Achievement thresholds are written down**, in
    `CombatAchievementTier`, from the wiki as of 2026-11-03. They move when Jagex
    adds tasks.
@@ -2297,7 +2380,7 @@ this section is history and still uses the old names.
 
 | Command | What it does |
 | --- | --- |
-| `./gradlew test` | 213 tests, including content integrity |
+| `./gradlew test` | 223 tests, including content integrity |
 | `./gradlew run` | Launches a dev-mode RuneLite client with the plugin side-loaded, from its own jar so a rebuild cannot reach it |
 | `./gradlew panelshot --args="241 out.png activity:<id>"` | Renders the panel offline; also accepts `skill:ATTACK:99` and `item:<ID>` |
 | `./gradlew plandiag` | Dumps what the planner returns for every activity |

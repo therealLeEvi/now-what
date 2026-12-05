@@ -3,10 +3,10 @@
 # repeats the Medium skills), which is kept as-is: it is what you actually
 # need in hand to finish that tier.
 #
-# "(started)" / "(partial)" markers in the wiki mean you only need to have
-# begun that quest. There is no way to express that in the requirement model,
-# so those are kept as full quest requirements — slightly over-requiring is
-# better than dropping the step entirely, but it is a known inaccuracy.
+# "(started)" in the wiki means the quest only has to be begun; gen_data.py
+# turns that into a QUEST_STARTED requirement. "(partial)" means some way into
+# it, which the plugin cannot see, so those stay full quest requirements:
+# slightly over-requiring is better than calling the tier open too early.
 DIARY_RAW = {
 "ARDOUGNE": {
  "EASY":   ("THIEVING:5", "Biohazard; Rune Mysteries"),

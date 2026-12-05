@@ -382,7 +382,8 @@
     "xpPerAction": 31,
     "consumes": [
       {
-        "item": "Nature rune"
+        "item": "Nature rune",
+        "gather": "Craft them at the Nature Altar with 44 Runecraft, or buy them from a magic shop"
       }
     ],
     "freeToPlay": true,
@@ -420,7 +421,8 @@
     "xpPerAction": 65,
     "consumes": [
       {
-        "item": "Nature rune"
+        "item": "Nature rune",
+        "gather": "Craft them at the Nature Altar with 44 Runecraft, or buy them from a magic shop"
       }
     ],
     "freeToPlay": true,
@@ -485,10 +487,12 @@
     "consumes": [
       {
         "item": "Astral rune",
-        "each": 2
+        "each": 2,
+        "gather": "Craft them at the Astral Altar on Lunar Isle with 40 Runecraft, after Lunar Diplomacy"
       },
       {
-        "item": "Nature rune"
+        "item": "Nature rune",
+        "gather": "Craft them at the Nature Altar with 44 Runecraft, or buy them from a magic shop"
       }
     ],
     "requirements": [
@@ -569,7 +573,8 @@
     "xpPerAction": 25.6,
     "consumes": [
       {
-        "item": "Steel bar"
+        "item": "Steel bar",
+        "gather": "Smelt 1 iron ore and 2 coal at a furnace, at 30 Smithing"
       }
     ],
     "attention": "AFK"
@@ -585,7 +590,8 @@
     "xpPerAction": 56.2,
     "consumes": [
       {
-        "item": "Gold ore"
+        "item": "Gold ore",
+        "gather": "Mine gold rocks at 40 Mining"
       }
     ],
     "requirements": [
@@ -792,8 +798,14 @@
     "maxLevel": 99,
     "name": "Calcified rocks (Cam Torum)",
     "xpPerHour": 40000,
-    "notes": "Needs Perilous Moons started, to reach Cam Torum. Gives blessed bone shards for Prayer instead of ore.",
+    "notes": "In Cam Torum. Gives blessed bone shards for Prayer instead of ore.",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Calcified_rocks",
+    "requirements": [
+      {
+        "type": "QUEST_STARTED",
+        "value": "Perilous Moons"
+      }
+    ],
     "attention": "AFK"
   },
   {
@@ -880,7 +892,8 @@
     "xpPerAction": 50,
     "consumes": [
       {
-        "item": "Uncut sapphire"
+        "item": "Uncut sapphire",
+        "gather": "Mine the gem rocks in Shilo Village (40 Mining, after Shilo Village); also found while mining ores and as a monster drop"
       }
     ],
     "freeToPlay": true,
@@ -896,7 +909,8 @@
     "xpPerAction": 67.5,
     "consumes": [
       {
-        "item": "Uncut emerald"
+        "item": "Uncut emerald",
+        "gather": "Mine the gem rocks in Shilo Village (40 Mining, after Shilo Village); also found while mining ores and as a monster drop"
       }
     ],
     "freeToPlay": true,
@@ -912,7 +926,8 @@
     "xpPerAction": 85,
     "consumes": [
       {
-        "item": "Uncut ruby"
+        "item": "Uncut ruby",
+        "gather": "Mine the gem rocks in Shilo Village (40 Mining, after Shilo Village); also found while mining ores and as a monster drop"
       }
     ],
     "freeToPlay": true,
@@ -928,7 +943,8 @@
     "xpPerAction": 107.5,
     "consumes": [
       {
-        "item": "Uncut diamond"
+        "item": "Uncut diamond",
+        "gather": "Mine the gem rocks in Shilo Village (40 Mining, after Shilo Village); also found while mining ores and as a monster drop"
       }
     ],
     "freeToPlay": true,
@@ -954,7 +970,8 @@
     "xpPerAction": 107.5,
     "consumes": [
       {
-        "item": "Uncut diamond"
+        "item": "Uncut diamond",
+        "gather": "Mine the gem rocks in Shilo Village (40 Mining, after Shilo Village); also found while mining ores and as a monster drop"
       }
     ],
     "freeOnly": true,
@@ -989,7 +1006,8 @@
     "consumes": [
       {
         "item": "Green dragon leather",
-        "each": 3
+        "each": 3,
+        "gather": "Take green dragonhide to a tanner, or cast Tan Leather on it"
       }
     ],
     "attention": "ORDINARY"
@@ -1005,7 +1023,8 @@
     "consumes": [
       {
         "item": "Blue dragon leather",
-        "each": 3
+        "each": 3,
+        "gather": "Take blue dragonhide to a tanner, or cast Tan Leather on it"
       }
     ],
     "attention": "ORDINARY"
@@ -1021,7 +1040,8 @@
     "consumes": [
       {
         "item": "Red dragon leather",
-        "each": 3
+        "each": 3,
+        "gather": "Take red dragonhide to a tanner, or cast Tan Leather on it"
       }
     ],
     "attention": "ORDINARY"
@@ -1037,7 +1057,8 @@
     "consumes": [
       {
         "item": "Black dragon leather",
-        "each": 3
+        "each": 3,
+        "gather": "Take black dragonhide to a tanner, or cast Tan Leather on it"
       }
     ],
     "attention": "ORDINARY"
@@ -1066,9 +1087,9 @@
   {
     "skill": "WOODCUTTING",
     "minLevel": 30,
-    "maxLevel": 99,
+    "maxLevel": 40,
     "name": "Willow trees",
-    "xpPerHour": null,
+    "xpPerHour": 20000,
     "notes": "South-west of Draynor Village bank, or at Port Sarim. The standard free-to-play tree all the way up; drop the logs.",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Free-to-play_Woodcutting_training",
     "attention": "AFK",
@@ -1097,6 +1118,17 @@
   },
   {
     "skill": "WOODCUTTING",
+    "minLevel": 40,
+    "maxLevel": 60,
+    "name": "Willow trees",
+    "xpPerHour": 28000,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Free-to-play_Woodcutting_training",
+    "attention": "AFK",
+    "freeOnly": true,
+    "freeToPlay": true
+  },
+  {
+    "skill": "WOODCUTTING",
     "minLevel": 41,
     "maxLevel": 50,
     "name": "1.5-tick teaks (Fossil Island)",
@@ -1122,6 +1154,17 @@
     "xpPerHour": 126000,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Woodcutting_training",
     "intensity": "TICK_MANIPULATION"
+  },
+  {
+    "skill": "WOODCUTTING",
+    "minLevel": 60,
+    "maxLevel": 80,
+    "name": "Willow trees",
+    "xpPerHour": 34000,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Free-to-play_Woodcutting_training",
+    "attention": "AFK",
+    "freeOnly": true,
+    "freeToPlay": true
   },
   {
     "skill": "WOODCUTTING",
@@ -1164,7 +1207,7 @@
     "maxLevel": 90,
     "name": "Camphor trees (The Great Conch)",
     "xpPerHour": 70000,
-    "notes": "Troubled Tortugans has to be started; a plain tree, no cycle to walk",
+    "notes": "A plain tree, no cycle to walk",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Camphor_tree",
     "attention": "ORDINARY",
     "requirements": [
@@ -1172,6 +1215,10 @@
         "type": "SKILL_LEVEL",
         "value": "SAILING",
         "threshold": 45
+      },
+      {
+        "type": "QUEST_STARTED",
+        "value": "Troubled Tortugans"
       }
     ]
   },
@@ -1238,6 +1285,17 @@
   },
   {
     "skill": "WOODCUTTING",
+    "minLevel": 80,
+    "maxLevel": 99,
+    "name": "Willow trees",
+    "xpPerHour": 45000,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Free-to-play_Woodcutting_training",
+    "attention": "AFK",
+    "freeOnly": true,
+    "freeToPlay": true
+  },
+  {
+    "skill": "WOODCUTTING",
     "minLevel": 88,
     "maxLevel": 99,
     "name": "Redwood trees",
@@ -1267,6 +1325,10 @@
         "type": "SKILL_LEVEL",
         "value": "SAILING",
         "threshold": 45
+      },
+      {
+        "type": "QUEST_STARTED",
+        "value": "Troubled Tortugans"
       }
     ]
   },
@@ -1814,7 +1876,8 @@
     "xpPerAction": 252,
     "consumes": [
       {
-        "item": "Dragon bones"
+        "item": "Dragon bones",
+        "gather": "Dropped by most adult dragons"
       }
     ],
     "attention": "ORDINARY"
@@ -1857,7 +1920,8 @@
     "xpPerAction": 15,
     "consumes": [
       {
-        "item": "Big bones"
+        "item": "Big bones",
+        "gather": "Dropped by giants, ogres, trolls and cyclopes"
       }
     ],
     "attention": "ORDINARY",
@@ -1875,7 +1939,8 @@
     "xpPerAction": 525,
     "consumes": [
       {
-        "item": "Superior dragon bones"
+        "item": "Superior dragon bones",
+        "gather": "Dropped by Vorkath every kill, and sometimes by frost dragons"
       }
     ],
     "attention": "ORDINARY"
@@ -1945,10 +2010,12 @@
     "xpPerAction": 200,
     "consumes": [
       {
-        "item": "Grapes"
+        "item": "Grapes",
+        "gather": "Grow them at the Hosidius Vinery at 36 Farming; several bosses drop them noted"
       },
       {
-        "item": "Jug of water"
+        "item": "Jug of water",
+        "gather": "Fill jugs at a fountain or sink, or cast Humidify"
       }
     ],
     "freeToPlay": true,
@@ -2005,7 +2072,8 @@
     "xpPerAction": 80,
     "consumes": [
       {
-        "item": "Celastrus bark"
+        "item": "Celastrus bark",
+        "gather": "Grow a celastrus tree in the Farming Guild at 85 Farming"
       }
     ],
     "attention": "ORDINARY"
@@ -2021,7 +2089,8 @@
     "xpPerAction": 75,
     "consumes": [
       {
-        "item": "Yew logs"
+        "item": "Yew logs",
+        "gather": "Chop yew trees at 60 Woodcutting"
       }
     ],
     "attention": "ORDINARY"
@@ -2038,7 +2107,8 @@
     "consumes": [
       {
         "item": "Redwood logs",
-        "each": 2
+        "each": 2,
+        "gather": "Chop redwoods in the Woodcutting Guild at 90 Woodcutting"
       }
     ],
     "attention": "ORDINARY"
@@ -2076,7 +2146,8 @@
     "xpPerAction": 135,
     "consumes": [
       {
-        "item": "Maple logs"
+        "item": "Maple logs",
+        "gather": "Chop maple trees at 45 Woodcutting"
       }
     ],
     "attention": "ORDINARY",
@@ -2105,7 +2176,8 @@
     "xpPerAction": 202.5,
     "consumes": [
       {
-        "item": "Yew logs"
+        "item": "Yew logs",
+        "gather": "Chop yew trees at 60 Woodcutting"
       }
     ],
     "attention": "ORDINARY",
@@ -2123,7 +2195,8 @@
     "xpPerAction": 303.8,
     "consumes": [
       {
-        "item": "Magic logs"
+        "item": "Magic logs",
+        "gather": "Chop magic trees at 75 Woodcutting"
       }
     ],
     "attention": "ORDINARY"
@@ -2139,7 +2212,8 @@
     "xpPerAction": 350,
     "consumes": [
       {
-        "item": "Redwood logs"
+        "item": "Redwood logs",
+        "gather": "Chop redwoods in the Woodcutting Guild at 90 Woodcutting"
       }
     ],
     "attention": "ORDINARY"
@@ -2170,10 +2244,12 @@
     "xpPerAction": 75,
     "consumes": [
       {
-        "item": "Ranarr potion (unf)"
+        "item": "Ranarr potion (unf)",
+        "gather": "A ranarr weed in a vial of water, at 30 Herblore"
       },
       {
-        "item": "White berries"
+        "item": "White berries",
+        "gather": "Grow them in a bush patch at 59 Farming"
       }
     ],
     "requirements": [
@@ -2195,10 +2271,12 @@
     "xpPerAction": 87.5,
     "consumes": [
       {
-        "item": "Ranarr potion (unf)"
+        "item": "Ranarr potion (unf)",
+        "gather": "A ranarr weed in a vial of water, at 30 Herblore"
       },
       {
-        "item": "Snape grass"
+        "item": "Snape grass",
+        "gather": "Grow it from snape grass seeds at 61 Farming"
       }
     ],
     "requirements": [
@@ -2239,10 +2317,12 @@
     "xpPerAction": 142.5,
     "consumes": [
       {
-        "item": "Snapdragon potion (unf)"
+        "item": "Snapdragon potion (unf)",
+        "gather": "A snapdragon in a vial of water, at 63 Herblore"
       },
       {
-        "item": "Red spiders' eggs"
+        "item": "Red spiders' eggs",
+        "gather": "Pick them up in the Varrock Sewers, Forthos Dungeon or the Edgeville Dungeon"
       }
     ],
     "requirements": [
@@ -2263,10 +2343,12 @@
     "xpPerAction": 157.5,
     "consumes": [
       {
-        "item": "Lantadyme potion (unf)"
+        "item": "Lantadyme potion (unf)",
+        "gather": "A lantadyme in a vial of water, at 69 Herblore"
       },
       {
-        "item": "Dragon scale dust"
+        "item": "Dragon scale dust",
+        "gather": "Grind blue dragon scales, which lie on the ground by the blue dragons in Taverley Dungeon"
       }
     ],
     "requirements": [
@@ -2362,8 +2444,8 @@
     "minLevel": 23,
     "maxLevel": 99,
     "name": "Body runes",
-    "xpPerHour": null,
-    "notes": "Carry essence from Edgeville bank to the Body Altar near Barbarian Village. Slow: the wiki puts it near 20k an hour even with teleports back.",
+    "xpPerHour": 20000,
+    "notes": "Carry essence from Edgeville bank to the Body Altar near Barbarian Village. Slow: the wiki's 20k an hour takes a skull sceptre teleport to Barbarian Village, a Falador teleport back to the bank and energy potions. Running both ways is slower than that.",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Free-to-play_Runecraft_training",
     "attention": "ORDINARY",
     "freeOnly": true,
@@ -2739,7 +2821,8 @@
     "consumes": [
       {
         "item": "Oak plank",
-        "each": 8
+        "each": 8,
+        "gather": "Take oak logs to a sawmill"
       }
     ],
     "attention": "DEMANDING"
@@ -2766,7 +2849,8 @@
     "consumes": [
       {
         "item": "Mahogany plank",
-        "each": 6
+        "each": 6,
+        "gather": "Take mahogany logs to a sawmill, 1,500 coins a plank"
       }
     ],
     "attention": "DEMANDING"
@@ -2793,7 +2877,8 @@
     "consumes": [
       {
         "item": "Oak plank",
-        "each": 10
+        "each": 10,
+        "gather": "Take oak logs to a sawmill"
       }
     ],
     "attention": "DEMANDING"

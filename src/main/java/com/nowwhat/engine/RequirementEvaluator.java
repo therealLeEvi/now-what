@@ -23,6 +23,8 @@ public final class RequirementEvaluator
 				return state.getSkillLevel(req.getValue()) >= req.getThreshold();
 			case QUEST_COMPLETE:
 				return state.isQuestComplete(req.getValue());
+			case QUEST_STARTED:
+				return state.isQuestStarted(req.getValue());
 			case DIARY_COMPLETE:
 				return state.isDiaryTierComplete(req.getValue());
 			case COMBAT_ACHIEVEMENT_TIER:
@@ -33,6 +35,8 @@ public final class RequirementEvaluator
 				return state.getQuestPoints() >= req.getThreshold();
 			case COMBAT_LEVEL:
 				return state.getCombatLevel() >= req.getThreshold();
+			case TOTAL_LEVEL:
+				return PathPlanner.totalLevel(state) >= req.getThreshold();
 			case ITEM_OWNED:
 				return state.getOwnedCount(parseItemId(req.getValue()))
 					>= Math.max(1, req.getThreshold());

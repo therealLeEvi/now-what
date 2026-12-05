@@ -83,6 +83,25 @@ public class PlayerState
 		return completedQuests.contains(questName);
 	}
 
+	private final Set<String> startedQuests = new HashSet<>();
+
+	/** Quests in progress, by name. Finished ones are not in here. */
+	public Set<String> getStartedQuests()
+	{
+		return java.util.Collections.unmodifiableSet(startedQuests);
+	}
+
+	/** A quest that is in progress. A finished one counts as started without being added here. */
+	public void addStartedQuest(String questName)
+	{
+		startedQuests.add(questName);
+	}
+
+	public boolean isQuestStarted(String questName)
+	{
+		return startedQuests.contains(questName) || completedQuests.contains(questName);
+	}
+
 	public void setQuestPoints(int qp)
 	{
 		this.questPoints = qp;

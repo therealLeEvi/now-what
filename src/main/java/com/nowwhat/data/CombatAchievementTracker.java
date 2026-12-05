@@ -39,6 +39,23 @@ public class CombatAchievementTracker
 		VarbitID.CA_TIER_STATUS_GRANDMASTER,
 	};
 
+	/** Whether a change to this varbit changes what {@link #readInto} would say. */
+	public static boolean watches(int varbitId)
+	{
+		if (varbitId == VarbitID.CA_POINTS)
+		{
+			return true;
+		}
+		for (int tier : TIER_VARBITS)
+		{
+			if (tier == varbitId)
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
 	/**
 	 * Populates completed Combat Achievement tiers on the state accumulator.
 	 * Call once per refresh cycle from the plugin, on the client thread.

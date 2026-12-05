@@ -1121,6 +1121,7 @@ class PlanView
 		// understate a merged range by however many brackets followed it, which
 		// is the one way a count like this can be worse than no count at all.
 		Map<String, Long> totals = new LinkedHashMap<>();
+		Map<String, String> gathering = new java.util.HashMap<>();
 		for (PathStep bracket : run)
 		{
 			PathStep.Option here = matching(bracket, title);
@@ -1131,12 +1132,17 @@ class PlanView
 			for (PathStep.Option.Needed line : here.getNeeded())
 			{
 				totals.merge(line.getItem(), line.getQuantity(), Long::sum);
+				if (line.getGather() != null)
+				{
+					gathering.put(line.getItem(), line.getGather());
+				}
 			}
 		}
 		List<PathStep.Option.Needed> needed = new ArrayList<>();
 		for (Map.Entry<String, Long> entry : totals.entrySet())
 		{
-			needed.add(new PathStep.Option.Needed(entry.getKey(), entry.getValue()));
+			needed.add(new PathStep.Option.Needed(entry.getKey(), entry.getValue(),
+				gathering.get(entry.getKey())));
 		}
 
 		if (template == null)
@@ -1158,7 +1164,8 @@ class PlanView
 			template.isTickManipulation(), template.getXpPerHour(), template.getGear(),
 			template.getSupplies())
 			.withAttention(template.getAttention())
-			.withNeeded(needed);
+			.withNeeded(needed)
+			.waitingOn(template.getWaiting());
 		return across;
 	}
 
@@ -1503,6 +1510,22 @@ class PlanView
 				kit.questHelperPointer(PathStep.Type.DO_QUEST, option.getQuests().size()));
 		}
 
+		// A method the player cannot use yet names the quest in its note. One
+		// click from there to what that quest takes, so the note is not a
+		// dead end.
+		for (com.nowwhat.model.Requirement waiting : option.getWaiting())
+		{
+			Activity quest = questNamed(waiting);
+			if (quest != null && !inPlan(quest.getName()))
+			{
+				boolean start = waiting.getType() == com.nowwhat.model.Requirement.Type.QUEST_STARTED;
+				stack(card, kit.linkRow(java.util.Collections.singletonList(kit.actionLink(
+					"Plan " + quest.getName() + (start ? " (only needs starting)" : ""),
+					() -> renderPath(pathResolver.apply(Goal.activity(quest.getId(), quest.getName(),
+						lastPath != null && lastPath.getGoal().isAllowTickManipulation()))))), 0));
+			}
+		}
+
 		// What a "Buy" step costs. Without it the plan said to buy a thing and
 		// left the player to find out whether they could afford it.
 		String price = step.getBuyItemId() > 0 && !ironman
@@ -1520,6 +1543,43 @@ class PlanView
 			stack(card, kit.linkRow(java.util.Collections.singletonList(
 				kit.actionLink("Wiki \u2197", () -> PanelKit.openUrl(option.getWikiUrl()))), 0));
 		}
+	}
+
+	/** Whether the plan on screen already has this quest as a step of its own. */
+	private boolean inPlan(String questName)
+	{
+		if (lastPath == null)
+		{
+			return false;
+		}
+		for (PathStep step : lastPath.getSteps())
+		{
+			if (step.getType() == PathStep.Type.DO_QUEST
+				&& (step.getTitle().equals(questName) || step.getTitle().equals("Start " + questName)))
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** The quest a method is waiting on, or null when it waits on something else. */
+	private Activity questNamed(com.nowwhat.model.Requirement waiting)
+	{
+		if (waiting.getType() != com.nowwhat.model.Requirement.Type.QUEST_COMPLETE
+			&& waiting.getType() != com.nowwhat.model.Requirement.Type.QUEST_STARTED)
+		{
+			return null;
+		}
+		for (Activity activity : activitiesById.values())
+		{
+			if (activity.getCategory() == Activity.Category.QUEST
+				&& activity.getName().equals(waiting.getValue()))
+			{
+				return activity;
+			}
+		}
+		return null;
 	}
 
 	/**
@@ -1631,6 +1691,16 @@ class PlanView
 				own.setFont(SMALL_FONT);
 				own.setBorder(new EmptyBorder(4, 0, 1, 0));
 				stack(card, own);
+				for (PathStep.Option.Needed line : needed)
+				{
+					if (line.getGather() != null)
+					{
+						JLabel how = kit.resultLine(line.getItem() + ": " + line.getGather() + ".",
+							DETAIL, 0);
+						how.setFont(SMALL_FONT);
+						stack(card, how);
+					}
+				}
 			}
 		}
 		else if (priced && !pending)
@@ -1726,7 +1796,7 @@ class PlanView
 			case TRAIN_SKILL:
 				return "[Train] ";
 			case ACQUIRE_ITEM:
-				return "[Get] ";
+				return "[Item] ";
 			case KILL_BOSS:
 				return "[Drop] ";
 			case DO_ACTIVITY:
@@ -1794,10 +1864,22 @@ class PlanView
 		levels = currentLevels == null
 			? java.util.Collections.emptyMap()
 			: new java.util.HashMap<>(currentLevels);
+		Set<String> doneBefore = doneActivities;
 		doneActivities = finishedActivities == null
 			? java.util.Collections.emptySet()
 			: new java.util.HashSet<>(finishedActivities);
-		if (lastPath != null && levelsBefore.isEmpty() && !levels.isEmpty())
+		if (lastPath != null && !lastPath.isAlreadyComplete()
+			&& lastPath.getGoal().getType() == Goal.Type.ACTIVITY
+			&& doneActivities.contains(lastPath.getGoal().getLabel())
+			&& !doneBefore.contains(lastPath.getGoal().getLabel()))
+		{
+			// The goal itself was reached while its plan was open: a Combat
+			// Achievement tier claimed, a quest handed in. The plan sat there
+			// still telling the player to go and claim it. Made again, it
+			// says "Already done."
+			renderPath(pathResolver.apply(lastPath.getGoal()), false);
+		}
+		else if (lastPath != null && levelsBefore.isEmpty() && !levels.isEmpty())
 		{
 			// The plan was opened before the player's levels were known, so it
 			// starts every skill at 1. None of its steps were ever theirs to

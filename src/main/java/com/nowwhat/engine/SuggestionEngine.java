@@ -221,6 +221,7 @@ public class SuggestionEngine
 			if (activity.getCategory() == Activity.Category.QUEST)
 			{
 				gates.put(Requirement.Type.QUEST_COMPLETE + ":" + activity.getName(), activity);
+				gates.put(Requirement.Type.QUEST_STARTED + ":" + activity.getName(), activity);
 			}
 			else if (activity.getCategory() == Activity.Category.DIARY && activity.getId() != null)
 			{
@@ -282,6 +283,7 @@ public class SuggestionEngine
 			return true;
 		}
 		String value = missing.getType() == Requirement.Type.QUEST_COMPLETE
+			|| missing.getType() == Requirement.Type.QUEST_STARTED
 			? missing.getValue() : missing.getValue().toUpperCase(java.util.Locale.ROOT);
 		Activity gate = gates.get(missing.getType() + ":" + value);
 		// Not a quest or tier, or one the data does not hold: nothing to look into.
@@ -311,6 +313,8 @@ public class SuggestionEngine
 	static final int CLOSE_LEVELS = 5;
 	/** Quest points come a few at a time, so the margin is wider than for a level. */
 	static final int CLOSE_QUEST_POINTS = 10;
+	/** A total level is every skill at once, so "a few levels away" is more of them. */
+	static final int CLOSE_TOTAL_LEVELS = 25;
 
 	/** The single requirement standing in the way, or null when there are none or several. */
 	private Requirement theOneMissing(Activity activity, PlayerState state)
@@ -347,6 +351,8 @@ public class SuggestionEngine
 				return req.getThreshold() - combinedLevel(req, state) <= CLOSE_LEVELS;
 			case QUEST_POINTS:
 				return req.getThreshold() - state.getQuestPoints() <= CLOSE_QUEST_POINTS;
+			case TOTAL_LEVEL:
+				return req.getThreshold() - PathPlanner.totalLevel(state) <= CLOSE_TOTAL_LEVELS;
 			case ANY_OF:
 				for (Requirement option : req.getAnyOf())
 				{
@@ -409,9 +415,14 @@ public class SuggestionEngine
 			}
 			case QUEST_POINTS:
 				return req.getThreshold() + " Quest points, you have " + state.getQuestPoints();
+			case TOTAL_LEVEL:
+				return "a total level of " + req.getThreshold() + ", you have "
+					+ PathPlanner.totalLevel(state);
 			case QUEST_COMPLETE:
 				// Only listed when the quest can be started, so say so.
 				return req.getValue() + " done first, which you can start now";
+			case QUEST_STARTED:
+				return req.getValue() + " started first, which you can do now";
 			case COMBAT_ACHIEVEMENT_TIER:
 			{
 				CombatAchievementTier tier = CombatAchievementTier.fromKey(req.getValue());

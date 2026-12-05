@@ -72,6 +72,7 @@ public class PrerequisiteResolver
 		switch (req.getType())
 		{
 			case QUEST_COMPLETE:
+			case QUEST_STARTED:
 				return questsByName.get(req.getValue());
 			case DIARY_COMPLETE:
 				return diaryTiersById.get(req.getValue().toUpperCase());
@@ -101,11 +102,12 @@ public class PrerequisiteResolver
 		Set<String> visiting = new LinkedHashSet<>();
 		Set<String> visited = new LinkedHashSet<>();
 		Map<Requirement, String> askedBy = new java.util.IdentityHashMap<>();
+		Set<String> startOnly = new java.util.HashSet<>();
 
-		walk(target, state, orderedSteps, standalone, unresolved, visiting, visited, true, askedBy);
+		walk(target, state, orderedSteps, standalone, unresolved, visiting, visited, true, askedBy, startOnly);
 
 		return new PrerequisiteChain(target, false, orderedSteps, dedupeRequirements(standalone), unresolved,
-			askedBy);
+			askedBy).startOnly(startOnly);
 	}
 
 	/**
@@ -114,7 +116,7 @@ public class PrerequisiteResolver
 	 */
 	private void walk(Activity activity, PlayerState state, List<Activity> orderedSteps,
 		List<Requirement> standalone, List<String> unresolved, Set<String> visiting, Set<String> visited,
-		boolean isTarget, Map<Requirement, String> askedBy)
+		boolean isTarget, Map<Requirement, String> askedBy, Set<String> startOnly)
 	{
 		if (visited.contains(activity.getId()))
 		{
@@ -141,11 +143,24 @@ public class PrerequisiteResolver
 			switch (req.getType())
 			{
 				case QUEST_COMPLETE:
+				case QUEST_STARTED:
 				{
 					Activity questPrereq = questsByName.get(req.getValue());
 					if (questPrereq != null)
 					{
-						walk(questPrereq, state, orderedSteps, standalone, unresolved, visiting, visited, false, askedBy);
+						// What a quest asks for is what it takes to begin it, so
+						// one that only has to be started is walked the same way;
+						// the step it becomes says "start" unless something else
+						// on the chain needs the whole quest.
+						if (req.getType() == Requirement.Type.QUEST_COMPLETE)
+						{
+							startOnly.remove(questPrereq.getName());
+						}
+						else if (!visited.contains(questPrereq.getId()))
+						{
+							startOnly.add(questPrereq.getName());
+						}
+						walk(questPrereq, state, orderedSteps, standalone, unresolved, visiting, visited, false, askedBy, startOnly);
 					}
 					else
 					{
@@ -158,7 +173,7 @@ public class PrerequisiteResolver
 					Activity diaryPrereq = diaryTiersById.get(req.getValue().toUpperCase());
 					if (diaryPrereq != null)
 					{
-						walk(diaryPrereq, state, orderedSteps, standalone, unresolved, visiting, visited, false, askedBy);
+						walk(diaryPrereq, state, orderedSteps, standalone, unresolved, visiting, visited, false, askedBy, startOnly);
 					}
 					else
 					{
@@ -174,7 +189,7 @@ public class PrerequisiteResolver
 					Activity tierPrereq = combatAchievementTiersById.get(req.getValue().toUpperCase());
 					if (tierPrereq != null)
 					{
-						walk(tierPrereq, state, orderedSteps, standalone, unresolved, visiting, visited, false, askedBy);
+						walk(tierPrereq, state, orderedSteps, standalone, unresolved, visiting, visited, false, askedBy, startOnly);
 					}
 					else
 					{

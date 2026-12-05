@@ -954,4 +954,67 @@ public class PathPlannerTest
 		}
 		assertTrue(path.getSteps().stream().anyMatch(step -> "AGILITY".equals(step.getSkill())));
 	}
+
+	/** A quest that only has to be begun is a "Start" step, and is met by a quest in progress. */
+	@Test
+	public void aQuestThatOnlyHasToBeStartedSaysStart()
+	{
+		Activity cat = new Activity("q0", "Gertrude's Cat", Activity.Category.QUEST, Collections.emptyList());
+		Activity helper = new Activity("q1", "Icthlarin's Little Helper", Activity.Category.QUEST,
+			Arrays.asList(new Requirement(Requirement.Type.QUEST_COMPLETE, "Gertrude's Cat", 0)));
+		Activity diary = new Activity("DESERT_EASY", "Desert Easy Diary", Activity.Category.DIARY,
+			Arrays.asList(new Requirement(Requirement.Type.QUEST_STARTED, "Icthlarin's Little Helper", 0)));
+		List<Activity> all = Arrays.asList(cat, helper, diary);
+		PathPlanner planner = new PathPlanner(all, new PrerequisiteResolver(all),
+			TrainingMethodDatabase.of(Collections.emptyList()), ItemSourceDatabase.of(Collections.emptyList()));
+		Goal goal = Goal.activity("DESERT_EASY", "Desert Easy Diary", false);
+
+		PlayerState state = new PlayerState();
+		List<PathStep> steps = planner.plan(goal, state).getSteps();
+		assertEquals("Gertrude's Cat", steps.get(0).getTitle());
+		assertEquals("Start Icthlarin's Little Helper", steps.get(1).getTitle());
+		assertTrue(steps.get(1).getDetail().startsWith("Only has to be started"));
+
+		// In progress is enough: nothing stands in front of the diary any more.
+		state.addCompletedQuest("Gertrude's Cat");
+		state.addStartedQuest("Icthlarin's Little Helper");
+		steps = planner.plan(goal, state).getSteps();
+		assertEquals(1, steps.size());
+		assertEquals("Desert Easy Diary", steps.get(0).getTitle());
+	}
+
+	/**
+	 * Where every method for a range waits on a quest, the quest becomes a
+	 * step. Where one of them can be used today, it leads and nothing is added.
+	 */
+	@Test
+	public void aQuestEveryMethodWaitsOnBecomesAStep()
+	{
+		Activity ritual = new Activity("q1", "Druidic Ritual", Activity.Category.QUEST, Collections.emptyList());
+		List<Activity> all = Collections.singletonList(ritual);
+		Requirement needsRitual = new Requirement(Requirement.Type.QUEST_COMPLETE, "Druidic Ritual", 0);
+		TrainingMethod potions = new TrainingMethod("HERBLORE", 1, 99, "Potions", 60000, null, null,
+			Intensity.NORMAL).withRequirements(needsRitual);
+		TrainingMethod gated = new TrainingMethod("AGILITY", 1, 99, "Sepulchre", 60000, null, null,
+			Intensity.NORMAL).withRequirements(needsRitual);
+		TrainingMethod open = new TrainingMethod("AGILITY", 1, 99, "Rooftops", 30000, null, null,
+			Intensity.NORMAL);
+		PathPlanner planner = new PathPlanner(all, new PrerequisiteResolver(all),
+			TrainingMethodDatabase.of(Arrays.asList(potions, gated, open)),
+			ItemSourceDatabase.of(Collections.emptyList()));
+
+		List<PathStep> herblore = planner.plan(Goal.skillLevel("HERBLORE", 20, false), new PlayerState())
+			.getSteps();
+		assertEquals("Druidic Ritual", herblore.get(0).getTitle());
+		assertEquals(PathStep.Type.DO_QUEST, herblore.get(0).getType());
+		assertEquals(PathStep.Type.TRAIN_SKILL, herblore.get(1).getType());
+		// Once, however many brackets the method spans.
+		assertEquals(1, herblore.stream().filter(step -> step.getType() == PathStep.Type.DO_QUEST).count());
+
+		List<PathStep> agility = planner.plan(Goal.skillLevel("AGILITY", 20, false), new PlayerState())
+			.getSteps();
+		assertEquals(PathStep.Type.TRAIN_SKILL, agility.get(0).getType());
+		assertEquals("Rooftops", agility.get(0).getAlternatives().get(0).getTitle());
+		assertTrue(agility.stream().noneMatch(step -> step.getType() == PathStep.Type.DO_QUEST));
+	}
 }

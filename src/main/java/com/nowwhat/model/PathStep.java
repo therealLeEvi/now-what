@@ -162,11 +162,25 @@ public class PathStep
 		{
 			private final String item;
 			private final long quantity;
+			private final String gather;
 
 			public Needed(String item, long quantity)
 			{
+				this(item, quantity, null);
+			}
+
+			/** With how to come by the item without buying it, for an ironman. */
+			public Needed(String item, long quantity, String gather)
+			{
 				this.item = item;
 				this.quantity = quantity;
+				this.gather = gather;
+			}
+
+			/** Null when no way of gathering it is recorded. */
+			public String getGather()
+			{
+				return gather;
 			}
 
 			public String getItem()
@@ -197,6 +211,25 @@ public class PathStep
 		{
 			return new Option(title, detail, meta, wikiUrl, quests, pvpRisk, tickManipulation,
 				xpPerHour, gear, supplies, attention, needed);
+		}
+
+		/**
+		 * The quests and levels this option needs that the player does not have
+		 * yet. Set last, on the finished option: the withers above build a new
+		 * one each and would drop it.
+		 */
+		private List<Requirement> waiting = Collections.emptyList();
+
+		public Option waitingOn(List<Requirement> unmet)
+		{
+			this.waiting = unmet;
+			return this;
+		}
+
+		/** Empty for an option the player can use now. */
+		public List<Requirement> getWaiting()
+		{
+			return waiting;
 		}
 
 		/** Empty when the method does not consume anything countable. */

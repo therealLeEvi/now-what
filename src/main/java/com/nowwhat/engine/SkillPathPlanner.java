@@ -169,8 +169,20 @@ public class SkillPathPlanner
 			if (state == null || !state.isFreeToPlay())
 			{
 				// A member is not shown the rows that exist only for free accounts.
-				chosen = new ArrayList<>(chosen);
-				chosen.removeIf(TrainingMethod::isFreeOnly);
+				// Unless they could use none of the others. Ranged below 45 was a
+				// cannon behind Dwarf Cannon or a crab behind Children of the
+				// Sun, and a new member can shoot at a chicken like anyone else.
+				List<TrainingMethod> members = new ArrayList<>(chosen);
+				members.removeIf(TrainingMethod::isFreeOnly);
+				boolean usable = false;
+				for (TrainingMethod method : members)
+				{
+					usable |= waitingFor(method, state) == null;
+				}
+				if (usable || members.size() == chosen.size())
+				{
+					chosen = members;
+				}
 			}
 
 			if (chosen.isEmpty())
@@ -289,7 +301,8 @@ public class SkillPathPlanner
 					method.getGear(),
 					method.getSupplies()
 				).withAttention(method.getAttention())
-					.withNeeded(shoppingList(method, segmentXp)));
+					.withNeeded(shoppingList(method, segmentXp))
+					.waitingOn(unmet(method, state)));
 			}
 
 			// No "(choose one)" here: whether a choice is still open depends on
@@ -315,6 +328,22 @@ public class SkillPathPlanner
 	 * ("Sins of the Father"), or null when they can use it now or nothing is
 	 * known about them.
 	 */
+	static List<Requirement> unmet(TrainingMethod method, PlayerState state)
+	{
+		List<Requirement> unmet = new ArrayList<>();
+		if (state != null)
+		{
+			for (Requirement req : method.getRequirements())
+			{
+				if (!RequirementEvaluator.isMet(req, state))
+				{
+					unmet.add(req);
+				}
+			}
+		}
+		return unmet;
+	}
+
 	static String waitingFor(TrainingMethod method, PlayerState state)
 	{
 		if (state == null)
@@ -333,6 +362,12 @@ public class SkillPathPlanner
 				case SKILL_LEVEL:
 					missing.add(req.getThreshold() + " " + req.getValue().charAt(0)
 						+ req.getValue().substring(1).toLowerCase(java.util.Locale.ROOT));
+					break;
+				case QUEST_STARTED:
+					missing.add(req.getValue() + " started");
+					break;
+				case TOTAL_LEVEL:
+					missing.add("a total level of " + req.getThreshold());
 					break;
 				default:
 					missing.add(req.getValue());
@@ -428,7 +463,7 @@ public class SkillPathPlanner
 			long quantity = (long) Math.ceil(actions * consumed.getEach());
 			if (quantity > 0)
 			{
-				needed.add(new PathStep.Option.Needed(consumed.getItem(), quantity));
+				needed.add(new PathStep.Option.Needed(consumed.getItem(), quantity, consumed.getGather()));
 			}
 		}
 		return needed;

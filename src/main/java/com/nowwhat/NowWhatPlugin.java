@@ -30,9 +30,11 @@ import net.runelite.api.Skill;
 import net.runelite.api.gameval.DBTableID;
 import net.runelite.api.gameval.VarPlayerID;
 import net.runelite.api.gameval.VarbitID;
+import net.runelite.api.events.ChatMessage;
 import net.runelite.api.events.GameStateChanged;
 import net.runelite.api.events.GameTick;
 import net.runelite.api.events.ItemContainerChanged;
+import net.runelite.api.events.ScriptPreFired;
 import net.runelite.api.events.StatChanged;
 import net.runelite.api.gameval.InventoryID;
 import net.runelite.client.callback.ClientThread;
@@ -225,9 +227,69 @@ public class NowWhatPlugin extends Plugin
 		}
 	}
 
+	/**
+	 * Claiming a Combat Achievement tier, or earning the points for one, shows
+	 * on the next tick and not up to half a minute later.
+	 */
+	@Subscribe
+	public void onVarbitChanged(net.runelite.api.events.VarbitChanged event)
+	{
+		if (com.nowwhat.data.CombatAchievementTracker.watches(event.getVarbitId()))
+		{
+			ticksSinceRefresh = REFRESH_INTERVAL_TICKS; // refresh on the next tick
+		}
+	}
+
 	private static final String CONFIG_GROUP = "nowwhat";
 	private static final String LAST_GOAL_KEY = "lastGoal";
 	private static final String LAST_CHOICES_KEY = "lastChoices";
+	private static final String COLLECTION_LOG_KEY = "collectionLog";
+
+	/**
+	 * The game runs this script once for every item the player has in their
+	 * collection log when the log is searched. Listening is all this does: the
+	 * plugin never opens the log or runs anything in it.
+	 */
+	@Subscribe
+	public void onScriptPreFired(ScriptPreFired event)
+	{
+		if (event.getScriptId() != com.nowwhat.data.CollectionLogReader.ITEM_SCRIPT
+			|| event.getScriptEvent() == null)
+		{
+			return;
+		}
+		Object[] args = event.getScriptEvent().getArguments();
+		if (args != null && args.length > 1 && args[1] instanceof Integer)
+		{
+			rememberLogged(com.nowwhat.data.CollectionLogReader.goalForItem((Integer) args[1]));
+		}
+	}
+
+	/** "New item added to your collection log: Abyssal whip", as the drop lands. */
+	@Subscribe
+	public void onChatMessage(ChatMessage event)
+	{
+		if (event.getType() == net.runelite.api.ChatMessageType.GAMEMESSAGE)
+		{
+			rememberLogged(com.nowwhat.data.CollectionLogReader.goalForChat(event.getMessage()));
+		}
+	}
+
+	/** Saves a collection log goal as filled, for this account, for good. */
+	private void rememberLogged(String goal)
+	{
+		if (goal == null || configManager.getRSProfileKey() == null)
+		{
+			return;
+		}
+		String before = configManager.getRSProfileConfiguration(CONFIG_GROUP, COLLECTION_LOG_KEY);
+		String after = com.nowwhat.data.CollectionLogReader.add(before, goal);
+		if (!after.equals(before))
+		{
+			configManager.setRSProfileConfiguration(CONFIG_GROUP, COLLECTION_LOG_KEY, after);
+			ticksSinceRefresh = REFRESH_INTERVAL_TICKS; // refresh on the next tick
+		}
+	}
 	/** The account whose remembered plan the panel currently holds. */
 	private String memoryLoadedFor;
 
@@ -316,6 +378,8 @@ public class NowWhatPlugin extends Plugin
 				owned.add(net.runelite.client.game.ItemVariationMapping.map(id));
 			}
 
+			final Set<String> started = new java.util.HashSet<>(state.getStartedQuests());
+
 			SwingUtilities.invokeLater(() ->
 			{
 				if (restore)
@@ -323,6 +387,7 @@ public class NowWhatPlugin extends Plugin
 					panel.restorePlan(lastGoal, lastChoices);
 				}
 				panel.setAccount(state.isIronman(), state.isFreeToPlay());
+				panel.setStartedQuests(started);
 				panel.setOwned(owned, state.isBankSnapshotAvailable());
 				panel.setKillCounts(killCounts);
 				panel.setSlayerTask(state.getSlayerTask(), state.getSlayerTaskRemaining());
@@ -407,9 +472,14 @@ public class NowWhatPlugin extends Plugin
 
 		for (Quest quest : Quest.values())
 		{
-			if (quest.getState(client) == net.runelite.api.QuestState.FINISHED)
+			net.runelite.api.QuestState questState = quest.getState(client);
+			if (questState == net.runelite.api.QuestState.FINISHED)
 			{
 				state.addCompletedQuest(quest.getName());
+			}
+			else if (questState == net.runelite.api.QuestState.IN_PROGRESS)
+			{
+				state.addStartedQuest(quest.getName());
 			}
 		}
 
@@ -438,12 +508,14 @@ public class NowWhatPlugin extends Plugin
 		// player owns is known now, and owning the item proves the slot.
 		com.nowwhat.data.CollectionLogOwnership.apply(state,
 			net.runelite.client.game.ItemVariationMapping::map);
+		// And what the log itself has told us, on any earlier day: that covers
+		// the whip that was sold and the pet left in the house.
+		com.nowwhat.data.CollectionLogReader.apply(
+			configManager.getRSProfileConfiguration(CONFIG_GROUP, COLLECTION_LOG_KEY), state);
 
 		readKillCounts(state);
 		readSlayerTask(state);
 		readAccountType(state);
-
-		// Collection log slot data is still an integration point - see DEVLOG.
 
 		return state;
 	}

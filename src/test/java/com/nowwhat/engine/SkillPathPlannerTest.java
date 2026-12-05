@@ -421,4 +421,25 @@ public class SkillPathPlannerTest
 		assertEquals("Members only.", steps.get(1).getAlternatives().get(0).getDetail());
 		assertEquals(1, warnings.size());
 	}
+
+	/** A method that only needs a quest begun is usable while that quest is in progress. */
+	@Test
+	public void aStartedQuestIsEnoughForAMethodThatOnlyNeedsItStarted()
+	{
+		TrainingMethod rocks = normal(41, 60, "Calcified rocks", 40000).withRequirements(
+			new Requirement(Requirement.Type.QUEST_STARTED, "Perilous Moons", 0));
+		PlayerState state = new PlayerState();
+
+		List<PathStep> steps = planner.plan("MINING", 41, 60, Arrays.asList(rocks), false,
+			new ArrayList<>(), 0, state);
+		PathStep.Option option = steps.get(0).getAlternatives().get(0);
+		assertEquals("Needs Perilous Moons started first.", option.getDetail());
+		assertEquals(1, option.getWaiting().size());
+
+		state.addStartedQuest("Perilous Moons");
+		steps = planner.plan("MINING", 41, 60, Arrays.asList(rocks), false, new ArrayList<>(), 0, state);
+		option = steps.get(0).getAlternatives().get(0);
+		assertNull(option.getDetail());
+		assertTrue(option.getWaiting().isEmpty());
+	}
 }

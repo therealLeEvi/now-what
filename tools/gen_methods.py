@@ -745,8 +745,8 @@ ATTENTION["STRENGTH"] = ATTENTION["DEFENCE"] = ATTENTION["ATTACK"]
 # level 30 or 40 nearly every row in a free skill was members only, so a free
 # account's plan had nothing to offer. These are the wiki's free-to-play
 # training guides, read 2026-11-29; a rate is the guide's own figure for the
-# bottom of the range, and None where the guide gives none (the melee and
-# Woodcutting guides give almost no hourly figures at all).
+# bottom of the range, and None where the guide gives none (the melee guide
+# gives no hourly figures at all, and the Ranged one only from moss giants up).
 F2P = "Free-to-play_"
 _members_rows = len(OUT)
 for sk in ("ATTACK", "STRENGTH", "DEFENCE"):
@@ -774,9 +774,16 @@ m("PRAYER", 30, 99, "Burying big bones", 43500,
   "Buy them on the Grand Exchange and bury them at a bank. Giant frogs and hill giants drop "
   "them if you would rather collect your own.", W + F2P + "Prayer_training",
   attention="ORDINARY", xp_each=15, consumes=[("Big bones", 1)])
-m("WOODCUTTING", 30, 99, "Willow trees", None,
+# The guide's table of willow rates without tick manipulation: 20-28k at 30
+# (adamant axe), 28-35k at 40 (rune axe), 34-45k at 60 and 45-56k at 80. The
+# bottom of each, as everywhere in this block.
+FW_ = W + F2P + "Woodcutting_training"
+m("WOODCUTTING", 30, 40, "Willow trees", 20000,
   "South-west of Draynor Village bank, or at Port Sarim. The standard free-to-play tree all "
-  "the way up; drop the logs.", W + F2P + "Woodcutting_training", attention="AFK")
+  "the way up; drop the logs.", FW_, attention="AFK")
+m("WOODCUTTING", 40, 60, "Willow trees", 28000, None, FW_, attention="AFK")
+m("WOODCUTTING", 60, 80, "Willow trees", 34000, None, FW_, attention="AFK")
+m("WOODCUTTING", 80, 99, "Willow trees", 45000, None, FW_, attention="AFK")
 m("FISHING", 47, 99, "Fly fishing (trout and salmon)", 30000, None, FI)
 m("MINING", 45, 99, "Iron ore at Al Kharid Mine", 50000,
   "Stand between the three iron rocks and drop the ore. The scorpions there attack players "
@@ -798,10 +805,15 @@ m("FIREMAKING", 50, 60, "Burning maple logs", 200000,
 m("FIREMAKING", 60, 99, "Burning yew logs", 300000,
   "The wiki's figure for 1,485 logs an hour, which takes a clean line every time; expect "
   "less.", FF_, attention="ORDINARY", xp_each=202.5, consumes=[("Yew logs", 1)])
-m("RUNECRAFT", 23, 99, "Body runes", None,
+# 20,000 is the guide's figure for the fastest way to do it alone: a skull
+# sceptre teleport to Barbarian Village, a Falador teleport to the bank and
+# energy potions. It gives no figure for running both ways, so the time shown
+# is the best case, and the note says so.
+m("RUNECRAFT", 23, 99, "Body runes", 20000,
   "Carry essence from Edgeville bank to the Body Altar near Barbarian Village. Slow: the "
-  "wiki puts it near 20k an hour even with teleports back.", W + F2P + "Runecraft_training",
-  attention="ORDINARY")
+  "wiki's 20k an hour takes a skull sceptre teleport to Barbarian Village, a Falador "
+  "teleport back to the bank and energy potions. Running both ways is slower than that.",
+  W + F2P + "Runecraft_training", attention="ORDINARY")
 
 # Shown to a free account only. To a member they are a slower or dearer way to
 # do what the rows above already cover, and some of them quote a faster rate
@@ -924,12 +936,16 @@ for (skill, name), text in START.items():
 # A quest or level a method cannot be used without, as data. These were
 # sentences in the notes ("Requires Sins of the Father"), which the planner
 # cannot read: the fastest method headed its range whether or not the player
-# could use it. Only a quest that must be finished is here. One that only has
-# to be started (Perilous Moons for Cam Torum, Monkey Madness II's second
-# chapter for chinning) stays in its note, because the plugin can only see a
-# quest as finished and would hold the method back too long.
+# could use it. Q is a quest that must be finished, S one that only has to be
+# started (Perilous Moons for Cam Torum). A point part-way through a quest
+# (Monkey Madness II's second chapter for chinning) is neither, and stays in
+# its note.
 def Q(quest):
     return collections.OrderedDict([("type", "QUEST_COMPLETE"), ("value", quest)])
+
+
+def S(quest):
+    return collections.OrderedDict([("type", "QUEST_STARTED"), ("value", quest)])
 
 
 def L(skill, level):
@@ -978,9 +994,13 @@ NEEDS = [
     ("Sulliuscep", [Q("Bone Voyage")],
      {"Needs Bone Voyage, and you walk a six-spot cycle across the Tar Swamp":
       "You walk a six-spot cycle across the Tar Swamp"}),
-    ("Camphor trees", [L("SAILING", 45)],
+    ("Camphor trees", [L("SAILING", 45), S("Troubled Tortugans")],
      {"Needs 45 Sailing and Troubled Tortugans started; a plain tree, no cycle to walk":
-      "Troubled Tortugans has to be started; a plain tree, no cycle to walk"}),
+      "A plain tree, no cycle to walk"}),
+    ("Calcified rocks", [S("Perilous Moons")],
+     {"Needs Perilous Moons started, to reach Cam Torum. Gives blessed bone shards for Prayer "
+      "instead of ore.":
+      "In Cam Torum. Gives blessed bone shards for Prayer instead of ore."}),
     ("Bloodwood trees", [Q("The Blood Moon Rises")],
      {"Fastest without tick manipulation, but a two-tick cycle across three trees to reach it; "
       "needs The Blood Moon Rises":
@@ -1045,7 +1065,7 @@ for prefix, needed, notes in NEEDS:
                 del x["notes"]
         elif old:
             for req in needed:
-                if req["type"] == "QUEST_COMPLETE":
+                if req["type"] in ("QUEST_COMPLETE", "QUEST_STARTED"):
                     assert req["value"] not in old, "note still names its quest: %s / %s" % (
                         x["name"], old)
     assert fixed == set(notes), "note not found for %s: %s" % (prefix, set(notes) - fixed)
@@ -1053,6 +1073,65 @@ for prefix, needed, notes in NEEDS:
 for x in OUT:
     if x["skill"] == "HERBLORE":
         x["requirements"] = [Q("Druidic Ritual")] + list(x.get("requirements", []))
+
+# ---------------------------------------------------------------- gathering it yourself
+# What a method uses up, for an account that cannot buy it. The shopping list
+# told an ironman "you gather or make these yourself" and left it there. Each
+# line is from the item's own wiki page.
+def hide(colour):
+    return "Take %s dragonhide to a tanner, or cast Tan Leather on it" % colour
+
+
+GEM = ("Mine the gem rocks in Shilo Village (40 Mining, after Shilo Village); also found while "
+       "mining ores and as a monster drop")
+GATHER = {
+    "Astral rune": "Craft them at the Astral Altar on Lunar Isle with 40 Runecraft, after "
+                   "Lunar Diplomacy",
+    "Big bones": "Dropped by giants, ogres, trolls and cyclopes",
+    "Black dragon leather": hide("black"),
+    "Blue dragon leather": hide("blue"),
+    "Green dragon leather": hide("green"),
+    "Red dragon leather": hide("red"),
+    "Celastrus bark": "Grow a celastrus tree in the Farming Guild at 85 Farming",
+    "Dragon bones": "Dropped by most adult dragons",
+    "Dragon scale dust": "Grind blue dragon scales, which lie on the ground by the blue "
+                         "dragons in Taverley Dungeon",
+    "Gold ore": "Mine gold rocks at 40 Mining",
+    "Grapes": "Grow them at the Hosidius Vinery at 36 Farming; several bosses drop them noted",
+    "Jug of water": "Fill jugs at a fountain or sink, or cast Humidify",
+    "Lantadyme potion (unf)": "A lantadyme in a vial of water, at 69 Herblore",
+    "Magic logs": "Chop magic trees at 75 Woodcutting",
+    "Mahogany plank": "Take mahogany logs to a sawmill, 1,500 coins a plank",
+    "Maple logs": "Chop maple trees at 45 Woodcutting",
+    "Nature rune": "Craft them at the Nature Altar with 44 Runecraft, or buy them from a "
+                   "magic shop",
+    "Oak plank": "Take oak logs to a sawmill",
+    "Ranarr potion (unf)": "A ranarr weed in a vial of water, at 30 Herblore",
+    "Red spiders' eggs": "Pick them up in the Varrock Sewers, Forthos Dungeon or the "
+                         "Edgeville Dungeon",
+    "Redwood logs": "Chop redwoods in the Woodcutting Guild at 90 Woodcutting",
+    "Snapdragon potion (unf)": "A snapdragon in a vial of water, at 63 Herblore",
+    "Snape grass": "Grow it from snape grass seeds at 61 Farming",
+    "Steel bar": "Smelt 1 iron ore and 2 coal at a furnace, at 30 Smithing",
+    "Superior dragon bones": "Dropped by Vorkath every kill, and sometimes by frost dragons",
+    "Uncut diamond": GEM,
+    "Uncut emerald": GEM,
+    "Uncut ruby": GEM,
+    "Uncut sapphire": GEM,
+    "White berries": "Grow them in a bush patch at 59 Farming",
+    "Yew logs": "Chop yew trees at 60 Woodcutting",
+}
+# Made at the altar from bones the player already has; the plan says so itself.
+NOT_GATHERED = {"Blessed bone shards"}
+_gathered = set()
+for x in OUT:
+    for used in x.get("consumes", []):
+        if used["item"] in NOT_GATHERED:
+            continue
+        assert used["item"] in GATHER, "no way to gather " + used["item"]
+        used["gather"] = GATHER[used["item"]]
+        _gathered.add(used["item"])
+assert _gathered == set(GATHER), set(GATHER) - _gathered
 
 _used = set()
 _judged = set((x["skill"], x["name"]) for x in OUT if x.get("attention"))

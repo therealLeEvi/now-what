@@ -47,6 +47,21 @@ public class PrerequisiteChain
 		this.askedBy = askedBy;
 	}
 
+	private java.util.Set<String> startOnly = java.util.Collections.emptySet();
+
+	/** Names the quests on this chain that only have to be started. */
+	public PrerequisiteChain startOnly(java.util.Set<String> questNames)
+	{
+		this.startOnly = questNames;
+		return this;
+	}
+
+	/** True for a quest on the chain that has to be begun and no more. */
+	public boolean isStartOnly(Activity activity)
+	{
+		return activity != null && startOnly.contains(activity.getName());
+	}
+
 	/** The name of the activity that asked for this requirement, or null when it is not known. */
 	public String askedBy(Requirement requirement)
 	{

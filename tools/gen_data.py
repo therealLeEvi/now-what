@@ -308,13 +308,19 @@ for target, prereqs in QUEST_PREREQS.items():
         quests.setdefault(pr, {'skills': {}, 'qp': 0, 'combat': 0})
 
 # ---- diary requirement cleaning ----
-# The wiki marks some entries "(started)" or "Partial completion of"; the
-# requirement model has no way to say "begun but not finished", so those
-# become full quest requirements. Over-requiring beats dropping the step.
+# The wiki marks some entries "(started)" or "Partial completion of". A quest
+# that only has to be started becomes a QUEST_STARTED requirement. "Partial"
+# is further in than started, and the plugin can only tell begun from done, so
+# those stay full quest requirements. Over-requiring beats dropping the step.
 NOT_A_QUEST = {
     "none", "all quests", "defeat the penance queen",
     "completion of barbarian assault", "knight waves training grounds",
 }
+
+def only_started(raw):
+    n = raw.strip().strip('"')
+    return bool(re.search(r"\(started\)\s*$", n, re.I) or re.match(r"started\s+", n, re.I))
+
 
 def clean_quest(raw):
     n = raw.strip().strip('"')
@@ -324,6 +330,7 @@ def clean_quest(raw):
     return n.strip()
 
 DIARY = {}
+DIARY_STARTED = set()
 for region, tiers in DIARY_RAW.items():
     DIARY[region] = {}
     for tier, (skills_raw, quests_raw) in tiers.items():
@@ -347,6 +354,8 @@ for region, tiers in DIARY_RAW.items():
             if not name or name.lower() in NOT_A_QUEST:
                 continue
             qs.append(name)
+            if only_started(q):
+                DIARY_STARTED.add((region, tier, name))
         DIARY[region][tier] = (skills, qs)
 
 for region in DIARY:
@@ -360,6 +369,7 @@ for extra in EXTRA_ACTIVITIES:
 # and direct prerequisites (see tools/audit_quests.py for why). The hand-made
 # tables above still supply anything the wiki page does not state, such as a
 # combat level, and every quest the infobox has nothing for.
+QUEST_STARTED_PREREQS = set()
 for name, wiki in QUEST_WIKI.items():
     entry = quests.setdefault(name, {"skills": {}, "qp": 0, "combat": 0})
     if wiki["skills"]:
@@ -368,6 +378,9 @@ for name, wiki in QUEST_WIKI.items():
         entry["qp"] = wiki["qp"]
     if wiki["prereqs"]:
         QUEST_PREREQS[name] = list(wiki["prereqs"])
+        # Where the wiki says a prerequisite only has to be started.
+        for pr in wiki.get("started", []):
+            QUEST_STARTED_PREREQS.add((name, pr))
         for pr in wiki["prereqs"]:
             quests.setdefault(pr, {"skills": {}, "qp": 0, "combat": 0})
 
@@ -416,7 +429,8 @@ for name in sorted(quests):
     if data['combat']:
         reqs.append({"type": "COMBAT_LEVEL", "value": "COMBAT_LEVEL", "threshold": data['combat']})
     for pr in QUEST_PREREQS.get(name, []):
-        reqs.append({"type": "QUEST_COMPLETE", "value": pr})
+        reqs.append({"type": "QUEST_STARTED" if (name, pr) in QUEST_STARTED_PREREQS
+                     else "QUEST_COMPLETE", "value": pr})
     entry = {
         "id": "quest_" + slug(name),
         "name": name,
@@ -977,11 +991,19 @@ MISC = [
      "Safe Firemaking training with useful supply drops."),
     ("minigame_tempoross", "Tempoross", "MINIGAME", [("SKILL_LEVEL", "FISHING", 35)],
      "Safe Fishing training, source of the fish barrel and tackle box."),
-    ("minigame_last_man_standing", "Last Man Standing", "MINIGAME", [],
+    # The wiki: competitive "requires players to have a minimum total level of
+    # 750 and 30 Quest points, or a minimum total level of 1,500 if they have
+    # less than 30 Quest points". (750 and 30) or 1,500 is the same as 750, and
+    # either 30 or 1,500, which is what the two requirements below say. Casual
+    # games need nothing, and pay nothing, so the gate is on the rewards.
+    ("minigame_last_man_standing", "Last Man Standing", "MINIGAME",
+     [("TOTAL_LEVEL", "TOTAL_LEVEL", 750),
+      ("ANY_OF", [("QUEST_POINTS", "QUEST_POINTS", 30), ("TOTAL_LEVEL", "TOTAL_LEVEL", 1500)], 0)],
      "Safe PvP in the Ferox Enclave: nothing is lost on death, and you bring nothing in, "
      "since the game hands out the gear. Points come from competitive games only, up to 9 "
      "a game by placement and kills, and placement points need at least one kill. "
-     "Competitive needs 750 total level and 30 Quest points, or 1,500 total level. "
+     "Competitive is on members' worlds and needs 750 total level and 30 Quest points, or "
+     "1,500 total level. Casual games need nothing and pay nothing. "
      "75 points buys a rune pouch note."),
     # The description carries the wiki's own units rather than a points-per-hour
     # figure it does not publish: 1 point per 3 fruits, 35 for a full sack, and
@@ -1240,6 +1262,10 @@ MISC_PREP = {'minigame_last_man_standing': {'supplies': [
 for mid, name, cat, reqs, desc in MISC:
     out = []
     for t, v, thr in reqs:
+        if t == "ANY_OF" and v:
+            # Options written out in the row itself, as for Last Man Standing.
+            out.append(requirement(t, v, thr))
+            continue
         if t == "ANY_OF":
             out.append({"type": "ANY_OF", "anyOf": [
                 {"type": "SKILL_LEVEL", "value": "ATTACK", "threshold": 99},
@@ -1274,7 +1300,8 @@ for region in sorted(DIARY):
     for tier in TIER_ORDER:
         skills, qs = DIARY[region][tier]
         reqs = [{"type": "SKILL_LEVEL", "value": k, "threshold": skills[k]} for k in sorted(skills)]
-        reqs += [{"type": "QUEST_COMPLETE", "value": q} for q in qs]
+        reqs += [{"type": "QUEST_STARTED" if (region, tier, q) in DIARY_STARTED
+                  else "QUEST_COMPLETE", "value": q} for q in qs]
         activities.append({
             # id must match what DiaryTracker writes into PlayerState
             "id": region + "_" + tier,
