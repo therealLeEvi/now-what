@@ -2322,10 +2322,53 @@ which is its figure with a skull sceptre, a Falador teleport and energy
 potions; the note says running is slower. The free melee rows and Ranged
 below 57 stay without a rate: the guides give none, and none is made up.
 
+## Boss pets and milestones as collection log goals (2026-12-05)
+
+Five collection log goals became 68: every boss pet on the wiki's pet table
+(54 new, the Zulrah one was there) and nine unlocks with nothing random in
+them (infernal cape, Dizana's quiver, rune defender, fighter torso, the three
+void knight pieces, seed box, herb sack). The champion's cape was left out: it
+takes ten scrolls at 1 in 5,000 each, which is not something to suggest.
+
+**The goals are data now.** `tools/collection_data.py` holds them, and each
+activity carries `logItems` (the log's own item id first, then every form of
+it that proves the slot when owned), `logName` (what the game prints in "New
+item added to your collection log: ...") and `logFrom` (the activity it comes
+from). `CollectionLog` replaces the two classes that had the first five
+written into them (`CollectionLogOwnership`, `CollectionLogReader`) and is
+built from the activities at start-up. What is heard is saved as item ids;
+the names the first version saved are still read.
+
+**A pet asks what its boss asks.** Requirements, recommended stats, the
+Wilderness mark and the free-to-play mark are copied from the source activity
+in `gen_data.py`, and the plan shows the boss's kit (`preparationFrom`). The
+description gives the wiki's rate in words, with the alternatives where there
+are any (sacrificing loot at the Royal Titans, team size at the Nightmare).
+
+**Order.** Within the category, a slot from somewhere the player already has
+a kill count comes first: a pet is a reason to keep at a boss, not to learn
+one. The category itself is still last in the list.
+
+Pet names and ids come from each pet's own wiki page, rates from the pet
+table, both read 2026-12-05; a sample of ids was checked with `./gradlew
+itemid`. Not seen in a live client.
+
+## The Activity list: a kind, then a search (2026-12-06)
+
+The Activity goal was one dropdown of everything that is not a quest. The pets
+took it from about 150 names to 221 in a single alphabet, a pet beside a diary
+beside a boss. It is now a small dropdown of kinds (All kinds, Bosses,
+Minigames, Skilling, Diaries, Combat Achievements, Collection log) over the
+same `SearchPicker` the item and quest goals use. Picking a kind opens the list
+narrowed to it; typing searches whatever kind is chosen, and "All kinds" is the
+default, so a name can be typed without choosing anything.
+`SearchPicker.setEntries` swaps the list and drops a choice that is no longer
+in it. A kind with nothing in it (clue scrolls, today) is not offered.
+
 ## Where this stands
 
 Everything below is in git and building. Last brought up to date on
-2026-12-04.
+2026-12-05.
 
 **Renamed to Now What on 2026-11-03.** Another plugin called Next Step, with the
 same `com.nextstep.NextStepPlugin` class, was already on the Plugin Hub. The
@@ -2352,10 +2395,9 @@ this section is history and still uses the old names.
 
 ### Known gaps, in rough priority order
 
-1. **The collection log is heard, not read.** Since 2026-12-04 a goal is
-   marked done from the "New item added" chat line or from a search of the
-   log (`CollectionLogReader`), and since 2026-11-29 from owning the item
-   (`CollectionLogOwnership`). A drop from before the plugin was installed,
+1. **The collection log is heard, not read.** A goal is marked done from
+   the "New item added" chat line, from a search of the log, or from owning
+   the item (`CollectionLog`). A drop from before the plugin was installed,
    since sold, on an account that never searches its log, is still missed.
    Unverified in a live client.
 2. ~~Boss kill counts are not read.~~ Read since 2026-11-28, from the counts
@@ -2380,7 +2422,7 @@ this section is history and still uses the old names.
 
 | Command | What it does |
 | --- | --- |
-| `./gradlew test` | 223 tests, including content integrity |
+| `./gradlew test` | 225 tests, including content integrity |
 | `./gradlew run` | Launches a dev-mode RuneLite client with the plugin side-loaded, from its own jar so a rebuild cannot reach it |
 | `./gradlew panelshot --args="241 out.png activity:<id>"` | Renders the panel offline; also accepts `skill:ATTACK:99` and `item:<ID>` |
 | `./gradlew plandiag` | Dumps what the planner returns for every activity |

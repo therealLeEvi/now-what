@@ -132,6 +132,7 @@ public class NowWhatPlugin extends Plugin
 	protected void startUp()
 	{
 		activityDatabase.load();
+		collectionLog = com.nowwhat.data.CollectionLog.of(activityDatabase.getAllActivities());
 		// The activities go in too: a method that is really an activity takes that
 		// activity's kit, so the skill path pictures the same gear the
 		// suggestion list does.
@@ -244,6 +245,9 @@ public class NowWhatPlugin extends Plugin
 	private static final String LAST_GOAL_KEY = "lastGoal";
 	private static final String LAST_CHOICES_KEY = "lastChoices";
 	private static final String COLLECTION_LOG_KEY = "collectionLog";
+	/** The collection log goals in the data, and how to tell each is filled. */
+	private com.nowwhat.data.CollectionLog collectionLog =
+		com.nowwhat.data.CollectionLog.of(java.util.Collections.emptyList());
 
 	/**
 	 * The game runs this script once for every item the player has in their
@@ -253,7 +257,7 @@ public class NowWhatPlugin extends Plugin
 	@Subscribe
 	public void onScriptPreFired(ScriptPreFired event)
 	{
-		if (event.getScriptId() != com.nowwhat.data.CollectionLogReader.ITEM_SCRIPT
+		if (event.getScriptId() != com.nowwhat.data.CollectionLog.ITEM_SCRIPT
 			|| event.getScriptEvent() == null)
 		{
 			return;
@@ -261,7 +265,7 @@ public class NowWhatPlugin extends Plugin
 		Object[] args = event.getScriptEvent().getArguments();
 		if (args != null && args.length > 1 && args[1] instanceof Integer)
 		{
-			rememberLogged(com.nowwhat.data.CollectionLogReader.goalForItem((Integer) args[1]));
+			rememberLogged(collectionLog.goalForItem((Integer) args[1]));
 		}
 	}
 
@@ -271,7 +275,7 @@ public class NowWhatPlugin extends Plugin
 	{
 		if (event.getType() == net.runelite.api.ChatMessageType.GAMEMESSAGE)
 		{
-			rememberLogged(com.nowwhat.data.CollectionLogReader.goalForChat(event.getMessage()));
+			rememberLogged(collectionLog.goalForChat(event.getMessage()));
 		}
 	}
 
@@ -283,7 +287,7 @@ public class NowWhatPlugin extends Plugin
 			return;
 		}
 		String before = configManager.getRSProfileConfiguration(CONFIG_GROUP, COLLECTION_LOG_KEY);
-		String after = com.nowwhat.data.CollectionLogReader.add(before, goal);
+		String after = collectionLog.add(before, goal);
 		if (!after.equals(before))
 		{
 			configManager.setRSProfileConfiguration(CONFIG_GROUP, COLLECTION_LOG_KEY, after);
@@ -506,11 +510,10 @@ public class NowWhatPlugin extends Plugin
 		itemTracker.writeInto(state);
 		// The collection log itself is only readable while it is open; what the
 		// player owns is known now, and owning the item proves the slot.
-		com.nowwhat.data.CollectionLogOwnership.apply(state,
-			net.runelite.client.game.ItemVariationMapping::map);
+		collectionLog.applyOwned(state, net.runelite.client.game.ItemVariationMapping::map);
 		// And what the log itself has told us, on any earlier day: that covers
 		// the whip that was sold and the pet left in the house.
-		com.nowwhat.data.CollectionLogReader.apply(
+		collectionLog.apply(
 			configManager.getRSProfileConfiguration(CONFIG_GROUP, COLLECTION_LOG_KEY), state);
 
 		readKillCounts(state);

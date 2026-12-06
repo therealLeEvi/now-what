@@ -192,7 +192,7 @@ public class PanelText
 				// The item goal is a SearchPicker now, not a dropdown.
 				List<com.nowwhat.SearchPicker> pickers = new ArrayList<>();
 				findAll(panel, com.nowwhat.SearchPicker.class, pickers);
-				selectIn(pickers.get(0), parts[1]);
+				selectIn(pickers.get(1), parts[1]);
 				if (parts.length > 2)
 				{
 					spinners.get(1).setValue(Integer.parseInt(parts[2]));
@@ -214,12 +214,15 @@ public class PanelText
 				row = planButtons.size() - 1;
 				List<com.nowwhat.SearchPicker> pickers = new ArrayList<>();
 				findAll(panel, com.nowwhat.SearchPicker.class, pickers);
-				selectIn(pickers.get(1), parts[1]);
+				selectIn(pickers.get(2), parts[1]);
 			}
 			else
 			{
 				row = 0;
-				select(combos.get(0), parts[1]);
+				// The activity goal is a kind dropdown over a SearchPicker.
+				List<com.nowwhat.SearchPicker> pickers = new ArrayList<>();
+				findAll(panel, com.nowwhat.SearchPicker.class, pickers);
+				selectIn(pickers.get(0), parts[1]);
 			}
 			planButtons.get(row).doClick();
 

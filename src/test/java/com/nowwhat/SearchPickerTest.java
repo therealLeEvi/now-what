@@ -33,6 +33,29 @@ public class SearchPickerTest
 		assertEquals("", field(picker[0]).getText());
 	}
 
+	/**
+	 * Narrowing the list from outside (the Activity list, by kind) keeps a
+	 * choice that is still in it and drops one that is not, so the field never
+	 * names something the list below it does not hold.
+	 */
+	@Test
+	public void narrowingTheListDropsAChoiceThatIsNoLongerInIt() throws Exception
+	{
+		SearchPicker<String>[] picker = newPicker();
+		SwingUtilities.invokeAndWait(() ->
+		{
+			picker[0].select("Abyssal whip");
+			picker[0].setEntries(Arrays.asList("Abyssal whip", "Dragon claws"));
+		});
+		assertEquals("Abyssal whip", picker[0].getSelected());
+		assertEquals(2, picker[0].getEntries().size());
+
+		SwingUtilities.invokeAndWait(() ->
+			picker[0].setEntries(Arrays.asList("Dragon claws")));
+		assertNull(picker[0].getSelected());
+		assertEquals("", field(picker[0]).getText());
+	}
+
 	@Test
 	public void typingAndPickingCommitsTheMatch() throws Exception
 	{

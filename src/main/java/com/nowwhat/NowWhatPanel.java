@@ -73,7 +73,19 @@ public class NowWhatPanel extends PluginPanel
 	private final JPanel availableNowContainer = new JPanel();
 	private final JPanel almostThereContainer = new JPanel();
 	private final JScrollPane scrollPane;
-	private final JComboBox<Activity> activityCombo;
+	/** The kinds the Activity list can be narrowed to, in the order offered. */
+	private static final Activity.Category[] ACTIVITY_KINDS = {
+		Activity.Category.PVM, Activity.Category.MINIGAME, Activity.Category.SKILLING,
+		Activity.Category.DIARY, Activity.Category.COMBAT_ACHIEVEMENT,
+		Activity.Category.COLLECTION_LOG, Activity.Category.CLUE_SCROLL,
+	};
+	private static final String[] ACTIVITY_KIND_NAMES = {
+		"Bosses", "Minigames", "Skilling", "Diaries", "Combat Achievements",
+		"Collection log", "Clue scrolls",
+	};
+
+	private final SearchPicker<Activity> activityPicker;
+	private final JComboBox<String> activityKindCombo;
 	private final JComboBox<String> skillCombo;
 	private final JSpinner skillLevelSpinner;
 	private final SearchPicker<ItemSource> itemPicker;
@@ -255,28 +267,57 @@ public class NowWhatPanel extends PluginPanel
 			.filter(a -> a.getCategory() != Activity.Category.QUEST)
 			.sorted(Comparator.comparing(Activity::getName))
 			.collect(Collectors.toList());
-		activityCombo = new JComboBox<>(sortedActivities.toArray(new Activity[0]));
-		activityCombo.setRenderer(new DefaultListCellRenderer()
+		// A kind, then a search within it. This was one dropdown of everything,
+		// which was a scroll at 150 entries and stopped being usable once every
+		// boss pet went in: 220 names in one alphabet, a pet next to a diary next
+		// to a boss. Choosing "Bosses" first leaves a list short enough to read,
+		// and typing finds a name without choosing anything.
+		activityPicker = new SearchPicker<>(sortedActivities, Activity::getName,
+			"Search for an activity", "Type to search, or pick from the list");
+		List<Activity.Category> kinds = new ArrayList<>();
+		List<String> kindNames = new ArrayList<>();
+		kinds.add(null);
+		kindNames.add("All kinds");
+		for (int i = 0; i < ACTIVITY_KINDS.length; i++)
 		{
-			@Override
-			public Component getListCellRendererComponent(JList<?> list, Object value, int index,
-				boolean isSelected, boolean cellHasFocus)
+			Activity.Category kind = ACTIVITY_KINDS[i];
+			if (sortedActivities.stream().anyMatch(a -> a.getCategory() == kind))
 			{
-				super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
-				setText(value == null ? "" : ((Activity) value).getName());
-				return this;
+				kinds.add(kind);
+				kindNames.add(ACTIVITY_KIND_NAMES[i]);
+			}
+		}
+		activityKindCombo = new JComboBox<>(kindNames.toArray(new String[0]));
+		activityKindCombo.setToolTipText("Narrows the list below to one kind of activity");
+		activityKindCombo.setAlignmentX(Component.LEFT_ALIGNMENT);
+		constrainInput(activityKindCombo);
+		activityKindCombo.addActionListener(e ->
+		{
+			Activity.Category kind = kinds.get(Math.max(0, activityKindCombo.getSelectedIndex()));
+			activityPicker.setEntries(sortedActivities.stream()
+				.filter(a -> kind == null || a.getCategory() == kind)
+				.collect(Collectors.toList()));
+			// Open on the list: picking a kind is asking to see what is in it.
+			if (activityKindCombo.isShowing())
+			{
+				activityPicker.promptForChoice();
 			}
 		});
-		constrainInput(activityCombo);
-		stack(chooseContainer, goalBlock("Activity", activityCombo, null, "Plan path", e ->
+		JPanel activityBlock = goalBlock("Activity", activityPicker, (Component) null, "Plan path", e ->
 		{
-			Activity selected = (Activity) activityCombo.getSelectedItem();
-			if (selected != null)
+			Activity selected = activityPicker.getSelected();
+			if (selected == null)
 			{
-				showPlan(pathResolver.apply(Goal.activity(selected.getId(), selected.getName(),
-					tickManipulationCheckbox.isSelected())));
+				activityPicker.promptForChoice();
+				return;
 			}
-		}));
+			showPlan(pathResolver.apply(Goal.activity(selected.getId(), selected.getName(),
+				tickManipulationCheckbox.isSelected())));
+		});
+		// Between the caption and the search box, so it reads top to bottom.
+		activityBlock.add(activityKindCombo, 1);
+		activityBlock.add(Box.createVerticalStrut(3), 2);
+		stack(chooseContainer, activityBlock);
 
 		// --- Goal: a skill level ---
 		skillCombo = new JComboBox<>(SKILLS);
@@ -636,7 +677,10 @@ public class NowWhatPanel extends PluginPanel
 	 */
 	void planFor(Activity activity)
 	{
-		activityCombo.setSelectedItem(activity);
+		if (activity.getCategory() != Activity.Category.QUEST)
+		{
+			activityPicker.select(activity);
+		}
 		showPlan(pathResolver.apply(Goal.activity(activity.getId(), activity.getName(),
 			tickManipulationCheckbox.isSelected())));
 	}

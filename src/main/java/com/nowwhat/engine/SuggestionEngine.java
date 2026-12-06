@@ -113,6 +113,13 @@ public class SuggestionEngine
 			case MINIGAME:
 				return (state.getBossKillCount(activity.getName()) > 0 ? 1000 : 0)
 					+ (200 - asksFor(activity));
+			case COLLECTION_LOG:
+				// A slot from somewhere the player already goes comes first: a
+				// pet is a reason to keep at a boss, not to learn one. Then, as
+				// for the fights themselves, the one nearest their level.
+				return (activity.getLogFrom() != null
+					&& state.getBossKillCount(activity.getLogFrom()) > 0 ? 0 : 1000)
+					+ (200 - asksFor(activity));
 			case DIARY:
 			{
 				String id = activity.getId() == null ? "" : activity.getId().toUpperCase(java.util.Locale.ROOT);

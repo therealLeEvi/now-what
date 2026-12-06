@@ -101,7 +101,7 @@ public class SearchPicker<T> extends JPanel
 	private final JLabel empty;
 	private final JPanel fieldRow;
 
-	private final List<T> all;
+	private List<T> all;
 	private final Function<T, String> name;
 
 	/** Painted in the field while it is empty; see {@link #field}. */
@@ -291,7 +291,7 @@ public class SearchPicker<T> extends JPanel
 	 * the player off for not knowing the box was a box - this just shows them
 	 * where to type.
 	 */
-	void promptForChoice()
+	public void promptForChoice()
 	{
 		field.requestFocusInWindow();
 		filter("");
@@ -314,6 +314,22 @@ public class SearchPicker<T> extends JPanel
 	public List<T> getEntries()
 	{
 		return java.util.Collections.unmodifiableList(all);
+	}
+
+	/**
+	 * Swaps what the picker offers, for a list that is narrowed from outside
+	 * (the Activity list, by kind). A choice that is not in the new list is
+	 * dropped rather than left standing in the field over a list it is not in.
+	 */
+	public void setEntries(List<T> entries)
+	{
+		all = entries;
+		if (selected != null && !entries.contains(selected))
+		{
+			selected = null;
+		}
+		filter("");
+		showChosen();
 	}
 
 	/** Chooses {@code value} as though the player had clicked it. */

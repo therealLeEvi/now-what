@@ -146,6 +146,31 @@ public class Activity
 		return helperPluginId;
 	}
 
+	/**
+	 * A collection log goal's item: the log's own first, then every other form
+	 * of it that proves the slot when owned. Empty for anything else.
+	 */
+	private List<Integer> logItems = Collections.emptyList();
+	/** The name the game prints for it in "New item added to your collection log: ...". */
+	private String logName;
+	/** The name of the activity it comes from, whose kill count says the player already goes there. */
+	private String logFrom;
+
+	public List<Integer> getLogItems()
+	{
+		return logItems == null ? Collections.emptyList() : logItems;
+	}
+
+	public String getLogName()
+	{
+		return logName;
+	}
+
+	public String getLogFrom()
+	{
+		return logFrom;
+	}
+
 	public String getPreparationFrom()
 	{
 		return preparationFrom;

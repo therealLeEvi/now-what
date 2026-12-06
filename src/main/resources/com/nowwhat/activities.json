@@ -17894,6 +17894,13 @@
     "reasonTemplate": "You can access this drop source now",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Vorkath's_head",
     "preparationFrom": "pvm_vorkath",
+    "logFrom": "Vorkath",
+    "logItems": [
+      21907,
+      2425,
+      22109
+    ],
+    "logName": "Vorkath's head",
     "priority": 3,
     "requirements": [
       {
@@ -17906,10 +17913,17 @@
     "id": "collectionlog_zulrah_pet",
     "name": "Pet snakeling (Zulrah)",
     "category": "COLLECTION_LOG",
-    "description": "Collection log slot from Zulrah",
+    "description": "The pet from Zulrah, a collection log slot. 1 in 4,000 a kill.",
     "reasonTemplate": "You can access this drop source now",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Pet_snakeling_(Zulrah)",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Pet_Snakeling",
     "preparationFrom": "pvm_zulrah",
+    "logFrom": "Zulrah",
+    "logItems": [
+      12921,
+      12939,
+      12940
+    ],
+    "logName": "Pet snakeling",
     "priority": 3,
     "requirements": [
       {
@@ -17925,6 +17939,11 @@
     "description": "Collection log slot from Abyssal demons",
     "reasonTemplate": "You can access this drop source now",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Abyssal_whip",
+    "logItems": [
+      4151,
+      12006
+    ],
+    "logName": "Abyssal whip",
     "priority": 3,
     "requirements": [
       {
@@ -17942,6 +17961,11 @@
     "reasonTemplate": "You can access this drop source now",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Fire_cape",
     "preparationFrom": "minigame_fight_caves",
+    "logFrom": "Fight Caves",
+    "logItems": [
+      6570
+    ],
+    "logName": "Fire cape",
     "priority": 3,
     "requirements": [
       {
@@ -17959,12 +17983,2779 @@
     "reasonTemplate": "You can access this drop source now",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Dragon_defender",
     "preparationFrom": "unlock_warriors_guild",
+    "logFrom": "Warriors' Guild entry",
+    "logItems": [
+      12954,
+      22322
+    ],
+    "logName": "Dragon defender",
     "priority": 3,
     "requirements": [
       {
         "type": "COMBINED_SKILL_LEVEL",
         "value": "ATTACK,STRENGTH",
         "threshold": 130
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_abyssal_orphan",
+    "name": "Abyssal orphan (Abyssal Sire)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from the Abyssal Sire, a collection log slot. 1 in 2,560 a kill, through the unsired it drops (5 in 128 for each unsired).",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Abyssal_orphan",
+    "preparationFrom": "pvm_abyssal_sire",
+    "logFrom": "Abyssal Sire",
+    "logItems": [
+      13262
+    ],
+    "logName": "Abyssal orphan",
+    "priority": 3,
+    "requirements": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "SLAYER",
+        "threshold": 85
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Enter the Abyss"
+      }
+    ],
+    "recommended": [
+      {
+        "type": "ANY_OF",
+        "anyOf": [
+          {
+            "type": "COMBINED_SKILL_LEVEL",
+            "value": "ATTACK,STRENGTH",
+            "threshold": 180
+          },
+          {
+            "type": "SKILL_LEVEL",
+            "value": "RANGED",
+            "threshold": 90
+          },
+          {
+            "type": "SKILL_LEVEL",
+            "value": "MAGIC",
+            "threshold": 92
+          }
+        ]
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "DEFENCE",
+        "threshold": 90
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "HITPOINTS",
+        "threshold": 90
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "PRAYER",
+        "threshold": 70
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_aggy",
+    "name": "Aggy (Mad Angel)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from the Mad Angel, a collection log slot. 1 in 2,000 a kill.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Aggy",
+    "preparationFrom": "pvm_mad_angel",
+    "logFrom": "Mad Angel",
+    "logItems": [
+      34042
+    ],
+    "logName": "Aggy",
+    "priority": 3,
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Fallen From Grace"
+      }
+    ],
+    "recommended": [
+      {
+        "type": "COMBINED_SKILL_LEVEL",
+        "value": "ATTACK,STRENGTH",
+        "threshold": 120
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "PRAYER",
+        "threshold": 43
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_baby_mole",
+    "name": "Baby Mole (Giant Mole)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from the Giant Mole, a collection log slot. 1 in 3,000 a kill.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Baby_Mole",
+    "preparationFrom": "pvm_giant_mole",
+    "logFrom": "Giant Mole",
+    "logItems": [
+      12646,
+      25613
+    ],
+    "logName": "Baby Mole",
+    "priority": 3,
+    "requirements": [],
+    "recommended": [
+      {
+        "type": "ANY_OF",
+        "anyOf": [
+          {
+            "type": "COMBINED_SKILL_LEVEL",
+            "value": "ATTACK,STRENGTH",
+            "threshold": 120
+          },
+          {
+            "type": "SKILL_LEVEL",
+            "value": "RANGED",
+            "threshold": 60
+          },
+          {
+            "type": "SKILL_LEVEL",
+            "value": "MAGIC",
+            "threshold": 60
+          }
+        ]
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "DEFENCE",
+        "threshold": 60
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "HITPOINTS",
+        "threshold": 60
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "PRAYER",
+        "threshold": 43
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_baron",
+    "name": "Baron (Duke Sucellus)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from Duke Sucellus, a collection log slot. 1 in 2,500 a kill.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Baron",
+    "preparationFrom": "pvm_duke_sucellus",
+    "logFrom": "Duke Sucellus",
+    "logItems": [
+      28250
+    ],
+    "logName": "Baron",
+    "priority": 3,
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Desert Treasure II - The Fallen Empire"
+      }
+    ],
+    "recommended": [
+      {
+        "type": "COMBINED_SKILL_LEVEL",
+        "value": "ATTACK,STRENGTH",
+        "threshold": 150
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "DEFENCE",
+        "threshold": 70
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "HITPOINTS",
+        "threshold": 80
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_beef",
+    "name": "Beef (Brutus)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from Brutus, a collection log slot. 1 in 1,000 a kill.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Beef",
+    "preparationFrom": "pvm_brutus",
+    "logFrom": "Brutus",
+    "logItems": [
+      33124
+    ],
+    "logName": "Beef",
+    "priority": 3,
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "The Ides of Milk"
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_bran",
+    "name": "Bran (Royal Titans)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from the Royal Titans, a collection log slot. 1 in 3,000 a kill when you loot, or 1 in 1,500 if you sacrifice the loot.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Bran",
+    "preparationFrom": "pvm_royal_titans",
+    "logFrom": "Royal Titans",
+    "logItems": [
+      30622,
+      30624
+    ],
+    "logName": "Bran",
+    "priority": 3,
+    "requirements": [],
+    "recommended": [
+      {
+        "type": "ANY_OF",
+        "anyOf": [
+          {
+            "type": "COMBINED_SKILL_LEVEL",
+            "value": "ATTACK,STRENGTH",
+            "threshold": 140
+          },
+          {
+            "type": "SKILL_LEVEL",
+            "value": "RANGED",
+            "threshold": 70
+          }
+        ]
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "MAGIC",
+        "threshold": 75
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "DEFENCE",
+        "threshold": 70
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "HITPOINTS",
+        "threshold": 70
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_butch",
+    "name": "Butch (Vardorvis)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from Vardorvis, a collection log slot. 1 in 3,000 a kill.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Butch",
+    "preparationFrom": "pvm_vardorvis",
+    "logFrom": "Vardorvis",
+    "logItems": [
+      28248
+    ],
+    "logName": "Butch",
+    "priority": 3,
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Desert Treasure II - The Fallen Empire"
+      }
+    ],
+    "recommended": [
+      {
+        "type": "COMBINED_SKILL_LEVEL",
+        "value": "ATTACK,STRENGTH",
+        "threshold": 165
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "DEFENCE",
+        "threshold": 80
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "HITPOINTS",
+        "threshold": 85
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_callisto_cub",
+    "name": "Callisto cub (Callisto)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from Callisto, a collection log slot. 1 in 1,500 from Callisto, 1 in 2,800 from Artio.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Callisto_cub",
+    "preparationFrom": "pvm_callisto",
+    "logFrom": "Callisto",
+    "logItems": [
+      13178,
+      27649
+    ],
+    "logName": "Callisto cub",
+    "priority": 3,
+    "requirements": [],
+    "recommended": [
+      {
+        "type": "ANY_OF",
+        "anyOf": [
+          {
+            "type": "SKILL_LEVEL",
+            "value": "RANGED",
+            "threshold": 75
+          },
+          {
+            "type": "SKILL_LEVEL",
+            "value": "MAGIC",
+            "threshold": 79
+          }
+        ]
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "DEFENCE",
+        "threshold": 70
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "HITPOINTS",
+        "threshold": 60
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "PRAYER",
+        "threshold": 44
+      }
+    ],
+    "wilderness": true
+  },
+  {
+    "id": "collectionlog_pet_dom",
+    "name": "Dom (Doom of Mokhaiotl)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from the Doom of Mokhaiotl, a collection log slot. From delve level 6: 1 in 1,000 there, 1 in 750 at level 7, 1 in 500 at level 8 and 1 in 250 from level 9 on.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Dom",
+    "preparationFrom": "pvm_doom_of_mokhaiotl",
+    "logFrom": "Doom of Mokhaiotl",
+    "logItems": [
+      31130
+    ],
+    "logName": "Dom",
+    "priority": 3,
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "The Final Dawn"
+      }
+    ],
+    "recommended": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "RANGED",
+        "threshold": 90
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "PRAYER",
+        "threshold": 43
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_gull",
+    "name": "Gull (Shellbane gryphon)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from the Shellbane gryphon, a collection log slot. 1 in 3,000 a kill.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Gull_(pet)",
+    "preparationFrom": "pvm_shellbane_gryphon",
+    "logFrom": "Shellbane gryphon",
+    "logItems": [
+      31285,
+      31287
+    ],
+    "logName": "Gull",
+    "priority": 3,
+    "requirements": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "SLAYER",
+        "threshold": 51
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Troubled Tortugans"
+      }
+    ],
+    "recommended": [
+      {
+        "type": "COMBINED_SKILL_LEVEL",
+        "value": "ATTACK,STRENGTH",
+        "threshold": 130
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "PRAYER",
+        "threshold": 43
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_hellpuppy",
+    "name": "Hellpuppy (Cerberus)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from Cerberus, a collection log slot. 1 in 3,000 a kill.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Hellpuppy",
+    "preparationFrom": "pvm_cerberus",
+    "logFrom": "Cerberus",
+    "logItems": [
+      13247
+    ],
+    "logName": "Hellpuppy",
+    "priority": 3,
+    "requirements": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "SLAYER",
+        "threshold": 91
+      }
+    ],
+    "recommended": [
+      {
+        "type": "COMBINED_SKILL_LEVEL",
+        "value": "ATTACK,STRENGTH",
+        "threshold": 170
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "DEFENCE",
+        "threshold": 85
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "PRAYER",
+        "threshold": 70
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_huberte",
+    "name": "Huberte (The Hueycoatl)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from the Hueycoatl, a collection log slot. 1 in 400 a kill.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Huberte",
+    "preparationFrom": "pvm_the_hueycoatl",
+    "logFrom": "The Hueycoatl",
+    "logItems": [
+      30152
+    ],
+    "logName": "Huberte",
+    "priority": 3,
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Children of the Sun"
+      }
+    ],
+    "recommended": [
+      {
+        "type": "COMBINED_SKILL_LEVEL",
+        "value": "ATTACK,STRENGTH",
+        "threshold": 120
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "DEFENCE",
+        "threshold": 60
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "HITPOINTS",
+        "threshold": 70
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "PRAYER",
+        "threshold": 43
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_jal_nib_rek",
+    "name": "Jal-Nib-Rek (The Inferno)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from the Inferno, a collection log slot. 1 in 100 each time you finish the Inferno or gamble the cape, 1 in 75 on a Slayer task.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Jal-Nib-Rek",
+    "preparationFrom": "pvm_the_inferno",
+    "logFrom": "The Inferno",
+    "logItems": [
+      21291,
+      22319
+    ],
+    "logName": "Jal-Nib-Rek",
+    "priority": 3,
+    "requirements": [],
+    "recommended": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "RANGED",
+        "threshold": 90
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "DEFENCE",
+        "threshold": 90
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "HITPOINTS",
+        "threshold": 90
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "PRAYER",
+        "threshold": 80
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_kalphite_princess",
+    "name": "Kalphite Princess (Kalphite Queen)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from the Kalphite Queen, a collection log slot. 1 in 3,000 a kill.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Kalphite_Princess",
+    "preparationFrom": "pvm_kalphite_queen",
+    "logFrom": "Kalphite Queen",
+    "logItems": [
+      12647,
+      12654
+    ],
+    "logName": "Kalphite Princess",
+    "priority": 3,
+    "requirements": [],
+    "recommended": [
+      {
+        "type": "ANY_OF",
+        "anyOf": [
+          {
+            "type": "COMBINED_SKILL_LEVEL",
+            "value": "ATTACK,STRENGTH",
+            "threshold": 150
+          },
+          {
+            "type": "SKILL_LEVEL",
+            "value": "RANGED",
+            "threshold": 75
+          }
+        ]
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "DEFENCE",
+        "threshold": 70
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "HITPOINTS",
+        "threshold": 80
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "PRAYER",
+        "threshold": 70
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_lil_zik",
+    "name": "Lil' Zik (Theatre of Blood)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from the Theatre of Blood, a collection log slot. 1 in 650 a raid at best in normal mode, worse the less you contribute, and 1 in 500 in hard mode.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Lil'_Zik",
+    "preparationFrom": "pvm_theatre_of_blood",
+    "logFrom": "Theatre of Blood",
+    "logItems": [
+      22473,
+      25748,
+      25749,
+      25750,
+      25751,
+      25752
+    ],
+    "logName": "Lil' Zik",
+    "priority": 3,
+    "requirements": [],
+    "recommended": [
+      {
+        "type": "COMBINED_SKILL_LEVEL",
+        "value": "ATTACK,STRENGTH",
+        "threshold": 150
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "DEFENCE",
+        "threshold": 75
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "HITPOINTS",
+        "threshold": 75
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "PRAYER",
+        "threshold": 75
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_lil_viathan",
+    "name": "Lil'viathan (The Leviathan)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from the Leviathan, a collection log slot. 1 in 2,500 a kill.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Lil'viathan",
+    "preparationFrom": "pvm_the_leviathan",
+    "logFrom": "The Leviathan",
+    "logItems": [
+      28252
+    ],
+    "logName": "Lil'viathan",
+    "priority": 3,
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Desert Treasure II - The Fallen Empire"
+      }
+    ],
+    "recommended": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "RANGED",
+        "threshold": 75
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "DEFENCE",
+        "threshold": 70
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "HITPOINTS",
+        "threshold": 80
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_little_nightmare",
+    "name": "Little Nightmare (The Nightmare)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from the Nightmare, a collection log slot. 1 in 800 alone, down to 1 in 4,000 in a team of five or more; 1 in 1,400 at Phosani's Nightmare.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Little_Nightmare",
+    "preparationFrom": "pvm_the_nightmare",
+    "logFrom": "The Nightmare",
+    "logItems": [
+      24491,
+      25836
+    ],
+    "logName": "Little Nightmare",
+    "priority": 3,
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Priest in Peril"
+      }
+    ],
+    "recommended": [
+      {
+        "type": "COMBINED_SKILL_LEVEL",
+        "value": "ATTACK,STRENGTH",
+        "threshold": 170
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "DEFENCE",
+        "threshold": 85
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "HITPOINTS",
+        "threshold": 85
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "PRAYER",
+        "threshold": 70
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_moxi",
+    "name": "Moxi (Amoxliatl)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from Amoxliatl, a collection log slot. 1 in 3,000 a kill.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Moxi",
+    "preparationFrom": "pvm_amoxliatl",
+    "logFrom": "Amoxliatl",
+    "logItems": [
+      30154
+    ],
+    "logName": "Moxi",
+    "priority": 3,
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "The Heart of Darkness"
+      }
+    ],
+    "recommended": [
+      {
+        "type": "COMBINED_SKILL_LEVEL",
+        "value": "ATTACK,STRENGTH",
+        "threshold": 120
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "DEFENCE",
+        "threshold": 60
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "HITPOINTS",
+        "threshold": 60
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "PRAYER",
+        "threshold": 37
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_nexling",
+    "name": "Nexling (Nex)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from Nex, a collection log slot. 1 in 500 a kill.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Nexling",
+    "preparationFrom": "pvm_nex",
+    "logFrom": "Nex",
+    "logItems": [
+      26348
+    ],
+    "logName": "Nexling",
+    "priority": 3,
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "The Frozen Door"
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "RANGED",
+        "threshold": 70
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "AGILITY",
+        "threshold": 70
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "STRENGTH",
+        "threshold": 70
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "HITPOINTS",
+        "threshold": 70
+      }
+    ],
+    "recommended": [
+      {
+        "type": "ANY_OF",
+        "anyOf": [
+          {
+            "type": "SKILL_LEVEL",
+            "value": "RANGED",
+            "threshold": 90
+          },
+          {
+            "type": "COMBINED_SKILL_LEVEL",
+            "value": "ATTACK,STRENGTH",
+            "threshold": 180
+          }
+        ]
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "DEFENCE",
+        "threshold": 80
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "HITPOINTS",
+        "threshold": 90
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "PRAYER",
+        "threshold": 70
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_nid",
+    "name": "Nid (Araxxor)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from Araxxor, a collection log slot. 1 in 3,000 a kill when you harvest the corpse, or 1 in 1,500 if you destroy it and give up the loot.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Nid",
+    "preparationFrom": "pvm_araxxor",
+    "logFrom": "Araxxor and araxytes",
+    "logItems": [
+      29836,
+      29838
+    ],
+    "logName": "Nid",
+    "priority": 3,
+    "requirements": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "SLAYER",
+        "threshold": 92
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Priest in Peril"
+      }
+    ],
+    "recommended": [
+      {
+        "type": "ANY_OF",
+        "anyOf": [
+          {
+            "type": "COMBINED_SKILL_LEVEL",
+            "value": "ATTACK,STRENGTH",
+            "threshold": 170
+          },
+          {
+            "type": "SKILL_LEVEL",
+            "value": "RANGED",
+            "threshold": 80
+          }
+        ]
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "PRAYER",
+        "threshold": 43
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_noon",
+    "name": "Noon (Grotesque Guardians)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from the Grotesque Guardians, a collection log slot. 1 in 3,000 a kill.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Noon",
+    "preparationFrom": "pvm_grotesque_guardians",
+    "logFrom": "Grotesque Guardians",
+    "logItems": [
+      21748,
+      21750
+    ],
+    "logName": "Noon",
+    "priority": 3,
+    "requirements": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "SLAYER",
+        "threshold": 75
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Priest in Peril"
+      }
+    ],
+    "recommended": [
+      {
+        "type": "COMBINED_SKILL_LEVEL",
+        "value": "ATTACK,STRENGTH",
+        "threshold": 150
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "DEFENCE",
+        "threshold": 70
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "HITPOINTS",
+        "threshold": 75
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "PRAYER",
+        "threshold": 70
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_olmlet",
+    "name": "Olmlet (Chambers of Xeric)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from the Chambers of Xeric, a collection log slot. 1 in 53 each time the raid gives you a unique drop.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Olmlet",
+    "preparationFrom": "pvm_chambers_of_xeric",
+    "logFrom": "Chambers of Xeric",
+    "logItems": [
+      20851,
+      22376,
+      22378,
+      24656,
+      22380,
+      22382
+    ],
+    "logName": "Olmlet",
+    "priority": 3,
+    "requirements": [],
+    "recommended": [
+      {
+        "type": "COMBINED_SKILL_LEVEL",
+        "value": "ATTACK,STRENGTH",
+        "threshold": 160
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "RANGED",
+        "threshold": 80
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "MAGIC",
+        "threshold": 80
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "PRAYER",
+        "threshold": 77
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_orion",
+    "name": "Orion (The Fractured Archive)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from the Fractured Archive, a collection log slot. 1 in 750 a raid.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Orion",
+    "preparationFrom": "pvm_the_fractured_archive",
+    "logFrom": "The Fractured Archive",
+    "logItems": [
+      34646
+    ],
+    "logName": "Orion",
+    "priority": 3,
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "While Guthix Sleeps"
+      }
+    ],
+    "recommended": [
+      {
+        "type": "ANY_OF",
+        "anyOf": [
+          {
+            "type": "COMBINED_SKILL_LEVEL",
+            "value": "ATTACK,STRENGTH",
+            "threshold": 185
+          },
+          {
+            "type": "SKILL_LEVEL",
+            "value": "RANGED",
+            "threshold": 95
+          }
+        ]
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "DEFENCE",
+        "threshold": 75
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "HITPOINTS",
+        "threshold": 95
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_pet_chaos_elemental",
+    "name": "Pet chaos elemental (Chaos Elemental)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from the Chaos Elemental, a collection log slot. 1 in 300 from the Chaos Elemental, 1 in 1,000 from the Chaos Fanatic.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Pet_chaos_elemental",
+    "preparationFrom": "pvm_chaos_elemental",
+    "logFrom": "Chaos Elemental",
+    "logItems": [
+      11995
+    ],
+    "logName": "Pet chaos elemental",
+    "priority": 3,
+    "requirements": [],
+    "recommended": [
+      {
+        "type": "ANY_OF",
+        "anyOf": [
+          {
+            "type": "COMBINED_SKILL_LEVEL",
+            "value": "ATTACK,STRENGTH",
+            "threshold": 160
+          },
+          {
+            "type": "SKILL_LEVEL",
+            "value": "RANGED",
+            "threshold": 75
+          }
+        ]
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "DEFENCE",
+        "threshold": 70
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "PRAYER",
+        "threshold": 37
+      }
+    ],
+    "wilderness": true
+  },
+  {
+    "id": "collectionlog_pet_pet_dagannoth_prime",
+    "name": "Pet Dagannoth Prime (Dagannoth Kings)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from the Dagannoth Kings, a collection log slot. 1 in 5,000 a kill of Dagannoth Prime.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Pet_Dagannoth_Prime",
+    "preparationFrom": "pvm_dagannoth_kings",
+    "logFrom": "Dagannoth Kings",
+    "logItems": [
+      12644
+    ],
+    "logName": "Pet Dagannoth Prime",
+    "priority": 3,
+    "requirements": [],
+    "recommended": [
+      {
+        "type": "COMBINED_SKILL_LEVEL",
+        "value": "ATTACK,STRENGTH",
+        "threshold": 140
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "RANGED",
+        "threshold": 70
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "MAGIC",
+        "threshold": 75
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "DEFENCE",
+        "threshold": 60
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_pet_dagannoth_rex",
+    "name": "Pet Dagannoth Rex (Dagannoth Kings)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from the Dagannoth Kings, a collection log slot. 1 in 5,000 a kill of Dagannoth Rex.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Pet_Dagannoth_Rex",
+    "preparationFrom": "pvm_dagannoth_kings",
+    "logFrom": "Dagannoth Kings",
+    "logItems": [
+      12645
+    ],
+    "logName": "Pet Dagannoth Rex",
+    "priority": 3,
+    "requirements": [],
+    "recommended": [
+      {
+        "type": "COMBINED_SKILL_LEVEL",
+        "value": "ATTACK,STRENGTH",
+        "threshold": 140
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "RANGED",
+        "threshold": 70
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "MAGIC",
+        "threshold": 75
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "DEFENCE",
+        "threshold": 60
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_pet_dagannoth_supreme",
+    "name": "Pet Dagannoth Supreme (Dagannoth Kings)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from the Dagannoth Kings, a collection log slot. 1 in 5,000 a kill of Dagannoth Supreme.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Pet_Dagannoth_Supreme",
+    "preparationFrom": "pvm_dagannoth_kings",
+    "logFrom": "Dagannoth Kings",
+    "logItems": [
+      12643
+    ],
+    "logName": "Pet Dagannoth Supreme",
+    "priority": 3,
+    "requirements": [],
+    "recommended": [
+      {
+        "type": "COMBINED_SKILL_LEVEL",
+        "value": "ATTACK,STRENGTH",
+        "threshold": 140
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "RANGED",
+        "threshold": 70
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "MAGIC",
+        "threshold": 75
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "DEFENCE",
+        "threshold": 60
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_pet_dark_core",
+    "name": "Pet dark core (Corporeal Beast)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from the Corporeal Beast, a collection log slot. 1 in 5,000 a kill.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Pet_dark_core",
+    "preparationFrom": "pvm_corporeal_beast",
+    "logFrom": "Corporeal Beast",
+    "logItems": [
+      12816,
+      22318
+    ],
+    "logName": "Pet dark core",
+    "priority": 3,
+    "requirements": [],
+    "recommended": [
+      {
+        "type": "ANY_OF",
+        "anyOf": [
+          {
+            "type": "COMBINED_SKILL_LEVEL",
+            "value": "ATTACK,STRENGTH",
+            "threshold": 188
+          },
+          {
+            "type": "SKILL_LEVEL",
+            "value": "RANGED",
+            "threshold": 90
+          }
+        ]
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "HITPOINTS",
+        "threshold": 85
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "PRAYER",
+        "threshold": 70
+      }
+    ],
+    "wilderness": true
+  },
+  {
+    "id": "collectionlog_pet_pet_general_graardor",
+    "name": "Pet General Graardor (General Graardor)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from General Graardor, a collection log slot. 1 in 5,000 a kill.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Pet_General_Graardor",
+    "preparationFrom": "pvm_general_graardor",
+    "logFrom": "General Graardor",
+    "logItems": [
+      12650
+    ],
+    "logName": "Pet General Graardor",
+    "priority": 3,
+    "requirements": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "STRENGTH",
+        "threshold": 70
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Troll Stronghold"
+      },
+      {
+        "type": "ANY_OF",
+        "anyOf": [
+          {
+            "type": "SKILL_LEVEL",
+            "value": "STRENGTH",
+            "threshold": 60
+          },
+          {
+            "type": "SKILL_LEVEL",
+            "value": "AGILITY",
+            "threshold": 60
+          }
+        ]
+      }
+    ],
+    "recommended": [
+      {
+        "type": "ANY_OF",
+        "anyOf": [
+          {
+            "type": "SKILL_LEVEL",
+            "value": "ATTACK",
+            "threshold": 80
+          },
+          {
+            "type": "SKILL_LEVEL",
+            "value": "RANGED",
+            "threshold": 80
+          }
+        ]
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "DEFENCE",
+        "threshold": 70
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "HITPOINTS",
+        "threshold": 80
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "PRAYER",
+        "threshold": 44
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_pet_k_ril_tsutsaroth",
+    "name": "Pet K'ril Tsutsaroth (K'ril Tsutsaroth)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from K'ril Tsutsaroth, a collection log slot. 1 in 5,000 a kill.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Pet_K'ril_Tsutsaroth",
+    "preparationFrom": "pvm_kril_tsutsaroth",
+    "logFrom": "K'ril Tsutsaroth",
+    "logItems": [
+      12652
+    ],
+    "logName": "Pet K'ril Tsutsaroth",
+    "priority": 3,
+    "requirements": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "HITPOINTS",
+        "threshold": 70
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Troll Stronghold"
+      },
+      {
+        "type": "ANY_OF",
+        "anyOf": [
+          {
+            "type": "SKILL_LEVEL",
+            "value": "STRENGTH",
+            "threshold": 60
+          },
+          {
+            "type": "SKILL_LEVEL",
+            "value": "AGILITY",
+            "threshold": 60
+          }
+        ]
+      }
+    ],
+    "recommended": [
+      {
+        "type": "ANY_OF",
+        "anyOf": [
+          {
+            "type": "COMBINED_SKILL_LEVEL",
+            "value": "ATTACK,STRENGTH",
+            "threshold": 170
+          },
+          {
+            "type": "SKILL_LEVEL",
+            "value": "RANGED",
+            "threshold": 85
+          }
+        ]
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "DEFENCE",
+        "threshold": 80
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "HITPOINTS",
+        "threshold": 80
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "PRAYER",
+        "threshold": 70
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_pet_kraken",
+    "name": "Pet Kraken (Kraken)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from the Kraken, a collection log slot. 1 in 3,000 a kill.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Pet_Kraken",
+    "preparationFrom": "pvm_kraken",
+    "logFrom": "Kraken",
+    "logItems": [
+      12655
+    ],
+    "logName": "Pet Kraken",
+    "priority": 3,
+    "requirements": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "SLAYER",
+        "threshold": 87
+      }
+    ],
+    "recommended": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "MAGIC",
+        "threshold": 75
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "DEFENCE",
+        "threshold": 70
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "HITPOINTS",
+        "threshold": 75
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_pet_kree_arra",
+    "name": "Pet Kree'arra (Kree'arra)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from Kree'arra, a collection log slot. 1 in 5,000 a kill.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Pet_Kree'arra",
+    "preparationFrom": "pvm_kreearra",
+    "logFrom": "Kree'arra",
+    "logItems": [
+      12649
+    ],
+    "logName": "Pet Kree'arra",
+    "priority": 3,
+    "requirements": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "RANGED",
+        "threshold": 70
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Troll Stronghold"
+      },
+      {
+        "type": "ANY_OF",
+        "anyOf": [
+          {
+            "type": "SKILL_LEVEL",
+            "value": "STRENGTH",
+            "threshold": 60
+          },
+          {
+            "type": "SKILL_LEVEL",
+            "value": "AGILITY",
+            "threshold": 60
+          }
+        ]
+      }
+    ],
+    "recommended": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "RANGED",
+        "threshold": 80
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "DEFENCE",
+        "threshold": 80
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "HITPOINTS",
+        "threshold": 80
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "PRAYER",
+        "threshold": 44
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_pet_smoke_devil",
+    "name": "Pet Smoke Devil (Thermonuclear smoke devil)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from the Thermonuclear smoke devil, a collection log slot. 1 in 3,000 a kill.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Pet_Smoke_Devil",
+    "preparationFrom": "pvm_thermonuclear_smoke_devil",
+    "logFrom": "Thermonuclear smoke devil",
+    "logItems": [
+      12648,
+      22663
+    ],
+    "logName": "Pet Smoke Devil",
+    "priority": 3,
+    "requirements": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "SLAYER",
+        "threshold": 93
+      }
+    ],
+    "recommended": [
+      {
+        "type": "ANY_OF",
+        "anyOf": [
+          {
+            "type": "COMBINED_SKILL_LEVEL",
+            "value": "ATTACK,STRENGTH",
+            "threshold": 180
+          },
+          {
+            "type": "SKILL_LEVEL",
+            "value": "MAGIC",
+            "threshold": 75
+          }
+        ]
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "HITPOINTS",
+        "threshold": 90
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "PRAYER",
+        "threshold": 49
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_pet_zilyana",
+    "name": "Pet Zilyana (Commander Zilyana)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from Commander Zilyana, a collection log slot. 1 in 5,000 a kill.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Pet_Zilyana",
+    "preparationFrom": "pvm_commander_zilyana",
+    "logFrom": "Commander Zilyana",
+    "logItems": [
+      12651
+    ],
+    "logName": "Pet Zilyana",
+    "priority": 3,
+    "requirements": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "AGILITY",
+        "threshold": 70
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Troll Stronghold"
+      },
+      {
+        "type": "ANY_OF",
+        "anyOf": [
+          {
+            "type": "SKILL_LEVEL",
+            "value": "STRENGTH",
+            "threshold": 60
+          },
+          {
+            "type": "SKILL_LEVEL",
+            "value": "AGILITY",
+            "threshold": 60
+          }
+        ]
+      }
+    ],
+    "recommended": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "RANGED",
+        "threshold": 80
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "DEFENCE",
+        "threshold": 80
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "HITPOINTS",
+        "threshold": 70
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "PRAYER",
+        "threshold": 44
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_phoenix",
+    "name": "Phoenix (Wintertodt)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from Wintertodt, a collection log slot. 1 in 5,000, rolled when you search the reward cart.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Phoenix",
+    "preparationFrom": "minigame_wintertodt",
+    "logFrom": "Wintertodt",
+    "logItems": [
+      20693,
+      24484,
+      24483,
+      24486,
+      24485
+    ],
+    "logName": "Phoenix",
+    "priority": 3,
+    "requirements": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "FIREMAKING",
+        "threshold": 50
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_prince_black_dragon",
+    "name": "Prince Black Dragon (King Black Dragon)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from the King Black Dragon, a collection log slot. 1 in 3,000 a kill.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Prince_Black_Dragon",
+    "preparationFrom": "pvm_king_black_dragon",
+    "logFrom": "King Black Dragon",
+    "logItems": [
+      12653
+    ],
+    "logName": "Prince Black Dragon",
+    "priority": 3,
+    "requirements": [],
+    "recommended": [
+      {
+        "type": "ANY_OF",
+        "anyOf": [
+          {
+            "type": "COMBINED_SKILL_LEVEL",
+            "value": "ATTACK,STRENGTH",
+            "threshold": 160
+          },
+          {
+            "type": "SKILL_LEVEL",
+            "value": "RANGED",
+            "threshold": 80
+          }
+        ]
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "HITPOINTS",
+        "threshold": 70
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "PRAYER",
+        "threshold": 70
+      }
+    ],
+    "wilderness": true
+  },
+  {
+    "id": "collectionlog_pet_scorpia_s_offspring",
+    "name": "Scorpia's offspring (Scorpia)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from Scorpia, a collection log slot. About 1 in 2,016 a kill.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Scorpia's_offspring",
+    "preparationFrom": "pvm_scorpia",
+    "logFrom": "Scorpia",
+    "logItems": [
+      13181
+    ],
+    "logName": "Scorpia's offspring",
+    "priority": 3,
+    "requirements": [],
+    "recommended": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "MAGIC",
+        "threshold": 70
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "PRAYER",
+        "threshold": 40
+      }
+    ],
+    "wilderness": true
+  },
+  {
+    "id": "collectionlog_pet_scurry",
+    "name": "Scurry (Scurrius)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from Scurrius, a collection log slot. 1 in 3,000 a kill, and only for the player who did the most damage.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Scurry",
+    "preparationFrom": "pvm_scurrius",
+    "logFrom": "Scurrius",
+    "logItems": [
+      28801
+    ],
+    "logName": "Scurry",
+    "priority": 3,
+    "requirements": [],
+    "recommended": [
+      {
+        "type": "ANY_OF",
+        "anyOf": [
+          {
+            "type": "COMBINED_SKILL_LEVEL",
+            "value": "ATTACK,STRENGTH",
+            "threshold": 100
+          },
+          {
+            "type": "SKILL_LEVEL",
+            "value": "RANGED",
+            "threshold": 50
+          },
+          {
+            "type": "SKILL_LEVEL",
+            "value": "MAGIC",
+            "threshold": 50
+          }
+        ]
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "DEFENCE",
+        "threshold": 50
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "HITPOINTS",
+        "threshold": 50
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "PRAYER",
+        "threshold": 43
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_skotos",
+    "name": "Skotos (Skotizo)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from Skotizo, a collection log slot. 1 in 65 a kill.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Skotos",
+    "preparationFrom": "pvm_skotizo",
+    "logFrom": "Skotizo",
+    "logItems": [
+      21273
+    ],
+    "logName": "Skotos",
+    "priority": 3,
+    "requirements": [],
+    "recommended": [
+      {
+        "type": "COMBINED_SKILL_LEVEL",
+        "value": "ATTACK,STRENGTH",
+        "threshold": 150
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "DEFENCE",
+        "threshold": 75
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "HITPOINTS",
+        "threshold": 75
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_smol_heredit",
+    "name": "Smol Heredit (Fortis Colosseum)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from the Fortis Colosseum, a collection log slot. 1 in 200 each time you beat Sol Heredit or gamble the quiver.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Smol_Heredit",
+    "preparationFrom": "pvm_fortis_colosseum",
+    "logFrom": "Fortis Colosseum",
+    "logItems": [
+      28960
+    ],
+    "logName": "Smol Heredit",
+    "priority": 3,
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Children of the Sun"
+      }
+    ],
+    "recommended": [
+      {
+        "type": "COMBINED_SKILL_LEVEL",
+        "value": "ATTACK,STRENGTH",
+        "threshold": 190
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "RANGED",
+        "threshold": 95
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "DEFENCE",
+        "threshold": 95
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "PRAYER",
+        "threshold": 85
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_smolcano",
+    "name": "Smolcano (Zalcano)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from Zalcano, a collection log slot. 1 in 2,250 a kill.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Smolcano",
+    "preparationFrom": "pvm_zalcano",
+    "logFrom": "Zalcano",
+    "logItems": [
+      23760
+    ],
+    "logName": "Smolcano",
+    "priority": 3,
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Song of the Elves"
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "MINING",
+        "threshold": 70
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "SMITHING",
+        "threshold": 70
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_sraracha",
+    "name": "Sraracha (Sarachnis)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from Sarachnis, a collection log slot. 1 in 3,000 a kill.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Sraracha",
+    "preparationFrom": "pvm_sarachnis",
+    "logFrom": "Sarachnis",
+    "logItems": [
+      23495,
+      25842,
+      25843
+    ],
+    "logName": "Sraracha",
+    "priority": 3,
+    "requirements": [],
+    "recommended": [
+      {
+        "type": "COMBINED_SKILL_LEVEL",
+        "value": "ATTACK,STRENGTH",
+        "threshold": 130
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "DEFENCE",
+        "threshold": 65
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "HITPOINTS",
+        "threshold": 65
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "PRAYER",
+        "threshold": 43
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_tiny_tempor",
+    "name": "Tiny tempor (Tempoross)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from Tempoross, a collection log slot. 1 in 8,000, rolled when you fish the reward pool.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Tiny_tempor",
+    "preparationFrom": "minigame_tempoross",
+    "logFrom": "Tempoross",
+    "logItems": [
+      25602
+    ],
+    "logName": "Tiny tempor",
+    "priority": 3,
+    "requirements": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "FISHING",
+        "threshold": 35
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_tumeken_s_guardian",
+    "name": "Tumeken's guardian (Tombs of Amascut)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from the Tombs of Amascut, a collection log slot. The chance depends on the raid level and the points you earn in it; the wiki has a calculator.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Tumeken's_guardian",
+    "preparationFrom": "pvm_tombs_of_amascut",
+    "logFrom": "Tombs of Amascut",
+    "logItems": [
+      27352,
+      27386,
+      27354,
+      27387,
+      27382,
+      27383
+    ],
+    "logName": "Tumeken's guardian",
+    "priority": 3,
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Beneath Cursed Sands"
+      }
+    ],
+    "recommended": [
+      {
+        "type": "COMBINED_SKILL_LEVEL",
+        "value": "ATTACK,STRENGTH",
+        "threshold": 140
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "RANGED",
+        "threshold": 70
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "MAGIC",
+        "threshold": 70
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "PRAYER",
+        "threshold": 77
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_tzrek_jad",
+    "name": "TzRek-Jad (Fight Caves)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from the Fight Caves, a collection log slot. 1 in 200 each time you finish the Fight Caves or gamble the cape, 1 in 100 on a Slayer task.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/TzRek-Jad",
+    "preparationFrom": "minigame_fight_caves",
+    "logFrom": "Fight Caves",
+    "logItems": [
+      13225,
+      25519
+    ],
+    "logName": "TzRek-Jad",
+    "priority": 3,
+    "requirements": [],
+    "recommended": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "RANGED",
+        "threshold": 75
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "DEFENCE",
+        "threshold": 70
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "HITPOINTS",
+        "threshold": 75
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "PRAYER",
+        "threshold": 60
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_venenatis_spiderling",
+    "name": "Venenatis spiderling (Venenatis)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from Venenatis, a collection log slot. 1 in 1,500 from Venenatis, 1 in 2,800 from Spindel.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Venenatis_spiderling",
+    "preparationFrom": "pvm_venenatis",
+    "logFrom": "Venenatis",
+    "logItems": [
+      13177,
+      27648
+    ],
+    "logName": "Venenatis spiderling",
+    "priority": 3,
+    "requirements": [],
+    "recommended": [
+      {
+        "type": "ANY_OF",
+        "anyOf": [
+          {
+            "type": "COMBINED_SKILL_LEVEL",
+            "value": "ATTACK,STRENGTH",
+            "threshold": 155
+          },
+          {
+            "type": "SKILL_LEVEL",
+            "value": "RANGED",
+            "threshold": 75
+          }
+        ]
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "DEFENCE",
+        "threshold": 70
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "HITPOINTS",
+        "threshold": 70
+      }
+    ],
+    "wilderness": true
+  },
+  {
+    "id": "collectionlog_pet_vet_ion_jr",
+    "name": "Vet'ion jr. (Vet'ion)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from Vet'ion, a collection log slot. 1 in 1,500 from Vet'ion, 1 in 2,800 from Calvar'ion.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Vet'ion_Jr.",
+    "preparationFrom": "pvm_vetion",
+    "logFrom": "Vet'ion",
+    "logItems": [
+      13179,
+      13180,
+      27650,
+      27651
+    ],
+    "logName": "Vet'ion jr.",
+    "priority": 3,
+    "requirements": [],
+    "recommended": [
+      {
+        "type": "COMBINED_SKILL_LEVEL",
+        "value": "ATTACK,STRENGTH",
+        "threshold": 140
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "DEFENCE",
+        "threshold": 70
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "HITPOINTS",
+        "threshold": 75
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "PRAYER",
+        "threshold": 70
+      }
+    ],
+    "wilderness": true
+  },
+  {
+    "id": "collectionlog_pet_vorki",
+    "name": "Vorki (Vorkath)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from Vorkath, a collection log slot. 1 in 3,000 a kill.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Vorki",
+    "preparationFrom": "pvm_vorkath",
+    "logFrom": "Vorkath",
+    "logItems": [
+      21992
+    ],
+    "logName": "Vorki",
+    "priority": 3,
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Dragon Slayer II"
+      }
+    ],
+    "recommended": [
+      {
+        "type": "ANY_OF",
+        "anyOf": [
+          {
+            "type": "SKILL_LEVEL",
+            "value": "RANGED",
+            "threshold": 85
+          },
+          {
+            "type": "COMBINED_SKILL_LEVEL",
+            "value": "ATTACK,STRENGTH",
+            "threshold": 165
+          }
+        ]
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "DEFENCE",
+        "threshold": 75
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "PRAYER",
+        "threshold": 70
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_wisp",
+    "name": "Wisp (The Whisperer)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from the Whisperer, a collection log slot. 1 in 2,000 a kill.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Wisp",
+    "preparationFrom": "pvm_the_whisperer",
+    "logFrom": "The Whisperer",
+    "logItems": [
+      28246
+    ],
+    "logName": "Wisp",
+    "priority": 3,
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Desert Treasure II - The Fallen Empire"
+      }
+    ],
+    "recommended": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "MAGIC",
+        "threshold": 75
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "HITPOINTS",
+        "threshold": 80
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_yami",
+    "name": "Yami (Yama)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from Yama, a collection log slot. 1 in 2,500 a kill.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Yami",
+    "preparationFrom": "pvm_yama",
+    "logFrom": "Yama",
+    "logItems": [
+      30888
+    ],
+    "logName": "Yami",
+    "priority": 3,
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "A Kingdom Divided"
+      }
+    ],
+    "recommended": [
+      {
+        "type": "ANY_OF",
+        "anyOf": [
+          {
+            "type": "COMBINED_SKILL_LEVEL",
+            "value": "ATTACK,STRENGTH",
+            "threshold": 160
+          },
+          {
+            "type": "SKILL_LEVEL",
+            "value": "MAGIC",
+            "threshold": 82
+          }
+        ]
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "DEFENCE",
+        "threshold": 75
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "PRAYER",
+        "threshold": 63
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_youngllef",
+    "name": "Youngllef (The Gauntlet)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from the Gauntlet, a collection log slot. 1 in 2,000 in the Gauntlet, 1 in 800 in the Corrupted Gauntlet.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Youngllef",
+    "preparationFrom": "pvm_the_gauntlet",
+    "logFrom": "The Gauntlet",
+    "logItems": [
+      23757,
+      23759
+    ],
+    "logName": "Youngllef",
+    "priority": 3,
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Song of the Elves"
+      }
+    ],
+    "recommended": [
+      {
+        "type": "ANY_OF",
+        "anyOf": [
+          {
+            "type": "COMBINED_SKILL_LEVEL",
+            "value": "ATTACK,STRENGTH",
+            "threshold": 165
+          },
+          {
+            "type": "SKILL_LEVEL",
+            "value": "RANGED",
+            "threshold": 85
+          }
+        ]
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "MAGIC",
+        "threshold": 80
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "HITPOINTS",
+        "threshold": 85
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "PRAYER",
+        "threshold": 77
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_ikkle_hydra",
+    "name": "Ikkle Hydra (Alchemical Hydra)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from the Alchemical Hydra, a collection log slot. 1 in 3,000 a kill.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ikkle_Hydra",
+    "preparationFrom": "pvm_alchemical_hydra",
+    "logFrom": "Alchemical Hydra",
+    "logItems": [
+      22746,
+      22748,
+      22750,
+      22752
+    ],
+    "logName": "Ikkle Hydra",
+    "priority": 3,
+    "requirements": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "SLAYER",
+        "threshold": 95
+      }
+    ],
+    "recommended": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "RANGED",
+        "threshold": 75
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "HITPOINTS",
+        "threshold": 85
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "PRAYER",
+        "threshold": 74
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_maggot_marquess",
+    "name": "Maggot marquess (Maggot King)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from the Maggot King, a collection log slot. 1 in 3,500 a kill, or about 1 in 1,500 if you take the eggs in place of the loot.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Maggot_marquess",
+    "preparationFrom": "pvm_maggot_king",
+    "logFrom": "Maggot King",
+    "logItems": [
+      33642
+    ],
+    "logName": "Maggot marquess",
+    "priority": 3,
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "The Blood Moon Rises"
+      }
+    ],
+    "recommended": [
+      {
+        "type": "ANY_OF",
+        "anyOf": [
+          {
+            "type": "SKILL_LEVEL",
+            "value": "RANGED",
+            "threshold": 85
+          },
+          {
+            "type": "SKILL_LEVEL",
+            "value": "MAGIC",
+            "threshold": 75
+          },
+          {
+            "type": "COMBINED_SKILL_LEVEL",
+            "value": "ATTACK,STRENGTH",
+            "threshold": 165
+          }
+        ]
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "DEFENCE",
+        "threshold": 70
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "PRAYER",
+        "threshold": 74
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_pet_muphin",
+    "name": "Muphin (Phantom Muspah)",
+    "category": "COLLECTION_LOG",
+    "description": "The pet from the Phantom Muspah, a collection log slot. 1 in 2,500 a kill.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Muphin",
+    "preparationFrom": "pvm_phantom_muspah",
+    "logFrom": "Phantom Muspah",
+    "logItems": [
+      27590,
+      27592,
+      27593
+    ],
+    "logName": "Muphin",
+    "priority": 3,
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Secrets of the North"
+      }
+    ],
+    "recommended": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "RANGED",
+        "threshold": 85
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "DEFENCE",
+        "threshold": 75
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "PRAYER",
+        "threshold": 74
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_infernal_cape",
+    "name": "Infernal cape",
+    "category": "COLLECTION_LOG",
+    "description": "Collection log slot from the Inferno. Yours the first time you beat TzKal-Zuk.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Infernal_cape",
+    "preparationFrom": "pvm_the_inferno",
+    "logFrom": "The Inferno",
+    "logItems": [
+      21295
+    ],
+    "logName": "Infernal cape",
+    "priority": 3,
+    "requirements": [],
+    "recommended": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "RANGED",
+        "threshold": 90
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "DEFENCE",
+        "threshold": 90
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "HITPOINTS",
+        "threshold": 90
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "PRAYER",
+        "threshold": 80
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_dizanas_quiver",
+    "name": "Dizana's quiver",
+    "category": "COLLECTION_LOG",
+    "description": "Collection log slot from the Fortis Colosseum. Yours the first time you beat Sol Heredit.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Dizana's_quiver",
+    "preparationFrom": "pvm_fortis_colosseum",
+    "logFrom": "Fortis Colosseum",
+    "logItems": [
+      28947,
+      28951,
+      28953,
+      28955
+    ],
+    "logName": "Dizana's quiver (uncharged)",
+    "priority": 3,
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Children of the Sun"
+      }
+    ],
+    "recommended": [
+      {
+        "type": "COMBINED_SKILL_LEVEL",
+        "value": "ATTACK,STRENGTH",
+        "threshold": 190
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "RANGED",
+        "threshold": 95
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "DEFENCE",
+        "threshold": 95
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "PRAYER",
+        "threshold": 85
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_rune_defender",
+    "name": "Rune defender",
+    "category": "COLLECTION_LOG",
+    "description": "Collection log slot from the Warriors' Guild. The cyclopes drop the defenders one at a time, bronze to rune, each 1 in 50: about 350 kills from nothing. The room costs warrior guild tokens.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Rune_defender",
+    "preparationFrom": "unlock_warriors_guild",
+    "logFrom": "Warriors' Guild entry",
+    "logItems": [
+      8850,
+      12954,
+      22322
+    ],
+    "logName": "Rune defender",
+    "priority": 3,
+    "requirements": [
+      {
+        "type": "ANY_OF",
+        "anyOf": [
+          {
+            "type": "SKILL_LEVEL",
+            "value": "ATTACK",
+            "threshold": 99
+          },
+          {
+            "type": "SKILL_LEVEL",
+            "value": "STRENGTH",
+            "threshold": 99
+          },
+          {
+            "type": "COMBINED_SKILL_LEVEL",
+            "value": "ATTACK,STRENGTH",
+            "threshold": 130
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_fighter_torso",
+    "name": "Fighter torso",
+    "category": "COLLECTION_LOG",
+    "description": "Collection log slot from Barbarian Assault. Commander Connad at the Barbarian Outpost sells it for 375 honour points in each of the four roles, after one Penance Queen kill.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Fighter_torso",
+    "preparationFrom": "minigame_barbarian_assault",
+    "logFrom": "Barbarian Assault",
+    "logItems": [
+      10551
+    ],
+    "logName": "Fighter torso",
+    "priority": 3,
+    "requirements": [],
+    "recommended": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "RANGED",
+        "threshold": 50
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "DEFENCE",
+        "threshold": 40
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "HITPOINTS",
+        "threshold": 60
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_void_knight_top",
+    "name": "Void knight top",
+    "category": "COLLECTION_LOG",
+    "description": "Collection log slot from Pest Control. 250 commendation points from the Void Knights at their outpost.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Void_knight_top",
+    "preparationFrom": "minigame_pest_control",
+    "logFrom": "Pest Control",
+    "logItems": [
+      8839,
+      13072
+    ],
+    "logName": "Void knight top",
+    "priority": 3,
+    "requirements": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 40
+      }
+    ],
+    "recommended": [
+      {
+        "type": "ANY_OF",
+        "anyOf": [
+          {
+            "type": "COMBINED_SKILL_LEVEL",
+            "value": "ATTACK,STRENGTH",
+            "threshold": 120
+          },
+          {
+            "type": "SKILL_LEVEL",
+            "value": "RANGED",
+            "threshold": 60
+          },
+          {
+            "type": "SKILL_LEVEL",
+            "value": "MAGIC",
+            "threshold": 60
+          }
+        ]
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "DEFENCE",
+        "threshold": 60
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "HITPOINTS",
+        "threshold": 75
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_void_knight_robe",
+    "name": "Void knight robe",
+    "category": "COLLECTION_LOG",
+    "description": "Collection log slot from Pest Control. 250 commendation points from the Void Knights at their outpost.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Void_knight_robe",
+    "preparationFrom": "minigame_pest_control",
+    "logFrom": "Pest Control",
+    "logItems": [
+      8840,
+      13073
+    ],
+    "logName": "Void knight robe",
+    "priority": 3,
+    "requirements": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 40
+      }
+    ],
+    "recommended": [
+      {
+        "type": "ANY_OF",
+        "anyOf": [
+          {
+            "type": "COMBINED_SKILL_LEVEL",
+            "value": "ATTACK,STRENGTH",
+            "threshold": 120
+          },
+          {
+            "type": "SKILL_LEVEL",
+            "value": "RANGED",
+            "threshold": 60
+          },
+          {
+            "type": "SKILL_LEVEL",
+            "value": "MAGIC",
+            "threshold": 60
+          }
+        ]
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "DEFENCE",
+        "threshold": 60
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "HITPOINTS",
+        "threshold": 75
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_void_knight_gloves",
+    "name": "Void knight gloves",
+    "category": "COLLECTION_LOG",
+    "description": "Collection log slot from Pest Control. 150 commendation points from the Void Knights at their outpost.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Void_knight_gloves",
+    "preparationFrom": "minigame_pest_control",
+    "logFrom": "Pest Control",
+    "logItems": [
+      8842
+    ],
+    "logName": "Void knight gloves",
+    "priority": 3,
+    "requirements": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 40
+      }
+    ],
+    "recommended": [
+      {
+        "type": "ANY_OF",
+        "anyOf": [
+          {
+            "type": "COMBINED_SKILL_LEVEL",
+            "value": "ATTACK,STRENGTH",
+            "threshold": 120
+          },
+          {
+            "type": "SKILL_LEVEL",
+            "value": "RANGED",
+            "threshold": 60
+          },
+          {
+            "type": "SKILL_LEVEL",
+            "value": "MAGIC",
+            "threshold": 60
+          }
+        ]
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "DEFENCE",
+        "threshold": 60
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "HITPOINTS",
+        "threshold": 75
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_seed_box",
+    "name": "Seed box",
+    "category": "COLLECTION_LOG",
+    "description": "Collection log slot from Tithe Farm. 250 points at the Tithe Farm reward shop.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Seed_box",
+    "preparationFrom": "minigame_tithe_farm",
+    "logFrom": "Tithe Farm",
+    "logItems": [
+      13639,
+      24482
+    ],
+    "logName": "Seed box",
+    "priority": 3,
+    "requirements": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "FARMING",
+        "threshold": 34
+      }
+    ]
+  },
+  {
+    "id": "collectionlog_herb_sack",
+    "name": "Herb sack",
+    "category": "COLLECTION_LOG",
+    "description": "Collection log slot from Tithe Farm. 250 points at the Tithe Farm reward shop, or 750 Slayer points from any Slayer master.",
+    "reasonTemplate": "You can access this drop source now",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Herb_sack",
+    "preparationFrom": "minigame_tithe_farm",
+    "logFrom": "Tithe Farm",
+    "logItems": [
+      13226,
+      24478
+    ],
+    "logName": "Herb sack",
+    "priority": 3,
+    "requirements": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "FARMING",
+        "threshold": 34
       }
     ]
   }

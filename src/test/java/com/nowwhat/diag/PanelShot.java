@@ -141,6 +141,18 @@ public class PanelShot
 				panel.update(ad.getAllActivities(), ad.getAllActivities().subList(0, 4));
 				clickLabel(panel, "choose".equals(pickActivity) ? "Plan a path" : "Surprise me");
 			}
+			else if (pickActivity != null && pickActivity.startsWith("kind:"))
+			{
+				// The Activity list narrowed to one kind, with its matches open.
+				panel.update(ad.getAllActivities(), ad.getAllActivities().subList(0, 4));
+				clickLabel(panel, "Plan a path");
+				List<JComboBox> combos = new ArrayList<>();
+				findAll(panel, JComboBox.class, combos);
+				combos.get(0).setSelectedItem(pickActivity.substring(5).replace('+', ' '));
+				List<com.nowwhat.SearchPicker> pickers = new ArrayList<>();
+				findAll(panel, com.nowwhat.SearchPicker.class, pickers);
+				pickers.get(0).promptForChoice();
+			}
 			else if (pickActivity != null)
 			{
 				// mode is "activity:<id>", "skill:<SKILL>:<level>" or "item:<ID>"
@@ -174,12 +186,15 @@ public class PanelShot
 					// The item goal is a SearchPicker now, not a dropdown.
 					List<com.nowwhat.SearchPicker> pickers = new ArrayList<>();
 					findAll(panel, com.nowwhat.SearchPicker.class, pickers);
-					selectIn(pickers.get(0), parts[1]);
+					selectIn(pickers.get(1), parts[1]);
 				}
 				else
 				{
 					row = 0;
-					select(combos.get(0), parts[1]);
+					// The activity goal is a kind dropdown over a SearchPicker.
+					List<com.nowwhat.SearchPicker> pickers = new ArrayList<>();
+					findAll(panel, com.nowwhat.SearchPicker.class, pickers);
+					selectIn(pickers.get(0), parts[1]);
 				}
 				planButtons.get(row).doClick();
 			}

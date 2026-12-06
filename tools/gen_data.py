@@ -1343,8 +1343,10 @@ for n, (tier, combat, desc) in enumerate(CA_TIERS):
     })
 
 # ---- Collection log goals ----
-# NOTE: same caveat as Combat Achievements — collection log unlocks are not
-# read from the client yet, so these never report as already obtained.
+# Each carries the log's own item (logItems, first) and the forms of it that
+# prove the slot when owned, and the name the game prints for it (logName):
+# that is how the plugin knows a slot is filled. See data/CollectionLog.java.
+from collection_data import PETS, MILESTONES, FIRST_FIVE
 COLLECTION = [
     ("collectionlog_vorkath_head", "Vorkath's head", "Vorkath",
      [("QUEST_COMPLETE", "Dragon Slayer II", 0)]),
@@ -1380,9 +1382,67 @@ for cid, name, source, reqs in COLLECTION:
     entry["wikiUrl"] = wiki_url(name)
     if cid in COLLECTION_PREP:
         entry["preparationFrom"] = COLLECTION_PREP[cid]
+        entry["logFrom"] = next(a["name"] for a in activities if a["id"] == COLLECTION_PREP[cid])
+    entry["logItems"], entry["logName"] = FIRST_FIVE[cid]
     entry["priority"] = 3
     entry["requirements"] = out
     activities.append(entry)
+
+# Every boss pet and the certain unlocks, from tools/collection_data.py. What
+# each asks of the player is what its source asks, copied over further down
+# once the sources have their recommended stats.
+LOG_SOURCE = collections.OrderedDict()
+# Sources that read better with "the" in front, and the two whose activity
+# name is longer than the boss's.
+LOG_THE = {"Fight Caves", "Dagannoth Kings", "Royal Titans", "Grotesque Guardians", "Chambers of Xeric",
+           "Theatre of Blood", "Tombs of Amascut", "Fortis Colosseum", "Corporeal Beast", "Kalphite Queen",
+           "Giant Mole", "King Black Dragon", "Chaos Elemental", "Alchemical Hydra",
+           "Thermonuclear smoke devil", "Phantom Muspah", "Doom of Mokhaiotl", "Maggot King", "Mad Angel",
+           "Shellbane gryphon", "Abyssal Sire", "Kraken"}
+LOG_SHORT = {"pvm_araxxor": "Araxxor"}
+_by_id = {a["id"]: a for a in activities}
+
+
+def log_goal(cid, name, source_id, ids, log_name, description, page):
+    entry = collections.OrderedDict()
+    entry["id"] = cid
+    entry["name"] = name
+    entry["category"] = "COLLECTION_LOG"
+    entry["description"] = description
+    entry["reasonTemplate"] = "You can access this drop source now"
+    entry["wikiUrl"] = wiki_url(page)
+    entry["preparationFrom"] = source_id
+    entry["logFrom"] = _by_id[source_id]["name"]
+    entry["logItems"] = list(ids)
+    entry["logName"] = log_name
+    entry["priority"] = 3
+    entry["requirements"] = []
+    LOG_SOURCE[cid] = source_id
+    activities.append(entry)
+
+
+def from_the(source_id):
+    name = LOG_SHORT.get(source_id, _by_id[source_id]["name"])
+    if name.startswith("The "):
+        return "the " + name[4:]
+    return "the " + name if name in LOG_THE else name
+
+
+for item, ids, source_id, rate, page in PETS:
+    assert source_id in _by_id, source_id
+    if item == "Pet Snakeling":
+        # One of the first five: it keeps its name, which accounts have saved.
+        zulrah = next(a for a in activities if a["id"] == "collectionlog_zulrah_pet")
+        zulrah["description"] = "The pet from Zulrah, a collection log slot. " + rate
+        zulrah["wikiUrl"] = wiki_url(page)
+        continue
+    boss = LOG_SHORT.get(source_id, _by_id[source_id]["name"])
+    log_goal("collectionlog_pet_" + slug(item), item + " (" + boss + ")", source_id, ids, item,
+             "The pet from " + from_the(source_id) + ", a collection log slot. " + rate, page)
+
+for cid, name, source, source_id, ids, log_name, how in MILESTONES:
+    assert source_id in _by_id, source_id
+    log_goal(cid, name, source_id, ids, log_name, "Collection log slot from " + source + ". " + how, name)
 
 # What the wiki recommends before going, and where other players can attack
 # you. Both only decide what gets suggested; see Activity.getRecommended.
@@ -1410,6 +1470,16 @@ for a in activities:
         a["wilderness"] = True
     if a["id"] in FREE_TO_PLAY:
         a["freeToPlay"] = True
+
+# A pet or an unlock asks what its source asks: the same requirements, the same
+# recommended stats, the same Wilderness and free-to-play marks.
+_by_id = {a["id"]: a for a in activities}
+for cid, source_id in LOG_SOURCE.items():
+    goal, source = _by_id[cid], _by_id[source_id]
+    goal["requirements"] = list(source.get("requirements", []))
+    for key in ("recommended", "wilderness", "freeToPlay"):
+        if key in source:
+            goal[key] = source[key]
 
 # Avernic treads (max) are the best boots for all three combat styles almost
 # everywhere, and most top-end kits were written before they existed: 19 "best
