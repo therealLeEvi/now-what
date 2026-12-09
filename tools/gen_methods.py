@@ -71,8 +71,8 @@ m("AGILITY", 52, 62, "Hallowed Sepulchre (floor 1)", 45000,
 m("AGILITY", 60, 70, "Seers' Village rooftop", 50000, "Marks of Grace toward the graceful outfit", A)
 m("AGILITY", 62, 72, "Hallowed Sepulchre (floor 2)", 56000, None, HS)
 m("AGILITY", 70, 80, "Pollnivneach rooftop", 47000, "Marks of Grace toward the graceful outfit", A)
-m("AGILITY", 72, 87, "Hallowed Sepulchre (floors 3-4)", 69000,
-  "Reaches roughly 80k once floor 4 opens at 77", HS)
+m("AGILITY", 72, 77, "Hallowed Sepulchre (floor 3)", 69000, None, HS)
+m("AGILITY", 77, 87, "Hallowed Sepulchre (floor 4)", 80000, None, HS)
 m("AGILITY", 75, 99, "Prifddinas rooftop", 60000, "Requires Song of the Elves", A)
 m("AGILITY", 80, 90, "Rellekka rooftop", 50000, "Marks of Grace toward the graceful outfit", A)
 m("AGILITY", 87, 99, "Hallowed Sepulchre (floor 5)", 98000,
@@ -628,7 +628,7 @@ ATTENTION = {
         "Gnome Stronghold / Draynor rooftop": ORD, "Brimhaven Agility Arena": ORD,
         "Agility Pyramid": ORD, "Wilderness Agility Course": ORD,
         "Hallowed Sepulchre (floor 1)": DEM, "Hallowed Sepulchre (floor 2)": DEM,
-        "Hallowed Sepulchre (floors 3-4)": DEM, "Hallowed Sepulchre (floor 5)": DEM,
+        "Hallowed Sepulchre (floor 3)": DEM, "Hallowed Sepulchre (floor 4)": DEM, "Hallowed Sepulchre (floor 5)": DEM,
         "Seers' Village rooftop": ORD, "Pollnivneach rooftop": ORD, "Prifddinas rooftop": ORD,
         "Rellekka rooftop": ORD, "Ardougne rooftop": ORD,
     },

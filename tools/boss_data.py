@@ -1013,9 +1013,19 @@ BOSS_PREP = {'pvm_duke_sucellus': {'setups': [('Melee (budget)',
                                     'ferocious gloves',
                                     'avernic treads (max)',
                                     'ultor ring',
-                                    "Rada's blessing 4"])],
-                       'supplies': ['No items are needed; the crab has no defence, so stack '
-                                    'strength bonus',
+                                    "Rada's blessing 4"]),
+                                  ('Ranged (any level)',
+                                   ['Darts, strongest from a toxic blowpipe',
+                                    'or a crossbow with ruby bolts (e) from 46 Ranged to about 65-70',
+                                    "Ava's attractor at 30 Ranged, Ava's accumulator at 50",
+                                    'the rest: your best ranged strength gear',
+                                    'attack on Rapid'])],
+                       'supplies': ['Almost any gear works, so your own best weapon is fine; the '
+                                    'crab has no defence, so stack strength bonus over accuracy',
+                                    'Melee trains fastest here and Ranged works well; Magic works '
+                                    'too but is slow here; casting High Level Alchemy between '
+                                    'hits is the usual way to add Magic xp',
+                                    'No items are needed',
                                     'Super strength, or a dragon battleaxe spec at the start of '
                                     'each crab',
                                     'Prayer potions or moonlight moth mixes if using offensive '

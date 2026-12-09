@@ -8969,10 +8969,22 @@
           "ultor ring",
           "Rada's blessing 4"
         ]
+      },
+      {
+        "name": "Ranged (any level)",
+        "items": [
+          "Darts, strongest from a toxic blowpipe",
+          "or a crossbow with ruby bolts (e) from 46 Ranged to about 65-70",
+          "Ava's attractor at 30 Ranged, Ava's accumulator at 50",
+          "the rest: your best ranged strength gear",
+          "attack on Rapid"
+        ]
       }
     ],
     "supplies": [
-      "No items are needed; the crab has no defence, so stack strength bonus",
+      "Almost any gear works, so your own best weapon is fine; the crab has no defence, so stack strength bonus over accuracy",
+      "Melee trains fastest here and Ranged works well; Magic works too but is slow here; casting High Level Alchemy between hits is the usual way to add Magic xp",
+      "No items are needed",
       "Super strength, or a dragon battleaxe spec at the start of each crab",
       "Prayer potions or moonlight moth mixes if using offensive prayers",
       "Optional spec weapon such as dragon claws or dragon dagger",
@@ -13523,11 +13535,12 @@
     ],
     "setups": [
       {
-        "name": "Melee",
+        "name": "Your best combat gear",
         "items": [
-          "Weapon: the best scimitar or whip you can wield",
-          "Amulet of strength",
-          "Rune platebody and rune platelegs"
+          "Weapon: your best melee weapon (a dragon scimitar or abyssal whip is plenty)",
+          "Armour: the best you own (you keep everything if you die)",
+          "Ranged or Magic gear works too",
+          "A special attack weapon for the portals (a dragon dagger will do)"
         ]
       }
     ],
@@ -13585,7 +13598,7 @@
     ],
     "setups": [
       {
-        "name": "Warm clothing, four pieces",
+        "name": "Any four warm items, for example",
         "items": [
           "Bruma torch",
           "Warm gloves",
@@ -13824,12 +13837,10 @@
     ],
     "setups": [
       {
-        "name": "Melee, for the animated armour",
+        "name": "Your best melee gear",
         "items": [
-          "Weapon: dragon scimitar or abyssal whip",
-          "Amulet of strength",
-          "Rune platebody and rune platelegs",
-          "Barrows gloves or combat bracelet"
+          "Weapon: your best melee weapon (the animated armour can only be fought with melee)",
+          "Armour: the best you own (the set you animate stays in your inventory)"
         ]
       }
     ],

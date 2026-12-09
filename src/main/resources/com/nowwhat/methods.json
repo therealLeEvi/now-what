@@ -94,10 +94,9 @@
   {
     "skill": "AGILITY",
     "minLevel": 72,
-    "maxLevel": 87,
-    "name": "Hallowed Sepulchre (floors 3-4)",
+    "maxLevel": 77,
+    "name": "Hallowed Sepulchre (floor 3)",
     "xpPerHour": 69000,
-    "notes": "Reaches roughly 80k once floor 4 opens at 77",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Hallowed_Sepulchre",
     "requirements": [
       {
@@ -121,6 +120,21 @@
       }
     ],
     "attention": "ORDINARY"
+  },
+  {
+    "skill": "AGILITY",
+    "minLevel": 77,
+    "maxLevel": 87,
+    "name": "Hallowed Sepulchre (floor 4)",
+    "xpPerHour": 80000,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Hallowed_Sepulchre",
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Sins of the Father"
+      }
+    ],
+    "attention": "DEMANDING"
   },
   {
     "skill": "AGILITY",
