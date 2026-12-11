@@ -265,7 +265,7 @@ public class NowWhatPanel extends PluginPanel
 		// have a search box of their own further down instead.
 		List<Activity> sortedActivities = allActivities.stream()
 			.filter(a -> a.getCategory() != Activity.Category.QUEST)
-			.sorted(Comparator.comparing(Activity::getName))
+			.sorted(Comparator.comparing(NowWhatPanel::listKey))
 			.collect(Collectors.toList());
 		// A kind, then a search within it. This was one dropdown of everything,
 		// which was a scroll at 150 entries and stopped being usable once every
@@ -694,6 +694,35 @@ public class NowWhatPanel extends PluginPanel
 		}
 		return skill.substring(0, 1).toUpperCase(java.util.Locale.ROOT)
 			+ skill.substring(1).toLowerCase(java.util.Locale.ROOT);
+	}
+
+	private static final String[] TIER_WORDS = {"Easy", "Medium", "Hard", "Elite", "Master", "Grandmaster"};
+
+	/**
+	 * What an activity is sorted by in the list: its name, except that a diary
+	 * or a Combat Achievement tier has its difficulty word swapped for a
+	 * number. By name alone the tiers read Easy, Elite, Grandmaster, Hard,
+	 * Master, Medium, which is the alphabet's order and nobody's idea of the
+	 * order they are done in.
+	 */
+	static String listKey(Activity activity)
+	{
+		String name = activity.getName();
+		if (activity.getCategory() != Activity.Category.DIARY
+			&& activity.getCategory() != Activity.Category.COMBAT_ACHIEVEMENT)
+		{
+			return name;
+		}
+		for (int i = 0; i < TIER_WORDS.length; i++)
+		{
+			String word = " " + TIER_WORDS[i] + " ";
+			int at = name.indexOf(word);
+			if (at >= 0)
+			{
+				return name.substring(0, at) + " " + i + " " + name.substring(at + word.length());
+			}
+		}
+		return name;
 	}
 
 	/**
