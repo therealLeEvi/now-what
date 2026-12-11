@@ -881,6 +881,14 @@ class PlanView
 				kit.makeClickable(line, () -> PanelKit.openUrl(item.getWikiUrl()));
 			}
 			stack(pathResultContainer, line);
+			if (item.getTitle().startsWith("Part of ") && item.getDetail() != null)
+			{
+				// How far in the quest has to be, which is the whole point of
+				// the line: "Part of Monkey Madness I" alone says nothing.
+				JLabel howFar = kit.resultLine(item.getDetail(), SUBTLE, 14);
+				howFar.setFont(SMALL_FONT);
+				stack(pathResultContainer, howFar);
+			}
 		}
 
 		stack(pathResultContainer, kit.questHelperPointer(items.get(0).getType(), items.size()));

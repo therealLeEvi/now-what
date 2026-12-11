@@ -2405,10 +2405,39 @@ from last time is put back before the game has said what the account is.
 `PlanView.setIronman` now makes the plan again when the value changes, and a
 change to the varbit refreshes on the next tick.
 
+## Thresholds from the game, and quests that are part-way (2026-12-11)
+
+**Combat Achievement thresholds are read, not written down.** The game sends
+what each tier costs (`VarbitID.CA_THRESHOLD_EASY` to `_GRANDMASTER`), and
+`PlayerState.getCombatAchievementThreshold` uses that, with the table in
+`CombatAchievementTier` standing in until it arrives. The table still matched
+the wiki today (41, 169, 436, 1,100, 1,965, 2,697), so nothing was wrong yet.
+It also settles something a table cannot: a group ironman's Master and
+Grandmaster totals are lower than everyone else's. Unverified in a live
+client. The task counts per tier are not sent and are still written down.
+
+**"Partial completion" is no longer the whole quest.** Five diary
+requirements (Watchtower for Ardougne Medium, Elemental Workshop II for
+Kandarin Medium and Hard, One Small Favour for Western Medium, Monkey Madness
+I for Western Hard) are `QUEST_STARTED` with a hint saying how far, from the
+task on the diary's wiki page (`PART_WAY` in `tools/gen_data.py`). In a plan
+they read "Part of Monkey Madness I" with the note under it. Western Medium
+was also missing Monkey Madness I altogether; the wiki lists it, for the Ape
+Atoll bass and teak tasks.
+
+The cost, and it is a real one: the game only says begun or finished, so a
+player one step into Watchtower now reads as meeting it. Before, a player
+with the mind helmet made read as not meeting it. The second is the commoner
+case and the note says what is needed, but neither is right.
+
+Not done: `./gradlew questnames` now lists Barbarian Training, so RuneLite
+tracks it as a whole; `tools/audit_quests.py` has not been re-run to pick it
+up. Its parts and Knight Waves Training Grounds are still untracked.
+
 ## Where this stands
 
 Everything below is in git and building. Last brought up to date on
-2026-12-05.
+2026-12-11.
 
 **Renamed to Now What on 2026-11-03.** Another plugin called Next Step, with the
 same `com.nextstep.NextStepPlugin` class, was already on the Plugin Hub. The
@@ -2450,19 +2479,22 @@ this section is history and still uses the old names.
 4. **No content gates on gear.** A loadout now shows which of its items the
    player owns, but `ITEM_OWNED` is still used by no requirement.
 5. ~~"(started)" quest requirements are over-required.~~ `QUEST_STARTED`
-   since 2026-12-04, between quests as well. "(partial)" ones still ask
-   for the whole quest.
+   since 2026-12-04, between quests as well. "(partial)" ones are
+   `QUEST_STARTED` with a note since 2026-12-11, which under-requires: how
+   far into a quest the player is cannot be read.
 6. ~~There is no total-level requirement type.~~ `TOTAL_LEVEL` since
    2026-12-04, used by Last Man Standing.
-7. **Combat Achievement thresholds are written down**, in
-   `CombatAchievementTier`, from the wiki as of 2026-11-03. They move when Jagex
-   adds tasks.
+7. ~~Combat Achievement thresholds are written down.~~ Read from the game
+   since 2026-12-11; unverified live. The task counts per tier are still
+   written down in `CombatAchievementTier`.
+8. **Ironman has only been faked**, with `::setvarb 1777 1`. A real ironman
+   account has never been seen sending the value.
 
 ### Useful commands
 
 | Command | What it does |
 | --- | --- |
-| `./gradlew test` | 227 tests, including content integrity |
+| `./gradlew test` | 228 tests, including content integrity |
 | `./gradlew run` | Launches a dev-mode RuneLite client with the plugin side-loaded, from its own jar so a rebuild cannot reach it |
 | `./gradlew panelshot --args="241 out.png activity:<id>"` | Renders the panel offline; also accepts `skill:ATTACK:99` and `item:<ID>` |
 | `./gradlew plandiag` | Dumps what the planner returns for every activity |

@@ -56,6 +56,21 @@ public class PrerequisiteChain
 		return this;
 	}
 
+	private java.util.Map<String, String> partWay = java.util.Collections.emptyMap();
+
+	/** For the quests that have to be part-way done: how far, by quest name. */
+	public PrerequisiteChain partWay(java.util.Map<String, String> notes)
+	{
+		this.partWay = notes;
+		return this;
+	}
+
+	/** How far into a start-only quest the chain needs the player, or null when begun is enough. */
+	public String partWayNote(Activity activity)
+	{
+		return activity == null ? null : partWay.get(activity.getName());
+	}
+
 	/** True for a quest on the chain that has to be begun and no more. */
 	public boolean isStartOnly(Activity activity)
 	{

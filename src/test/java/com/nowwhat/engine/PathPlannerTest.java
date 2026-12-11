@@ -7,6 +7,7 @@ import static org.junit.Assert.assertTrue;
 import com.nowwhat.data.ItemSourceDatabase;
 import com.nowwhat.data.TrainingMethodDatabase;
 import com.nowwhat.model.Activity;
+import com.nowwhat.model.CombatAchievementTier;
 import com.nowwhat.model.Goal;
 import com.nowwhat.model.ItemSource;
 import com.nowwhat.model.Path;
@@ -1079,5 +1080,21 @@ public class PathPlannerTest
 					source.forIronman().getType() != ItemSource.SourceType.GE_BUY);
 			}
 		}
+	}
+
+	/** The tier step counts from what the game says the tier costs, not from the table. */
+	@Test
+	public void aTierIsMeasuredAgainstTheGamesOwnThreshold()
+	{
+		PlayerState state = new PlayerState();
+		assertEquals(1965, state.getCombatAchievementThreshold(CombatAchievementTier.MASTER));
+		state.setCombatAchievementThreshold(CombatAchievementTier.MASTER, 0);
+		assertEquals("nothing read yet", 1965, state.getCombatAchievementThreshold(CombatAchievementTier.MASTER));
+		state.setCombatAchievementThreshold(CombatAchievementTier.MASTER, 1900);
+		assertEquals(1900, state.getCombatAchievementThreshold(CombatAchievementTier.MASTER));
+
+		PathStep step = PathPlanner.combatAchievementPointsStep(CombatAchievementTier.MASTER, 1890, 1900, false);
+		assertEquals("Earn 10 more Combat Achievement points", step.getTitle());
+		assertTrue(step.getDetail(), step.getDetail().startsWith("You have 1,890 of the 1,900 needed."));
 	}
 }

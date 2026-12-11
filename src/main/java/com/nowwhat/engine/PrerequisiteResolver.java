@@ -103,11 +103,12 @@ public class PrerequisiteResolver
 		Set<String> visited = new LinkedHashSet<>();
 		Map<Requirement, String> askedBy = new java.util.IdentityHashMap<>();
 		Set<String> startOnly = new java.util.HashSet<>();
+		Map<String, String> partWay = new java.util.HashMap<>();
 
-		walk(target, state, orderedSteps, standalone, unresolved, visiting, visited, true, askedBy, startOnly);
+		walk(target, state, orderedSteps, standalone, unresolved, visiting, visited, true, askedBy, startOnly, partWay);
 
 		return new PrerequisiteChain(target, false, orderedSteps, dedupeRequirements(standalone), unresolved,
-			askedBy).startOnly(startOnly);
+			askedBy).startOnly(startOnly).partWay(partWay);
 	}
 
 	/**
@@ -116,7 +117,8 @@ public class PrerequisiteResolver
 	 */
 	private void walk(Activity activity, PlayerState state, List<Activity> orderedSteps,
 		List<Requirement> standalone, List<String> unresolved, Set<String> visiting, Set<String> visited,
-		boolean isTarget, Map<Requirement, String> askedBy, Set<String> startOnly)
+		boolean isTarget, Map<Requirement, String> askedBy, Set<String> startOnly,
+		Map<String, String> partWay)
 	{
 		if (visited.contains(activity.getId()))
 		{
@@ -160,7 +162,13 @@ public class PrerequisiteResolver
 						{
 							startOnly.add(questPrereq.getName());
 						}
-						walk(questPrereq, state, orderedSteps, standalone, unresolved, visiting, visited, false, askedBy, startOnly);
+						if (req.getType() == Requirement.Type.QUEST_STARTED && req.getHint() != null)
+						{
+							// Further in than begun, which the game does not
+							// report: the note says how far.
+							partWay.put(questPrereq.getName(), req.getHint());
+						}
+						walk(questPrereq, state, orderedSteps, standalone, unresolved, visiting, visited, false, askedBy, startOnly, partWay);
 					}
 					else
 					{
@@ -173,7 +181,7 @@ public class PrerequisiteResolver
 					Activity diaryPrereq = diaryTiersById.get(req.getValue().toUpperCase());
 					if (diaryPrereq != null)
 					{
-						walk(diaryPrereq, state, orderedSteps, standalone, unresolved, visiting, visited, false, askedBy, startOnly);
+						walk(diaryPrereq, state, orderedSteps, standalone, unresolved, visiting, visited, false, askedBy, startOnly, partWay);
 					}
 					else
 					{
@@ -189,7 +197,7 @@ public class PrerequisiteResolver
 					Activity tierPrereq = combatAchievementTiersById.get(req.getValue().toUpperCase());
 					if (tierPrereq != null)
 					{
-						walk(tierPrereq, state, orderedSteps, standalone, unresolved, visiting, visited, false, askedBy, startOnly);
+						walk(tierPrereq, state, orderedSteps, standalone, unresolved, visiting, visited, false, askedBy, startOnly, partWay);
 					}
 					else
 					{

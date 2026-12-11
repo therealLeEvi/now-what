@@ -14101,8 +14101,9 @@
         "value": "Sea Slug"
       },
       {
-        "type": "QUEST_COMPLETE",
-        "value": "Watchtower"
+        "type": "QUEST_STARTED",
+        "value": "Watchtower",
+        "hint": "Has to be part-way done, not finished: far enough to get into the Skavid caves, for the cave nightshade task."
       }
     ]
   },
@@ -15440,8 +15441,9 @@
         "value": "Fairytale II - Cure a Queen"
       },
       {
-        "type": "QUEST_COMPLETE",
-        "value": "Elemental Workshop II"
+        "type": "QUEST_STARTED",
+        "value": "Elemental Workshop II",
+        "hint": "Has to be part-way done, not finished: the mind helmet task is done on the way through the quest."
       }
     ]
   },
@@ -15543,8 +15545,9 @@
         "value": "Fairytale II - Cure a Queen"
       },
       {
-        "type": "QUEST_COMPLETE",
-        "value": "Elemental Workshop II"
+        "type": "QUEST_STARTED",
+        "value": "Elemental Workshop II",
+        "hint": "Has to be part-way done, not finished: the mind helmet task is done on the way through the quest."
       }
     ]
   },
@@ -17294,8 +17297,14 @@
         "value": "Tree Gnome Village"
       },
       {
-        "type": "QUEST_COMPLETE",
-        "value": "One Small Favour"
+        "type": "QUEST_STARTED",
+        "value": "Monkey Madness I",
+        "hint": "Has to be part-way done, not finished: far enough to walk Ape Atoll with a greegree."
+      },
+      {
+        "type": "QUEST_STARTED",
+        "value": "One Small Favour",
+        "hint": "Has to be part-way done, not finished: far enough to open the Feldip Hills gnome glider."
       }
     ]
   },
@@ -17409,8 +17418,9 @@
         "value": "Swan Song"
       },
       {
-        "type": "QUEST_COMPLETE",
-        "value": "Monkey Madness I"
+        "type": "QUEST_STARTED",
+        "value": "Monkey Madness I",
+        "hint": "Has to be part-way done, not finished: far enough to walk Ape Atoll with a greegree."
       },
       {
         "type": "QUEST_STARTED",

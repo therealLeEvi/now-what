@@ -39,6 +39,16 @@ public class CombatAchievementTracker
 		VarbitID.CA_TIER_STATUS_GRANDMASTER,
 	};
 
+	/** The points total each tier unlocks at, as the game holds it for this account. */
+	private static final int[] THRESHOLD_VARBITS = {
+		VarbitID.CA_THRESHOLD_EASY,
+		VarbitID.CA_THRESHOLD_MEDIUM,
+		VarbitID.CA_THRESHOLD_HARD,
+		VarbitID.CA_THRESHOLD_ELITE,
+		VarbitID.CA_THRESHOLD_MASTER,
+		VarbitID.CA_THRESHOLD_GRANDMASTER,
+	};
+
 	/** Whether a change to this varbit changes what {@link #readInto} would say. */
 	public static boolean watches(int varbitId)
 	{
@@ -46,9 +56,9 @@ public class CombatAchievementTracker
 		{
 			return true;
 		}
-		for (int tier : TIER_VARBITS)
+		for (int i = 0; i < TIER_VARBITS.length; i++)
 		{
-			if (tier == varbitId)
+			if (TIER_VARBITS[i] == varbitId || THRESHOLD_VARBITS[i] == varbitId)
 			{
 				return true;
 			}
@@ -76,5 +86,14 @@ public class CombatAchievementTracker
 		// shows a total that disagrees with the in-game interface, check
 		// this varbit in the Var Inspector first.
 		state.setCombatAchievementPoints(client.getVarbitValue(VarbitID.CA_POINTS));
+
+		// What each tier costs, from the game rather than from the table in
+		// CombatAchievementTier, which is only as fresh as its last edit. A
+		// zero means the value has not arrived, and the table stands in.
+		com.nowwhat.model.CombatAchievementTier[] tiers = com.nowwhat.model.CombatAchievementTier.values();
+		for (int i = 0; i < tiers.length; i++)
+		{
+			state.setCombatAchievementThreshold(tiers[i], client.getVarbitValue(THRESHOLD_VARBITS[i]));
+		}
 	}
 }

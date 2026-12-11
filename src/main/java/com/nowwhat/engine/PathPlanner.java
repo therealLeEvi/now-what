@@ -158,7 +158,7 @@ public class PathPlanner
 					}
 					for (Activity prereq : chain.getRequiredActivitiesInOrder())
 					{
-						steps.add(activityStep(prereq, null, chain.isStartOnly(prereq)));
+						steps.add(activityStep(prereq, chain.partWayNote(prereq), chain.isStartOnly(prereq)));
 					}
 					warnings.addAll(chain.getUnresolvedReferences());
 					planRecommended(target, chain.getStandaloneRequirements(), state, steps, warnings,
@@ -172,6 +172,7 @@ public class PathPlanner
 					if (tier != null)
 					{
 						steps.add(combatAchievementPointsStep(tier, state.getCombatAchievementPoints(),
+							state.getCombatAchievementThreshold(tier),
 							state.isQuestComplete("While Guthix Sleeps")));
 					}
 					// Nothing was produced by the chain walk, so every requirement is
@@ -531,10 +532,12 @@ public class PathPlanner
 			}
 			for (Activity prereq : chain.getRequiredActivitiesInOrder())
 			{
-				steps.add(activityStep(prereq, null, chain.isStartOnly(prereq)));
+				steps.add(activityStep(prereq, chain.partWayNote(prereq), chain.isStartOnly(prereq)));
 			}
 			warnings.addAll(chain.getUnresolvedReferences());
-			steps.add(activityStep(gate, null, req.getType() == Requirement.Type.QUEST_STARTED));
+			steps.add(activityStep(gate,
+				req.getType() == Requirement.Type.QUEST_STARTED ? req.getHint() : null,
+				req.getType() == Requirement.Type.QUEST_STARTED));
 			return;
 		}
 
@@ -762,7 +765,10 @@ public class PathPlanner
 		// player through a whole quest for a fairy ring.
 		String detail = "Only has to be started, not finished."
 			+ (activity.getDescription() != null ? "\n" + activity.getDescription() : "");
-		return new PathStep(stepTypeFor(activity.getCategory()), "Start " + activity.getName(),
+		// A hint here is how far in the quest has to be. "Start" would be
+		// wrong for that: the mind helmet is not made on the first step.
+		return new PathStep(stepTypeFor(activity.getCategory()),
+			(hint != null ? "Part of " : "Start ") + activity.getName(),
 			hint != null ? hint : detail, activity.getWikiUrl());
 	}
 
@@ -858,24 +864,31 @@ public class PathPlanner
 	 */
 	static PathStep combatAchievementPointsStep(CombatAchievementTier tier, int points, boolean ghommalGone)
 	{
+		return combatAchievementPointsStep(tier, points, tier.getPointsToUnlock(), ghommalGone);
+	}
+
+	/** @param needed the points total that unlocks the tier for this account */
+	static PathStep combatAchievementPointsStep(CombatAchievementTier tier, int points, int needed,
+		boolean ghommalGone)
+	{
 		String where = "Find them in the Character Summary tab, then Combat Achievements, "
 			+ "filtered to " + tier.getLabel() + " and Incomplete.";
 		if (points < 0)
 		{
 			return new PathStep(PathStep.Type.DO_ACTIVITY,
-				"Reach " + format(tier.getPointsToUnlock()) + " Combat Achievement points",
+				"Reach " + format(needed) + " Combat Achievement points",
 				tier.getLabel() + " tasks are worth " + tier.getPointsPerTask() + " points each, and "
 					+ "tasks from any easier tier still count toward the total. "
 					+ "Log in for your current total. " + where,
 				tier.getTaskListUrl());
 		}
 
-		int missing = tier.getPointsToUnlock() - points;
+		int missing = needed - points;
 		if (missing <= 0)
 		{
 			return new PathStep(PathStep.Type.DO_ACTIVITY,
 				"Claim the " + tier.getLabel() + " tier rewards",
-				"You have " + format(points) + " points, past the " + format(tier.getPointsToUnlock())
+				"You have " + format(points) + " points, past the " + format(needed)
 					+ " this tier needs. Speak to "
 					// Ghommal dies in While Guthix Sleeps, and Laidee Gnonock
 					// takes the door and the rewards from then on.
@@ -887,7 +900,7 @@ public class PathPlanner
 		int tasks = (missing + tier.getPointsPerTask() - 1) / tier.getPointsPerTask();
 		return new PathStep(PathStep.Type.DO_ACTIVITY,
 			"Earn " + format(missing) + " more Combat Achievement points",
-			"You have " + format(points) + " of the " + format(tier.getPointsToUnlock()) + " needed. "
+			"You have " + format(points) + " of the " + format(needed) + " needed. "
 				+ "That is " + tasks + " " + tier.getLabel() + " task" + (tasks == 1 ? "" : "s")
 				+ " at " + tier.getPointsPerTask() + " points each (the tier has " + tier.getTaskCount()
 				+ "), or more tasks from easier tiers you skipped, which are often the faster points. "

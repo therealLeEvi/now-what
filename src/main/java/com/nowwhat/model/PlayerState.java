@@ -157,6 +157,31 @@ public class PlayerState
 		combatAchievementPoints = points;
 	}
 
+	private final java.util.Map<CombatAchievementTier, Integer> combatAchievementThresholds =
+		new java.util.EnumMap<>(CombatAchievementTier.class);
+
+	/** What the game itself says a tier costs for this account; zero or less is ignored. */
+	public void setCombatAchievementThreshold(CombatAchievementTier tier, int points)
+	{
+		if (points > 0)
+		{
+			combatAchievementThresholds.put(tier, points);
+		}
+	}
+
+	/**
+	 * The points total that unlocks a tier: the game's own figure for this
+	 * account where it has been read, the written-down one until then. The
+	 * game's is the better number twice over. It moves by itself when Jagex
+	 * adds tasks, and a group ironman's Master and Grandmaster totals are
+	 * lower than everyone else's, which no single table can say.
+	 */
+	public int getCombatAchievementThreshold(CombatAchievementTier tier)
+	{
+		Integer live = combatAchievementThresholds.get(tier);
+		return live != null ? live : tier.getPointsToUnlock();
+	}
+
 	/** -1 when unknown, which is not the same as having none. */
 	public int getCombatAchievementPoints()
 	{

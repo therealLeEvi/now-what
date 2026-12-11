@@ -15,6 +15,11 @@ package com.nowwhat.model;
  * (2026-11-03) rather than presented as permanent. When the panel says a tier
  * needs a different number of points than the in-game interface does, this
  * table is what to update.
+ * <p>
+ * Since 2026-12-11 the thresholds are read from the game while logged in
+ * ({@code PlayerState.getCombatAchievementThreshold}), and this table only
+ * stands in until they arrive. It still matched the wiki on that day. The
+ * task counts are not sent by the game and are still written down here.
  */
 public enum CombatAchievementTier
 {

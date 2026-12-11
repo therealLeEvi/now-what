@@ -311,7 +311,8 @@ for target, prereqs in QUEST_PREREQS.items():
 # The wiki marks some entries "(started)" or "Partial completion of". A quest
 # that only has to be started becomes a QUEST_STARTED requirement. "Partial"
 # is further in than started, and the plugin can only tell begun from done, so
-# those stay full quest requirements. Over-requiring beats dropping the step.
+# since 2026-12-11 those are QUEST_STARTED too, with a hint saying how far
+# (PART_WAY below). They asked for the whole quest before.
 NOT_A_QUEST = {
     "none", "all quests", "defeat the penance queen",
     "completion of barbarian assault", "knight waves training grounds",
@@ -320,6 +321,24 @@ NOT_A_QUEST = {
 def only_started(raw):
     n = raw.strip().strip('"')
     return bool(re.search(r"\(started\)\s*$", n, re.I) or re.match(r"started\s+", n, re.I))
+
+
+def only_partial(raw):
+    return bool(re.search(r"\(partial\)\s*$", raw.strip().strip('"'), re.I))
+
+
+# How far "partial" is, from the task on the diary's wiki page that asks for it.
+# The game only says begun or finished, so these are QUEST_STARTED requirements
+# with the rest in words. They used to ask for the whole quest, which kept a
+# tier off the list for someone with the mind helmet already made.
+PART_WAY = {
+    ("ARDOUGNE", "Watchtower"): "far enough to get into the Skavid caves, for the cave "
+                                "nightshade task",
+    ("KANDARIN", "Elemental Workshop II"): "the mind helmet task is done on the way through "
+                                           "the quest",
+    ("WESTERN", "One Small Favour"): "far enough to open the Feldip Hills gnome glider",
+    ("WESTERN", "Monkey Madness I"): "far enough to walk Ape Atoll with a greegree",
+}
 
 
 def clean_quest(raw):
@@ -331,6 +350,7 @@ def clean_quest(raw):
 
 DIARY = {}
 DIARY_STARTED = set()
+DIARY_PART_WAY = set()
 for region, tiers in DIARY_RAW.items():
     DIARY[region] = {}
     for tier, (skills_raw, quests_raw) in tiers.items():
@@ -354,8 +374,11 @@ for region, tiers in DIARY_RAW.items():
             if not name or name.lower() in NOT_A_QUEST:
                 continue
             qs.append(name)
-            if only_started(q):
+            if only_started(q) or only_partial(q):
                 DIARY_STARTED.add((region, tier, name))
+            if only_partial(q):
+                assert (region, name) in PART_WAY, (region, tier, name)
+                DIARY_PART_WAY.add((region, tier, name))
         DIARY[region][tier] = (skills, qs)
 
 for region in DIARY:
@@ -1305,6 +1328,10 @@ for region in sorted(DIARY):
         reqs = [{"type": "SKILL_LEVEL", "value": k, "threshold": skills[k]} for k in sorted(skills)]
         reqs += [{"type": "QUEST_STARTED" if (region, tier, q) in DIARY_STARTED
                   else "QUEST_COMPLETE", "value": q} for q in qs]
+        for req in reqs:
+            if (region, tier, req["value"]) in DIARY_PART_WAY:
+                req["hint"] = ("Has to be part-way done, not finished: "
+                               + PART_WAY[(region, req["value"])] + ".")
         activities.append({
             # id must match what DiaryTracker writes into PlayerState
             "id": region + "_" + tier,

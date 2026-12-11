@@ -5,8 +5,8 @@
 #
 # "(started)" in the wiki means the quest only has to be begun; gen_data.py
 # turns that into a QUEST_STARTED requirement. "(partial)" means some way into
-# it, which the plugin cannot see, so those stay full quest requirements:
-# slightly over-requiring is better than calling the tier open too early.
+# it, which the plugin cannot see: gen_data.py makes it a QUEST_STARTED
+# requirement with a note saying how far (PART_WAY there).
 DIARY_RAW = {
 "ARDOUGNE": {
  "EASY":   ("THIEVING:5", "Biohazard; Rune Mysteries"),
@@ -99,7 +99,7 @@ DIARY_RAW = {
 "WESTERN": {
  "EASY":   ("MINING:15, FLETCHING:20, HUNTER:9, COOKING:30, RANGED:30", "Big Chompy Bird Hunting; Rune Mysteries"),
  "MEDIUM": ("AGILITY:37, MINING:40, SMITHING:30, HERBLORE:18, FISHING:46, RANGED:30, COOKING:42, CRAFTING:25, FIREMAKING:35, MAGIC:46, FLETCHING:20, WOODCUTTING:35, HUNTER:31, CONSTRUCTION:5",
-            "Big Chompy Bird Hunting; Eagles' Peak; The Eyes of Glouphrie; The Grand Tree; Tree Gnome Village; One Small Favour (partial)"),
+            "Big Chompy Bird Hunting; Eagles' Peak; The Eyes of Glouphrie; The Grand Tree; Tree Gnome Village; Monkey Madness I (partial); One Small Favour (partial)"),
  "HARD":   ("AGILITY:56, MINING:70, SMITHING:45, HERBLORE:18, FISHING:62, RANGED:70, THIEVING:75, COOKING:70, CRAFTING:40, FIREMAKING:50, MAGIC:66, FLETCHING:20, WOODCUTTING:50, FARMING:68, CONSTRUCTION:65, HUNTER:69",
             "Big Chompy Bird Hunting; Eagles' Peak; Roving Elves; The Eyes of Glouphrie; Swan Song; Monkey Madness I (partial); Regicide (started); Mourning's End Part I (started)"),
  "ELITE":  ("AGILITY:85, MINING:70, SMITHING:45, HERBLORE:18, FISHING:62, RANGED:70, THIEVING:85, COOKING:70, CRAFTING:40, FIREMAKING:50, MAGIC:66, FLETCHING:85, WOODCUTTING:50, SLAYER:93, FARMING:75, CONSTRUCTION:65, HUNTER:69, PRAYER:22, ATTACK:42, STRENGTH:42, DEFENCE:42, HITPOINTS:42",
