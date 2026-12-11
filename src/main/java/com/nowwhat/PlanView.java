@@ -62,7 +62,15 @@ class PlanView
 
 	void setIronman(boolean ironman)
 	{
+		boolean changed = this.ironman != ironman;
 		this.ironman = ironman;
+		if (changed && lastPath != null)
+		{
+			// The account type can arrive after a remembered plan was put
+			// back at login. Left alone, an ironman's plan went on saying
+			// "Buy" until it was closed and opened again.
+			renderPath(pathResolver.apply(lastPath.getGoal()), false);
+		}
 	}
 	/**
 	 * Option titles the player has picked, so a step with a choice can collapse

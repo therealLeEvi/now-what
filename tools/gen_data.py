@@ -1939,6 +1939,168 @@ for iid, how in GE_HOW.items():
 # for a ball of wool read as an instruction. No second source confirmed here.
 by_id["SOUL_RUNE"]["detail"] = "Grand Exchange"
 
+
+# What an ironman does instead of buying, as a source the plan can follow. The
+# sentence above was all they got: "Eblis also sells one" under an ancient
+# staff, with no word of Desert Treasure I, while a crafted item next to it had
+# its quests, levels and parts planned in full. Seen in a live client on
+# 2026-12-11. Every fact here is from the item's wiki page or the page of the
+# shop or monster it names; drop rates are from the monster's own drop table.
+
+
+def _sk(skill, level, hint=None):
+    req = {"type": "SKILL_LEVEL", "value": skill, "threshold": level}
+    if hint:
+        req["hint"] = hint
+    return req
+
+
+def _quest(name, kind="QUEST_COMPLETE"):
+    return {"type": kind, "value": name}
+
+
+def _alt(kind, detail, req=None, also=None, **more):
+    entry = {"type": kind, "detail": detail}
+    if req:
+        entry["skillRequirement"] = req
+    if also:
+        entry["alsoNeeds"] = also
+    entry.update(more)
+    return entry
+
+
+def _pages(god):
+    return _alt("GATHER", "The set only exists as a Grand Exchange bundle. Collect the four "
+                          + god + " pages from Treasure Trails instead")
+
+
+IRONMAN = {
+    "DRAGON_SCIMITAR": _alt("SHOP", "Daga's Scimitar Smithy on Ape Atoll, 100,000 coins. "
+                                    "Hold a greegree: the shops there only serve monkeys",
+                            _quest("Monkey Madness I")),
+    "RUNE_PLATEBODY": _alt("SHOP", "Oziach's Armour in Edgeville", _quest("Dragon Slayer I")),
+    "ANCIENT_STAFF": _alt("SHOP", "Eblis, 80,000 coins. He sells it only once, so do not alch "
+                                  "or drop it", _quest("Desert Treasure I")),
+    "BATTLESTAFF": _alt("SHOP", "Zaff's Superior Staffs in Varrock, Baba Yaga on Lunar Isle or "
+                                "the Wizards' Guild magic store"),
+    "THREAD": _alt("SHOP", "A crafting shop, such as Dommik's Crafting Store in Al Kharid"),
+    "FIRE_RUNE": _alt("SHOP", "Any rune shop, such as Aubury's Rune Shop in Varrock"),
+    "DRAGON_METAL_SHARD": _alt("SHOP", "Myths' Guild Armoury, 1,800,000 coins",
+                               _quest("Dragon Slayer II")),
+    "ANTI_DRAGON_SHIELD": _alt("GATHER", "Free from Duke Horacio in Lumbridge Castle",
+                               _quest("Dragon Slayer I", "QUEST_STARTED")),
+    "WARRIOR_RING": _alt("MONSTER_DROP", "Dagannoth Rex", estimatedKc=128,
+                         preparationFrom="pvm_dagannoth_kings"),
+    "SPIRIT_SHIELD": _alt("MONSTER_DROP", "the Corporeal Beast", estimatedKc=64,
+                          preparationFrom="pvm_corporeal_beast"),
+    "MONKEY_TAIL": _alt("MONSTER_DROP", "Demonic gorillas", _quest("Monkey Madness II"),
+                        estimatedKc=1500, preparationFrom="pvm_demonic_gorillas"),
+    "ONYX": _alt("GATHER", "Buy an uncut onyx from TzHaar-Hur-Lek's Ore and Gem Store in Mor Ul "
+                           "Rek for 300,000 Tokkul and cut it with a chisel. Zulrah and Skotizo "
+                           "also drop one", _sk("CRAFTING", 67)),
+    "AMULET_OF_FURY": _alt("CRAFT", "Smelt an onyx and a gold bar in an amulet mould, string it, "
+                                    "then cast Lvl-6 Enchant on it",
+                           _sk("CRAFTING", 90, "to make the onyx amulet"),
+                           [_sk("MAGIC", 87, "Lvl-6 Enchant: 20 earth, 20 fire and 1 cosmic rune")],
+                           ingredients=[{"itemId": "ONYX", "quantity": 1},
+                                        {"itemId": "GOLD_BAR", "quantity": 1},
+                                        {"itemId": "BALL_OF_WOOL", "quantity": 1},
+                                        {"itemId": "COSMIC_RUNE", "quantity": 1}]),
+    "BERSERKER_NECKLACE": _alt("CRAFT", "Smelt an onyx and a gold bar in a necklace mould, then "
+                                        "cast Lvl-6 Enchant on it",
+                               _sk("CRAFTING", 82, "to make the onyx necklace"),
+                               [_sk("MAGIC", 87,
+                                    "Lvl-6 Enchant: 20 earth, 20 fire and 1 cosmic rune")],
+                               ingredients=[{"itemId": "ONYX", "quantity": 1},
+                                            {"itemId": "GOLD_BAR", "quantity": 1},
+                                            {"itemId": "COSMIC_RUNE", "quantity": 1}]),
+    "AMULET_OF_GLORY": _alt("GATHER", "Make a dragonstone amulet from a dragonstone and a gold "
+                                      "bar, string it, then cast Lvl-5 Enchant on it",
+                            _sk("CRAFTING", 80, "to make the dragonstone amulet"),
+                            [_sk("MAGIC", 68, "Lvl-5 Enchant")]),
+    "CADAVA_BERRIES": _alt("GATHER", "Pick them from the cadava bushes south-east of Varrock, "
+                                     "next to the mine"),
+    "JANGERBERRIES": _alt("GATHER", "Grow them in a bush patch from jangerberry seeds",
+                          _sk("FARMING", 48)),
+    "RUNE_CROSSBOW": _alt("GATHER", "Fletch one from a yew stock, runite limbs and a crossbow "
+                                    "string. The crazy archaeologist also drops it",
+                          _sk("FLETCHING", 69)),
+    "GODSWORD_BLADE": _alt("GATHER", "Join godsword shards 1, 2 and 3 (God Wars general drops) "
+                                     "at an anvil", _sk("SMITHING", 80)),
+    "NIHIL_SHARD": _alt("GATHER", "Dropped by every monster in Nex's Ancient Prison"),
+    "BANDOSIAN_COMPONENTS": _alt("GATHER", "Break a Bandos chestplate (3 components) or Bandos "
+                                           "tassets (2) at the Ancient Forge in Nex's Ancient "
+                                           "Prison"),
+    "CHROMIUM_INGOT": _alt("GATHER", "Dropped by the four Desert Treasure II bosses, or made by "
+                                     "the Blast Furnace foreman from 40 noted adamantite ore, 40 "
+                                     "noted runite ore and 170,000 coins (85 Smithing)"),
+    # A shop, not the altar: sending someone through 77 Runecraft and a
+    # grandmaster-length quest chain for the 20 runes an enchantment takes is
+    # no plan. Both shops stock 250 of each.
+    "BLOOD_RUNE": _alt("SHOP", "Magic Guild Store in the Wizards' Guild, Yanille; Baba Yaga on "
+                               "Lunar Isle stocks them too. To make your own: the Blood Altar "
+                               "at 77 Runecraft, after Sins of the Father",
+                       _sk("MAGIC", 66, "to enter the Wizards' Guild")),
+    "SOUL_RUNE": _alt("SHOP", "Magic Guild Store in the Wizards' Guild, Yanille; Baba Yaga on "
+                              "Lunar Isle stocks them too. To make your own: the Soul Altar in "
+                              "Arceuus at 90 Runecraft",
+                      _sk("MAGIC", 66, "to enter the Wizards' Guild")),
+    "COSMIC_RUNE": _alt("GATHER", "Craft them at the Cosmic Altar in Zanaris",
+                        _sk("RUNECRAFT", 27), [_quest("Lost City")]),
+    "MAGIC_LONGBOW_U": _alt("GATHER", "Cut magic logs with a knife", _sk("FLETCHING", 85)),
+    "MAGIC_STOCK": _alt("GATHER", "Cut one from magic logs with a knife", _sk("FLETCHING", 78)),
+    "IRON_BAR": _alt("GATHER", "Smelt iron ore at a furnace. Half the ore is lost unless you "
+                               "wear a ring of forging", _sk("SMITHING", 15)),
+    "GOLD_BAR": _alt("GATHER", "Smelt gold ore at a furnace", _sk("SMITHING", 40)),
+    "BALL_OF_WOOL": _alt("GATHER", "Shear a sheep (the field north of Lumbridge) and spin the "
+                                   "wool on a spinning wheel"),
+    "CROSSBOW_STRING": _alt("GATHER", "Spin sinew or tree roots on a spinning wheel"),
+    "SUNFIRE_SPLINTERS": _alt("GATHER", "From the Fortis Colosseum, sunlight antelope and the "
+                                        "Hueycoatl"),
+    "DEMON_TEAR": _alt("GATHER", "Mainly dropped by the Doom of Mokhaiotl"),
+    "RANGER_BOOTS": _alt("GATHER", "Only from medium Treasure Trails"),
+    "HOLY_SANDALS": _alt("GATHER", "Only from medium Treasure Trails"),
+    "TORSTOL_POTION_UNF": _alt("GATHER", "Put a torstol in a vial of water",
+                               _sk("HERBLORE", 78)),
+    "ELEMENTAL_SHIELD": _alt("GATHER", "Smith one from elemental metal at the workbench in the "
+                                       "Elemental Workshop",
+                             _quest("Elemental Workshop I"), [_sk("SMITHING", 20)]),
+    "DRAGON_SQ_SHIELD": _alt("GATHER", "Join a shield left half (a very rare drop) and a shield "
+                                       "right half (750,000 coins in the Legends' Guild) at an "
+                                       "anvil", _sk("SMITHING", 60), [_quest("Legends' Quest")]),
+    "RUBY_NECKLACE": _alt("GATHER", "Make one at a furnace from a gold bar and a ruby with a "
+                                    "necklace mould", _sk("CRAFTING", 40)),
+    "TOME_OF_WATER": _alt("GATHER", "About 1 in 1,600 from the Tempoross reward pool"),
+    "TOME_OF_FIRE": _alt("GATHER", "About 1 in 1,000 rolls of the Wintertodt reward cart"),
+    "WILLOW_LOGS": _alt("GATHER", "Chop willow trees", _sk("WOODCUTTING", 30)),
+    "YEW_LOGS": _alt("GATHER", "Chop yew trees", _sk("WOODCUTTING", 60)),
+    "REDWOOD_LOGS": _alt("GATHER", "Chop redwoods in the Woodcutting Guild",
+                         _sk("WOODCUTTING", 90)),
+    "ENHANCED_QUETZAL_WHISTLE_BLUEPRINT": _alt(
+        "GATHER", "From hunters' loot sacks. A torn copy is guaranteed after 100 rumours "
+                  "without one"),
+    "PERFECTED_QUETZAL_WHISTLE_BLUEPRINT": _alt(
+        "GATHER", "From hunters' loot sacks. A torn copy is guaranteed after 250 rumours "
+                  "without one"),
+    "HOLY_BOOK_PAGE_SET": _pages("Saradomin"),
+    "UNHOLY_BOOK_PAGE_SET": _pages("Zamorak"),
+    "BOOK_OF_BALANCE_PAGE_SET": _pages("Guthix"),
+    "BOOK_OF_LAW_PAGE_SET": _pages("Armadyl"),
+    "BOOK_OF_WAR_PAGE_SET": _pages("Bandos"),
+    "BOOK_OF_DARKNESS_PAGE_SET": _pages("Ancient"),
+}
+# The Mage Training Arena rewards already say how in their own detail.
+for entry in items:
+    detail = entry.get("detail") or ""
+    if entry["type"] == "GE_BUY" and detail.startswith("Grand Exchange, or "):
+        how = detail[len("Grand Exchange, or "):]
+        IRONMAN[entry["id"]] = _alt("GATHER", how[0].upper() + how[1:])
+for iid, alt in IRONMAN.items():
+    assert by_id[iid]["type"] == "GE_BUY", iid
+    by_id[iid]["ironman"] = alt
+missing = [e["id"] for e in items if e["type"] == "GE_BUY" and "ironman" not in e]
+assert not missing, "bought items with no ironman source: " + ", ".join(missing)
+
 quest_names = {a["name"] for a in activities if a["category"] == "QUEST"}
 diary_ids = {a["id"] for a in activities if a["category"] == "DIARY"}
 VALID_SKILLS = {"ATTACK", "STRENGTH", "DEFENCE", "RANGED", "PRAYER", "MAGIC", "RUNECRAFT",
@@ -1961,12 +2123,19 @@ def check_requirement(iid, req):
         assert req["value"] in quest_names, iid + " names unknown quest " + req["value"]
     elif kind == "DIARY_COMPLETE":
         assert req["value"] in diary_ids, iid + " names unknown diary " + req["value"]
+    elif kind == "QUEST_STARTED":
+        assert req["value"] in quest_names, iid + " names unknown quest " + req["value"]
     else:
         assert kind in ("QUEST_POINTS", "COMBAT_LEVEL"), iid + " " + kind
 
 
-for entry in items:
+for entry in items + [dict(e["ironman"], id=e["id"] + " (ironman)")
+                      for e in items if "ironman" in e]:
     iid = entry["id"]
+    assert entry["type"] in ("GE_BUY", "SHOP", "MONSTER_DROP", "CRAFT", "QUEST_REWARD",
+                             "GATHER"), iid
+    for also in entry.get("alsoNeeds", []):
+        check_requirement(iid, also)
     for key in ("preparationFrom", "currencyFrom"):
         if key in entry:
             assert entry[key] in known_ids, iid + " " + key + " " + entry[key]

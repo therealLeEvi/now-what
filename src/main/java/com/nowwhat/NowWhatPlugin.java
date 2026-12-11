@@ -235,7 +235,8 @@ public class NowWhatPlugin extends Plugin
 	@Subscribe
 	public void onVarbitChanged(net.runelite.api.events.VarbitChanged event)
 	{
-		if (com.nowwhat.data.CombatAchievementTracker.watches(event.getVarbitId()))
+		if (com.nowwhat.data.CombatAchievementTracker.watches(event.getVarbitId())
+			|| event.getVarbitId() == VarbitID.IRONMAN)
 		{
 			ticksSinceRefresh = REFRESH_INTERVAL_TICKS; // refresh on the next tick
 		}

@@ -1120,6 +1120,13 @@ public class PathPlanner
 			return;
 		}
 
+		if (state.isIronman())
+		{
+			// The shop, drop or recipe an ironman uses instead of the Grand
+			// Exchange, planned like any other source from here on.
+			source = source.forIronman();
+		}
+
 		visiting.add(key);
 
 		// Any source can gate on a requirement, not just a crafting recipe: you
@@ -1139,8 +1146,18 @@ public class PathPlanner
 			}
 		}
 
+		for (Requirement also : source.getAlsoNeeds())
+		{
+			expandStandaloneRequirement(also, state, steps, warnings, allowTickManipulation);
+		}
+
 		switch (source.getType())
 		{
+			case GATHER:
+				steps.add(new PathStep(PathStep.Type.ACQUIRE_ITEM,
+					"Get " + quantity + "x " + source.getDisplayName(), source.getDetail(),
+					source.getWikiUrl()));
+				break;
 			case GE_BUY:
 				if (state.isIronman())
 				{

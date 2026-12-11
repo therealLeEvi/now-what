@@ -368,7 +368,15 @@
       "type": "QUEST_COMPLETE",
       "value": "Monkey Madness I"
     },
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Dragon_scimitar"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Dragon_scimitar",
+    "ironman": {
+      "type": "SHOP",
+      "detail": "Daga's Scimitar Smithy on Ape Atoll, 100,000 coins. Hold a greegree: the shops there only serve monkeys",
+      "skillRequirement": {
+        "type": "QUEST_COMPLETE",
+        "value": "Monkey Madness I"
+      }
+    }
   },
   {
     "id": "AMULET_OF_FURY",
@@ -376,7 +384,43 @@
     "gameItemId": 6585,
     "type": "GE_BUY",
     "detail": "Grand Exchange; or cast Lvl-6 Enchant (87 Magic) on an onyx amulet, which takes 90 Crafting to make",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Amulet_of_fury"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Amulet_of_fury",
+    "ironman": {
+      "type": "CRAFT",
+      "detail": "Smelt an onyx and a gold bar in an amulet mould, string it, then cast Lvl-6 Enchant on it",
+      "skillRequirement": {
+        "type": "SKILL_LEVEL",
+        "value": "CRAFTING",
+        "threshold": 90,
+        "hint": "to make the onyx amulet"
+      },
+      "alsoNeeds": [
+        {
+          "type": "SKILL_LEVEL",
+          "value": "MAGIC",
+          "threshold": 87,
+          "hint": "Lvl-6 Enchant: 20 earth, 20 fire and 1 cosmic rune"
+        }
+      ],
+      "ingredients": [
+        {
+          "itemId": "ONYX",
+          "quantity": 1
+        },
+        {
+          "itemId": "GOLD_BAR",
+          "quantity": 1
+        },
+        {
+          "itemId": "BALL_OF_WOOL",
+          "quantity": 1
+        },
+        {
+          "itemId": "COSMIC_RUNE",
+          "quantity": 1
+        }
+      ]
+    }
   },
   {
     "id": "DRAGON_PICKAXE",
@@ -429,7 +473,15 @@
     "gameItemId": 1127,
     "type": "GE_BUY",
     "detail": "Grand Exchange; or buy one from Oziach in Edgeville after Dragon Slayer I, or smith one from 5 runite bars at 99 Smithing",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Rune_platebody"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Rune_platebody",
+    "ironman": {
+      "type": "SHOP",
+      "detail": "Oziach's Armour in Edgeville",
+      "skillRequirement": {
+        "type": "QUEST_COMPLETE",
+        "value": "Dragon Slayer I"
+      }
+    }
   },
   {
     "id": "CADAVA_BERRIES",
@@ -437,7 +489,11 @@
     "gameItemId": 753,
     "type": "GE_BUY",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Cadava_berries",
-    "detail": "Grand Exchange; or pick them from the cadava bushes south-east of Varrock, next to the mine"
+    "detail": "Grand Exchange; or pick them from the cadava bushes south-east of Varrock, next to the mine",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "Pick them from the cadava bushes south-east of Varrock, next to the mine"
+    }
   },
   {
     "id": "JANGERBERRIES",
@@ -445,7 +501,16 @@
     "gameItemId": 247,
     "type": "GE_BUY",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Jangerberries",
-    "detail": "Grand Exchange; or grow them in a bush patch from jangerberry seeds at 48 Farming"
+    "detail": "Grand Exchange; or grow them in a bush patch from jangerberry seeds at 48 Farming",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "Grow them in a bush patch from jangerberry seeds",
+      "skillRequirement": {
+        "type": "SKILL_LEVEL",
+        "value": "FARMING",
+        "threshold": 48
+      }
+    }
   },
   {
     "id": "DRAGON_HUNTER_CROSSBOW",
@@ -1224,7 +1289,25 @@
     "gameItemId": 1704,
     "type": "GE_BUY",
     "detail": "Grand Exchange; or cast Lvl-5 Enchant (68 Magic) on a dragonstone amulet, which takes 80 Crafting to make",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Amulet_of_glory"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Amulet_of_glory",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "Make a dragonstone amulet from a dragonstone and a gold bar, string it, then cast Lvl-5 Enchant on it",
+      "skillRequirement": {
+        "type": "SKILL_LEVEL",
+        "value": "CRAFTING",
+        "threshold": 80,
+        "hint": "to make the dragonstone amulet"
+      },
+      "alsoNeeds": [
+        {
+          "type": "SKILL_LEVEL",
+          "value": "MAGIC",
+          "threshold": 68,
+          "hint": "Lvl-5 Enchant"
+        }
+      ]
+    }
   },
   {
     "id": "BERSERKER_NECKLACE",
@@ -1232,7 +1315,39 @@
     "gameItemId": 11128,
     "type": "GE_BUY",
     "detail": "Grand Exchange; or cast Lvl-6 Enchant (87 Magic) on an onyx necklace",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Berserker_necklace"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Berserker_necklace",
+    "ironman": {
+      "type": "CRAFT",
+      "detail": "Smelt an onyx and a gold bar in a necklace mould, then cast Lvl-6 Enchant on it",
+      "skillRequirement": {
+        "type": "SKILL_LEVEL",
+        "value": "CRAFTING",
+        "threshold": 82,
+        "hint": "to make the onyx necklace"
+      },
+      "alsoNeeds": [
+        {
+          "type": "SKILL_LEVEL",
+          "value": "MAGIC",
+          "threshold": 87,
+          "hint": "Lvl-6 Enchant: 20 earth, 20 fire and 1 cosmic rune"
+        }
+      ],
+      "ingredients": [
+        {
+          "itemId": "ONYX",
+          "quantity": 1
+        },
+        {
+          "itemId": "GOLD_BAR",
+          "quantity": 1
+        },
+        {
+          "itemId": "COSMIC_RUNE",
+          "quantity": 1
+        }
+      ]
+    }
   },
   {
     "id": "RUNE_CROSSBOW",
@@ -1240,7 +1355,16 @@
     "gameItemId": 9185,
     "type": "GE_BUY",
     "detail": "Grand Exchange; or fletch one at 69 Fletching from a yew stock, runite limbs and a crossbow string. The crazy archaeologist also drops it",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Rune_crossbow"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Rune_crossbow",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "Fletch one from a yew stock, runite limbs and a crossbow string. The crazy archaeologist also drops it",
+      "skillRequirement": {
+        "type": "SKILL_LEVEL",
+        "value": "FLETCHING",
+        "threshold": 69
+      }
+    }
   },
   {
     "id": "ZAMORAK_BREW",
@@ -3372,7 +3496,16 @@
     "gameItemId": 11798,
     "type": "GE_BUY",
     "detail": "Grand Exchange; or join godsword shards 1, 2 and 3 (God Wars general drops) at an anvil with 80 Smithing",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Godsword_blade"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Godsword_blade",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "Join godsword shards 1, 2 and 3 (God Wars general drops) at an anvil",
+      "skillRequirement": {
+        "type": "SKILL_LEVEL",
+        "value": "SMITHING",
+        "threshold": 80
+      }
+    }
   },
   {
     "id": "ARMADYL_GODSWORD_ASSEMBLED",
@@ -3470,7 +3603,11 @@
     "gameItemId": 26231,
     "type": "GE_BUY",
     "detail": "Grand Exchange; also dropped by every monster in Nex's Ancient Prison",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Nihil_shard"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Nihil_shard",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "Dropped by every monster in Nex's Ancient Prison"
+    }
   },
   {
     "id": "ZARYTE_CROSSBOW",
@@ -3500,7 +3637,11 @@
     "gameItemId": 26394,
     "type": "GE_BUY",
     "detail": "Grand Exchange; or break a Bandos chestplate (3) or Bandos tassets (2) at the Ancient Forge in Nex's Ancient Prison",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Bandosian_components"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Bandosian_components",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "Break a Bandos chestplate (3 components) or Bandos tassets (2) at the Ancient Forge in Nex's Ancient Prison"
+    }
   },
   {
     "id": "TORVA_FULL_HELM",
@@ -3577,7 +3718,11 @@
     "gameItemId": 28276,
     "type": "GE_BUY",
     "detail": "Grand Exchange; also dropped by the four Desert Treasure II bosses, or made by the Blast Furnace foreman from 40 noted adamantite and 40 noted runite ore plus 170,000 coins (85 Smithing)",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Chromium_ingot"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Chromium_ingot",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "Dropped by the four Desert Treasure II bosses, or made by the Blast Furnace foreman from 40 noted adamantite ore, 40 noted runite ore and 170,000 coins (85 Smithing)"
+    }
   },
   {
     "id": "BLOOD_RUNE",
@@ -3585,7 +3730,17 @@
     "gameItemId": 565,
     "type": "GE_BUY",
     "detail": "Grand Exchange; or craft them at the Blood Altar with 77 Runecraft, after Sins of the Father",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Blood_rune"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Blood_rune",
+    "ironman": {
+      "type": "SHOP",
+      "detail": "Magic Guild Store in the Wizards' Guild, Yanille; Baba Yaga on Lunar Isle stocks them too. To make your own: the Blood Altar at 77 Runecraft, after Sins of the Father",
+      "skillRequirement": {
+        "type": "SKILL_LEVEL",
+        "value": "MAGIC",
+        "threshold": 66,
+        "hint": "to enter the Wizards' Guild"
+      }
+    }
   },
   {
     "id": "WARRIOR_RING",
@@ -3593,7 +3748,13 @@
     "gameItemId": 6735,
     "type": "GE_BUY",
     "detail": "Grand Exchange; also dropped by Dagannoth Rex",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Warrior_ring"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Warrior_ring",
+    "ironman": {
+      "type": "MONSTER_DROP",
+      "detail": "Dagannoth Rex",
+      "estimatedKc": 128,
+      "preparationFrom": "pvm_dagannoth_kings"
+    }
   },
   {
     "id": "ULTOR_RING",
@@ -3779,7 +3940,15 @@
     "gameItemId": 4675,
     "type": "GE_BUY",
     "detail": "Grand Exchange; Eblis also sells one",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Ancient_staff"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ancient_staff",
+    "ironman": {
+      "type": "SHOP",
+      "detail": "Eblis, 80,000 coins. He sells it only once, so do not alch or drop it",
+      "skillRequirement": {
+        "type": "QUEST_COMPLETE",
+        "value": "Desert Treasure I"
+      }
+    }
   },
   {
     "id": "ANCIENT_SCEPTRE",
@@ -3809,7 +3978,13 @@
     "gameItemId": 12829,
     "type": "GE_BUY",
     "detail": "Grand Exchange; also dropped by the Corporeal Beast",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Spirit_shield"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Spirit_shield",
+    "ironman": {
+      "type": "MONSTER_DROP",
+      "detail": "the Corporeal Beast",
+      "estimatedKc": 64,
+      "preparationFrom": "pvm_corporeal_beast"
+    }
   },
   {
     "id": "BLESSED_SPIRIT_SHIELD",
@@ -3927,7 +4102,15 @@
     "gameItemId": 1540,
     "type": "GE_BUY",
     "detail": "Grand Exchange; or free from Duke Horacio in Lumbridge Castle once Dragon Slayer I is started",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Anti-dragon_shield"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Anti-dragon_shield",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "Free from Duke Horacio in Lumbridge Castle",
+      "skillRequirement": {
+        "type": "QUEST_STARTED",
+        "value": "Dragon Slayer I"
+      }
+    }
   },
   {
     "id": "DRAGONFIRE_SHIELD",
@@ -4324,7 +4507,16 @@
     "gameItemId": 70,
     "type": "GE_BUY",
     "detail": "Grand Exchange; or cut magic logs with 85 Fletching",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Magic_longbow_(u)"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Magic_longbow_(u)",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "Cut magic logs with a knife",
+      "skillRequirement": {
+        "type": "SKILL_LEVEL",
+        "value": "FLETCHING",
+        "threshold": 85
+      }
+    }
   },
   {
     "id": "SCORCHING_BOW",
@@ -4356,7 +4548,16 @@
     "gameItemId": 2351,
     "type": "GE_BUY",
     "detail": "Grand Exchange; or smelt iron ore at a furnace with 15 Smithing. Half the ore is lost unless you wear a ring of forging",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Iron_bar"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Iron_bar",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "Smelt iron ore at a furnace. Half the ore is lost unless you wear a ring of forging",
+      "skillRequirement": {
+        "type": "SKILL_LEVEL",
+        "value": "SMITHING",
+        "threshold": 15
+      }
+    }
   },
   {
     "id": "BATTLESTAFF",
@@ -4364,7 +4565,11 @@
     "gameItemId": 1391,
     "type": "GE_BUY",
     "detail": "Grand Exchange; or buy them from Zaff in Varrock (after What Lies Below), Baba Yaga on Lunar Isle or the Wizards' Guild magic store",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Battlestaff"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Battlestaff",
+    "ironman": {
+      "type": "SHOP",
+      "detail": "Zaff's Superior Staffs in Varrock, Baba Yaga on Lunar Isle or the Wizards' Guild magic store"
+    }
   },
   {
     "id": "PURGING_STAFF",
@@ -4418,7 +4623,11 @@
     "gameItemId": 28924,
     "type": "GE_BUY",
     "detail": "Grand Exchange; also from the Fortis Colosseum, sunlight antelope and the Hueycoatl",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Sunfire_splinters"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Sunfire_splinters",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "From the Fortis Colosseum, sunlight antelope and the Hueycoatl"
+    }
   },
   {
     "id": "BLESSED_DIZANAS_QUIVER",
@@ -4444,7 +4653,11 @@
     "gameItemId": 31111,
     "type": "GE_BUY",
     "detail": "Grand Exchange; mainly dropped by the Doom of Mokhaiotl",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Demon_tear"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Demon_tear",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "Mainly dropped by the Doom of Mokhaiotl"
+    }
   },
   {
     "id": "CONFLICTION_GAUNTLETS",
@@ -4561,7 +4774,11 @@
     "gameItemId": 1734,
     "type": "GE_BUY",
     "detail": "Grand Exchange; or a crafting shop, such as Dommik's Crafting Store in Al Kharid. It cannot be made",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Thread"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Thread",
+    "ironman": {
+      "type": "SHOP",
+      "detail": "A crafting shop, such as Dommik's Crafting Store in Al Kharid"
+    }
   },
   {
     "id": "HUEYCOATL_HIDE_BODY",
@@ -4709,7 +4926,16 @@
     "gameItemId": 6573,
     "type": "GE_BUY",
     "detail": "Grand Exchange; or cut an uncut onyx at 67 Crafting. TzHaar-Hur-Lek in Mor Ul Rek sells one for 300,000 Tokkul, and Zulrah and Skotizo drop it",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Onyx"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Onyx",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "Buy an uncut onyx from TzHaar-Hur-Lek's Ore and Gem Store in Mor Ul Rek for 300,000 Tokkul and cut it with a chisel. Zulrah and Skotizo also drop one",
+      "skillRequirement": {
+        "type": "SKILL_LEVEL",
+        "value": "CRAFTING",
+        "threshold": 67
+      }
+    }
   },
   {
     "id": "GOLD_BAR",
@@ -4717,7 +4943,16 @@
     "gameItemId": 2357,
     "type": "GE_BUY",
     "detail": "Grand Exchange; or smelt gold ore at a furnace with 40 Smithing",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Gold_bar"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Gold_bar",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "Smelt gold ore at a furnace",
+      "skillRequirement": {
+        "type": "SKILL_LEVEL",
+        "value": "SMITHING",
+        "threshold": 40
+      }
+    }
   },
   {
     "id": "BALL_OF_WOOL",
@@ -4725,7 +4960,11 @@
     "gameItemId": 1759,
     "type": "GE_BUY",
     "detail": "Grand Exchange; or shear a sheep (the field north of Lumbridge) and spin the wool on a spinning wheel",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Ball_of_wool"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ball_of_wool",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "Shear a sheep (the field north of Lumbridge) and spin the wool on a spinning wheel"
+    }
   },
   {
     "id": "SOUL_RUNE",
@@ -4733,7 +4972,17 @@
     "gameItemId": 566,
     "type": "GE_BUY",
     "detail": "Grand Exchange",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Soul_rune"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Soul_rune",
+    "ironman": {
+      "type": "SHOP",
+      "detail": "Magic Guild Store in the Wizards' Guild, Yanille; Baba Yaga on Lunar Isle stocks them too. To make your own: the Soul Altar in Arceuus at 90 Runecraft",
+      "skillRequirement": {
+        "type": "SKILL_LEVEL",
+        "value": "MAGIC",
+        "threshold": 66,
+        "hint": "to enter the Wizards' Guild"
+      }
+    }
   },
   {
     "id": "COSMIC_RUNE",
@@ -4741,7 +4990,22 @@
     "gameItemId": 564,
     "type": "GE_BUY",
     "detail": "Grand Exchange; or craft them at the Cosmic Altar in Zanaris with 27 Runecraft, after Lost City",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Cosmic_rune"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Cosmic_rune",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "Craft them at the Cosmic Altar in Zanaris",
+      "skillRequirement": {
+        "type": "SKILL_LEVEL",
+        "value": "RUNECRAFT",
+        "threshold": 27
+      },
+      "alsoNeeds": [
+        {
+          "type": "QUEST_COMPLETE",
+          "value": "Lost City"
+        }
+      ]
+    }
   },
   {
     "id": "UNCUT_ZENYTE",
@@ -4933,7 +5197,11 @@
     "gameItemId": 2577,
     "type": "GE_BUY",
     "detail": "Grand Exchange; otherwise only from medium Treasure Trails",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Ranger_boots"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ranger_boots",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "Only from medium Treasure Trails"
+    }
   },
   {
     "id": "TORSTOL_POTION_UNF",
@@ -4941,7 +5209,16 @@
     "gameItemId": 111,
     "type": "GE_BUY",
     "detail": "Or a torstol in a vial of water at 78 Herblore",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Torstol_potion_(unf)"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Torstol_potion_(unf)",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "Put a torstol in a vial of water",
+      "skillRequirement": {
+        "type": "SKILL_LEVEL",
+        "value": "HERBLORE",
+        "threshold": 78
+      }
+    }
   },
   {
     "id": "ABYSSAL_TENTACLE",
@@ -5011,7 +5288,11 @@
     "gameItemId": 12598,
     "type": "GE_BUY",
     "detail": "Grand Exchange; otherwise only from medium Treasure Trails",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Holy_sandals"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Holy_sandals",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "Only from medium Treasure Trails"
+    }
   },
   {
     "id": "DEVOUT_BOOTS",
@@ -5055,7 +5336,22 @@
     "gameItemId": 2890,
     "type": "GE_BUY",
     "detail": "Or smith one yourself after Elemental Workshop I",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Elemental_shield"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Elemental_shield",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "Smith one from elemental metal at the workbench in the Elemental Workshop",
+      "skillRequirement": {
+        "type": "QUEST_COMPLETE",
+        "value": "Elemental Workshop I"
+      },
+      "alsoNeeds": [
+        {
+          "type": "SKILL_LEVEL",
+          "value": "SMITHING",
+          "threshold": 20
+        }
+      ]
+    }
   },
   {
     "id": "ANCIENT_WYVERN_SHIELD",
@@ -5123,7 +5419,15 @@
     "gameItemId": 22097,
     "type": "GE_BUY",
     "detail": "Or 1,800,000 coins at the Myths' Guild Armoury",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Dragon_metal_shard"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Dragon_metal_shard",
+    "ironman": {
+      "type": "SHOP",
+      "detail": "Myths' Guild Armoury, 1,800,000 coins",
+      "skillRequirement": {
+        "type": "QUEST_COMPLETE",
+        "value": "Dragon Slayer II"
+      }
+    }
   },
   {
     "id": "DRAGON_SQ_SHIELD",
@@ -5131,7 +5435,22 @@
     "gameItemId": 1187,
     "type": "GE_BUY",
     "detail": "Grand Exchange; or join a shield left half (a very rare drop) and a shield right half (750,000 coins in the Legends' Guild) at an anvil with 60 Smithing",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Dragon_sq_shield"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Dragon_sq_shield",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "Join a shield left half (a very rare drop) and a shield right half (750,000 coins in the Legends' Guild) at an anvil",
+      "skillRequirement": {
+        "type": "SKILL_LEVEL",
+        "value": "SMITHING",
+        "threshold": 60
+      },
+      "alsoNeeds": [
+        {
+          "type": "QUEST_COMPLETE",
+          "value": "Legends' Quest"
+        }
+      ]
+    }
   },
   {
     "id": "DRAGON_PLATEBODY",
@@ -5195,7 +5514,16 @@
     "gameItemId": 21952,
     "type": "GE_BUY",
     "detail": "Or cut from magic logs with a knife at 78 Fletching",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Magic_stock"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Magic_stock",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "Cut one from magic logs with a knife",
+      "skillRequirement": {
+        "type": "SKILL_LEVEL",
+        "value": "FLETCHING",
+        "threshold": 78
+      }
+    }
   },
   {
     "id": "CROSSBOW_STRING",
@@ -5203,7 +5531,11 @@
     "gameItemId": 9438,
     "type": "GE_BUY",
     "detail": "Grand Exchange; or spin sinew or tree roots on a spinning wheel",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Crossbow_string"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Crossbow_string",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "Spin sinew or tree roots on a spinning wheel"
+    }
   },
   {
     "id": "DRAGON_CROSSBOW",
@@ -5239,7 +5571,17 @@
     "gameItemId": 19610,
     "type": "GE_BUY",
     "detail": "Grand Exchange; also dropped by demonic gorillas",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Monkey_tail"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Monkey_tail",
+    "ironman": {
+      "type": "MONSTER_DROP",
+      "detail": "Demonic gorillas",
+      "skillRequirement": {
+        "type": "QUEST_COMPLETE",
+        "value": "Monkey Madness II"
+      },
+      "estimatedKc": 1500,
+      "preparationFrom": "pvm_demonic_gorillas"
+    }
   },
   {
     "id": "HEAVY_BALLISTA",
@@ -6142,7 +6484,11 @@
     "gameItemId": 13149,
     "type": "GE_BUY",
     "detail": "Grand Exchange; a Grand Exchange clerk swaps it for the four Saradomin pages (or buy the pages one by one).",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Holy_book_page_set"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Holy_book_page_set",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "The set only exists as a Grand Exchange bundle. Collect the four Saradomin pages from Treasure Trails instead"
+    }
   },
   {
     "id": "HOLY_BOOK",
@@ -6168,7 +6514,11 @@
     "gameItemId": 13151,
     "type": "GE_BUY",
     "detail": "Grand Exchange; a Grand Exchange clerk swaps it for the four Zamorak pages (or buy the pages one by one).",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Unholy_book_page_set"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Unholy_book_page_set",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "The set only exists as a Grand Exchange bundle. Collect the four Zamorak pages from Treasure Trails instead"
+    }
   },
   {
     "id": "UNHOLY_BOOK",
@@ -6194,7 +6544,11 @@
     "gameItemId": 13153,
     "type": "GE_BUY",
     "detail": "Grand Exchange; a Grand Exchange clerk swaps it for the four Guthix pages (or buy the pages one by one).",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Book_of_balance_page_set"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Book_of_balance_page_set",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "The set only exists as a Grand Exchange bundle. Collect the four Guthix pages from Treasure Trails instead"
+    }
   },
   {
     "id": "BOOK_OF_BALANCE",
@@ -6220,7 +6574,11 @@
     "gameItemId": 13157,
     "type": "GE_BUY",
     "detail": "Grand Exchange; a Grand Exchange clerk swaps it for the four Armadyl pages (or buy the pages one by one).",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Book_of_law_page_set"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Book_of_law_page_set",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "The set only exists as a Grand Exchange bundle. Collect the four Armadyl pages from Treasure Trails instead"
+    }
   },
   {
     "id": "BOOK_OF_LAW",
@@ -6246,7 +6604,11 @@
     "gameItemId": 13155,
     "type": "GE_BUY",
     "detail": "Grand Exchange; a Grand Exchange clerk swaps it for the four Bandos pages (or buy the pages one by one).",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Book_of_war_page_set"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Book_of_war_page_set",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "The set only exists as a Grand Exchange bundle. Collect the four Bandos pages from Treasure Trails instead"
+    }
   },
   {
     "id": "BOOK_OF_WAR",
@@ -6272,7 +6634,11 @@
     "gameItemId": 13159,
     "type": "GE_BUY",
     "detail": "Grand Exchange; a Grand Exchange clerk swaps it for the four Ancient pages (or buy the pages one by one).",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Book_of_darkness_page_set"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Book_of_darkness_page_set",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "The set only exists as a Grand Exchange bundle. Collect the four Ancient pages from Treasure Trails instead"
+    }
   },
   {
     "id": "BOOK_OF_DARKNESS",
@@ -6298,7 +6664,16 @@
     "gameItemId": 1660,
     "type": "GE_BUY",
     "detail": "Grand Exchange; or make one at a furnace from a gold bar and a ruby with a necklace mould, at 40 Crafting",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Ruby_necklace"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ruby_necklace",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "Make one at a furnace from a gold bar and a ruby with a necklace mould",
+      "skillRequirement": {
+        "type": "SKILL_LEVEL",
+        "value": "CRAFTING",
+        "threshold": 40
+      }
+    }
   },
   {
     "id": "FIRE_RUNE",
@@ -6306,7 +6681,11 @@
     "gameItemId": 554,
     "type": "GE_BUY",
     "detail": "Grand Exchange or a rune shop.",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Fire_rune"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Fire_rune",
+    "ironman": {
+      "type": "SHOP",
+      "detail": "Any rune shop, such as Aubury's Rune Shop in Varrock"
+    }
   },
   {
     "id": "DIGSITE_PENDANT",
@@ -6906,7 +7285,11 @@
     "gameItemId": 25574,
     "type": "GE_BUY",
     "detail": "Grand Exchange (empty); otherwise 1 in 1,600 from the Tempoross reward pool",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Tome_of_water"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Tome_of_water",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "About 1 in 1,600 from the Tempoross reward pool"
+    }
   },
   {
     "id": "LUMBERJACK_HAT",
@@ -7094,7 +7477,11 @@
       "threshold": 50,
       "hint": "50 Magic to wield"
     },
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Tome_of_fire"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Tome_of_fire",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "About 1 in 1,000 rolls of the Wintertodt reward cart"
+    }
   },
   {
     "id": "FARMERS_STRAWHAT",
@@ -7655,7 +8042,16 @@
     "gameItemId": 1519,
     "type": "GE_BUY",
     "detail": "Grand Exchange; or chop willow trees at 30 Woodcutting",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Willow_logs"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Willow_logs",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "Chop willow trees",
+      "skillRequirement": {
+        "type": "SKILL_LEVEL",
+        "value": "WOODCUTTING",
+        "threshold": 30
+      }
+    }
   },
   {
     "id": "YEW_LOGS",
@@ -7663,7 +8059,16 @@
     "gameItemId": 1515,
     "type": "GE_BUY",
     "detail": "Grand Exchange; or chop yew trees at 60 Woodcutting",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Yew_logs"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Yew_logs",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "Chop yew trees",
+      "skillRequirement": {
+        "type": "SKILL_LEVEL",
+        "value": "WOODCUTTING",
+        "threshold": 60
+      }
+    }
   },
   {
     "id": "REDWOOD_LOGS",
@@ -7671,7 +8076,16 @@
     "gameItemId": 19669,
     "type": "GE_BUY",
     "detail": "Grand Exchange; or chop redwoods in the Woodcutting Guild at 90 Woodcutting",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Redwood_logs"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Redwood_logs",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "Chop redwoods in the Woodcutting Guild",
+      "skillRequirement": {
+        "type": "SKILL_LEVEL",
+        "value": "WOODCUTTING",
+        "threshold": 90
+      }
+    }
   },
   {
     "id": "ENHANCED_QUETZAL_WHISTLE_BLUEPRINT",
@@ -7679,7 +8093,11 @@
     "gameItemId": 29253,
     "type": "GE_BUY",
     "detail": "Grand Exchange; also from hunters' loot sacks, and a torn copy is guaranteed after 100 rumours without one",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Enhanced_quetzal_whistle_blueprint"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Enhanced_quetzal_whistle_blueprint",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "From hunters' loot sacks. A torn copy is guaranteed after 100 rumours without one"
+    }
   },
   {
     "id": "PERFECTED_QUETZAL_WHISTLE_BLUEPRINT",
@@ -7687,7 +8105,11 @@
     "gameItemId": 29256,
     "type": "GE_BUY",
     "detail": "Grand Exchange; also from hunters' loot sacks, and a torn copy is guaranteed after 250 rumours without one",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Perfected_quetzal_whistle_blueprint"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Perfected_quetzal_whistle_blueprint",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "From hunters' loot sacks. A torn copy is guaranteed after 250 rumours without one"
+    }
   },
   {
     "id": "BASIC_QUETZAL_WHISTLE",
@@ -8003,7 +8425,11 @@
       "threshold": 50,
       "hint": "and 25 Defence to wear"
     },
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Infinity_hat"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Infinity_hat",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "Pizazz points from the Mage Training Arena (about 3.6 hours)"
+    }
   },
   {
     "id": "INFINITY_TOP",
@@ -8017,7 +8443,11 @@
       "threshold": 50,
       "hint": "and 25 Defence to wear"
     },
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Infinity_top"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Infinity_top",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "Pizazz points from the Mage Training Arena (about 4.2 hours)"
+    }
   },
   {
     "id": "INFINITY_BOTTOMS",
@@ -8031,7 +8461,11 @@
       "threshold": 50,
       "hint": "and 25 Defence to wear"
     },
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Infinity_bottoms"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Infinity_bottoms",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "Pizazz points from the Mage Training Arena (about 4.7 hours)"
+    }
   },
   {
     "id": "INFINITY_GLOVES",
@@ -8045,7 +8479,11 @@
       "threshold": 50,
       "hint": "and 25 Defence to wear"
     },
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Infinity_gloves"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Infinity_gloves",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "Pizazz points from the Mage Training Arena (about 2 hours)"
+    }
   },
   {
     "id": "INFINITY_BOOTS",
@@ -8059,7 +8497,11 @@
       "threshold": 50,
       "hint": "and 25 Defence to wear"
     },
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Infinity_boots"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Infinity_boots",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "Pizazz points from the Mage Training Arena (about 1.2 hours)"
+    }
   },
   {
     "id": "MASTER_WAND",
@@ -8073,7 +8515,11 @@
       "threshold": 60,
       "hint": "60 Magic to wield"
     },
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Master_wand"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Master_wand",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "The Mage Training Arena: pizazz points plus a teacher wand, after the beginner and apprentice wands (about 5 hours)"
+    }
   },
   {
     "id": "MAGES_BOOK",
@@ -8087,7 +8533,11 @@
       "threshold": 60,
       "hint": "60 Magic to wield"
     },
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Mage's_book"
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Mage's_book",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "The Mage Training Arena for 500 telekinetic, 550 alchemist, 6,000 enchantment and 500 graveyard pizazz points (about 5.3 hours)"
+    }
   },
   {
     "id": "RUNE_DEFENDER",

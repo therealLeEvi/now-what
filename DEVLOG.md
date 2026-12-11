@@ -2365,6 +2365,46 @@ default, so a name can be typed without choosing anything.
 `SearchPicker.setEntries` swaps the list and drops a choice that is no longer
 in it. A kind with nothing in it (clue scrolls, today) is not offered.
 
+## An ironman's route to a bought item (2026-12-11)
+
+Ironman mode was faked in the dev client for the first time, on a normal
+account, with `::setvarb 1777 1` (developer tools; the varbit is
+`VarbitID.IRONMAN`, and the change is local and gone at logout). Two things
+showed.
+
+**An ancient staff had no route.** The plan said ironmen cannot buy it and
+"Eblis also sells one", and stopped: no Desert Treasure I, no price. An amulet
+of torture beside it was planned in full, because it is a recipe. All 59
+`GE_BUY` items were like the staff.
+
+Each now carries an `ironman` source of its own (`IRONMAN` in
+`tools/gen_data.py`), which `ItemSource.forIronman()` puts under the item's
+name and the planner follows like any other: a shop behind its quest, a drop
+with its rate and its fight, a recipe with its parts. A new `GATHER` type
+covers what is chopped, smelted, picked or handed over, and `alsoNeeds` holds
+a second requirement (a fury is 90 Crafting and 87 Magic). What the item asks
+of its wearer is kept. The generator fails if a bought item has no ironman
+source, and so does a test.
+
+Checked against the wiki on the day: Eblis sells the staff once, for 80,000;
+warrior ring 1/128 from Rex; spirit shield 8/512 from the Corporeal Beast;
+monkey tail 1/1,500 from demonic gorillas; uncut onyx 300,000 Tokkul; onyx
+necklace 82 Crafting, amulet 90; Lvl-6 Enchant is 20 earth, 20 fire, 1 cosmic;
+the Myths' Guild shard is 1,800,000 behind Dragon Slayer II. Blood and soul
+runes go to the Magic Guild Store (66 Magic) rather than the altar: 77
+Runecraft and Sins of the Father is no way to get the 20 runes an enchantment
+takes.
+
+Not done: about half the 59 are a `GATHER` line with a level or quest in front
+of it, not a counted chain. A rune crossbow says what to fletch it from but
+does not plan the runite limbs.
+
+**The open plan did not change** when the account type did; it had to be
+closed and opened. A real ironman would meet this when the plan remembered
+from last time is put back before the game has said what the account is.
+`PlanView.setIronman` now makes the plan again when the value changes, and a
+change to the varbit refreshes on the next tick.
+
 ## Where this stands
 
 Everything below is in git and building. Last brought up to date on
@@ -2422,7 +2462,7 @@ this section is history and still uses the old names.
 
 | Command | What it does |
 | --- | --- |
-| `./gradlew test` | 225 tests, including content integrity |
+| `./gradlew test` | 227 tests, including content integrity |
 | `./gradlew run` | Launches a dev-mode RuneLite client with the plugin side-loaded, from its own jar so a rebuild cannot reach it |
 | `./gradlew panelshot --args="241 out.png activity:<id>"` | Renders the panel offline; also accepts `skill:ATTACK:99` and `item:<ID>` |
 | `./gradlew plandiag` | Dumps what the planner returns for every activity |

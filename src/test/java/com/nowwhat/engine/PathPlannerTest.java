@@ -1017,4 +1017,67 @@ public class PathPlannerTest
 		assertEquals("Rooftops", agility.get(0).getAlternatives().get(0).getTitle());
 		assertTrue(agility.stream().noneMatch(step -> step.getType() == PathStep.Type.DO_QUEST));
 	}
+
+	/**
+	 * An ironman asking for an ancient staff was told "Eblis also sells one"
+	 * and nothing of the quest in front of him. The shipped entry now carries
+	 * the shop as a source of its own, and the plan follows it.
+	 */
+	@Test
+	public void anIronmanIsRoutedToTheShopBehindABoughtItem()
+	{
+		ItemSourceDatabase shipped = new ItemSourceDatabase(new com.google.gson.Gson());
+		shipped.load();
+		ItemSource staff = shipped.getSource("ANCIENT_STAFF");
+		assertEquals(ItemSource.SourceType.GE_BUY, staff.getType());
+		ItemSource alt = staff.forIronman();
+		assertEquals(ItemSource.SourceType.SHOP, alt.getType());
+		assertEquals("Ancient staff", alt.getDisplayName());
+		assertEquals(staff.getGameItemId(), alt.getGameItemId());
+		assertEquals("Desert Treasure I", alt.getSkillRequirement().getValue());
+
+		PathPlanner planner = new PathPlanner(Collections.emptyList(),
+			new PrerequisiteResolver(Collections.emptyList()),
+			TrainingMethodDatabase.of(Collections.emptyList()), shipped);
+		PlayerState ironman = new PlayerState();
+		ironman.setIronman(true);
+		List<PathStep> steps = planner.plan(Goal.itemQuantity("ANCIENT_STAFF", 1, "Ancient staff", false),
+			ironman).getSteps();
+		PathStep last = steps.get(steps.size() - 1);
+		assertEquals("Buy 1x Ancient staff", last.getTitle());
+		assertTrue(last.getDetail(), last.getDetail().startsWith("Shop: Eblis"));
+
+		// Blood runes come from a rune shop, not a clerk.
+		steps = planner.plan(Goal.itemQuantity("BLOOD_RUNE", 20, "Blood rune", false), ironman).getSteps();
+		last = steps.get(steps.size() - 1);
+		assertEquals("Buy 20x Blood rune", last.getTitle());
+		assertTrue(last.getDetail(), last.getDetail().startsWith("Shop: Magic Guild Store"));
+
+		// What the item asks of its wearer survives the change of source.
+		ItemSource tome = shipped.getSource("TOME_OF_FIRE").forIronman();
+		assertEquals("MAGIC", tome.getSkillRequirement().getValue());
+
+		// Everyone else still buys it.
+		PathStep bought = planner.plan(Goal.itemQuantity("ANCIENT_STAFF", 1, "Ancient staff", false),
+			new PlayerState()).getSteps().get(0);
+		assertEquals("Buy 1x Ancient staff", bought.getTitle());
+		assertTrue(bought.getDetail(), bought.getDetail().startsWith("Grand Exchange"));
+	}
+
+	/** No bought item in the shipped data leaves an ironman with only a sentence. */
+	@Test
+	public void everyBoughtItemHasAnIronmanSource()
+	{
+		ItemSourceDatabase shipped = new ItemSourceDatabase(new com.google.gson.Gson());
+		shipped.load();
+		for (ItemSource source : shipped.getAllSources())
+		{
+			if (source.getType() == ItemSource.SourceType.GE_BUY)
+			{
+				assertTrue(source.getId(), source.hasIronmanSource());
+				assertTrue(source.getId(),
+					source.forIronman().getType() != ItemSource.SourceType.GE_BUY);
+			}
+		}
+	}
 }

@@ -18,7 +18,7 @@
 # entries above them (a None value deletes the field), and checks that every
 # ingredient, activity, quest, diary and skill named here exists.
 
-ITEM_KEY_ORDER = ['id', 'preparationFrom', 'currencyFrom', 'displayName', 'gameItemId', 'type', 'detail', 'note', 'estimatedKc', 'attemptUnit', 'skillRequirement', 'ingredients', 'wikiUrl']
+ITEM_KEY_ORDER = ['id', 'preparationFrom', 'currencyFrom', 'displayName', 'gameItemId', 'type', 'detail', 'note', 'estimatedKc', 'attemptUnit', 'skillRequirement', 'alsoNeeds', 'ingredients', 'ironman', 'wikiUrl']
 
 ENTRIES = []
 

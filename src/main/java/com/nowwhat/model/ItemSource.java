@@ -14,7 +14,13 @@ public class ItemSource
 		SHOP,
 		MONSTER_DROP,
 		CRAFT,
-		QUEST_REWARD
+		QUEST_REWARD,
+		/**
+		 * Got by the player's own hand in a way that is neither a recipe with
+		 * listed ingredients nor a counted drop: chopped, picked, smelted,
+		 * handed over by an NPC. The detail is the whole instruction.
+		 */
+		GATHER
 	}
 
 	/** A single ingredient line in a CRAFT recipe. */
@@ -92,6 +98,70 @@ public class ItemSource
 	private Requirement skillRequirement;
 	/** CRAFT only. */
 	private List<Ingredient> ingredients = Collections.emptyList();
+	/**
+	 * Requirements on top of {@link #skillRequirement}, each planned the same
+	 * way. Blood runes need 77 Runecraft and a quest; one slot could hold only
+	 * one of them, and the other was left as a remark in the text.
+	 */
+	private List<Requirement> alsoNeeds = Collections.emptyList();
+	/**
+	 * How an ironman comes by a GE_BUY item, as a source in its own right.
+	 * <p>
+	 * A sentence ("Eblis also sells one") was all an ironman used to get for
+	 * the 59 items the data only knew how to buy, while a crafted item beside
+	 * it had its quests, levels and parts planned in full. Only the fields
+	 * that differ are written here: the name, item id and wiki page are the
+	 * item's own.
+	 */
+	private ItemSource ironman;
+
+	/** @see #alsoNeeds */
+	public List<Requirement> getAlsoNeeds()
+	{
+		return alsoNeeds == null ? Collections.emptyList() : alsoNeeds;
+	}
+
+	/** True when {@link #forIronman()} gives something other than this entry. */
+	public boolean hasIronmanSource()
+	{
+		return ironman != null;
+	}
+
+	/**
+	 * This item as an ironman gets it: the {@link #ironman} source under this
+	 * entry's own name, or this entry unchanged when it has none.
+	 */
+	public ItemSource forIronman()
+	{
+		if (ironman == null)
+		{
+			return this;
+		}
+		ItemSource alt = new ItemSource(id, displayName, ironman.type, ironman.detail,
+			ironman.wikiUrl != null ? ironman.wikiUrl : wikiUrl, ironman.estimatedKc,
+			ironman.skillRequirement,
+			ironman.ingredients == null ? Collections.emptyList() : ironman.ingredients);
+		alt.gameItemId = gameItemId;
+		alt.note = ironman.note;
+		alt.attemptUnit = ironman.attemptUnit;
+		alt.preparationFrom = ironman.preparationFrom;
+		alt.currencyFrom = ironman.currencyFrom;
+		List<Requirement> also = new java.util.ArrayList<>(ironman.getAlsoNeeds());
+		// What the item itself asks for ("50 Magic to wield") holds however
+		// it was come by.
+		if (alt.skillRequirement == null)
+		{
+			alt.skillRequirement = skillRequirement;
+		}
+		else if (skillRequirement != null
+			&& !(skillRequirement.getType() == alt.skillRequirement.getType()
+			&& java.util.Objects.equals(skillRequirement.getValue(), alt.skillRequirement.getValue())))
+		{
+			also.add(0, skillRequirement);
+		}
+		alt.alsoNeeds = also;
+		return alt;
+	}
 
 	public String getPreparationFrom()
 	{
