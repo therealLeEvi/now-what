@@ -74,6 +74,44 @@
     ]
   },
   {
+    "id": "quest_a_new_leaf",
+    "name": "A New Leaf",
+    "category": "QUEST",
+    "description": "Intermediate quest, short.\nStart: Pick and eat a cabbage south of Hosidius.\nHardest fight: Gardener of Armadyl (level 64).",
+    "reasonTemplate": "You meet the requirements for this quest",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/A_New_Leaf",
+    "priority": 5,
+    "requirements": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "COOKING",
+        "threshold": 35
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "FARMING",
+        "threshold": 45
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "HERBLORE",
+        "threshold": 32
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Priest in Peril"
+      }
+    ],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 40
+      }
+    ]
+  },
+  {
     "id": "quest_a_night_at_the_theatre",
     "name": "A Night at the Theatre",
     "category": "QUEST",
@@ -97,6 +135,24 @@
     ]
   },
   {
+    "id": "quest_a_porcine_of_interest",
+    "name": "A Porcine of Interest",
+    "category": "QUEST",
+    "description": "Novice quest, very short.\nStart: Read the town notice board in Draynor Village, behind Fortunato's Wine Shop.\nHardest fight: Sourhog (level 37).",
+    "reasonTemplate": "You meet the requirements for this quest",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/A_Porcine_of_Interest",
+    "priority": 5,
+    "requirements": [],
+    "difficulty": 1,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 20
+      }
+    ]
+  },
+  {
     "id": "quest_a_ruff_situation",
     "name": "A Ruff Situation",
     "category": "QUEST",
@@ -112,6 +168,39 @@
       }
     ],
     "difficulty": 1
+  },
+  {
+    "id": "quest_a_shell_of_a_friend",
+    "name": "A Shell of a Friend",
+    "category": "QUEST",
+    "description": "Intermediate quest, very short.\nStart: Talk to the Juvenile Snail in the Haunted Woods.\nHardest fight: Leech (level 39).",
+    "reasonTemplate": "You meet the requirements for this quest",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/A_Shell_of_a_Friend",
+    "priority": 5,
+    "requirements": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "CONSTRUCTION",
+        "threshold": 15
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "HERBLORE",
+        "threshold": 16
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Priest in Peril"
+      }
+    ],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 40
+      }
+    ]
   },
   {
     "id": "quest_a_soul_s_bane",
@@ -291,10 +380,45 @@
     ]
   },
   {
+    "id": "quest_at_first_light",
+    "name": "At First Light",
+    "category": "QUEST",
+    "description": "Intermediate quest, short.\nStart: Talk to Guildmaster Apatura at the Hunter Guild.",
+    "reasonTemplate": "You meet the requirements for this quest",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/At_First_Light",
+    "priority": 5,
+    "requirements": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "CONSTRUCTION",
+        "threshold": 27
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "HERBLORE",
+        "threshold": 30
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "HUNTER",
+        "threshold": 46
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Children of the Sun"
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Eagles' Peak"
+      }
+    ],
+    "difficulty": 2
+  },
+  {
     "id": "quest_barbarian_training",
     "name": "Barbarian Training",
     "category": "QUEST",
-    "description": "Experienced quest, medium.\nStart: Speak to Otto Godblessed in his grotto at the lake atop Baxtorian Falls.\nHardest fight: mithril dragons (level 304).",
+    "description": "Experienced miniquest, medium.\nStart: Speak to Otto Godblessed in his grotto at the lake atop Baxtorian Falls.\nHardest fight: mithril dragons (level 304).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Barbarian_Training",
     "priority": 5,
@@ -352,6 +476,17 @@
         "threshold": 70
       }
     ]
+  },
+  {
+    "id": "quest_bear_your_soul",
+    "name": "Bear Your Soul",
+    "category": "QUEST",
+    "description": "Intermediate miniquest, short.\nStart: Speak to Aretha after reading a book called Soul Journey in the Arceuus Library.",
+    "reasonTemplate": "You meet the requirements for this quest",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Bear_Your_Soul",
+    "priority": 5,
+    "requirements": [],
+    "difficulty": 2
   },
   {
     "id": "quest_below_ice_mountain",
@@ -631,6 +766,24 @@
     "difficulty": 1
   },
   {
+    "id": "quest_clock_tower",
+    "name": "Clock Tower",
+    "category": "QUEST",
+    "description": "Novice quest, very short.\nStart: Talk to Brother Kojo in the Clock Tower south of East Ardougne.",
+    "reasonTemplate": "You meet the requirements for this quest",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Clock_Tower",
+    "priority": 5,
+    "requirements": [],
+    "difficulty": 1,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 15
+      }
+    ]
+  },
+  {
     "id": "quest_cold_war",
     "name": "Cold War",
     "category": "QUEST",
@@ -714,6 +867,28 @@
     "freeToPlay": true
   },
   {
+    "id": "quest_crab_quest",
+    "name": "Crab Quest",
+    "category": "QUEST",
+    "description": "Intermediate quest, short.\nStart: Sail to Dognose Island (north-west of the Great Conch) and drink from the strange bottle to start the quest.",
+    "reasonTemplate": "You meet the requirements for this quest",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Crab_Quest",
+    "priority": 5,
+    "requirements": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "FISHING",
+        "threshold": 30
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "SAILING",
+        "threshold": 40
+      }
+    ],
+    "difficulty": 2
+  },
+  {
     "id": "quest_creature_of_fenkenstrain",
     "name": "Creature of Fenkenstrain",
     "category": "QUEST",
@@ -745,6 +920,75 @@
         "threshold": 30
       }
     ]
+  },
+  {
+    "id": "quest_current_affairs",
+    "name": "Current Affairs",
+    "category": "QUEST",
+    "description": "Novice quest, short.\nStart: Talk to Arhein on the Catherby docks.",
+    "reasonTemplate": "You meet the requirements for this quest",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Current_Affairs",
+    "priority": 5,
+    "requirements": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "FISHING",
+        "threshold": 10
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "SAILING",
+        "threshold": 22
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Pandemonium"
+      }
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "quest_curse_of_the_empty_lord",
+    "name": "Curse of the Empty Lord",
+    "category": "QUEST",
+    "description": "Experienced miniquest, medium.\nStart: Talk to the mysterious ghost (Valdez) near Glarial's Tomb.",
+    "reasonTemplate": "You meet the requirements for this quest",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Curse_of_the_Empty_Lord",
+    "priority": 5,
+    "requirements": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "PRAYER",
+        "threshold": 31
+      },
+      {
+        "type": "QUEST_STARTED",
+        "value": "Desert Treasure I"
+      },
+      {
+        "type": "QUEST_STARTED",
+        "value": "The Restless Ghost"
+      }
+    ],
+    "difficulty": 3,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 50
+      }
+    ]
+  },
+  {
+    "id": "quest_daddy_s_home",
+    "name": "Daddy's Home",
+    "category": "QUEST",
+    "description": "Novice quest, short.\nStart: Speak to Marlo in the Estate Agent's house in north-east Varrock.",
+    "reasonTemplate": "You meet the requirements for this quest",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Daddy's_Home",
+    "priority": 5,
+    "requirements": [],
+    "difficulty": 1
   },
   {
     "id": "quest_darkness_of_hallowvale",
@@ -814,6 +1058,39 @@
     "priority": 5,
     "requirements": [],
     "difficulty": 1
+  },
+  {
+    "id": "quest_death_on_the_isle",
+    "name": "Death on the Isle",
+    "category": "QUEST",
+    "description": "Intermediate quest, medium.\nStart: Talk to Patzi by the entrance to Villa Lucens.",
+    "reasonTemplate": "You meet the requirements for this quest",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Death_on_the_Isle",
+    "priority": 5,
+    "requirements": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "AGILITY",
+        "threshold": 32
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "THIEVING",
+        "threshold": 34
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Children of the Sun"
+      }
+    ],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 40
+      }
+    ]
   },
   {
     "id": "quest_death_to_the_dorgeshuun",
@@ -1523,6 +1800,31 @@
     "freeToPlay": true
   },
   {
+    "id": "quest_ethically_acquired_antiquities",
+    "name": "Ethically Acquired Antiquities",
+    "category": "QUEST",
+    "description": "Novice quest, short.\nStart: Inspect the empty display on the ground floor of the Grand Museum in Civitas illa Fortis.",
+    "reasonTemplate": "You meet the requirements for this quest",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ethically_Acquired_Antiquities",
+    "priority": 5,
+    "requirements": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "THIEVING",
+        "threshold": 25
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Children of the Sun"
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Shield of Arrav"
+      }
+    ],
+    "difficulty": 1
+  },
+  {
     "id": "quest_fairytale_i_growing_pains",
     "name": "Fairytale I - Growing Pains",
     "category": "QUEST",
@@ -1666,6 +1968,21 @@
         "type": "COMBAT_LEVEL",
         "value": "COMBAT_LEVEL",
         "threshold": 55
+      }
+    ]
+  },
+  {
+    "id": "quest_family_pest",
+    "name": "Family Pest",
+    "category": "QUEST",
+    "description": "Miniquest, short.\nStart: Speak to Dimintheis in south-east Varrock.",
+    "reasonTemplate": "You meet the requirements for this quest",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Family_Pest",
+    "priority": 5,
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Family Crest"
       }
     ]
   },
@@ -2006,7 +2323,7 @@
     "id": "quest_his_faithful_servants",
     "name": "His Faithful Servants",
     "category": "QUEST",
-    "description": "Experienced quest, very short.\nStart: Speak to the Strange Old Man wandering in the Barrows, east of Mort'ton.\nHardest fight: Verac the Defiled (level 115).",
+    "description": "Experienced miniquest, very short.\nStart: Speak to the Strange Old Man wandering in the Barrows, east of Mort'ton.\nHardest fight: Verac the Defiled (level 115).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/His_Faithful_Servants",
     "priority": 5,
@@ -2050,6 +2367,46 @@
         "type": "COMBAT_LEVEL",
         "value": "COMBAT_LEVEL",
         "threshold": 50
+      }
+    ]
+  },
+  {
+    "id": "quest_hopespear_s_will",
+    "name": "Hopespear's Will",
+    "category": "QUEST",
+    "description": "Master miniquest, short.\nStart: Speak to Hopespear in the crypt of the Goblin Temple.\nHardest fight: Strongbones (level 184).",
+    "reasonTemplate": "You meet the requirements for this quest",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Hopespear's_Will",
+    "priority": 5,
+    "requirements": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "PRAYER",
+        "threshold": 50
+      },
+      {
+        "type": "QUEST_STARTED",
+        "value": "The Restless Ghost"
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Desert Treasure I"
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Fairytale II - Cure a Queen"
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Land of the Goblins"
+      }
+    ],
+    "difficulty": 4,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 90
       }
     ]
   },
@@ -2160,6 +2517,24 @@
     ]
   },
   {
+    "id": "quest_in_search_of_knowledge",
+    "name": "In Search of Knowledge",
+    "category": "QUEST",
+    "description": "Experienced miniquest, medium.\nStart: Brother Aimeri, towards the south-eastern end of the Forthos Dungeon.",
+    "reasonTemplate": "You meet the requirements for this quest",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/In_Search_of_Knowledge",
+    "priority": 5,
+    "requirements": [],
+    "difficulty": 3,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 45
+      }
+    ]
+  },
+  {
     "id": "quest_in_search_of_the_myreque",
     "name": "In Search of the Myreque",
     "category": "QUEST",
@@ -2184,6 +2559,29 @@
         "type": "COMBAT_LEVEL",
         "value": "COMBAT_LEVEL",
         "threshold": 45
+      }
+    ]
+  },
+  {
+    "id": "quest_into_the_tombs",
+    "name": "Into the Tombs",
+    "category": "QUEST",
+    "description": "Master miniquest, medium.\nStart: Talk to Maisa inside Osmumten's tomb at the Necropolis.\nHardest fight: Tumeken's Warden (level 489).",
+    "reasonTemplate": "You meet the requirements for this quest",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Into_the_Tombs",
+    "priority": 5,
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Beneath Cursed Sands"
+      }
+    ],
+    "difficulty": 4,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 95
       }
     ]
   },
@@ -2272,7 +2670,7 @@
     "id": "quest_lair_of_tarn_razorlor",
     "name": "Lair of Tarn Razorlor",
     "category": "QUEST",
-    "description": "Experienced quest, medium.\nStart: Enter the Lair of Tarn Razorlor.",
+    "description": "Experienced miniquest, medium.\nStart: Enter the Lair of Tarn Razorlor.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Lair_of_Tarn_Razorlor",
     "priority": 5,
@@ -2338,6 +2736,18 @@
         "threshold": 65
       }
     ]
+  },
+  {
+    "id": "quest_learning_the_ropes",
+    "name": "Learning the Ropes",
+    "category": "QUEST",
+    "description": "Novice quest, very short. Free to play.\nStart: Talk to the Quest Guide on Tutorial Island.",
+    "reasonTemplate": "You meet the requirements for this quest",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Learning_the_Ropes",
+    "priority": 5,
+    "requirements": [],
+    "difficulty": 1,
+    "freeToPlay": true
   },
   {
     "id": "quest_legends_quest",
@@ -2536,7 +2946,7 @@
     "id": "quest_mage_arena_i",
     "name": "Mage Arena I",
     "category": "QUEST",
-    "description": "Experienced quest, short.\nStart: Speak to Kolodion at the Mage Arena bank located in level 53 Wilderness.\nHardest fight: Kolodion in the form of a Black Demon (level 112).",
+    "description": "Experienced miniquest, short.\nStart: Speak to Kolodion at the Mage Arena bank located in level 53 Wilderness.\nHardest fight: Kolodion in the form of a Black Demon (level 112).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Mage_Arena_I",
     "priority": 5,
@@ -2553,6 +2963,34 @@
         "type": "COMBAT_LEVEL",
         "value": "COMBAT_LEVEL",
         "threshold": 55
+      }
+    ]
+  },
+  {
+    "id": "quest_mage_arena_ii",
+    "name": "Mage Arena II",
+    "category": "QUEST",
+    "description": "Master miniquest, medium.\nStart: Speak to Kolodion at the Mage Arena bank located in level 53 Wilderness.\nHardest fight: Porazdir (level 235).",
+    "reasonTemplate": "You meet the requirements for this quest",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Mage_Arena_II",
+    "priority": 5,
+    "requirements": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "MAGIC",
+        "threshold": 75
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Mage Arena I"
+      }
+    ],
+    "difficulty": 4,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 80
       }
     ]
   },
@@ -2632,6 +3070,29 @@
     "difficulty": 2
   },
   {
+    "id": "quest_meat_and_greet",
+    "name": "Meat and Greet",
+    "category": "QUEST",
+    "description": "Experienced quest, short.\nStart: Talk to Emelio at his home in Outer Fortis.\nHardest fight: Minotaur (level 193).",
+    "reasonTemplate": "You meet the requirements for this quest",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Meat_and_Greet",
+    "priority": 5,
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Children of the Sun"
+      }
+    ],
+    "difficulty": 3,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 60
+      }
+    ]
+  },
+  {
     "id": "quest_merlin_s_crystal",
     "name": "Merlin's Crystal",
     "category": "QUEST",
@@ -2660,6 +3121,17 @@
     "requirements": [],
     "difficulty": 1,
     "freeToPlay": true
+  },
+  {
+    "id": "quest_monk_s_friend",
+    "name": "Monk's Friend",
+    "category": "QUEST",
+    "description": "Novice quest, very short.\nStart: Talk to Brother Omad at the Ardougne Monastery south of East Ardougne.",
+    "reasonTemplate": "You meet the requirements for this quest",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Monk's_Friend",
+    "priority": 5,
+    "requirements": [],
+    "difficulty": 1
   },
   {
     "id": "quest_monkey_madness_i",
@@ -2846,6 +3318,18 @@
     ]
   },
   {
+    "id": "quest_mudfoot_s_big_adventure",
+    "name": "Mudfoot's Big Adventure",
+    "category": "QUEST",
+    "description": "Novice quest, very short. Free to play.\nStart: Talk to Captain Harlan just outside the Lumbridge general store.",
+    "reasonTemplate": "You meet the requirements for this quest",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Mudfoot's_Big_Adventure",
+    "priority": 5,
+    "requirements": [],
+    "difficulty": 1,
+    "freeToPlay": true
+  },
+  {
     "id": "quest_murder_mystery",
     "name": "Murder Mystery",
     "category": "QUEST",
@@ -2915,6 +3399,24 @@
         "value": "The Restless Ghost"
       }
     ],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 20
+      }
+    ]
+  },
+  {
+    "id": "quest_observatory_quest",
+    "name": "Observatory Quest",
+    "category": "QUEST",
+    "description": "Intermediate quest, short.\nStart: Talk to the Observatory professor in the Observatory Reception Room north of Castle Wars.",
+    "reasonTemplate": "You meet the requirements for this quest",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Observatory_Quest",
+    "priority": 5,
+    "requirements": [],
     "difficulty": 2,
     "recommended": [
       {
@@ -3124,6 +3626,43 @@
     ]
   },
   {
+    "id": "quest_prying_times",
+    "name": "Prying Times",
+    "category": "QUEST",
+    "description": "Intermediate quest, short.\nStart: Talk to 'Squawking' Steve Beanie at The Pandemonium pub.",
+    "reasonTemplate": "You meet the requirements for this quest",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Prying_Times",
+    "priority": 5,
+    "requirements": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "SAILING",
+        "threshold": 12
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "SMITHING",
+        "threshold": 30
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Pandemonium"
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "The Knight's Sword"
+      }
+    ],
+    "difficulty": 2,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 10
+      }
+    ]
+  },
+  {
     "id": "quest_rag_and_bone_man_i",
     "name": "Rag and Bone Man I",
     "category": "QUEST",
@@ -3177,6 +3716,67 @@
         "threshold": 40
       }
     ]
+  },
+  {
+    "id": "quest_rag_and_bone_man_iii",
+    "name": "Rag and Bone Man III",
+    "category": "QUEST",
+    "description": "Experienced quest, medium.\nStart: Talk to the Odd Old Man in Silvarea north-east of Varrock, by the Limestone Mine.\nHardest fight: Skeletal Horror (level 220).",
+    "reasonTemplate": "You meet the requirements for this quest",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Rag_and_Bone_Man_III",
+    "priority": 5,
+    "requirements": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "SLAYER",
+        "threshold": 58
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Rag and Bone Man II"
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Dragon Slayer I"
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "The Great Brain Robbery"
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Defender of Varrock"
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Tower of Life"
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "A Soul's Bane"
+      }
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "quest_ratcatchers",
+    "name": "Ratcatchers",
+    "category": "QUEST",
+    "description": "Intermediate quest, medium.\nStart: Talk to Gertrude west of Varrock.",
+    "reasonTemplate": "You meet the requirements for this quest",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ratcatchers",
+    "priority": 5,
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Icthlarin's Little Helper"
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "The Giant Dwarf"
+      }
+    ],
+    "difficulty": 2
   },
   {
     "id": "quest_recipe_for_disaster",
@@ -3317,7 +3917,7 @@
     "category": "QUEST",
     "description": "Part of Recipe for Disaster, short.\nStart: Talk to the Cook in Lumbridge Castle's kitchen.",
     "reasonTemplate": "You meet the requirements for this quest",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Recipe_for_Disaster_-_Another_Cook's_Quest",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Recipe_for_Disaster/Another_Cook's_Quest",
     "priority": 5,
     "requirements": [
       {
@@ -3337,7 +3937,7 @@
     "category": "QUEST",
     "description": "Part of Recipe for Disaster, short.\nStart: Release each member of the council from the Culinaromancer's spell.\nHardest fight: Flambeed (level 149).",
     "reasonTemplate": "You meet the requirements for this quest",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Recipe_for_Disaster_-_Culinaromancer",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Recipe_for_Disaster/Defeating_the_Culinaromancer",
     "priority": 5,
     "requirements": [
       {
@@ -3393,7 +3993,7 @@
     "category": "QUEST",
     "description": "Part of Recipe for Disaster, medium.\nStart: Inspect Evil Dave in the Lumbridge Castle dining room.",
     "reasonTemplate": "You meet the requirements for this quest",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Recipe_for_Disaster_-_Evil_Dave",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Recipe_for_Disaster/Freeing_Evil_Dave",
     "priority": 5,
     "requirements": [
       {
@@ -3421,7 +4021,7 @@
     "category": "QUEST",
     "description": "Part of Recipe for Disaster, long.\nStart: Inspect Awowogei in the Lumbridge Castle dining room.\nHardest fight: Monkey guard (level 167).",
     "reasonTemplate": "You meet the requirements for this quest",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Recipe_for_Disaster_-_King_Awowogei",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Recipe_for_Disaster/Freeing_King_Awowogei",
     "priority": 5,
     "requirements": [
       {
@@ -3457,7 +4057,7 @@
     "category": "QUEST",
     "description": "Part of Recipe for Disaster, short.\nStart: Inspect the Lumbridge Guide in the Lumbridge Castle dining room.",
     "reasonTemplate": "You meet the requirements for this quest",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Recipe_for_Disaster_-_Lumbridge_Guide",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Recipe_for_Disaster/Freeing_the_Lumbridge_Guide",
     "priority": 5,
     "requirements": [
       {
@@ -3501,7 +4101,7 @@
     "category": "QUEST",
     "description": "Part of Recipe for Disaster, short.\nStart: Inspect the frozen dwarf in the Lumbridge Castle dining room.",
     "reasonTemplate": "You meet the requirements for this quest",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Recipe_for_Disaster_-_Mountain_Dwarf",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Recipe_for_Disaster/Freeing_the_Mountain_Dwarf",
     "priority": 5,
     "requirements": [
       {
@@ -3520,7 +4120,7 @@
     "category": "QUEST",
     "description": "Part of Recipe for Disaster, medium.\nStart: Inspect Pirate Pete in the Lumbridge Castle dining room.\nHardest fight: Mudskippers (level 30).",
     "reasonTemplate": "You meet the requirements for this quest",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Recipe_for_Disaster_-_Pirate_Pete",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Recipe_for_Disaster/Freeing_Pirate_Pete",
     "priority": 5,
     "requirements": [
       {
@@ -3540,7 +4140,7 @@
     "category": "QUEST",
     "description": "Part of Recipe for Disaster, medium.\nStart: Inspect Sir Amik Varze in the Lumbridge Castle dining room.\nHardest fight: Black dragon (level 227).",
     "reasonTemplate": "You meet the requirements for this quest",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Recipe_for_Disaster_-_Sir_Amik_Varze",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Recipe_for_Disaster/Freeing_Sir_Amik_Varze",
     "priority": 5,
     "requirements": [
       {
@@ -3591,7 +4191,7 @@
     "category": "QUEST",
     "description": "Part of Recipe for Disaster, medium.\nStart: Inspect Skrach Uglogwee in the Lumbridge Castle dining room.",
     "reasonTemplate": "You meet the requirements for this quest",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Recipe_for_Disaster_-_Skrach_Uglogwee",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Recipe_for_Disaster/Freeing_Skrach_Uglogwee",
     "priority": 5,
     "requirements": [
       {
@@ -3620,7 +4220,7 @@
     "category": "QUEST",
     "description": "Part of Recipe for Disaster, short.\nStart: Inspect one of the goblin generals in the Lumbridge Castle dining room.",
     "reasonTemplate": "You meet the requirements for this quest",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Recipe_for_Disaster_-_Wartface_&_Bentnoze",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Recipe_for_Disaster/Freeing_the_Goblin_generals",
     "priority": 5,
     "requirements": [
       {
@@ -4038,6 +4638,49 @@
     ]
   },
   {
+    "id": "quest_shadows_of_custodia",
+    "name": "Shadows of Custodia",
+    "category": "QUEST",
+    "description": "Experienced quest, short.\nStart: Read the notice board in Auburn Pub.\nHardest fight: Strange creatures (level 93).",
+    "reasonTemplate": "You meet the requirements for this quest",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Shadows_of_Custodia",
+    "priority": 5,
+    "requirements": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "CONSTRUCTION",
+        "threshold": 41
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "FISHING",
+        "threshold": 45
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "HUNTER",
+        "threshold": 36
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "SLAYER",
+        "threshold": 54
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Children of the Sun"
+      }
+    ],
+    "difficulty": 3,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 60
+      }
+    ]
+  },
+  {
     "id": "quest_sheep_herder",
     "name": "Sheep Herder",
     "category": "QUEST",
@@ -4178,7 +4821,7 @@
     "id": "quest_skippy_and_the_mogres",
     "name": "Skippy and the Mogres",
     "category": "QUEST",
-    "description": "Novice quest, very short.\nStart: Speak to Skippy located south-east of the town of Rimmington.",
+    "description": "Novice miniquest, very short.\nStart: Speak to Skippy located south-east of the town of Rimmington.",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Skippy_and_the_Mogres",
     "priority": 5,
@@ -4563,6 +5206,17 @@
     ]
   },
   {
+    "id": "quest_the_birds_and_the_wasps",
+    "name": "The Birds and the Wasps",
+    "category": "QUEST",
+    "description": "Novice quest, short.\nStart: Talk to Farmer Bea inside the Digsite, on the ridge just east of the South-east Varrock mine.",
+    "reasonTemplate": "You meet the requirements for this quest",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/The_Birds_and_the_Wasps",
+    "priority": 5,
+    "requirements": [],
+    "difficulty": 1
+  },
+  {
     "id": "quest_the_blood_moon_rises",
     "name": "The Blood Moon Rises",
     "category": "QUEST",
@@ -4636,6 +5290,25 @@
         "type": "COMBAT_LEVEL",
         "value": "COMBAT_LEVEL",
         "threshold": 110
+      }
+    ]
+  },
+  {
+    "id": "quest_the_corsair_curse",
+    "name": "The Corsair Curse",
+    "category": "QUEST",
+    "description": "Intermediate quest, short. Free to play.\nStart: Talk to Captain Tock at the crossroads north of Port Sarim.\nHardest fight: Ithoi the Navigator (level 35).",
+    "reasonTemplate": "You meet the requirements for this quest",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/The_Corsair_Curse",
+    "priority": 5,
+    "requirements": [],
+    "difficulty": 2,
+    "freeToPlay": true,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 20
       }
     ]
   },
@@ -4756,6 +5429,22 @@
     "difficulty": 2
   },
   {
+    "id": "quest_the_enchanted_key",
+    "name": "The Enchanted Key",
+    "category": "QUEST",
+    "description": "Intermediate miniquest, medium.\nStart: Begin this mini-quest by getting your enchanted key. If lost, it can be reclaimed from the silver merchant in East Ardougne for 500 coins.",
+    "reasonTemplate": "You meet the requirements for this quest",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/The_Enchanted_Key",
+    "priority": 5,
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Making History"
+      }
+    ],
+    "difficulty": 2
+  },
+  {
     "id": "quest_the_eyes_of_glouphrie",
     "name": "The Eyes of Glouphrie",
     "category": "QUEST",
@@ -4862,6 +5551,29 @@
       }
     ],
     "difficulty": 2
+  },
+  {
+    "id": "quest_the_fractured_archive",
+    "name": "The Fractured Archive",
+    "category": "QUEST",
+    "description": "Grandmaster miniquest, medium.\nStart: Near the entrance of the Ancient Guthixian Temple.",
+    "reasonTemplate": "You meet the requirements for this quest",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/The_Fractured_Archive_(miniquest)",
+    "priority": 5,
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "While Guthix Sleeps"
+      }
+    ],
+    "difficulty": 5,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 110
+      }
+    ]
   },
   {
     "id": "quest_the_fremennik_exiles",
@@ -4978,7 +5690,7 @@
     "id": "quest_the_frozen_door",
     "name": "The Frozen Door",
     "category": "QUEST",
-    "description": "Master quest, short.\nStart: Receive an important letter from a messenger.\nHardest fight: K'ril Tsutsaroth (level 650).",
+    "description": "Master miniquest, short.\nStart: Receive an important letter from a messenger.\nHardest fight: K'ril Tsutsaroth (level 650).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/The_Frozen_Door",
     "priority": 5,
@@ -5045,7 +5757,7 @@
     "id": "quest_the_general_s_shadow",
     "name": "The General's Shadow",
     "category": "QUEST",
-    "description": "Experienced quest, medium.\nStart: Speak to the ghost of General Khazard roaming around the woods south-east of Rellekka.\nHardest fight: Ghost of Bouncer (level 160).",
+    "description": "Experienced miniquest, medium.\nStart: Speak to the ghost of General Khazard roaming around the woods south-east of Rellekka.\nHardest fight: Ghost of Bouncer (level 160).",
     "reasonTemplate": "You meet the requirements for this quest",
     "wikiUrl": "https://oldschool.runescape.wiki/w/The_General's_Shadow",
     "priority": 5,
@@ -5143,6 +5855,57 @@
         "type": "COMBAT_LEVEL",
         "value": "COMBAT_LEVEL",
         "threshold": 50
+      }
+    ]
+  },
+  {
+    "id": "quest_the_graveyard",
+    "name": "The Graveyard",
+    "category": "QUEST",
+    "description": "Master quest, medium.\nStart: Talk to Olaf Hradson east of Rellekka, just south of the Rellekka Hunter area.",
+    "reasonTemplate": "You meet the requirements for this quest",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/The_Graveyard",
+    "priority": 5,
+    "requirements": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "AGILITY",
+        "threshold": 65
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "FLETCHING",
+        "threshold": 54
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "SAILING",
+        "threshold": 65
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "WOODCUTTING",
+        "threshold": 56
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "The Fremennik Exiles"
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Olaf's Quest"
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Pandemonium"
+      }
+    ],
+    "difficulty": 4,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 95
       }
     ]
   },
@@ -5407,6 +6170,39 @@
     "difficulty": 2
   },
   {
+    "id": "quest_the_red_reef",
+    "name": "The Red Reef",
+    "category": "QUEST",
+    "description": "Experienced quest, medium.\nStart: Talk to Elder Raley at his home on the Great Conch.\nHardest fight: Black Eye Bethel (level 191).",
+    "reasonTemplate": "You meet the requirements for this quest",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/The_Red_Reef",
+    "priority": 5,
+    "requirements": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "SAILING",
+        "threshold": 52
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "SMITHING",
+        "threshold": 48
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Troubled Tortugans"
+      }
+    ],
+    "difficulty": 3,
+    "recommended": [
+      {
+        "type": "COMBAT_LEVEL",
+        "value": "COMBAT_LEVEL",
+        "threshold": 65
+      }
+    ]
+  },
+  {
     "id": "quest_the_restless_ghost",
     "name": "The Restless Ghost",
     "category": "QUEST",
@@ -5424,6 +6220,27 @@
         "threshold": 10
       }
     ]
+  },
+  {
+    "id": "quest_the_ribbiting_tale_of_a_lily_pad_labour_dispute",
+    "name": "The Ribbiting Tale of a Lily Pad Labour Dispute",
+    "category": "QUEST",
+    "description": "Novice quest, very short.\nStart: Talk to Marcellus at the Locus Oasis.",
+    "reasonTemplate": "You meet the requirements for this quest",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/The_Ribbiting_Tale_of_a_Lily_Pad_Labour_Dispute",
+    "priority": 5,
+    "requirements": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "WOODCUTTING",
+        "threshold": 15
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Children of the Sun"
+      }
+    ],
+    "difficulty": 1
   },
   {
     "id": "quest_the_slug_menace",
@@ -5500,6 +6317,28 @@
         "threshold": 20
       }
     ]
+  },
+  {
+    "id": "quest_the_writing_s_on_the_wall",
+    "name": "The Writing's on the Wall",
+    "category": "QUEST",
+    "description": "Intermediate quest, short.\nStart: Talk to Betty at Land's End.",
+    "reasonTemplate": "You meet the requirements for this quest",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/The_Writing's_on_the_Wall",
+    "priority": 5,
+    "requirements": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "AGILITY",
+        "threshold": 22
+      },
+      {
+        "type": "SKILL_LEVEL",
+        "value": "THIEVING",
+        "threshold": 20
+      }
+    ],
+    "difficulty": 2
   },
   {
     "id": "quest_throne_of_miscellania",
@@ -5732,6 +6571,27 @@
         "threshold": 60
       }
     ]
+  },
+  {
+    "id": "quest_vale_totems",
+    "name": "Vale Totems",
+    "category": "QUEST",
+    "description": "Novice miniquest, very short.\nStart: Ranulph in north-western Auburnvale.",
+    "reasonTemplate": "You meet the requirements for this quest",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Vale_Totems_(miniquest)",
+    "priority": 5,
+    "requirements": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "FLETCHING",
+        "threshold": 20
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Children of the Sun"
+      }
+    ],
+    "difficulty": 1
   },
   {
     "id": "quest_vampyre_slayer",

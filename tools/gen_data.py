@@ -407,6 +407,12 @@ for name, wiki in QUEST_WIKI.items():
         for pr in wiki["prereqs"]:
             quests.setdefault(pr, {"skills": {}, "qp": 0, "combat": 0})
 
+# Every quest the audit read is a goal, whether or not anything else in the
+# database names it. The audit reads every quest RuneLite can report as
+# finished, so a new release arrives here by re-running it.
+for name in QUEST_INFO:
+    quests.setdefault(name, {"skills": {}, "qp": 0, "combat": 0})
+
 # What a quest card says. Every quest's description used to be the one word
 # "Quest", so a rolled quest was a name and nothing else, and nothing kept a
 # level 3 account away from one with a level 83 dragon in it. The wiki's
@@ -421,7 +427,7 @@ def quest_text(name):
     difficulty = about.get("difficulty")
     length = about.get("length")
     if difficulty in DIFFICULTY:
-        kind = difficulty + " quest"
+        kind = difficulty + (" miniquest" if about.get("miniquest") else " quest")
     elif difficulty in ("1", "2"):
         kind = "Miniquest"
     elif name.startswith("Recipe for Disaster - "):
@@ -460,7 +466,9 @@ for name in sorted(quests):
         "category": "QUEST",
         "description": quest_text(name),
         "reasonTemplate": "You meet the requirements for this quest",
-        "wikiUrl": wiki_url(name),
+        # The audit says when the quest is not on the page of its own name
+        # (a part of Recipe for Disaster, a miniquest named after a raid).
+        "wikiUrl": wiki_url(QUEST_INFO.get(name, {}).get("page", name)),
         "priority": 5,
         "requirements": reqs,
     }
@@ -2022,9 +2030,12 @@ IRONMAN = {
                           preparationFrom="pvm_corporeal_beast"),
     "MONKEY_TAIL": _alt("MONSTER_DROP", "Demonic gorillas", _quest("Monkey Madness II"),
                         estimatedKc=1500, preparationFrom="pvm_demonic_gorillas"),
-    "ONYX": _alt("GATHER", "Buy an uncut onyx from TzHaar-Hur-Lek's Ore and Gem Store in Mor Ul "
-                           "Rek for 300,000 Tokkul and cut it with a chisel. Zulrah and Skotizo "
-                           "also drop one", _sk("CRAFTING", 67)),
+    "ONYX": _alt("CRAFT", "Cut an uncut onyx with a chisel", _sk("CRAFTING", 67),
+                 ingredients=[{"itemId": "UNCUT_ONYX", "quantity": 1}]),
+    "UNCUT_ONYX": _alt("SHOP", "TzHaar-Hur-Lek's Ore and Gem Store in Mor Ul Rek, 300,000 "
+                               "Tokkul, or 260,000 wearing Karamja gloves. Selling chaos runes "
+                               "to the TzHaar rune shop is the usual way to raise it. Zulrah "
+                               "and Skotizo also drop one, about 1 in 500 and 1 in 1,000"),
     "AMULET_OF_FURY": _alt("CRAFT", "Smelt an onyx and a gold bar in an amulet mould, string it, "
                                     "then cast Lvl-6 Enchant on it",
                            _sk("CRAFTING", 90, "to make the onyx amulet"),
@@ -2041,26 +2052,38 @@ IRONMAN = {
                                ingredients=[{"itemId": "ONYX", "quantity": 1},
                                             {"itemId": "GOLD_BAR", "quantity": 1},
                                             {"itemId": "COSMIC_RUNE", "quantity": 1}]),
-    "AMULET_OF_GLORY": _alt("GATHER", "Make a dragonstone amulet from a dragonstone and a gold "
-                                      "bar, string it, then cast Lvl-5 Enchant on it",
+    "AMULET_OF_GLORY": _alt("CRAFT", "Smelt a dragonstone and a gold bar in an amulet mould, "
+                                     "string it, then cast Lvl-5 Enchant on it",
                             _sk("CRAFTING", 80, "to make the dragonstone amulet"),
-                            [_sk("MAGIC", 68, "Lvl-5 Enchant")]),
+                            [_sk("MAGIC", 68,
+                                 "Lvl-5 Enchant: 15 water, 15 earth and 1 cosmic rune")],
+                            ingredients=[{"itemId": "DRAGONSTONE", "quantity": 1}, {"itemId": "GOLD_BAR", "quantity": 1}, {"itemId": "BALL_OF_WOOL", "quantity": 1}, {"itemId": "COSMIC_RUNE", "quantity": 1}]),
+    "DRAGONSTONE": _alt("GATHER", "Cut an uncut dragonstone with a chisel. The crystal chest "
+                                  "in Taverley gives an uncut one for each crystal key",
+                        _sk("CRAFTING", 55)),
     "CADAVA_BERRIES": _alt("GATHER", "Pick them from the cadava bushes south-east of Varrock, "
                                      "next to the mine"),
     "JANGERBERRIES": _alt("GATHER", "Grow them in a bush patch from jangerberry seeds",
                           _sk("FARMING", 48)),
-    "RUNE_CROSSBOW": _alt("GATHER", "Fletch one from a yew stock, runite limbs and a crossbow "
-                                    "string. The crazy archaeologist also drops it",
-                          _sk("FLETCHING", 69)),
-    "GODSWORD_BLADE": _alt("GATHER", "Join godsword shards 1, 2 and 3 (God Wars general drops) "
-                                     "at an anvil", _sk("SMITHING", 80)),
-    "NIHIL_SHARD": _alt("GATHER", "Dropped by every monster in Nex's Ancient Prison"),
+    # Two at a time at 5 in 128. The other way is 91 Smithing for the limbs.
+    "RUNE_CROSSBOW": _alt("MONSTER_DROP", "the Crazy archaeologist", estimatedKc=26,
+                          preparationFrom="pvm_crazy_archaeologist",
+                          note="He drops two at a time, in the Wilderness. Kree'arra drops it "
+                               "too, or fletch one at 69 Fletching from a yew stock, runite "
+                               "limbs (91 Smithing) and a crossbow string."),
+    "GODSWORD_BLADE": _alt("CRAFT", "Join godsword shards 1, 2 and 3 at an anvil with a hammer",
+                           _sk("SMITHING", 80),
+                           ingredients=[{"itemId": "GODSWORD_SHARD_1", "quantity": 1}, {"itemId": "GODSWORD_SHARD_2", "quantity": 1}, {"itemId": "GODSWORD_SHARD_3", "quantity": 1}]),
+    "NIHIL_SHARD": _alt("GATHER", "Nex drops 80 to 95 at a time, about once in ten kills. The "
+                                  "Zarosian monsters in her Ancient Prison drop a few each"),
     "BANDOSIAN_COMPONENTS": _alt("GATHER", "Break a Bandos chestplate (3 components) or Bandos "
                                            "tassets (2) at the Ancient Forge in Nex's Ancient "
                                            "Prison"),
-    "CHROMIUM_INGOT": _alt("GATHER", "Dropped by the four Desert Treasure II bosses, or made by "
-                                     "the Blast Furnace foreman from 40 noted adamantite ore, 40 "
-                                     "noted runite ore and 170,000 coins (85 Smithing)"),
+    "CHROMIUM_INGOT": _alt("GATHER", "Dropped by the four Desert Treasure II bosses, from "
+                                     "about 1 in 171 kills of the Whisperer to 1 in 363 of "
+                                     "Vardorvis, or made by the Blast Furnace foreman from 40 "
+                                     "noted adamantite ore, 40 noted runite ore and 170,000 "
+                                     "coins (85 Smithing)"),
     # A shop, not the altar: sending someone through 77 Runecraft and a
     # grandmaster-length quest chain for the 20 runes an enchantment takes is
     # no plan. Both shops stock 250 of each.
@@ -2074,8 +2097,11 @@ IRONMAN = {
                       _sk("MAGIC", 66, "to enter the Wizards' Guild")),
     "COSMIC_RUNE": _alt("GATHER", "Craft them at the Cosmic Altar in Zanaris",
                         _sk("RUNECRAFT", 27), [_quest("Lost City")]),
-    "MAGIC_LONGBOW_U": _alt("GATHER", "Cut magic logs with a knife", _sk("FLETCHING", 85)),
-    "MAGIC_STOCK": _alt("GATHER", "Cut one from magic logs with a knife", _sk("FLETCHING", 78)),
+    "MAGIC_LONGBOW_U": _alt("CRAFT", "Cut magic logs with a knife", _sk("FLETCHING", 85),
+                            ingredients=[{"itemId": "MAGIC_LOGS", "quantity": 1}]),
+    "MAGIC_STOCK": _alt("CRAFT", "Cut one from magic logs with a knife", _sk("FLETCHING", 78),
+                        ingredients=[{"itemId": "MAGIC_LOGS", "quantity": 1}]),
+    "MAGIC_LOGS": _alt("GATHER", "Chop magic trees", _sk("WOODCUTTING", 75)),
     "IRON_BAR": _alt("GATHER", "Smelt iron ore at a furnace. Half the ore is lost unless you "
                                "wear a ring of forging", _sk("SMITHING", 15)),
     "GOLD_BAR": _alt("GATHER", "Smelt gold ore at a furnace", _sk("SMITHING", 40)),
@@ -2087,18 +2113,36 @@ IRONMAN = {
     "DEMON_TEAR": _alt("GATHER", "Mainly dropped by the Doom of Mokhaiotl"),
     "RANGER_BOOTS": _alt("GATHER", "Only from medium Treasure Trails"),
     "HOLY_SANDALS": _alt("GATHER", "Only from medium Treasure Trails"),
-    "TORSTOL_POTION_UNF": _alt("GATHER", "Put a torstol in a vial of water",
-                               _sk("HERBLORE", 78)),
+    "TORSTOL_POTION_UNF": _alt("CRAFT", "Put a torstol in a vial of water",
+                               _sk("HERBLORE", 78), ingredients=[{"itemId": "TORSTOL", "quantity": 1}]),
+    "TORSTOL": _alt("GATHER", "Grow torstol seeds in a herb patch at 85 Farming and clean the "
+                              "herbs at 75 Herblore. Nature implings, Zulrah and the Kalphite "
+                              "Queen also give them"),
     "ELEMENTAL_SHIELD": _alt("GATHER", "Smith one from elemental metal at the workbench in the "
                                        "Elemental Workshop",
                              _quest("Elemental Workshop I"), [_sk("SMITHING", 20)]),
-    "DRAGON_SQ_SHIELD": _alt("GATHER", "Join a shield left half (a very rare drop) and a shield "
-                                       "right half (750,000 coins in the Legends' Guild) at an "
-                                       "anvil", _sk("SMITHING", 60), [_quest("Legends' Quest")]),
-    "RUBY_NECKLACE": _alt("GATHER", "Make one at a furnace from a gold bar and a ruby with a "
-                                    "necklace mould", _sk("CRAFTING", 40)),
-    "TOME_OF_WATER": _alt("GATHER", "About 1 in 1,600 from the Tempoross reward pool"),
-    "TOME_OF_FIRE": _alt("GATHER", "About 1 in 1,000 rolls of the Wintertodt reward cart"),
+    "DRAGON_SQ_SHIELD": _alt("CRAFT", "Join the two halves at an anvil with a hammer",
+                             _sk("SMITHING", 60), [_quest("Legends' Quest")],
+                             ingredients=[{"itemId": "SHIELD_LEFT_HALF", "quantity": 1}, {"itemId": "SHIELD_RIGHT_HALF", "quantity": 1}]),
+    "SHIELD_LEFT_HALF": _alt("MONSTER_DROP", "Skotizo", estimatedKc=100,
+                             preparationFrom="pvm_skotizo",
+                             note="Also 1 in 256 from the Elven Crystal Chest, and a very rare "
+                                  "drop from many monsters."),
+    "RUBY_NECKLACE": _alt("CRAFT", "Make one at a furnace from a gold bar and a ruby with a "
+                                   "necklace mould", _sk("CRAFTING", 40),
+                          ingredients=[{"itemId": "GOLD_BAR", "quantity": 1}, {"itemId": "RUBY", "quantity": 1}]),
+    "RUBY": _alt("GATHER", "Cut an uncut ruby with a chisel. Uncut ones come from the gem "
+                           "rocks in Shilo Village (40 Mining, after the quest), from mining "
+                           "ore and from many drops", _sk("CRAFTING", 34)),
+    "TOME_OF_WATER": _alt("MONSTER_DROP", "the Tempoross reward pool", estimatedKc=1600,
+                          attemptUnit="reward permits",
+                          preparationFrom="minigame_tempoross",
+                          also=[_sk("FISHING", 35, "to fight Tempoross")]),
+    "TOME_OF_FIRE": _alt("MONSTER_DROP", "the Wintertodt reward cart", estimatedKc=1000,
+                         attemptUnit="reward cart rolls",
+                         preparationFrom="minigame_wintertodt",
+                         also=[_sk("FIREMAKING", 50, "to fight the Wintertodt")],
+                         note="500 points earn 2 rolls, 1,000 earn 3."),
     "WILLOW_LOGS": _alt("GATHER", "Chop willow trees", _sk("WOODCUTTING", 30)),
     "YEW_LOGS": _alt("GATHER", "Chop yew trees", _sk("WOODCUTTING", 60)),
     "REDWOOD_LOGS": _alt("GATHER", "Chop redwoods in the Woodcutting Guild",

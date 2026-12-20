@@ -83,9 +83,12 @@ against the wiki without reading the generator:
   python tools/gen_data.py
   ```
 
-  Run the audit and the generator two or three times when a release adds
-  quests: a newly linked prerequisite only gets its own requirements on the
-  next pass.
+  Use a new, empty cache directory when a release is the reason: a cached
+  page is never fetched again. Since 2026-12-20 the audit reads every name in
+  the names file, not only the quests the database already had, and
+  `gen_data.py` makes a quest of each one, so a new quest needs no line added
+  anywhere. A miniquest whose name is taken by what it unlocks is found on
+  its `(miniquest)` page (The Fractured Archive, Vale Totems).
 
 ### gen_methods.py
 

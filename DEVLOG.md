@@ -2434,10 +2434,88 @@ Not done: `./gradlew questnames` now lists Barbarian Training, so RuneLite
 tracks it as a whole; `tools/audit_quests.py` has not been re-run to pick it
 up. Its parts and Knight Waves Training Grounds are still untracked.
 
+## Every quest RuneLite tracks is a goal (2026-12-20)
+
+The quest audit was due a re-run (Barbarian Training, see above). Running it
+showed something larger: it only read the quests the database already had,
+and a quest was only in the database if a table, a diary or another quest
+named it. RuneLite tracks 221; 35 were no goal at all. Clock Tower, Monk's
+Friend, Observatory Quest, Ratcatchers, Mage Arena II, The Corsair Curse, the
+Varlamore quests (Death on the Isle, Meat and Greet, At First Light, Shadows
+of Custodia), the Sailing ones (Current Affairs, Prying Times, The Red Reef,
+The Graveyard, Crab Quest) and this autumn's releases (The Writing's on the
+Wall, The Fractured Archive miniquest) could not be picked or suggested.
+
+`tools/audit_quests.py` now reads every name `./gradlew questnames` prints,
+and `gen_data.py` makes a quest of every one the audit read. A release needs a
+re-run and nothing else. 222 quests, 443 activities.
+
+Three things the audit had to learn on the way:
+
+- **A miniquest named after what it unlocks.** The page "The Fractured
+  Archive" is the raid and "Vale Totems" the minigame; the quest is on
+  "... (miniquest)". The audit tries that page when the plain one has no
+  quest box, and the wiki link follows it. The same field fixed the links of
+  the ten parts of Recipe for Disaster, which pointed at pages that do not
+  exist ("Recipe_for_Disaster_-_Evil_Dave").
+- **A requirement written as a sentence.** "Finished [[Making History]]" and
+  "Completion of [[Family Crest]]" have no bullet and were not read.
+- **"Completion of X, which requires the following quests:"** What is nested
+  under that line is X's list. The Fractured Archive read as needing eleven
+  quests directly; it needs While Guthix Sleeps.
+
+A miniquest now says so ("Experienced miniquest, short."): the wiki gives a
+quest the numbered infobox and a miniquest only the details box. Seven that
+were already in the database changed wording with it.
+
+The wiki had also begun writing "Kill mithril dragons (level 304)", which
+came through as the fight's name. A leading "Kill" or "Defeat" is dropped.
+
+Barbarian Training was already in the generated file from 2026-12-11; the
+note above that it was not picked up was out of date. Every existing quest's
+requirements came back from the fresh pages unchanged.
+
+Not checked in a client: what RuneLite reports for Learning the Ropes on an
+account made before it existed. If it reads as not started, an old account
+will be offered a tutorial quest.
+
+## An ironman's routes, counted (2026-12-20)
+
+The ironman section of 2026-12-11 ended with "about half the 59 are a
+`GATHER` line". Fourteen of those were a recipe or a drop written as a
+sentence, and are one now. Every figure is from the item's wiki page and its
+drop and shop tables today.
+
+- **Rune crossbow** is a drop, not a recipe: the crazy archaeologist gives two
+  at 5 in 128, about 26 kills, where fletching one needs 91 Smithing for the
+  limbs. The sentence had the two the wrong way round.
+- **Recipes with their parts:** onyx (an uncut onyx, 300,000 Tokkul), amulet
+  of glory (dragonstone, gold bar, wool, cosmic rune; Lvl-5 Enchant is 15
+  water, 15 earth, 1 cosmic), godsword blade (three shards, 1 in 762 each
+  from any general, planned as one trip), magic stock and unstrung magic
+  longbow (magic logs), torstol potion (torstol), dragon sq shield (left half
+  1 in 100 from Skotizo, right half 750,000 in the Legends' Guild), ruby
+  necklace (gold bar, ruby).
+- **Tomes of water and fire** are counted drops of Tempoross (1 in 1,600
+  permits, 35 Fishing) and the Wintertodt (1 in 1,000 rolls, 50 Firemaking).
+- Nihil shards and chromium ingots are still a sentence, now with rates.
+
+Ten items were added to carry this (`reward_items.py`, last `ENTRIES` block):
+uncut onyx, dragonstone, ruby, magic logs, torstol, both shield halves and the
+three godsword shards. 562 item sources.
+
+**The gear section did not follow the ironman route.** `PlanView` looked for
+the fight behind the item everyone buys, found none, and showed no kit under
+an ironman's rune crossbow. It reads the ironman source now.
+
+Still a sentence, and meant to be: what is chopped, picked, smelted or spun,
+Treasure Trail rewards, and Bandosian components, where one chestplate gives
+three and a recipe has no way to say so.
+
 ## Where this stands
 
 Everything below is in git and building. Last brought up to date on
-2026-12-11.
+2026-12-20.
 
 **Renamed to Now What on 2026-11-03.** Another plugin called Next Step, with the
 same `com.nextstep.NextStepPlugin` class, was already on the Plugin Hub. The
@@ -2449,7 +2527,7 @@ this section is history and still uses the old names.
 - Reads from the client: skill levels, completed quests, **quest points**,
   **all 48 diary tiers**, **Combat Achievement tiers and points total**, combat
   level, and bank / inventory / worn equipment.
-- 343 activities and 552 item sources, with zero dangling references. Every
+- 443 activities (222 of them quests, every one RuneLite tracks) and 562 item sources, with zero dangling references. Every
   points shop names the activity its currency is earned in. Every boss on the
   wiki's boss list, plus the non-boss combat money makers.
 - Suggestions respect the wiki's recommended stats, and Wilderness content can
@@ -2457,7 +2535,7 @@ this section is history and still uses the old names.
 - Planning: prerequisite chains, skill segments with xp and time estimates,
   recursive item sourcing, and item goals that subtract what you already own.
 - Panel renders correctly at real sidebar width, with no horizontal scroll.
-- 186 tests, including content-integrity checks that fail the build on a bad
+- 232 tests, including content-integrity checks that fail the build on a bad
   quest reference, skill name, ingredient or missing item id.
 - Exercised in a real dev client against a logged-in account; the Combat
   Achievement points total matched the in-game interface.
@@ -2475,7 +2553,8 @@ this section is history and still uses the old names.
 3. **Quest links come from the wiki now, but only the direct ones the
    infobox lists.** Miniquests RuneLite cannot track (Barbarian Training's
    parts, Knight Waves Training Grounds) are dropped or never complete.
-   Re-run `tools/audit_quests.py` after a quest release.
+   Re-run `tools/audit_quests.py` after a quest release, with an empty
+   cache; since 2026-12-20 that alone adds the new quests.
 4. **No content gates on gear.** A loadout now shows which of its items the
    player owns, but `ITEM_OWNED` is still used by no requirement.
 5. ~~"(started)" quest requirements are over-required.~~ `QUEST_STARTED`
@@ -2494,7 +2573,7 @@ this section is history and still uses the old names.
 
 | Command | What it does |
 | --- | --- |
-| `./gradlew test` | 228 tests, including content integrity |
+| `./gradlew test` | 232 tests, including content integrity |
 | `./gradlew run` | Launches a dev-mode RuneLite client with the plugin side-loaded, from its own jar so a rebuild cannot reach it |
 | `./gradlew panelshot --args="241 out.png activity:<id>"` | Renders the panel offline; also accepts `skill:ATTACK:99` and `item:<ID>` |
 | `./gradlew plandiag` | Dumps what the planner returns for every activity |

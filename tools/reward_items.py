@@ -2932,6 +2932,69 @@ ENTRIES += [
 ]
 
 # Corrections to entries generated above, field by field.
+# Parts of what an ironman makes instead of buying (IRONMAN in gen_data.py).
+# Added 2026-12-20 so those routes are recipes with counted parts, not a
+# sentence. Ids from ./gradlew itemid; facts from each item's wiki page and its
+# drop and shop tables on that day.
+ENTRIES += [
+    {'id': 'UNCUT_ONYX',
+     'displayName': 'Uncut onyx',
+     'gameItemId': 6571,
+     'type': 'GE_BUY',
+     'detail': 'Cut into an onyx with a chisel at 67 Crafting',
+     'wikiUrl': 'https://oldschool.runescape.wiki/w/Uncut_onyx'},
+    {'id': 'DRAGONSTONE',
+     'displayName': 'Dragonstone',
+     'gameItemId': 1615,
+     'type': 'GE_BUY',
+     'detail': 'A cut dragonstone',
+     'wikiUrl': 'https://oldschool.runescape.wiki/w/Dragonstone'},
+    {'id': 'RUBY',
+     'displayName': 'Ruby',
+     'gameItemId': 1603,
+     'type': 'GE_BUY',
+     'detail': 'A cut ruby',
+     'wikiUrl': 'https://oldschool.runescape.wiki/w/Ruby'},
+    {'id': 'MAGIC_LOGS',
+     'displayName': 'Magic logs',
+     'gameItemId': 1513,
+     'type': 'GE_BUY',
+     'detail': 'Or chop magic trees at 75 Woodcutting',
+     'wikiUrl': 'https://oldschool.runescape.wiki/w/Magic_logs'},
+    {'id': 'TORSTOL',
+     'displayName': 'Torstol',
+     'gameItemId': 269,
+     'type': 'GE_BUY',
+     'detail': 'The cleaned herb',
+     'wikiUrl': 'https://oldschool.runescape.wiki/w/Torstol'},
+    {'id': 'SHIELD_LEFT_HALF',
+     'displayName': 'Shield left half',
+     'gameItemId': 2366,
+     'type': 'GE_BUY',
+     'detail': 'One half of a dragon sq shield',
+     'wikiUrl': 'https://oldschool.runescape.wiki/w/Shield_left_half'},
+    {'id': 'SHIELD_RIGHT_HALF',
+     'displayName': 'Shield right half',
+     'gameItemId': 2368,
+     'type': 'SHOP',
+     'detail': "Siegfried Erkle's shop in the Legends' Guild, 750,000 coins. The Myths' Guild "
+               'Armoury sells it at the same price',
+     'skillRequirement': {'type': 'QUEST_COMPLETE', 'value': "Legends' Quest"},
+     'wikiUrl': 'https://oldschool.runescape.wiki/w/Shield_right_half'},
+]
+for _n in (1, 2, 3):
+    ENTRIES.append(
+        {'id': 'GODSWORD_SHARD_%d' % _n,
+         'preparationFrom': 'pvm_general_graardor',
+         'displayName': 'Godsword shard %d' % _n,
+         'gameItemId': {1: 11818, 2: 11820, 3: 11822}[_n],
+         'type': 'MONSTER_DROP',
+         'detail': 'a God Wars Dungeon general',
+         'note': 'Any of the four generals drops each shard at 1 in 762, and each of their '
+                 'bodyguards at 1 in 1,524.',
+         'estimatedKc': 762,
+         'wikiUrl': 'https://oldschool.runescape.wiki/w/Godsword_shard_%d' % _n})
+
 MODIFY = {'ARMADYL_GODSWORD': {'gameItemId': 11810,
                       'wikiUrl': 'https://oldschool.runescape.wiki/w/Armadyl_hilt',
                       'displayName': 'Armadyl hilt'},
@@ -3754,6 +3817,23 @@ NOTES = {'GODSWORD_BLADE': 'Godsword blade | id 11798 tradeable; Recipe: shards 
                         "Hydra's claw + Zamorakian hasta, no level. Was a MONSTER_DROP of the "
                         'Alchemical Hydra; the Hydra drops the claw (HYDRAS_CLAW), not the '
                         'lance.'}
+
+NOTES.update({
+    'UNCUT_ONYX': 'Uncut onyx | id 6571; TzHaar-Hur-Lek 300,000 Tokkul, 260,000 with Karamja '
+                  'gloves; cut at 67 Crafting; Zulrah 2 x 1/1,024, Skotizo 1/1,000.',
+    'DRAGONSTONE': 'Dragonstone, Uncut dragonstone | id 1615; cut at 55 Crafting; the crystal '
+                   'chest in Taverley gives an uncut one.',
+    'RUBY': 'Ruby, Uncut ruby | id 1603; cut at 34 Crafting; gem rocks in Shilo Village need 40 '
+            'Mining and the quest.',
+    'MAGIC_LOGS': 'Magic logs | id 1513; magic trees at 75 Woodcutting.',
+    'TORSTOL': 'Torstol | id 269; 85 Farming to grow, 75 Herblore to clean; nature implings, '
+               'Zulrah, Kalphite Queen.',
+    'SHIELD_LEFT_HALF': 'Shield left half | id 2366; drop sources: Skotizo 1/100, Elven Crystal '
+                        'Chest 1/256, Dark Chest 1/600, intricate pouch 1/45, rare drop table.',
+    'SHIELD_RIGHT_HALF': "Shield right half | id 2368; Legends' Guild and Myths' Guild, 750,000.",
+    'GODSWORD_SHARD_1': 'Godsword shard 1 | ids 11818, 11820, 11822; drop sources: each general '
+                        '1/762, each bodyguard 1/1,524. The same for shards 2 and 3.',
+})
 
 # Looked at and left out, with the reason.
 SKIPPED = [('Treasonous/Tyrannical ring (i), Ring of the gods (i)', 'imbues, skipped per task'),

@@ -1082,6 +1082,52 @@ public class PathPlannerTest
 		}
 	}
 
+	/**
+	 * About half the ironman routes were one sentence: a rune crossbow said
+	 * what to fletch it from and planned none of it. A route that is a recipe
+	 * or a drop is one now, with its parts and its count.
+	 */
+	@Test
+	public void anIronmansRouteIsARecipeOrACountedDropWhereItCanBe()
+	{
+		ItemSourceDatabase shipped = new ItemSourceDatabase(new com.google.gson.Gson());
+		shipped.load();
+		for (String recipe : Arrays.asList("ONYX", "AMULET_OF_GLORY", "GODSWORD_BLADE", "MAGIC_STOCK",
+			"MAGIC_LONGBOW_U", "TORSTOL_POTION_UNF", "DRAGON_SQ_SHIELD", "RUBY_NECKLACE"))
+		{
+			ItemSource alt = shipped.getSource(recipe).forIronman();
+			assertEquals(recipe, ItemSource.SourceType.CRAFT, alt.getType());
+			assertTrue(recipe, !alt.getIngredients().isEmpty());
+		}
+		for (String drop : Arrays.asList("RUNE_CROSSBOW", "SHIELD_LEFT_HALF", "TOME_OF_WATER", "TOME_OF_FIRE"))
+		{
+			ItemSource alt = shipped.getSource(drop).forIronman();
+			assertEquals(drop, ItemSource.SourceType.MONSTER_DROP, alt.getType());
+			assertTrue(drop, alt.getEstimatedKc() != null && alt.getPreparationFrom() != null);
+		}
+
+		PathPlanner planner = new PathPlanner(Collections.emptyList(),
+			new PrerequisiteResolver(Collections.emptyList()),
+			TrainingMethodDatabase.of(Collections.emptyList()), shipped);
+		PlayerState ironman = new PlayerState();
+		ironman.setIronman(true);
+		List<String> titles = new ArrayList<>();
+		for (PathStep step : planner.plan(Goal.itemQuantity("GODSWORD_BLADE", 1, "Godsword blade", false),
+			ironman).getSteps())
+		{
+			titles.add(step.getTitle());
+		}
+		// The three shards are one trip, then the anvil.
+		assertTrue(titles.toString(), titles.contains(
+			"Godsword shard 1, Godsword shard 2 and Godsword shard 3 from a God Wars Dungeon general"));
+		assertEquals("Craft 1x Godsword blade", titles.get(titles.size() - 1));
+
+		// Everyone else still buys the blade whole.
+		PathStep bought = planner.plan(Goal.itemQuantity("GODSWORD_BLADE", 1, "Godsword blade", false),
+			new PlayerState()).getSteps().get(0);
+		assertEquals("Buy 1x Godsword blade", bought.getTitle());
+	}
+
 	/** The tier step counts from what the game says the tier costs, not from the table. */
 	@Test
 	public void aTierIsMeasuredAgainstTheGamesOwnThreshold()

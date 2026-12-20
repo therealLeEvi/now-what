@@ -1291,8 +1291,8 @@
     "detail": "Grand Exchange; or cast Lvl-5 Enchant (68 Magic) on a dragonstone amulet, which takes 80 Crafting to make",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Amulet_of_glory",
     "ironman": {
-      "type": "GATHER",
-      "detail": "Make a dragonstone amulet from a dragonstone and a gold bar, string it, then cast Lvl-5 Enchant on it",
+      "type": "CRAFT",
+      "detail": "Smelt a dragonstone and a gold bar in an amulet mould, string it, then cast Lvl-5 Enchant on it",
       "skillRequirement": {
         "type": "SKILL_LEVEL",
         "value": "CRAFTING",
@@ -1304,7 +1304,25 @@
           "type": "SKILL_LEVEL",
           "value": "MAGIC",
           "threshold": 68,
-          "hint": "Lvl-5 Enchant"
+          "hint": "Lvl-5 Enchant: 15 water, 15 earth and 1 cosmic rune"
+        }
+      ],
+      "ingredients": [
+        {
+          "itemId": "DRAGONSTONE",
+          "quantity": 1
+        },
+        {
+          "itemId": "GOLD_BAR",
+          "quantity": 1
+        },
+        {
+          "itemId": "BALL_OF_WOOL",
+          "quantity": 1
+        },
+        {
+          "itemId": "COSMIC_RUNE",
+          "quantity": 1
         }
       ]
     }
@@ -1357,13 +1375,11 @@
     "detail": "Grand Exchange; or fletch one at 69 Fletching from a yew stock, runite limbs and a crossbow string. The crazy archaeologist also drops it",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Rune_crossbow",
     "ironman": {
-      "type": "GATHER",
-      "detail": "Fletch one from a yew stock, runite limbs and a crossbow string. The crazy archaeologist also drops it",
-      "skillRequirement": {
-        "type": "SKILL_LEVEL",
-        "value": "FLETCHING",
-        "threshold": 69
-      }
+      "type": "MONSTER_DROP",
+      "detail": "the Crazy archaeologist",
+      "estimatedKc": 26,
+      "preparationFrom": "pvm_crazy_archaeologist",
+      "note": "He drops two at a time, in the Wilderness. Kree'arra drops it too, or fletch one at 69 Fletching from a yew stock, runite limbs (91 Smithing) and a crossbow string."
     }
   },
   {
@@ -3498,13 +3514,27 @@
     "detail": "Grand Exchange; or join godsword shards 1, 2 and 3 (God Wars general drops) at an anvil with 80 Smithing",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Godsword_blade",
     "ironman": {
-      "type": "GATHER",
-      "detail": "Join godsword shards 1, 2 and 3 (God Wars general drops) at an anvil",
+      "type": "CRAFT",
+      "detail": "Join godsword shards 1, 2 and 3 at an anvil with a hammer",
       "skillRequirement": {
         "type": "SKILL_LEVEL",
         "value": "SMITHING",
         "threshold": 80
-      }
+      },
+      "ingredients": [
+        {
+          "itemId": "GODSWORD_SHARD_1",
+          "quantity": 1
+        },
+        {
+          "itemId": "GODSWORD_SHARD_2",
+          "quantity": 1
+        },
+        {
+          "itemId": "GODSWORD_SHARD_3",
+          "quantity": 1
+        }
+      ]
     }
   },
   {
@@ -3606,7 +3636,7 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Nihil_shard",
     "ironman": {
       "type": "GATHER",
-      "detail": "Dropped by every monster in Nex's Ancient Prison"
+      "detail": "Nex drops 80 to 95 at a time, about once in ten kills. The Zarosian monsters in her Ancient Prison drop a few each"
     }
   },
   {
@@ -3721,7 +3751,7 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Chromium_ingot",
     "ironman": {
       "type": "GATHER",
-      "detail": "Dropped by the four Desert Treasure II bosses, or made by the Blast Furnace foreman from 40 noted adamantite ore, 40 noted runite ore and 170,000 coins (85 Smithing)"
+      "detail": "Dropped by the four Desert Treasure II bosses, from about 1 in 171 kills of the Whisperer to 1 in 363 of Vardorvis, or made by the Blast Furnace foreman from 40 noted adamantite ore, 40 noted runite ore and 170,000 coins (85 Smithing)"
     }
   },
   {
@@ -4509,13 +4539,19 @@
     "detail": "Grand Exchange; or cut magic logs with 85 Fletching",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Magic_longbow_(u)",
     "ironman": {
-      "type": "GATHER",
+      "type": "CRAFT",
       "detail": "Cut magic logs with a knife",
       "skillRequirement": {
         "type": "SKILL_LEVEL",
         "value": "FLETCHING",
         "threshold": 85
-      }
+      },
+      "ingredients": [
+        {
+          "itemId": "MAGIC_LOGS",
+          "quantity": 1
+        }
+      ]
     }
   },
   {
@@ -4928,13 +4964,19 @@
     "detail": "Grand Exchange; or cut an uncut onyx at 67 Crafting. TzHaar-Hur-Lek in Mor Ul Rek sells one for 300,000 Tokkul, and Zulrah and Skotizo drop it",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Onyx",
     "ironman": {
-      "type": "GATHER",
-      "detail": "Buy an uncut onyx from TzHaar-Hur-Lek's Ore and Gem Store in Mor Ul Rek for 300,000 Tokkul and cut it with a chisel. Zulrah and Skotizo also drop one",
+      "type": "CRAFT",
+      "detail": "Cut an uncut onyx with a chisel",
       "skillRequirement": {
         "type": "SKILL_LEVEL",
         "value": "CRAFTING",
         "threshold": 67
-      }
+      },
+      "ingredients": [
+        {
+          "itemId": "UNCUT_ONYX",
+          "quantity": 1
+        }
+      ]
     }
   },
   {
@@ -5211,13 +5253,19 @@
     "detail": "Or a torstol in a vial of water at 78 Herblore",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Torstol_potion_(unf)",
     "ironman": {
-      "type": "GATHER",
+      "type": "CRAFT",
       "detail": "Put a torstol in a vial of water",
       "skillRequirement": {
         "type": "SKILL_LEVEL",
         "value": "HERBLORE",
         "threshold": 78
-      }
+      },
+      "ingredients": [
+        {
+          "itemId": "TORSTOL",
+          "quantity": 1
+        }
+      ]
     }
   },
   {
@@ -5437,8 +5485,8 @@
     "detail": "Grand Exchange; or join a shield left half (a very rare drop) and a shield right half (750,000 coins in the Legends' Guild) at an anvil with 60 Smithing",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Dragon_sq_shield",
     "ironman": {
-      "type": "GATHER",
-      "detail": "Join a shield left half (a very rare drop) and a shield right half (750,000 coins in the Legends' Guild) at an anvil",
+      "type": "CRAFT",
+      "detail": "Join the two halves at an anvil with a hammer",
       "skillRequirement": {
         "type": "SKILL_LEVEL",
         "value": "SMITHING",
@@ -5448,6 +5496,16 @@
         {
           "type": "QUEST_COMPLETE",
           "value": "Legends' Quest"
+        }
+      ],
+      "ingredients": [
+        {
+          "itemId": "SHIELD_LEFT_HALF",
+          "quantity": 1
+        },
+        {
+          "itemId": "SHIELD_RIGHT_HALF",
+          "quantity": 1
         }
       ]
     }
@@ -5516,13 +5574,19 @@
     "detail": "Or cut from magic logs with a knife at 78 Fletching",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Magic_stock",
     "ironman": {
-      "type": "GATHER",
+      "type": "CRAFT",
       "detail": "Cut one from magic logs with a knife",
       "skillRequirement": {
         "type": "SKILL_LEVEL",
         "value": "FLETCHING",
         "threshold": 78
-      }
+      },
+      "ingredients": [
+        {
+          "itemId": "MAGIC_LOGS",
+          "quantity": 1
+        }
+      ]
     }
   },
   {
@@ -6666,13 +6730,23 @@
     "detail": "Grand Exchange; or make one at a furnace from a gold bar and a ruby with a necklace mould, at 40 Crafting",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Ruby_necklace",
     "ironman": {
-      "type": "GATHER",
+      "type": "CRAFT",
       "detail": "Make one at a furnace from a gold bar and a ruby with a necklace mould",
       "skillRequirement": {
         "type": "SKILL_LEVEL",
         "value": "CRAFTING",
         "threshold": 40
-      }
+      },
+      "ingredients": [
+        {
+          "itemId": "GOLD_BAR",
+          "quantity": 1
+        },
+        {
+          "itemId": "RUBY",
+          "quantity": 1
+        }
+      ]
     }
   },
   {
@@ -7287,8 +7361,19 @@
     "detail": "Grand Exchange (empty); otherwise 1 in 1,600 from the Tempoross reward pool",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Tome_of_water",
     "ironman": {
-      "type": "GATHER",
-      "detail": "About 1 in 1,600 from the Tempoross reward pool"
+      "type": "MONSTER_DROP",
+      "detail": "the Tempoross reward pool",
+      "alsoNeeds": [
+        {
+          "type": "SKILL_LEVEL",
+          "value": "FISHING",
+          "threshold": 35,
+          "hint": "to fight Tempoross"
+        }
+      ],
+      "estimatedKc": 1600,
+      "attemptUnit": "reward permits",
+      "preparationFrom": "minigame_tempoross"
     }
   },
   {
@@ -7479,8 +7564,20 @@
     },
     "wikiUrl": "https://oldschool.runescape.wiki/w/Tome_of_fire",
     "ironman": {
-      "type": "GATHER",
-      "detail": "About 1 in 1,000 rolls of the Wintertodt reward cart"
+      "type": "MONSTER_DROP",
+      "detail": "the Wintertodt reward cart",
+      "alsoNeeds": [
+        {
+          "type": "SKILL_LEVEL",
+          "value": "FIREMAKING",
+          "threshold": 50,
+          "hint": "to fight the Wintertodt"
+        }
+      ],
+      "estimatedKc": 1000,
+      "attemptUnit": "reward cart rolls",
+      "preparationFrom": "minigame_wintertodt",
+      "note": "500 points earn 2 rolls, 1,000 earn 3."
     }
   },
   {
@@ -8592,5 +8689,140 @@
       "hint": "40 Prayer to buy; Soul Wars needs combat level 40 and total level 500"
     },
     "wikiUrl": "https://oldschool.runescape.wiki/w/Ectoplasmator"
+  },
+  {
+    "id": "UNCUT_ONYX",
+    "displayName": "Uncut onyx",
+    "gameItemId": 6571,
+    "type": "GE_BUY",
+    "detail": "Cut into an onyx with a chisel at 67 Crafting",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Uncut_onyx",
+    "ironman": {
+      "type": "SHOP",
+      "detail": "TzHaar-Hur-Lek's Ore and Gem Store in Mor Ul Rek, 300,000 Tokkul, or 260,000 wearing Karamja gloves. Selling chaos runes to the TzHaar rune shop is the usual way to raise it. Zulrah and Skotizo also drop one, about 1 in 500 and 1 in 1,000"
+    }
+  },
+  {
+    "id": "DRAGONSTONE",
+    "displayName": "Dragonstone",
+    "gameItemId": 1615,
+    "type": "GE_BUY",
+    "detail": "A cut dragonstone",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Dragonstone",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "Cut an uncut dragonstone with a chisel. The crystal chest in Taverley gives an uncut one for each crystal key",
+      "skillRequirement": {
+        "type": "SKILL_LEVEL",
+        "value": "CRAFTING",
+        "threshold": 55
+      }
+    }
+  },
+  {
+    "id": "RUBY",
+    "displayName": "Ruby",
+    "gameItemId": 1603,
+    "type": "GE_BUY",
+    "detail": "A cut ruby",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ruby",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "Cut an uncut ruby with a chisel. Uncut ones come from the gem rocks in Shilo Village (40 Mining, after the quest), from mining ore and from many drops",
+      "skillRequirement": {
+        "type": "SKILL_LEVEL",
+        "value": "CRAFTING",
+        "threshold": 34
+      }
+    }
+  },
+  {
+    "id": "MAGIC_LOGS",
+    "displayName": "Magic logs",
+    "gameItemId": 1513,
+    "type": "GE_BUY",
+    "detail": "Or chop magic trees at 75 Woodcutting",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Magic_logs",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "Chop magic trees",
+      "skillRequirement": {
+        "type": "SKILL_LEVEL",
+        "value": "WOODCUTTING",
+        "threshold": 75
+      }
+    }
+  },
+  {
+    "id": "TORSTOL",
+    "displayName": "Torstol",
+    "gameItemId": 269,
+    "type": "GE_BUY",
+    "detail": "The cleaned herb",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Torstol",
+    "ironman": {
+      "type": "GATHER",
+      "detail": "Grow torstol seeds in a herb patch at 85 Farming and clean the herbs at 75 Herblore. Nature implings, Zulrah and the Kalphite Queen also give them"
+    }
+  },
+  {
+    "id": "SHIELD_LEFT_HALF",
+    "displayName": "Shield left half",
+    "gameItemId": 2366,
+    "type": "GE_BUY",
+    "detail": "One half of a dragon sq shield",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Shield_left_half",
+    "ironman": {
+      "type": "MONSTER_DROP",
+      "detail": "Skotizo",
+      "estimatedKc": 100,
+      "preparationFrom": "pvm_skotizo",
+      "note": "Also 1 in 256 from the Elven Crystal Chest, and a very rare drop from many monsters."
+    }
+  },
+  {
+    "id": "SHIELD_RIGHT_HALF",
+    "displayName": "Shield right half",
+    "gameItemId": 2368,
+    "type": "SHOP",
+    "detail": "Siegfried Erkle's shop in the Legends' Guild, 750,000 coins. The Myths' Guild Armoury sells it at the same price",
+    "skillRequirement": {
+      "type": "QUEST_COMPLETE",
+      "value": "Legends' Quest"
+    },
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Shield_right_half"
+  },
+  {
+    "id": "GODSWORD_SHARD_1",
+    "preparationFrom": "pvm_general_graardor",
+    "displayName": "Godsword shard 1",
+    "gameItemId": 11818,
+    "type": "MONSTER_DROP",
+    "detail": "a God Wars Dungeon general",
+    "note": "Any of the four generals drops each shard at 1 in 762, and each of their bodyguards at 1 in 1,524.",
+    "estimatedKc": 762,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Godsword_shard_1"
+  },
+  {
+    "id": "GODSWORD_SHARD_2",
+    "preparationFrom": "pvm_general_graardor",
+    "displayName": "Godsword shard 2",
+    "gameItemId": 11820,
+    "type": "MONSTER_DROP",
+    "detail": "a God Wars Dungeon general",
+    "note": "Any of the four generals drops each shard at 1 in 762, and each of their bodyguards at 1 in 1,524.",
+    "estimatedKc": 762,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Godsword_shard_2"
+  },
+  {
+    "id": "GODSWORD_SHARD_3",
+    "preparationFrom": "pvm_general_graardor",
+    "displayName": "Godsword shard 3",
+    "gameItemId": 11822,
+    "type": "MONSTER_DROP",
+    "detail": "a God Wars Dungeon general",
+    "note": "Any of the four generals drops each shard at 1 in 762, and each of their bodyguards at 1 in 1,524.",
+    "estimatedKc": 762,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Godsword_shard_3"
   }
 ]

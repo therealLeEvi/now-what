@@ -733,6 +733,13 @@ class PlanView
 		{
 			return;
 		}
+		if (ironman)
+		{
+			// The route the plan itself took: an ironman's rune crossbow is a
+			// trip to the crazy archaeologist, where everyone else's is a
+			// purchase with no fight behind it.
+			source = source.forIronman();
+		}
 		if (source.getPreparationFrom() != null)
 		{
 			fights.add(source.getPreparationFrom());

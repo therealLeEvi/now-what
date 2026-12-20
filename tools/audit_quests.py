@@ -12,8 +12,10 @@
 #   ./gradlew -q questnames > <names file>
 #   python tools/audit_quests.py <cache dir> <names file>
 # Pages are cached in <cache dir> so a re-run does not refetch them. The names
-# file is every quest RuneLite can report as finished: a wiki prerequisite the
-# plugin cannot track (Barbarian Training's parts, Ancient Cavern) is dropped.
+# file is every quest RuneLite can report as finished. Each one is read and
+# becomes a quest in the database, so a new release needs nothing but a re-run
+# with a fresh names file and an empty cache. A wiki prerequisite the plugin
+# cannot track (Barbarian Training's parts, Ancient Cavern) is dropped.
 import json
 import os
 import pprint
@@ -75,6 +77,7 @@ def requirements(text):
     if not m:
         return None
     skills, qp, quests, started = {}, 0, [], set()
+    theirs = False
     for line in m.group(1).split("\n"):
         stripped = line.strip()
         depth = len(stripped) - len(stripped.lstrip("*"))
@@ -89,7 +92,17 @@ def requirements(text):
                     qp = max(qp, int(lvl))
                 elif sk in SKILLS:
                     skills[sk] = max(skills.get(sk, 0), int(lvl))
-        if depth == 1 and re.match(r"(completion of|completed|started)\b", body, re.I):
+        # Depth 0 is a requirement written as a sentence with no bullet, as on
+        # Family Pest ("Completion of [[Family Crest]]") and The Enchanted Key
+        # ("Finished [[Making History]]").
+        if depth <= 1:
+            # "Completion of [[While Guthix Sleeps]], which requires the
+            # following quests:" - what is nested under it is that quest's
+            # business, not this one's.
+            theirs = re.search(r"\]\],? which requires", body) is not None
+        elif theirs:
+            continue
+        if depth <= 1 and re.match(r"(completion of|completed|finished|started)\b", body, re.I):
             for q in re.findall(r"\[\[([^\]|#]+)", body):
                 quests.append(quest_name(q))
                 # "Started Desert Treasure I and The Restless Ghost": the quest
@@ -141,7 +154,7 @@ def hardest_fight(kills):
         words = plain(line.lstrip("*").strip())
         if re.search(r"optional|can be avoided|if you lack|if you need", words, re.I):
             continue
-        m = re.match(r"(?:\d+(?:-\d+)?\s+|Multiple\s+|Several\s+|Two\s+|Three\s+|The\s+|An?\s+)?"
+        m = re.match(r"(?:Kill\s+|Defeat\s+)?(?:\d+(?:-\d+)?\s+|Multiple\s+|Several\s+|Two\s+|Three\s+|The\s+|An?\s+)?"
                      r"([A-Za-z][A-Za-z\'. -]*?)\s*\((?:[Ll]evels?\s*)(\d+)", words)
         if not m:
             continue
@@ -187,13 +200,33 @@ def info(text):
 
 def main():
     acts = json.load(open("src/main/resources/com/nowwhat/activities.json", encoding="utf-8"))
-    names = sorted(a["name"] for a in acts if a["category"] == "QUEST")
-    known = set(names) | TRACKED
+    # Every quest the plugin already has, and every quest RuneLite can report
+    # as finished. The second half is what picks up a new release: until
+    # 2026-12-20 only the first was read, and 35 quests RuneLite tracks (Clock
+    # Tower, Monk's Friend, Mage Arena II, the Sailing quests) were no goal at all.
+    names = sorted({a["name"] for a in acts if a["category"] == "QUEST"} | TRACKED)
+    known = set(names)
     out = {}
     about = {}
     for name in names:
-        text = wikitext(page_title(name))
+        title = page_title(name)
+        text = wikitext(title)
+        # A miniquest that shares its name with what it unlocks has the plain
+        # title taken: "The Fractured Archive" is the raid, "Vale Totems" the
+        # minigame, and the quest is on "... (miniquest)".
+        for suffix in (" (miniquest)", " (quest)"):
+            if "{{Quest details" in text:
+                break
+            other = wikitext(page_title(name) + suffix)
+            if "{{Quest details" in other:
+                text, title = other, page_title(name) + suffix
         described = info(text)
+        if described and title != name:
+            described["page"] = title
+        # Only a quest has the numbered infobox; a miniquest has the details
+        # box alone.
+        if described and "{{Infobox Quest" not in text:
+            described["miniquest"] = True
         if described:
             about[name] = described
         got = requirements(text)

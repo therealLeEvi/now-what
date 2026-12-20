@@ -583,6 +583,37 @@ public class ContentDatabaseTest
 	}
 
 	/**
+	 * Until 2026-12-20 a quest was only in the database if something else
+	 * named it, so 35 that RuneLite tracks could not be picked as a goal. The
+	 * names are written out rather than read from RuneLite's Quest enum, so a
+	 * quest release cannot fail a build that changed nothing.
+	 */
+	@Test
+	public void questsNothingElseNamesAreStillGoals()
+	{
+		Map<String, Activity> quests = new HashMap<>();
+		for (Activity activity : activities)
+		{
+			if (activity.getCategory() == Activity.Category.QUEST)
+			{
+				quests.put(activity.getName(), activity);
+			}
+		}
+		for (String name : Arrays.asList("Clock Tower", "Monk's Friend", "Observatory Quest",
+			"Mage Arena II", "Ratcatchers", "The Corsair Curse", "Death on the Isle", "The Red Reef",
+			"The Enchanted Key", "Vale Totems", "The Fractured Archive"))
+		{
+			assertTrue(name + " is not a quest goal", quests.containsKey(name));
+		}
+		// A requirement the wiki writes as a sentence, with no bullet.
+		assertTrue(quests.get("The Enchanted Key").getRequirements().stream()
+			.anyMatch(req -> "Making History".equals(req.getValue())));
+		// The plain page of each of these is the raid and the minigame.
+		assertTrue(quests.get("The Fractured Archive").getWikiUrl().endsWith("_(miniquest)"));
+		assertTrue(quests.get("Vale Totems").getWikiUrl().endsWith("_(miniquest)"));
+	}
+
+	/**
 	 * A free player has to be able to plan every free skill from 1 to 99
 	 * without being handed a members' method.
 	 */
