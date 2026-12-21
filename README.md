@@ -126,8 +126,9 @@ see instead. A screenshot of the sidebar is welcome.
 ## The data
 
 The plugin ships its own content database rather than calling anything at
-runtime: **345 activities**, including every boss on the wiki's boss list,
-**242 training methods across 24 skills** and **552 item sources**. Everything ships inside the plugin, nothing is downloaded,
+runtime: **443 activities**, including every quest RuneLite tracks and every
+boss on the wiki's boss list, **246 training methods across 24 skills** and
+**562 item sources**. Everything ships inside the plugin, nothing is downloaded,
 and it makes no network requests of its own. Prices come from the client's own
 price list, and kill counts from what RuneLite's Chat Commands plugin has
 already saved for your account; a fight it has no count for is simply not
