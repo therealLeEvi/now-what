@@ -1497,7 +1497,8 @@ class PlanView
 			.withAttention(template.getAttention())
 			.withNeeded(needed)
 			.waitingOn(template.getWaiting())
-			.planting(template.getPlants());
+			.planting(template.getPlants())
+			.upgradingTo(template.getUpgrades());
 		return across;
 	}
 
@@ -1834,6 +1835,10 @@ class PlanView
 		// leaves the player in the bank wondering what to bring, which is the
 		// question they were going to the wiki for.
 		renderKit(card, "Wear", option.getGear(), true);
+		if (!option.getUpgrades().isEmpty())
+		{
+			stack(card, quietLine("Next: " + String.join("; ", option.getUpgrades()) + "."));
+		}
 		renderKit(card, "Bring", option.getSupplies(), false);
 		renderNeeded(card, option.getNeeded());
 
@@ -1858,9 +1863,10 @@ class PlanView
 			Activity quest = questNamed(waiting);
 			if (quest != null && !inPlan(quest.getName()))
 			{
-				boolean start = waiting.getType() == com.nowwhat.model.Requirement.Type.QUEST_STARTED;
+				// The note above says so when the quest only has to be started; said here
+				// as well, the link ran off the edge of the card.
 				stack(card, kit.linkRow(java.util.Collections.singletonList(kit.actionLink(
-					"Plan " + quest.getName() + (start ? " (only needs starting)" : ""),
+					"Plan " + quest.getName(),
 					() -> renderPath(pathResolver.apply(Goal.activity(quest.getId(), quest.getName(),
 						lastPath != null && lastPath.getGoal().isAllowTickManipulation()))))), 0));
 			}
@@ -2127,11 +2133,17 @@ class PlanView
 			{
 				names.add(plant.getShortName().toLowerCase(Locale.ROOT) + " at " + plant.getLevel());
 			}
-			JLabel later = kit.resultLine("Next: " + String.join(", ", names) + ".", SUBTLE, 0);
-			later.setFont(SMALL_FONT);
-			later.setBorder(new EmptyBorder(4, 0, 1, 0));
-			stack(card, later);
+			stack(card, quietLine("Next: " + String.join(", ", names) + "."));
 		}
+	}
+
+	/** What comes after what is shown above it. */
+	private JLabel quietLine(String text)
+	{
+		JLabel line = kit.resultLine(text, SUBTLE, 0);
+		line.setFont(SMALL_FONT);
+		line.setBorder(new EmptyBorder(4, 0, 1, 0));
+		return line;
 	}
 
 	/** One labelled row of gear or supplies inside an option box. */

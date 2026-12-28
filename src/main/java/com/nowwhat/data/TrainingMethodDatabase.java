@@ -2,6 +2,7 @@ package com.nowwhat.data;
 
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
+import com.nowwhat.model.KitSlot;
 import com.nowwhat.model.TrainingMethod;
 import java.io.IOException;
 import java.io.InputStream;
@@ -23,6 +24,7 @@ import lombok.extern.slf4j.Slf4j;
 public class TrainingMethodDatabase
 {
 	private static final String RESOURCE_PATH = "/com/nowwhat/methods.json";
+	private static final String KITS_PATH = "/com/nowwhat/kits.json";
 
 	private final Gson gson;
 	private final Map<String, List<TrainingMethod>> methodsBySkill = new HashMap<>();
@@ -88,6 +90,7 @@ public class TrainingMethodDatabase
 					shareNotesAcrossBrackets(methods);
 				}
 				linkActivityKit(activities);
+				linkCombatKits(all);
 				log.info("Loaded {} training methods across {} skills", all.size(), methodsBySkill.size());
 			}
 		}
@@ -198,6 +201,36 @@ public class TrainingMethodDatabase
 				method.inheritPreparation(gear, source.getSupplies());
 			}
 			shareNotesAcrossBrackets(perSkill);
+		}
+	}
+
+	/** Hands every combat method the slots its kit id stands for. */
+	private void linkCombatKits(List<TrainingMethod> all) throws IOException
+	{
+		try (InputStream is = TrainingMethodDatabase.class.getResourceAsStream(KITS_PATH))
+		{
+			if (is == null)
+			{
+				log.error("Could not find bundled kits.json at {}", KITS_PATH);
+				return;
+			}
+			Type mapType = new TypeToken<Map<String, List<KitSlot>>>()
+			{
+			}.getType();
+			Map<String, List<KitSlot>> kits =
+				gson.fromJson(new InputStreamReader(is, StandardCharsets.UTF_8), mapType);
+			for (TrainingMethod method : all)
+			{
+				if (method.getKit() == null)
+				{
+					continue;
+				}
+				if (!kits.containsKey(method.getKit()))
+				{
+					log.warn("Method '{}' names unknown kit '{}'", method.getName(), method.getKit());
+				}
+				method.setKitSlots(kits.get(method.getKit()));
+			}
 		}
 	}
 

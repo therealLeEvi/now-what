@@ -6,6 +6,8 @@ not the level-99 ceiling. Wilderness methods carry risk=PVP.
 """
 import io, json, collections
 
+from combat_kit import KITS, METHOD_KIT
+
 W = "https://oldschool.runescape.wiki/w/"
 OUT = []
 
@@ -184,21 +186,26 @@ m("MAGIC", 1, 21, "Enchanting jewellery / spells on crabs", 32000, None, MG)
 m("MAGIC", 21, 55, "Low Level Alchemy", 60000,
   "Stationary and cheap; the standard way through the 20s and 30s", MG,
   xp_each=31, consumes=[("Nature rune", 1)])
-m("MAGIC", 43, 55, "Superheat Item", 97000,
+m("MAGIC", 43, 55, "Superheat Item", 95000,
   "Gives Smithing xp at the same time, but you pay for the ore", MG)
 m("MAGIC", 55, 99, "High Level Alchemy (passive)", 78000,
   "Done alongside another activity rather than as a session of its own", MG,
   xp_each=65, consumes=[("Nature rune", 1)])
 m("MAGIC", 55, 80, "Tele-alching at Camelot", 144000,
   "Alch between teleports; profitable and needs no combat", MG)
-m("MAGIC", 70, 99, "Ice Bursting maniacal monkeys", 310000,
-  "Requires Monkey Madness II; roughly 400k once Ice Barrage unlocks at 94", MG)
-m("MAGIC", 70, 99, "Ice Bursting zombie pirates", 330000,
-  "Needs Desert Treasure I for the spell. As fast as maniacal monkeys and it pays for itself, "
-  "but you are a target the whole time.",
+m("MAGIC", 70, 94, "Ice Bursting maniacal monkeys", 310000,
+  "Requires Monkey Madness II; use Ice Barrage from 94", MG)
+m("MAGIC", 94, 99, "Ice Bursting maniacal monkeys", 400000, None, MG)
+# The guide dropped zombie pirates for these in December 2026, and gives a rate
+# for the barrage only.
+m("MAGIC", 94, 99, "Ice Barraging bandits (Wilderness)", 300000,
+  "Needs Desert Treasure I for the spell. On the lava bridge at the Bandit Camp. It pays for "
+  "itself, but other players can attack you.",
   MG, pvp=True)
-m("MAGIC", 80, 99, "Stun-alching", 256000,
-  "Fastest non-combat Magic, at a punishing click rate", MG)
+# 256k was with an Ardougne teleport woven in as a third spell.
+m("MAGIC", 80, 99, "Stun-alching", 184000,
+  "High alchemy and Stun in turn on something that cannot reach you. The armour is there to "
+  "make Stun miss, so you can keep casting it.", MG)
 m("MAGIC", 86, 99, "Plank Make", 90000,
   "Near-AFK and profitable; requires Dream Mentor. An earth staff covers the earth runes.", MG,
   xp_each=90, consumes=[("Astral rune", 2), ("Nature rune", 1)])
@@ -235,7 +242,8 @@ m("RANGED", 55, 65, "Chinning maniacal monkeys (red chinchompas)", 430000,
   "Expensive — budget for the chins before you start", R)
 m("RANGED", 65, 99, "Chinning maniacal monkeys (black chinchompas)", 690000,
   "The fastest Ranged xp there is, priced accordingly. Near 1M/hr at 99 with Rigour and void.", R)
-m("RANGED", 70, 99, "Nightmare Zone (venator bow)", 140000,
+# The bow takes 80 Ranged; this said 70 until 28 Dec 2026.
+m("RANGED", 80, 99, "Nightmare Zone (venator bow)", 140000,
   "Largely AFK, and a fraction of the cost of chinning", W + "Nightmare_Zone")
 m("RANGED", 80, 99, "Venator bow at maniacal monkeys", 140000,
   "Cheaper alternative to chins at the same spot", R)
@@ -243,22 +251,38 @@ m("RANGED", 80, 99, "Venator bow at maniacal monkeys", 140000,
 # ---------------------------------------------------------------- MINING
 MI = W + "Mining_training"
 m("MINING", 1, 15, "Copper and tin ore", 15000, None, MI)
-m("MINING", 15, 45, "Iron ore (power mining)", 45000,
+m("MINING", 15, 60, "Iron ore (power mining)", 45000,
   "Drop the ore rather than banking it; Varrock armour helps", MI)
+m("MINING", 60, 99, "Iron ore (Mining Guild)", 70000,
+  "The rocks in the members' part come back twice as fast, so drop the ore and keep swinging", MI)
+# The guide only gives a ceiling for lead, so there is no rate to put here.
+m("MINING", 60, 99, "Lead rocks (power mining)", None,
+  "Needs 47 Sailing, for The Onyx Crest. Buy superior mining gloves in the Mining Guild first: "
+  "with them three rocks never run out. Up to 90-100k an hour with the best mining gear.", MI)
 m("MINING", 30, 99, "Motherlode Mine", 35000,
-  "Low attention, and pays in nuggets and Prospector pieces. Reaches ~62k with upgrades.",
+  "Low attention, and pays in nuggets and Prospector pieces. About 52k at 90 with every upgrade.",
   W + "Motherlode_Mine")
-m("MINING", 40, 99, "Gem rocks (Shilo Village)", 46000,
-  "Requires the medium Karamja diary; the gems are worth real money", MI)
-m("MINING", 45, 99, "3-tick granite power-mining", 120000,
-  "Requires precise drop-and-reclick timing every game tick; very click intensive", MI, tick=True)
-m("MINING", 41, 99, "Calcified rocks (Cam Torum)", 40000,
+# The guide's tables, a row per bracket, without tick manipulation bar granite.
+for lo, hi, xp in [(40, 50, 40000), (50, 60, 46000), (60, 70, 52000), (70, 80, 58000),
+                   (80, 90, 66000), (90, 99, 70000)]:
+    m("MINING", lo, hi, "Gem rocks (Shilo Village)", xp,
+      "Requires the medium Karamja diary; the gems are worth real money" if lo == 40 else None, MI)
+for lo, hi, xp in [(45, 55, 87000), (55, 65, 95000), (65, 75, 103000), (75, 85, 109000),
+                   (85, 95, 114000), (95, 99, 119000)]:
+    m("MINING", lo, hi, "3-tick granite power-mining", xp,
+      "Requires precise drop-and-reclick timing every game tick; very click intensive"
+      if lo == 45 else None, MI, tick=True)
+for lo, hi, xp in [(60, 70, 27000), (70, 80, 34000), (80, 90, 39000), (90, 99, 44000)]:
+    m("MINING", lo, hi, "Calcified rocks (Cam Torum)", xp, None, W + "Calcified_rocks")
+m("MINING", 41, 60, "Calcified rocks (Cam Torum)", 23500,
   "Needs Perilous Moons started, to reach Cam Torum. Gives blessed bone shards for Prayer "
   "instead of ore.", W + "Calcified_rocks")
-m("MINING", 60, 99, "Crashed stars", 26000,
+m("MINING", 60, 99, "Crashed stars", 24900,
   "Very low effort; stardust charges the celestial ring", MI)
-m("MINING", 70, 99, "Volcanic Mine", 84000,
-  "Group minigame requiring Bone Voyage; fastest normal-pace Mining", W + "Volcanic_Mine")
+m("MINING", 70, 80, "Volcanic Mine", 68000,
+  "Group minigame requiring Bone Voyage; teams of three to five do best", W + "Volcanic_Mine")
+m("MINING", 80, 90, "Volcanic Mine", 72000, None, W + "Volcanic_Mine")
+m("MINING", 90, 99, "Volcanic Mine", 79000, None, W + "Volcanic_Mine")
 m("MINING", 75, 99, "Blast Mine", 65000,
   "Profitable solo minigame; needs dynamite, a chisel and a tinderbox", W + "Blast_Mine")
 m("MINING", 92, 99, "Amethyst", 22000, "Slow but profitable and nearly AFK", MI)
@@ -371,7 +395,7 @@ for sk in ("ATTACK", "STRENGTH", "DEFENCE"):
       "Quests skip most of this bracket", ML)
     m(sk, 20, 99, "Sand or ammonite crabs", 30000,
       "Fully AFK — the default when you want to do something else at the same time", ML)
-    m(sk, 30, 55, "Gemstone crab (Tlati Rainforest)", 50000,
+    m(sk, 30, 99, "Gemstone crab (Tlati Rainforest)", 50000,
       "Needs Children of the Sun. Infinite health and low accuracy, so no food is needed", ML)
     m(sk, 40, 99, "Slayer tasks", 35000,
       "Slower per hour, but it trains Slayer at the same time and pays for itself in drops", W + "Slayer")
@@ -686,7 +710,7 @@ ATTENTION = {
         "Enchanting jewellery / spells on crabs": ORD, "Low Level Alchemy": ORD,
         "Superheat Item": ORD, "High Level Alchemy (passive)": ORD,
         "Tele-alching at Camelot": ORD, "Ice Bursting maniacal monkeys": DEM,
-        "Ice Bursting zombie pirates": DEM, "Stun-alching": DEM, "Plank Make": AFK,
+        "Ice Barraging bandits (Wilderness)": DEM, "Stun-alching": DEM, "Plank Make": AFK,
     },
     "SMITHING": {
         "Smithing bronze through steel at an anvil": ORD, "Giants' Foundry": ORD,
@@ -702,6 +726,7 @@ ATTENTION = {
     },
     "MINING": {
         "Copper and tin ore": ORD, "Iron ore (power mining)": ORD, "Motherlode Mine": AFK,
+        "Iron ore (Mining Guild)": DEM, "Lead rocks (power mining)": DEM,
         "Gem rocks (Shilo Village)": ORD, "Calcified rocks (Cam Torum)": AFK,
         "Crashed stars": AFK, "Volcanic Mine": DEM, "Blast Mine": ORD, "Amethyst": AFK,
     },
@@ -997,12 +1022,13 @@ NEEDS = [
     ("Pickpocketing vyres", [Q("Sins of the Father")],
      {"Requires Sins of the Father; good profit alongside the xp": "Good profit alongside the xp"}),
     ("Ice Bursting maniacal monkeys", [Q("Monkey Madness II"), Q("Desert Treasure I")],
-     {"Requires Monkey Madness II; roughly 400k once Ice Barrage unlocks at 94":
-      "Roughly 400k once Ice Barrage unlocks at 94"}),
-    ("Ice Bursting zombie pirates", [Q("Desert Treasure I")],
-     {"Needs Desert Treasure I for the spell. As fast as maniacal monkeys and it pays for itself, "
-      "but you are a target the whole time.":
-      "As fast as maniacal monkeys and it pays for itself, but you are a target the whole time."}),
+     {"Requires Monkey Madness II; use Ice Barrage from 94":
+      "Use Ice Barrage from 94"}),
+    ("Ice Barraging bandits (Wilderness)", [Q("Desert Treasure I")],
+     {"Needs Desert Treasure I for the spell. On the lava bridge at the Bandit Camp. It pays for "
+      "itself, but other players can attack you.":
+      "On the lava bridge at the Bandit Camp. It pays for itself, but other players can attack "
+      "you."}),
     ("Plank Make", [Q("Dream Mentor")],
      {"Near-AFK and profitable; requires Dream Mentor. An earth staff covers the earth runes.":
       "Near-AFK and profitable. An earth staff covers the earth runes."}),
@@ -1030,6 +1056,11 @@ NEEDS = [
     ("Sulliuscep", [Q("Bone Voyage")],
      {"Needs Bone Voyage, and you walk a six-spot cycle across the Tar Swamp":
       "You walk a six-spot cycle across the Tar Swamp"}),
+    ("Lead rocks", [L("SAILING", 47)],
+     {"Needs 47 Sailing, for The Onyx Crest. Buy superior mining gloves in the Mining Guild first: "
+      "with them three rocks never run out. Up to 90-100k an hour with the best mining gear.":
+      "On The Onyx Crest. Buy superior mining gloves in the Mining Guild first: with them three "
+      "rocks never run out. Up to 90-100k an hour with the best mining gear."}),
     ("Camphor trees", [L("SAILING", 45), S("Troubled Tortugans")],
      {"Needs 45 Sailing and Troubled Tortugans started; a plain tree, no cycle to walk":
       "A plain tree, no cycle to walk"}),
@@ -1052,7 +1083,7 @@ NEEDS = [
     ("Leechfin fishing", [Q("The Blood Moon Rises")],
      {"Requires The Blood Moon Rises; fastest normal-pace Fishing but very click heavy":
       "Fastest normal-pace Fishing but very click heavy"}),
-    ("Sulphur naguas", [L("SLAYER", 48)],
+    ("Sulphur naguas", [L("SLAYER", 48), S("Perilous Moons")],
      {"Requires 48 Slayer; restores prayer and the drops are worth keeping":
       "Restores prayer and the drops are worth keeping"}),
     ("Karambwan at the Hosidius kitchen", [Q("Tai Bwo Wannai Trio")],
@@ -1184,6 +1215,27 @@ for x in OUT:
 for skill, names in ATTENTION.items():
     for name in names:
         assert (skill, name) in _used, "attention table names no method: %s / %s" % (skill, name)
+
+# ---------------------------------------------------------------- what to wear
+# See combat_kit.py. The kit is named on every bracket, because which pieces
+# are shown depends on the player and not on the bracket.
+_kitted = set()
+for x in OUT:
+    if x["name"] in METHOD_KIT:
+        kit, supplies = METHOD_KIT[x["name"]]
+        x["kit"] = kit
+        if supplies:
+            x["supplies"] = supplies
+        _kitted.add(x["name"])
+assert _kitted == set(METHOD_KIT), set(METHOD_KIT) - _kitted
+_bare = [x["name"] for x in OUT if x["skill"] in ("ATTACK", "STRENGTH", "DEFENCE", "RANGED", "SLAYER")
+         and "kit" not in x]
+assert not _bare, "combat methods with nothing to wear: %s" % _bare
+io.open('src/main/resources/com/nowwhat/kits.json', 'w', encoding='utf-8', newline='\n').write(
+    json.dumps(collections.OrderedDict(
+        (name, [collections.OrderedDict([("slot", slot), ("pieces", rows)])
+                for slot, rows in kit.items()]) for name, kit in KITS.items()),
+        indent=1, ensure_ascii=False) + "\n")
 
 # ---------------------------------------------------------------- emit
 ORDER = ['AGILITY', 'THIEVING', 'FARMING', 'MAGIC', 'SMITHING', 'RANGED', 'MINING', 'CRAFTING',

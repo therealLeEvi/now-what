@@ -2598,6 +2598,45 @@ From the owner trying the redesign.
   nothing. `tools/last_update_check.txt` holds the date; it starts at
   2026-12-01, and nobody has gone through that first list yet.
 
+## What to wear for combat, and the rates again (2026-12-28)
+
+**Combat training says what to wear.** Nightmare Zone, crabs, naguas, bursting
+and the rest named a place and no gear. One list per method could not work: a
+dragon scimitar is no help at 45 Attack and a rune one is none at 70. So
+`tools/combat_kit.py` holds thirteen kits, each a list of slots with the pieces
+best first and what the game asks to wear them, and `KitPicker` takes the first
+piece the player can use at the level the step starts from. Requirements were
+read from each item's wiki page, rankings from the training guides and strategy
+pages.
+
+- A set asks for the whole set's levels on every piece, so obsidian or Blood
+  Moon is never shown in part.
+- A two-handed weapon drops the shield. Strength is not given a whip, which
+  cannot train it alone. A free account sees only free gear.
+- Under the pictures one quiet line names up to three upgrades and what each
+  takes, "Abyssal whip (70 Attack)". Pieces that take the same thing share one.
+- Gear costing tens of millions is left out on purpose. Fire cape, torso, void
+  and berserker ring have no level that says when, so they carry a combat level
+  that is our own judgement and is never shown as a requirement.
+
+**Rates, against the guides as they stand.** Prayer matched. Corrected:
+
+- Stun-alching 256k to 184k (the old figure had an Ardougne teleport woven in),
+  Superheat 97k to 95k, maniacal monkeys split at 94 for Ice Barrage.
+- Ice Bursting zombie pirates replaced by barraging bandits in the Wilderness,
+  as the guide did.
+- Volcanic Mine gave its level 99 rate at 70. It, gem rocks, granite and
+  calcified rocks now have a row per bracket. Crashed stars 24.9k.
+- New: iron in the Mining Guild from 60 (70k) and lead rocks from 60. Lead has
+  no rate, because the guide gives only a ceiling, 90-100k with the best gear.
+- The venator bow in Nightmare Zone was offered from 70 and takes 80 Ranged.
+- The gemstone crab stopped at 55 for melee. The guide runs it from 30 to 99, and
+  the owner trains there while working, so it is on the list all the way.
+- Sulphur naguas now ask for Perilous Moons started.
+
+Tests: `KitPickerTest`, including that every quest and diary a piece names
+exists and that every combat method has a weapon at the level it opens.
+
 ## Where this stands
 
 Everything below is in git and building. Last brought up to date on 2026-12-28.
@@ -2621,18 +2660,10 @@ this section is history and still uses the old names.
 - Planning: prerequisite chains, skill segments with xp and time estimates,
   recursive item sourcing, and item goals that subtract what you already own.
 - Panel renders correctly at real sidebar width, with no horizontal scroll.
-- 244 tests, including content-integrity checks that fail the build on a bad
+- 256 tests, including content-integrity checks that fail the build on a bad
   quest reference, skill name, ingredient or missing item id.
 - Exercised in a real dev client against a logged-in account; the Combat
   Achievement points total matched the in-game interface.
-
-### Next update
-
-**Say what to wear for combat training.** Nightmare Zone, sulphur naguas and
-the other combat methods name a place and no gear. Only four methods show any
-(Wintertodt, herb runs, tree runs, Guardians of the Rift), all borrowed from an
-activity through `activity=`. Give the combat ones their own, by level where it
-matters, each checked against its wiki page. Asked for by the owner 2026-12-28.
 
 ### Known gaps, in rough priority order
 

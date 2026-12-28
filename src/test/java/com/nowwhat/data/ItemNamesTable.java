@@ -143,6 +143,10 @@ public final class ItemNamesTable
 		{
 			lines.addAll(method.getGear());
 			lines.addAll(method.getSupplies());
+			for (com.nowwhat.model.KitSlot slot : method.getKitSlots())
+			{
+				slot.getPieces().forEach(piece -> lines.addAll(piece.getItems()));
+			}
 			for (TrainingMethod.Consumed consumed : method.getConsumes())
 			{
 				lines.add(consumed.getItem());

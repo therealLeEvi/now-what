@@ -1,3 +1,7 @@
+2	steel cannonball
+6	cannon base
+8	cannon stand
+12	cannon furnace
 113	strength potion(4)
 223	red spiders eggs
 231	snape grass
@@ -5,6 +9,7 @@
 241	dragon scale dust
 311	harpoon
 333	trout
+373	swordfish
 379	lobster
 385	shark
 391	manta ray
@@ -16,6 +21,7 @@
 554	fire rune	known
 555	water rune
 556	air rune
+558	mind rune
 560	death rune
 561	nature rune
 562	chaos rune
@@ -33,7 +39,13 @@
 806	bronze dart
 810	adamant dart
 837	crossbow
+841	shortbow
+843	oak shortbow
+849	willow shortbow
 853	maple shortbow
+884	iron arrow
+886	steel arrow
+888	mithril arrow
 890	adamant arrow
 892	rune arrow
 946	knife
@@ -45,18 +57,49 @@
 1050	santa hat
 1059	leather gloves
 1061	leather boots
+1063	leather vambraces
 1065	green dhide vambraces
+1067	iron platelegs
+1069	steel platelegs
+1071	mithril platelegs
+1073	adamant platelegs
+1077	black platelegs
 1079	rune platelegs
 1093	rune plateskirt
+1095	leather chaps
+1097	studded chaps
 1099	green dhide chaps
 1113	rune chainbody
+1115	iron platebody
+1119	steel platebody
+1121	mithril platebody
+1123	adamant platebody
+1125	black platebody
 1127	rune platebody	known
+1129	leather body
+1133	studded body
 1135	green dhide body
+1153	iron full helm
+1157	steel full helm
+1159	mithril full helm
+1161	adamant full helm
 1163	rune full helm
+1165	black full helm
+1167	leather cowl
 1169	coif
+1191	iron kiteshield
+1193	steel kiteshield
+1195	black kiteshield
+1197	mithril kiteshield
+1199	adamant kiteshield
 1201	rune kiteshield
 1215	dragon dagger
 1249	dragon spear
+1323	iron scimitar
+1325	steel scimitar
+1327	black scimitar
+1329	mithril scimitar
+1331	adamant scimitar
 1333	rune scimitar
 1379	staff
 1381	staff of air
@@ -96,8 +139,14 @@
 2446	antipoison(4)
 2448	superantipoison(4)
 2452	antifire potion(4)
+2487	blue dhide vambraces
+2489	red dhide vambraces
 2491	black dhide vambraces
+2493	blue dhide chaps
+2495	red dhide chaps
 2497	black dhide chaps
+2499	blue dhide body
+2501	red dhide body
 2503	black dhide body
 2505	blue dragon leather
 2507	red dragon leather
@@ -114,6 +163,7 @@
 3040	magic potion(4)
 3105	climbing boots
 3144	cooked karambwan
+3204	dragon halberd
 3690	enchanted lyre	known
 3695	pet rock
 3749	archer helm
@@ -121,6 +171,7 @@
 3755	farseer helm
 3842	unholy book	known
 3853	games necklace(8)
+4031	karamjan monkey greegree
 4087	dragon platelegs
 4089	mystic hat
 4091	mystic robe top
@@ -139,6 +190,7 @@
 4417	guthix rest(4)
 4548	bullseye lantern
 4587	dragon scimitar	known
+4675	ancient staff	known
 4695	mist rune
 4696	dust rune
 4699	lava rune
@@ -190,6 +242,7 @@
 6450	kandarin headgear
 6469	white tree fruit
 6523	toktzxilak
+6562	mud battlestaff
 6568	obsidian cape
 6570	fire cape	known
 6585	amulet of fury	known
@@ -204,6 +257,7 @@
 6889	mages book	known
 6914	master wand	known
 6920	infinity boots	known
+7145	cannon barrel
 7158	dragon 2h sword
 7159	insulated boots
 7208	wild pie
@@ -211,6 +265,7 @@
 7409	magic secateurs	known
 7460	rune gloves
 7462	barrows gloves	known
+7509	dwarven rock cake
 7684	dart
 7946	monkfish
 8009	falador teleport
@@ -226,6 +281,7 @@
 8923	witchwood icon	known
 9075	astral rune
 9084	lunar staff	known
+9183	adamant crossbow
 9185	rune crossbow	known
 9240	sapphire bolts (e)
 9242	ruby bolts (e)
@@ -235,6 +291,8 @@
 9676	proselyte cuisse
 9731	mind shield
 9780	crafting cape
+9976	chinchompa
+9977	red chinchompa
 9998	hunter potion(4)
 10132	strung rabbit foot
 10148	black salamander
@@ -242,6 +300,7 @@
 10388	saradomin chaps
 10390	saradomin coif
 10456	zamorak mitre
+10498	avas attractor	known
 10499	avas accumulator	known
 10551	fighter torso	known
 10553	penance gloves	known
@@ -291,6 +350,7 @@
 11936	dark crab
 11941	looting bag	known
 11951	extended antifire(4)
+11959	black chinchompa
 11998	smoke battlestaff
 12002	occult necklace	known
 12006	abyssal tentacle	known
@@ -345,6 +405,9 @@
 13379	shayzien helm 5
 13380	shayzien greaves 5
 13381	shayzien body 5
+13385	xerician hat
+13387	xerician top
+13389	xerician robe
 13393	xerics talisman	known
 13441	anglerfish
 13576	dragon warhammer	known
@@ -456,6 +519,8 @@
 23528	sarachnis cudgel	known
 23659	crystal sapling
 23685	divine super combat potion(4)
+23697	divine super attack potion(4)
+23709	divine super strength potion(4)
 23733	divine ranging potion(4)
 23836	linum tirinum
 23838	phren bark
@@ -488,6 +553,9 @@
 24251	wilderness crabs teleport
 24266	vs shield	known
 24271	neitiznot faceguard	known
+24288	dagonhai hat
+24291	dagonhai robe top
+24294	dagonhai robe bottom
 24417	inquisitors mace	known
 24419	inquisitors great helm	known
 24420	inquisitors hauberk	known
@@ -576,6 +644,7 @@
 28945	echo boots	known
 28951	dizanas quiver	known
 28955	blessed dizanas quiver	known
+28988	blue moon spear	known
 28991	atlatl dart
 28997	dual macuahuitl	known
 29000	eclipse atlatl	known
@@ -589,6 +658,7 @@
 29025	blood moon tassets
 29028	blood moon helm
 29077	cooked moss lizard
+29084	sulphur blades
 29090	calcified moth
 29143	cooked moonlight antelope
 29195	moonlight moth mix 2

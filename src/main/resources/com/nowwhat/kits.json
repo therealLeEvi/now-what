@@ -1,0 +1,6494 @@
+{
+ "melee": [
+  {
+   "slot": "weapon",
+   "pieces": [
+    {
+     "items": [
+      "Abyssal whip"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 70
+      }
+     ],
+     "trains": [
+      "ATTACK",
+      "DEFENCE"
+     ]
+    },
+    {
+     "items": [
+      "Saradomin sword"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 70
+      }
+     ],
+     "trains": [
+      "STRENGTH"
+     ],
+     "twoHanded": true
+    },
+    {
+     "items": [
+      "Dragon scimitar"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 60
+      },
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "Monkey Madness I",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "items": [
+      "Rune scimitar"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 40
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Adamant scimitar"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 30
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Mithril scimitar"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 20
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Black scimitar"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 10
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Steel scimitar"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 5
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Iron scimitar"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 1
+      }
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "shield",
+   "pieces": [
+    {
+     "items": [
+      "Dragon defender"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 60
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 60
+      },
+      {
+       "type": "COMBINED_SKILL_LEVEL",
+       "value": "ATTACK,STRENGTH",
+       "threshold": 130
+      }
+     ]
+    },
+    {
+     "items": [
+      "Rune defender"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 40
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      },
+      {
+       "type": "COMBINED_SKILL_LEVEL",
+       "value": "ATTACK,STRENGTH",
+       "threshold": 130
+      }
+     ]
+    },
+    {
+     "items": [
+      "Rune kiteshield"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Adamant kiteshield"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 30
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Mithril kiteshield"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 20
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Black kiteshield"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 10
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Steel kiteshield"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 5
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Iron kiteshield"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 1
+      }
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "head",
+   "pieces": [
+    {
+     "items": [
+      "Helm of Neitiznot"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 55
+      },
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "The Fremennik Isles",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "items": [
+      "Berserker helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 45
+      },
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "The Fremennik Trials",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "items": [
+      "Rune full helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Adamant full helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 30
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Mithril full helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 20
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Black full helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 10
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Steel full helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 5
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Iron full helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 1
+      }
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "neck",
+   "pieces": [
+    {
+     "items": [
+      "Amulet of strength"
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "cape",
+   "pieces": [
+    {
+     "items": [
+      "Fire cape"
+     ],
+     "fromCombat": 85
+    },
+    {
+     "items": [
+      "Ardougne cloak 1"
+     ],
+     "needs": [
+      {
+       "type": "DIARY_COMPLETE",
+       "value": "ARDOUGNE_EASY",
+       "threshold": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "body",
+   "pieces": [
+    {
+     "items": [
+      "Fighter torso"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      }
+     ],
+     "fromCombat": 65
+    },
+    {
+     "items": [
+      "Rune platebody"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      },
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "Dragon Slayer I",
+       "threshold": 0
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Rune chainbody"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Adamant platebody"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 30
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Mithril platebody"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 20
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Black platebody"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 10
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Steel platebody"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 5
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Iron platebody"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 1
+      }
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "legs",
+   "pieces": [
+    {
+     "items": [
+      "Obsidian platelegs"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 60
+      }
+     ]
+    },
+    {
+     "items": [
+      "Rune platelegs"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Adamant platelegs"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 30
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Mithril platelegs"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 20
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Black platelegs"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 10
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Steel platelegs"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 5
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Iron platelegs"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 1
+      }
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "hands",
+   "pieces": [
+    {
+     "items": [
+      "Barrows gloves"
+     ],
+     "needs": [
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "Recipe for Disaster - Culinaromancer",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "items": [
+      "Combat bracelet"
+     ],
+     "fromCombat": 50
+    }
+   ]
+  },
+  {
+   "slot": "feet",
+   "pieces": [
+    {
+     "items": [
+      "Dragon boots"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 60
+      }
+     ]
+    },
+    {
+     "items": [
+      "Rune boots"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      }
+     ]
+    },
+    {
+     "items": [
+      "Climbing boots"
+     ],
+     "needs": [
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "Death Plateau",
+       "threshold": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "ring",
+   "pieces": [
+    {
+     "items": [
+      "Berserker ring"
+     ],
+     "fromCombat": 85
+    }
+   ]
+  }
+ ],
+ "nagua": [
+  {
+   "slot": "weapon",
+   "pieces": [
+    {
+     "items": [
+      "Dual macuahuitl"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 70
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "STRENGTH",
+       "threshold": 75
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 50
+      }
+     ],
+     "twoHanded": true
+    },
+    {
+     "items": [
+      "Glacial temotli or sulphur blades"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 55
+      }
+     ],
+     "twoHanded": true
+    },
+    {
+     "items": [
+      "Abyssal whip"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 70
+      }
+     ],
+     "trains": [
+      "ATTACK",
+      "DEFENCE"
+     ]
+    },
+    {
+     "items": [
+      "Saradomin sword"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 70
+      }
+     ],
+     "trains": [
+      "STRENGTH"
+     ],
+     "twoHanded": true
+    },
+    {
+     "items": [
+      "Dragon scimitar"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 60
+      },
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "Monkey Madness I",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "items": [
+      "Rune scimitar"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 40
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Adamant scimitar"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 30
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Mithril scimitar"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 20
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Black scimitar"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 10
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Steel scimitar"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 5
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Iron scimitar"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 1
+      }
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "shield",
+   "pieces": [
+    {
+     "items": [
+      "Dragon defender"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 60
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 60
+      },
+      {
+       "type": "COMBINED_SKILL_LEVEL",
+       "value": "ATTACK,STRENGTH",
+       "threshold": 130
+      }
+     ]
+    },
+    {
+     "items": [
+      "Rune defender"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 40
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      },
+      {
+       "type": "COMBINED_SKILL_LEVEL",
+       "value": "ATTACK,STRENGTH",
+       "threshold": 130
+      }
+     ]
+    },
+    {
+     "items": [
+      "Rune kiteshield"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Adamant kiteshield"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 30
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Mithril kiteshield"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 20
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Black kiteshield"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 10
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Steel kiteshield"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 5
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Iron kiteshield"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 1
+      }
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "head",
+   "pieces": [
+    {
+     "items": [
+      "Blood Moon helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 70
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "STRENGTH",
+       "threshold": 75
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 50
+      }
+     ]
+    },
+    {
+     "items": [
+      "Helm of Neitiznot"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 55
+      },
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "The Fremennik Isles",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "items": [
+      "Berserker helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 45
+      },
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "The Fremennik Trials",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "items": [
+      "Rune full helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Adamant full helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 30
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Mithril full helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 20
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Black full helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 10
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Steel full helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 5
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Iron full helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 1
+      }
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "neck",
+   "pieces": [
+    {
+     "items": [
+      "Amulet of strength"
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "cape",
+   "pieces": [
+    {
+     "items": [
+      "Fire cape"
+     ],
+     "fromCombat": 85
+    },
+    {
+     "items": [
+      "Ardougne cloak 1"
+     ],
+     "needs": [
+      {
+       "type": "DIARY_COMPLETE",
+       "value": "ARDOUGNE_EASY",
+       "threshold": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "body",
+   "pieces": [
+    {
+     "items": [
+      "Blood Moon chestplate"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 70
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "STRENGTH",
+       "threshold": 75
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 50
+      }
+     ]
+    },
+    {
+     "items": [
+      "Fighter torso"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      }
+     ],
+     "fromCombat": 65
+    },
+    {
+     "items": [
+      "Rune platebody"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      },
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "Dragon Slayer I",
+       "threshold": 0
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Rune chainbody"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Adamant platebody"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 30
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Mithril platebody"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 20
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Black platebody"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 10
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Steel platebody"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 5
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Iron platebody"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 1
+      }
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "legs",
+   "pieces": [
+    {
+     "items": [
+      "Blood Moon tassets"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 70
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "STRENGTH",
+       "threshold": 75
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 50
+      }
+     ]
+    },
+    {
+     "items": [
+      "Obsidian platelegs"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 60
+      }
+     ]
+    },
+    {
+     "items": [
+      "Rune platelegs"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Adamant platelegs"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 30
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Mithril platelegs"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 20
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Black platelegs"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 10
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Steel platelegs"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 5
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Iron platelegs"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 1
+      }
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "hands",
+   "pieces": [
+    {
+     "items": [
+      "Barrows gloves"
+     ],
+     "needs": [
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "Recipe for Disaster - Culinaromancer",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "items": [
+      "Combat bracelet"
+     ],
+     "fromCombat": 50
+    }
+   ]
+  },
+  {
+   "slot": "feet",
+   "pieces": [
+    {
+     "items": [
+      "Dragon boots"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 60
+      }
+     ]
+    },
+    {
+     "items": [
+      "Rune boots"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      }
+     ]
+    },
+    {
+     "items": [
+      "Climbing boots"
+     ],
+     "needs": [
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "Death Plateau",
+       "threshold": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "ring",
+   "pieces": [
+    {
+     "items": [
+      "Berserker ring"
+     ],
+     "fromCombat": 85
+    }
+   ]
+  }
+ ],
+ "melee_sets": [
+  {
+   "slot": "weapon",
+   "pieces": [
+    {
+     "items": [
+      "Dual macuahuitl"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 70
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "STRENGTH",
+       "threshold": 75
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 50
+      }
+     ],
+     "twoHanded": true
+    },
+    {
+     "items": [
+      "Toktz-xil-ak"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 60
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 60
+      }
+     ]
+    },
+    {
+     "items": [
+      "Abyssal whip"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 70
+      }
+     ],
+     "trains": [
+      "ATTACK",
+      "DEFENCE"
+     ]
+    },
+    {
+     "items": [
+      "Saradomin sword"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 70
+      }
+     ],
+     "trains": [
+      "STRENGTH"
+     ],
+     "twoHanded": true
+    },
+    {
+     "items": [
+      "Dragon scimitar"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 60
+      },
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "Monkey Madness I",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "items": [
+      "Rune scimitar"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 40
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Adamant scimitar"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 30
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Mithril scimitar"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 20
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Black scimitar"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 10
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Steel scimitar"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 5
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Iron scimitar"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 1
+      }
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "shield",
+   "pieces": [
+    {
+     "items": [
+      "Dragon defender"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 60
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 60
+      },
+      {
+       "type": "COMBINED_SKILL_LEVEL",
+       "value": "ATTACK,STRENGTH",
+       "threshold": 130
+      }
+     ]
+    },
+    {
+     "items": [
+      "Rune defender"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 40
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      },
+      {
+       "type": "COMBINED_SKILL_LEVEL",
+       "value": "ATTACK,STRENGTH",
+       "threshold": 130
+      }
+     ]
+    },
+    {
+     "items": [
+      "Rune kiteshield"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Adamant kiteshield"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 30
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Mithril kiteshield"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 20
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Black kiteshield"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 10
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Steel kiteshield"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 5
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Iron kiteshield"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 1
+      }
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "head",
+   "pieces": [
+    {
+     "items": [
+      "Blood Moon helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 70
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "STRENGTH",
+       "threshold": 75
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 50
+      }
+     ]
+    },
+    {
+     "items": [
+      "Obsidian helmet"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 60
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 60
+      }
+     ]
+    },
+    {
+     "items": [
+      "Helm of Neitiznot"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 55
+      },
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "The Fremennik Isles",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "items": [
+      "Berserker helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 45
+      },
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "The Fremennik Trials",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "items": [
+      "Rune full helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Adamant full helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 30
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Mithril full helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 20
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Black full helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 10
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Steel full helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 5
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Iron full helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 1
+      }
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "neck",
+   "pieces": [
+    {
+     "items": [
+      "Amulet of strength"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 70
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "STRENGTH",
+       "threshold": 75
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 50
+      }
+     ]
+    },
+    {
+     "items": [
+      "Berserker necklace"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 60
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 60
+      }
+     ]
+    },
+    {
+     "items": [
+      "Amulet of strength"
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "cape",
+   "pieces": [
+    {
+     "items": [
+      "Fire cape"
+     ],
+     "fromCombat": 85
+    },
+    {
+     "items": [
+      "Ardougne cloak 1"
+     ],
+     "needs": [
+      {
+       "type": "DIARY_COMPLETE",
+       "value": "ARDOUGNE_EASY",
+       "threshold": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "body",
+   "pieces": [
+    {
+     "items": [
+      "Blood Moon chestplate"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 70
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "STRENGTH",
+       "threshold": 75
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 50
+      }
+     ]
+    },
+    {
+     "items": [
+      "Obsidian platebody"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 60
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 60
+      }
+     ]
+    },
+    {
+     "items": [
+      "Fighter torso"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      }
+     ],
+     "fromCombat": 65
+    },
+    {
+     "items": [
+      "Rune platebody"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      },
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "Dragon Slayer I",
+       "threshold": 0
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Rune chainbody"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Adamant platebody"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 30
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Mithril platebody"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 20
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Black platebody"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 10
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Steel platebody"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 5
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Iron platebody"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 1
+      }
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "legs",
+   "pieces": [
+    {
+     "items": [
+      "Blood Moon tassets"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 70
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "STRENGTH",
+       "threshold": 75
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 50
+      }
+     ]
+    },
+    {
+     "items": [
+      "Obsidian platelegs"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 60
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 60
+      }
+     ]
+    },
+    {
+     "items": [
+      "Obsidian platelegs"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 60
+      }
+     ]
+    },
+    {
+     "items": [
+      "Rune platelegs"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Adamant platelegs"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 30
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Mithril platelegs"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 20
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Black platelegs"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 10
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Steel platelegs"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 5
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Iron platelegs"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 1
+      }
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "hands",
+   "pieces": [
+    {
+     "items": [
+      "Barrows gloves"
+     ],
+     "needs": [
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "Recipe for Disaster - Culinaromancer",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "items": [
+      "Combat bracelet"
+     ],
+     "fromCombat": 50
+    }
+   ]
+  },
+  {
+   "slot": "feet",
+   "pieces": [
+    {
+     "items": [
+      "Dragon boots"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 60
+      }
+     ]
+    },
+    {
+     "items": [
+      "Rune boots"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      }
+     ]
+    },
+    {
+     "items": [
+      "Climbing boots"
+     ],
+     "needs": [
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "Death Plateau",
+       "threshold": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "ring",
+   "pieces": [
+    {
+     "items": [
+      "Berserker ring"
+     ],
+     "fromCombat": 85
+    }
+   ]
+  }
+ ],
+ "monkey_melee": [
+  {
+   "slot": "weapon",
+   "pieces": [
+    {
+     "items": [
+      "Hallowfell"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 75
+      }
+     ],
+     "twoHanded": true
+    },
+    {
+     "items": [
+      "Abyssal whip"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 70
+      }
+     ],
+     "trains": [
+      "ATTACK",
+      "DEFENCE"
+     ]
+    },
+    {
+     "items": [
+      "Saradomin sword"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 70
+      }
+     ],
+     "trains": [
+      "STRENGTH"
+     ],
+     "twoHanded": true
+    },
+    {
+     "items": [
+      "Dragon scimitar"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 60
+      },
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "Monkey Madness I",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "items": [
+      "Rune scimitar"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 40
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Adamant scimitar"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 30
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Mithril scimitar"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 20
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Black scimitar"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 10
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Steel scimitar"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 5
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Iron scimitar"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 1
+      }
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "shield",
+   "pieces": [
+    {
+     "items": [
+      "Dragon defender"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 60
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 60
+      },
+      {
+       "type": "COMBINED_SKILL_LEVEL",
+       "value": "ATTACK,STRENGTH",
+       "threshold": 130
+      }
+     ]
+    },
+    {
+     "items": [
+      "Rune defender"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 40
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      },
+      {
+       "type": "COMBINED_SKILL_LEVEL",
+       "value": "ATTACK,STRENGTH",
+       "threshold": 130
+      }
+     ]
+    },
+    {
+     "items": [
+      "Rune kiteshield"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Adamant kiteshield"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 30
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Mithril kiteshield"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 20
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Black kiteshield"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 10
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Steel kiteshield"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 5
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Iron kiteshield"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 1
+      }
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "head",
+   "pieces": [
+    {
+     "items": [
+      "Helm of Neitiznot"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 55
+      },
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "The Fremennik Isles",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "items": [
+      "Berserker helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 45
+      },
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "The Fremennik Trials",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "items": [
+      "Rune full helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Adamant full helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 30
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Mithril full helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 20
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Black full helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 10
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Steel full helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 5
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Iron full helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 1
+      }
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "neck",
+   "pieces": [
+    {
+     "items": [
+      "Amulet of strength"
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "cape",
+   "pieces": [
+    {
+     "items": [
+      "Fire cape"
+     ],
+     "fromCombat": 85
+    },
+    {
+     "items": [
+      "Ardougne cloak 1"
+     ],
+     "needs": [
+      {
+       "type": "DIARY_COMPLETE",
+       "value": "ARDOUGNE_EASY",
+       "threshold": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "body",
+   "pieces": [
+    {
+     "items": [
+      "Fighter torso"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      }
+     ],
+     "fromCombat": 65
+    },
+    {
+     "items": [
+      "Rune platebody"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      },
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "Dragon Slayer I",
+       "threshold": 0
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Rune chainbody"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Adamant platebody"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 30
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Mithril platebody"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 20
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Black platebody"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 10
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Steel platebody"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 5
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Iron platebody"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 1
+      }
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "legs",
+   "pieces": [
+    {
+     "items": [
+      "Obsidian platelegs"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 60
+      }
+     ]
+    },
+    {
+     "items": [
+      "Rune platelegs"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Adamant platelegs"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 30
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Mithril platelegs"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 20
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Black platelegs"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 10
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Steel platelegs"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 5
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Iron platelegs"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 1
+      }
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "hands",
+   "pieces": [
+    {
+     "items": [
+      "Barrows gloves"
+     ],
+     "needs": [
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "Recipe for Disaster - Culinaromancer",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "items": [
+      "Combat bracelet"
+     ],
+     "fromCombat": 50
+    }
+   ]
+  },
+  {
+   "slot": "feet",
+   "pieces": [
+    {
+     "items": [
+      "Dragon boots"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 60
+      }
+     ]
+    },
+    {
+     "items": [
+      "Rune boots"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      }
+     ]
+    },
+    {
+     "items": [
+      "Climbing boots"
+     ],
+     "needs": [
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "Death Plateau",
+       "threshold": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "ring",
+   "pieces": [
+    {
+     "items": [
+      "Berserker ring"
+     ],
+     "fromCombat": 85
+    }
+   ]
+  },
+  {
+   "slot": "special attack",
+   "pieces": [
+    {
+     "items": [
+      "Crystal halberd"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 70
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "STRENGTH",
+       "threshold": 35
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "AGILITY",
+       "threshold": 50
+      },
+      {
+       "type": "DIARY_COMPLETE",
+       "value": "WESTERN_HARD",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "items": [
+      "Dragon halberd"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 60
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "STRENGTH",
+       "threshold": 30
+      },
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "Regicide",
+       "threshold": 0
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "slayer": [
+  {
+   "slot": "weapon",
+   "pieces": [
+    {
+     "items": [
+      "Abyssal whip"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 70
+      }
+     ],
+     "trains": [
+      "ATTACK",
+      "DEFENCE"
+     ]
+    },
+    {
+     "items": [
+      "Saradomin sword"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 70
+      }
+     ],
+     "trains": [
+      "STRENGTH"
+     ],
+     "twoHanded": true
+    },
+    {
+     "items": [
+      "Dragon scimitar"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 60
+      },
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "Monkey Madness I",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "items": [
+      "Rune scimitar"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 40
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Adamant scimitar"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 30
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Mithril scimitar"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 20
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Black scimitar"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 10
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Steel scimitar"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 5
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Iron scimitar"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 1
+      }
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "shield",
+   "pieces": [
+    {
+     "items": [
+      "Dragon defender"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 60
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 60
+      },
+      {
+       "type": "COMBINED_SKILL_LEVEL",
+       "value": "ATTACK,STRENGTH",
+       "threshold": 130
+      }
+     ]
+    },
+    {
+     "items": [
+      "Rune defender"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 40
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      },
+      {
+       "type": "COMBINED_SKILL_LEVEL",
+       "value": "ATTACK,STRENGTH",
+       "threshold": 130
+      }
+     ]
+    },
+    {
+     "items": [
+      "Rune kiteshield"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Adamant kiteshield"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 30
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Mithril kiteshield"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 20
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Black kiteshield"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 10
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Steel kiteshield"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 5
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Iron kiteshield"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 1
+      }
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "head",
+   "pieces": [
+    {
+     "items": [
+      "Slayer helmet or black mask"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "STRENGTH",
+       "threshold": 20
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 10
+      }
+     ],
+     "fromCombat": 40
+    },
+    {
+     "items": [
+      "Helm of Neitiznot"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 55
+      },
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "The Fremennik Isles",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "items": [
+      "Berserker helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 45
+      },
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "The Fremennik Trials",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "items": [
+      "Rune full helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Adamant full helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 30
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Mithril full helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 20
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Black full helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 10
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Steel full helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 5
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Iron full helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 1
+      }
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "neck",
+   "pieces": [
+    {
+     "items": [
+      "Amulet of strength"
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "cape",
+   "pieces": [
+    {
+     "items": [
+      "Fire cape"
+     ],
+     "fromCombat": 85
+    },
+    {
+     "items": [
+      "Ardougne cloak 1"
+     ],
+     "needs": [
+      {
+       "type": "DIARY_COMPLETE",
+       "value": "ARDOUGNE_EASY",
+       "threshold": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "body",
+   "pieces": [
+    {
+     "items": [
+      "Fighter torso"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      }
+     ],
+     "fromCombat": 65
+    },
+    {
+     "items": [
+      "Rune platebody"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      },
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "Dragon Slayer I",
+       "threshold": 0
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Rune chainbody"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Adamant platebody"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 30
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Mithril platebody"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 20
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Black platebody"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 10
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Steel platebody"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 5
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Iron platebody"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 1
+      }
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "legs",
+   "pieces": [
+    {
+     "items": [
+      "Obsidian platelegs"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 60
+      }
+     ]
+    },
+    {
+     "items": [
+      "Rune platelegs"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Adamant platelegs"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 30
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Mithril platelegs"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 20
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Black platelegs"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 10
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Steel platelegs"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 5
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Iron platelegs"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 1
+      }
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "hands",
+   "pieces": [
+    {
+     "items": [
+      "Barrows gloves"
+     ],
+     "needs": [
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "Recipe for Disaster - Culinaromancer",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "items": [
+      "Combat bracelet"
+     ],
+     "fromCombat": 50
+    }
+   ]
+  },
+  {
+   "slot": "feet",
+   "pieces": [
+    {
+     "items": [
+      "Dragon boots"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 60
+      }
+     ]
+    },
+    {
+     "items": [
+      "Rune boots"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      }
+     ]
+    },
+    {
+     "items": [
+      "Climbing boots"
+     ],
+     "needs": [
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "Death Plateau",
+       "threshold": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "ring",
+   "pieces": [
+    {
+     "items": [
+      "Berserker ring"
+     ],
+     "fromCombat": 85
+    }
+   ]
+  }
+ ],
+ "ranged": [
+  {
+   "slot": "weapon",
+   "pieces": [
+    {
+     "items": [
+      "Adamant darts"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 70
+      }
+     ]
+    },
+    {
+     "items": [
+      "Rune crossbow",
+      "Ruby bolts (e)"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 61
+      }
+     ]
+    },
+    {
+     "items": [
+      "Adamant crossbow",
+      "Ruby bolts (e)"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 46
+      }
+     ]
+    },
+    {
+     "items": [
+      "Adamant darts"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "items": [
+      "Maple shortbow",
+      "Adamant arrows"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 30
+      }
+     ],
+     "twoHanded": true,
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Willow shortbow",
+      "Mithril arrows"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 20
+      }
+     ],
+     "twoHanded": true,
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Oak shortbow",
+      "Steel arrows"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 5
+      }
+     ],
+     "twoHanded": true,
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Shortbow",
+      "Iron arrows"
+     ],
+     "twoHanded": true,
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "head",
+   "pieces": [
+    {
+     "items": [
+      "Archer helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 45
+      },
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "The Fremennik Trials",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "items": [
+      "Coif"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 20
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Leather cowl"
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "neck",
+   "pieces": [
+    {
+     "items": [
+      "Amulet of glory"
+     ]
+    },
+    {
+     "items": [
+      "Amulet of power"
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "cape",
+   "pieces": [
+    {
+     "items": [
+      "Ava's assembler"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 70
+      },
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "Dragon Slayer II",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "items": [
+      "Ava's accumulator"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 50
+      },
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "Animal Magnetism",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "items": [
+      "Ava's attractor"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 30
+      },
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "Animal Magnetism",
+       "threshold": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "body",
+   "pieces": [
+    {
+     "items": [
+      "Black d'hide body"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 70
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      }
+     ]
+    },
+    {
+     "items": [
+      "Red d'hide body"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 60
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      }
+     ]
+    },
+    {
+     "items": [
+      "Blue d'hide body"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 50
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      }
+     ]
+    },
+    {
+     "items": [
+      "Green d'hide body"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 40
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      },
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "Dragon Slayer I",
+       "threshold": 0
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Studded body"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 20
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 20
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Leather body"
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "legs",
+   "pieces": [
+    {
+     "items": [
+      "Black d'hide chaps"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 70
+      }
+     ]
+    },
+    {
+     "items": [
+      "Red d'hide chaps"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 60
+      }
+     ]
+    },
+    {
+     "items": [
+      "Blue d'hide chaps"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 50
+      }
+     ]
+    },
+    {
+     "items": [
+      "Green d'hide chaps"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 40
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Studded chaps"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 20
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Leather chaps"
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "hands",
+   "pieces": [
+    {
+     "items": [
+      "Barrows gloves"
+     ],
+     "needs": [
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "Recipe for Disaster - Culinaromancer",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "items": [
+      "Black d'hide vambraces"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 70
+      }
+     ]
+    },
+    {
+     "items": [
+      "Red d'hide vambraces"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 60
+      }
+     ]
+    },
+    {
+     "items": [
+      "Blue d'hide vambraces"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 50
+      }
+     ]
+    },
+    {
+     "items": [
+      "Green d'hide vambraces"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 40
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Leather vambraces"
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "feet",
+   "pieces": [
+    {
+     "items": [
+      "Snakeskin boots"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 30
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "items": [
+      "Leather boots"
+     ],
+     "freeToPlay": true
+    }
+   ]
+  }
+ ],
+ "chinning": [
+  {
+   "slot": "weapon",
+   "pieces": [
+    {
+     "items": [
+      "Black chinchompa"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 65
+      }
+     ]
+    },
+    {
+     "items": [
+      "Red chinchompa"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 55
+      }
+     ]
+    },
+    {
+     "items": [
+      "Chinchompa"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 45
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "head",
+   "pieces": [
+    {
+     "items": [
+      "Void ranger helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "STRENGTH",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "HITPOINTS",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "MAGIC",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "PRAYER",
+       "threshold": 22
+      }
+     ],
+     "fromCombat": 80
+    },
+    {
+     "items": [
+      "Archer helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 45
+      },
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "The Fremennik Trials",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "items": [
+      "Coif"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 20
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Leather cowl"
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "neck",
+   "pieces": [
+    {
+     "items": [
+      "Amulet of glory"
+     ]
+    },
+    {
+     "items": [
+      "Amulet of power"
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "cape",
+   "pieces": [
+    {
+     "items": [
+      "Ava's assembler"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 70
+      },
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "Dragon Slayer II",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "items": [
+      "Ava's accumulator"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 50
+      },
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "Animal Magnetism",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "items": [
+      "Ava's attractor"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 30
+      },
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "Animal Magnetism",
+       "threshold": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "body",
+   "pieces": [
+    {
+     "items": [
+      "Void knight top"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "STRENGTH",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "HITPOINTS",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "MAGIC",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "PRAYER",
+       "threshold": 22
+      }
+     ],
+     "fromCombat": 80
+    },
+    {
+     "items": [
+      "Black d'hide body"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 70
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      }
+     ]
+    },
+    {
+     "items": [
+      "Red d'hide body"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 60
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      }
+     ]
+    },
+    {
+     "items": [
+      "Blue d'hide body"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 50
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      }
+     ]
+    },
+    {
+     "items": [
+      "Green d'hide body"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 40
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      },
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "Dragon Slayer I",
+       "threshold": 0
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Studded body"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 20
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 20
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Leather body"
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "legs",
+   "pieces": [
+    {
+     "items": [
+      "Void knight robe"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "STRENGTH",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "HITPOINTS",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "MAGIC",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "PRAYER",
+       "threshold": 22
+      }
+     ],
+     "fromCombat": 80
+    },
+    {
+     "items": [
+      "Black d'hide chaps"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 70
+      }
+     ]
+    },
+    {
+     "items": [
+      "Red d'hide chaps"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 60
+      }
+     ]
+    },
+    {
+     "items": [
+      "Blue d'hide chaps"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 50
+      }
+     ]
+    },
+    {
+     "items": [
+      "Green d'hide chaps"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 40
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Studded chaps"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 20
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Leather chaps"
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "hands",
+   "pieces": [
+    {
+     "items": [
+      "Void knight gloves"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "STRENGTH",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "HITPOINTS",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "MAGIC",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "PRAYER",
+       "threshold": 22
+      }
+     ],
+     "fromCombat": 80
+    },
+    {
+     "items": [
+      "Barrows gloves"
+     ],
+     "needs": [
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "Recipe for Disaster - Culinaromancer",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "items": [
+      "Black d'hide vambraces"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 70
+      }
+     ]
+    },
+    {
+     "items": [
+      "Red d'hide vambraces"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 60
+      }
+     ]
+    },
+    {
+     "items": [
+      "Blue d'hide vambraces"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 50
+      }
+     ]
+    },
+    {
+     "items": [
+      "Green d'hide vambraces"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 40
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Leather vambraces"
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "feet",
+   "pieces": [
+    {
+     "items": [
+      "Snakeskin boots"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 30
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "items": [
+      "Leather boots"
+     ],
+     "freeToPlay": true
+    }
+   ]
+  }
+ ],
+ "venator": [
+  {
+   "slot": "weapon",
+   "pieces": [
+    {
+     "items": [
+      "Venator bow",
+      "Amethyst arrows"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 80
+      }
+     ],
+     "twoHanded": true
+    }
+   ]
+  },
+  {
+   "slot": "head",
+   "pieces": [
+    {
+     "items": [
+      "Void ranger helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "STRENGTH",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "HITPOINTS",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "MAGIC",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "PRAYER",
+       "threshold": 22
+      }
+     ],
+     "fromCombat": 80
+    },
+    {
+     "items": [
+      "Archer helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 45
+      },
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "The Fremennik Trials",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "items": [
+      "Coif"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 20
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Leather cowl"
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "neck",
+   "pieces": [
+    {
+     "items": [
+      "Amulet of glory"
+     ]
+    },
+    {
+     "items": [
+      "Amulet of power"
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "cape",
+   "pieces": [
+    {
+     "items": [
+      "Ava's assembler"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 70
+      },
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "Dragon Slayer II",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "items": [
+      "Ava's accumulator"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 50
+      },
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "Animal Magnetism",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "items": [
+      "Ava's attractor"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 30
+      },
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "Animal Magnetism",
+       "threshold": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "body",
+   "pieces": [
+    {
+     "items": [
+      "Void knight top"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "STRENGTH",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "HITPOINTS",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "MAGIC",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "PRAYER",
+       "threshold": 22
+      }
+     ],
+     "fromCombat": 80
+    },
+    {
+     "items": [
+      "Black d'hide body"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 70
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      }
+     ]
+    },
+    {
+     "items": [
+      "Red d'hide body"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 60
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      }
+     ]
+    },
+    {
+     "items": [
+      "Blue d'hide body"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 50
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      }
+     ]
+    },
+    {
+     "items": [
+      "Green d'hide body"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 40
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      },
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "Dragon Slayer I",
+       "threshold": 0
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Studded body"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 20
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 20
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Leather body"
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "legs",
+   "pieces": [
+    {
+     "items": [
+      "Void knight robe"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "STRENGTH",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "HITPOINTS",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "MAGIC",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "PRAYER",
+       "threshold": 22
+      }
+     ],
+     "fromCombat": 80
+    },
+    {
+     "items": [
+      "Black d'hide chaps"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 70
+      }
+     ]
+    },
+    {
+     "items": [
+      "Red d'hide chaps"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 60
+      }
+     ]
+    },
+    {
+     "items": [
+      "Blue d'hide chaps"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 50
+      }
+     ]
+    },
+    {
+     "items": [
+      "Green d'hide chaps"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 40
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Studded chaps"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 20
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Leather chaps"
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "hands",
+   "pieces": [
+    {
+     "items": [
+      "Void knight gloves"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "STRENGTH",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "HITPOINTS",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "MAGIC",
+       "threshold": 42
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "PRAYER",
+       "threshold": 22
+      }
+     ],
+     "fromCombat": 80
+    },
+    {
+     "items": [
+      "Barrows gloves"
+     ],
+     "needs": [
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "Recipe for Disaster - Culinaromancer",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "items": [
+      "Black d'hide vambraces"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 70
+      }
+     ]
+    },
+    {
+     "items": [
+      "Red d'hide vambraces"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 60
+      }
+     ]
+    },
+    {
+     "items": [
+      "Blue d'hide vambraces"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 50
+      }
+     ]
+    },
+    {
+     "items": [
+      "Green d'hide vambraces"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 40
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Leather vambraces"
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "feet",
+   "pieces": [
+    {
+     "items": [
+      "Snakeskin boots"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 30
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "items": [
+      "Leather boots"
+     ],
+     "freeToPlay": true
+    }
+   ]
+  }
+ ],
+ "magic": [
+  {
+   "slot": "weapon",
+   "pieces": [
+    {
+     "items": [
+      "Smoke battlestaff"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 30
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "MAGIC",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "items": [
+      "Staff of fire"
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "head",
+   "pieces": [
+    {
+     "items": [
+      "Xerician hat"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 10
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "MAGIC",
+       "threshold": 20
+      }
+     ]
+    },
+    {
+     "items": [
+      "Blue wizard hat"
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "neck",
+   "pieces": [
+    {
+     "items": [
+      "Amulet of magic"
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "body",
+   "pieces": [
+    {
+     "items": [
+      "Xerician top"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 10
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "MAGIC",
+       "threshold": 20
+      }
+     ]
+    },
+    {
+     "items": [
+      "Blue wizard robe"
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "legs",
+   "pieces": [
+    {
+     "items": [
+      "Xerician robe"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 10
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "MAGIC",
+       "threshold": 20
+      }
+     ]
+    },
+    {
+     "items": [
+      "Zamorak monk bottom"
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "feet",
+   "pieces": [
+    {
+     "items": [
+      "Wizard boots"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "MAGIC",
+       "threshold": 20
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "burst": [
+  {
+   "slot": "weapon",
+   "pieces": [
+    {
+     "items": [
+      "Blue Moon spear"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 70
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "MAGIC",
+       "threshold": 75
+      }
+     ],
+     "twoHanded": true
+    },
+    {
+     "items": [
+      "Ancient staff"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 50
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "MAGIC",
+       "threshold": 50
+      },
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "Desert Treasure I",
+       "threshold": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "shield",
+   "pieces": [
+    {
+     "items": [
+      "Mage's book"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "MAGIC",
+       "threshold": 60
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "head",
+   "pieces": [
+    {
+     "items": [
+      "Ahrim's hood"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 70
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "MAGIC",
+       "threshold": 70
+      }
+     ]
+    },
+    {
+     "items": [
+      "Dagon'hai hat"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "MAGIC",
+       "threshold": 70
+      }
+     ]
+    },
+    {
+     "items": [
+      "Mystic hat"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 20
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "MAGIC",
+       "threshold": 40
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "neck",
+   "pieces": [
+    {
+     "items": [
+      "Occult necklace"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "MAGIC",
+       "threshold": 70
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "cape",
+   "pieces": [
+    {
+     "items": [
+      "Imbued Saradomin cape"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "MAGIC",
+       "threshold": 75
+      },
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "Mage Arena II",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "items": [
+      "Saradomin cape"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "MAGIC",
+       "threshold": 60
+      },
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "Mage Arena I",
+       "threshold": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "body",
+   "pieces": [
+    {
+     "items": [
+      "Ahrim's robetop"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 70
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "MAGIC",
+       "threshold": 70
+      }
+     ]
+    },
+    {
+     "items": [
+      "Dagon'hai robe top"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "MAGIC",
+       "threshold": 70
+      }
+     ]
+    },
+    {
+     "items": [
+      "Mystic robe top"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 20
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "MAGIC",
+       "threshold": 40
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "legs",
+   "pieces": [
+    {
+     "items": [
+      "Ahrim's robeskirt"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 70
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "MAGIC",
+       "threshold": 70
+      }
+     ]
+    },
+    {
+     "items": [
+      "Dagon'hai robe bottom"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "MAGIC",
+       "threshold": 70
+      }
+     ]
+    },
+    {
+     "items": [
+      "Mystic robe bottom"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 20
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "MAGIC",
+       "threshold": 40
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "hands",
+   "pieces": [
+    {
+     "items": [
+      "Barrows gloves"
+     ],
+     "needs": [
+      {
+       "type": "QUEST_COMPLETE",
+       "value": "Recipe for Disaster - Culinaromancer",
+       "threshold": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "feet",
+   "pieces": [
+    {
+     "items": [
+      "Infinity boots"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 25
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "MAGIC",
+       "threshold": 50
+      }
+     ]
+    },
+    {
+     "items": [
+      "Mystic boots"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 20
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "MAGIC",
+       "threshold": 40
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "bandits": [
+  {
+   "slot": "weapon",
+   "pieces": [
+    {
+     "items": [
+      "Accursed sceptre"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "MAGIC",
+       "threshold": 70
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "head",
+   "pieces": [
+    {
+     "items": [
+      "Zamorak mitre"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "MAGIC",
+       "threshold": 40
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "PRAYER",
+       "threshold": 40
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "neck",
+   "pieces": [
+    {
+     "items": [
+      "Occult necklace"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "MAGIC",
+       "threshold": 70
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "cape",
+   "pieces": [
+    {
+     "items": [
+      "Ardougne cloak 1"
+     ],
+     "needs": [
+      {
+       "type": "DIARY_COMPLETE",
+       "value": "ARDOUGNE_EASY",
+       "threshold": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "body",
+   "pieces": [
+    {
+     "items": [
+      "Black d'hide body"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 70
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 40
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "legs",
+   "pieces": [
+    {
+     "items": [
+      "Black d'hide chaps"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 70
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "splash": [
+  {
+   "slot": "weapon",
+   "pieces": [
+    {
+     "items": [
+      "Mud battlestaff"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "ATTACK",
+       "threshold": 30
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "MAGIC",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "items": [
+      "Staff of air"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "shield",
+   "pieces": [
+    {
+     "items": [
+      "Adamant kiteshield"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 30
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Mithril kiteshield"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 20
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Black kiteshield"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 10
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Steel kiteshield"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 5
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Iron kiteshield"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 1
+      }
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "head",
+   "pieces": [
+    {
+     "items": [
+      "Adamant full helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 30
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Mithril full helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 20
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Black full helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 10
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Steel full helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 5
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Iron full helm"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 1
+      }
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "body",
+   "pieces": [
+    {
+     "items": [
+      "Adamant platebody"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 30
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Mithril platebody"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 20
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Black platebody"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 10
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Steel platebody"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 5
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Iron platebody"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 1
+      }
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "legs",
+   "pieces": [
+    {
+     "items": [
+      "Adamant platelegs"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 30
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Mithril platelegs"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 20
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Black platelegs"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 10
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Steel platelegs"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 5
+      }
+     ],
+     "freeToPlay": true
+    },
+    {
+     "items": [
+      "Iron platelegs"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 1
+      }
+     ],
+     "freeToPlay": true
+    }
+   ]
+  },
+  {
+   "slot": "feet",
+   "pieces": [
+    {
+     "items": [
+      "Snakeskin boots"
+     ],
+     "needs": [
+      {
+       "type": "SKILL_LEVEL",
+       "value": "RANGED",
+       "threshold": 30
+      },
+      {
+       "type": "SKILL_LEVEL",
+       "value": "DEFENCE",
+       "threshold": 30
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "fire_staff": [
+  {
+   "slot": "weapon",
+   "pieces": [
+    {
+     "items": [
+      "Staff of fire"
+     ],
+     "freeToPlay": true
+    }
+   ]
+  }
+ ]
+}

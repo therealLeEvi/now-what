@@ -68,6 +68,10 @@ public class IconCoverage
 			List<String> entries = new ArrayList<>();
 			entries.addAll(method.getGear());
 			entries.addAll(method.getSupplies());
+			for (com.nowwhat.model.KitSlot slot : method.getKitSlots())
+			{
+				slot.getPieces().forEach(piece -> entries.addAll(piece.getItems()));
+			}
 			// The shopping list goes through the same parser and the same icon
 			// row, so a consumable that resolves to nothing would quietly print
 			// as words where the count was meant to sit under a picture.

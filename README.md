@@ -55,7 +55,8 @@ the gear and supplies for it, rendered as item icons rather than a list of
 names, and a goal that is only a *reason* to go somewhere inherits that
 somewhere's kit. Planning "Pet snakeling" gives you Zulrah's setup; planning an
 Ancestral robe top gives you the Chambers of Xeric's; planning 99 Firemaking
-gives you Wintertodt's warm clothing.
+gives you Wintertodt's warm clothing. Combat training names the best gear you
+can wear at the level a step starts from, and what the next upgrade takes.
 
 **And which of it is already yours.** A loadout opens on *What you own*: the
 best item you have for each slot, out of everything the setups list, from your
@@ -127,7 +128,7 @@ see instead. A screenshot of the sidebar is welcome.
 
 The plugin ships its own content database rather than calling anything at
 runtime: **443 activities**, including every quest RuneLite tracks and every
-boss on the wiki's boss list, **246 training methods across 24 skills** and
+boss on the wiki's boss list, **265 training methods across 24 skills** and
 **562 item sources**. Everything ships inside the plugin, nothing is downloaded,
 and it makes no network requests of its own. Prices come from the client's own
 price list, and kill counts from what RuneLite's Chat Commands plugin has

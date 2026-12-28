@@ -249,6 +249,10 @@ public class TrainingMethod
 	 */
 	private java.util.List<String> gear;
 	private java.util.List<String> supplies;
+	/** A kits.json id: what to wear, by what the player can use. Null when nothing is recorded. */
+	private String kit;
+	/** The kit itself, found by its id when the database loads. */
+	private transient java.util.List<KitSlot> kitSlots;
 	/**
 	 * An activity id to take the kit from, for a method that <i>is</i> an
 	 * activity the database already describes.
@@ -365,6 +369,22 @@ public class TrainingMethod
 	public java.util.List<String> getSupplies()
 	{
 		return supplies == null ? java.util.Collections.emptyList() : supplies;
+	}
+
+	public String getKit()
+	{
+		return kit;
+	}
+
+	/** Never null - empty for a method with no kit of its own. */
+	public java.util.List<KitSlot> getKitSlots()
+	{
+		return kitSlots == null ? java.util.Collections.emptyList() : kitSlots;
+	}
+
+	public void setKitSlots(java.util.List<KitSlot> kitSlots)
+	{
+		this.kitSlots = kitSlots;
 	}
 
 	/** Takes the gear recorded on the lowest bracket of the same method. */

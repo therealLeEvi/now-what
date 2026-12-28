@@ -525,7 +525,12 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Magic_training",
     "freeToPlay": true,
     "notes": "Witch's Potion and Imp Catcher take you from 1 to 10 between them. Otherwise cast your strongest strike spell on the cows around Lumbridge, or on sand crabs.",
-    "attention": "ORDINARY"
+    "attention": "ORDINARY",
+    "kit": "magic",
+    "supplies": [
+      "Mind rune",
+      "Air rune"
+    ]
   },
   {
     "skill": "MAGIC",
@@ -543,18 +548,20 @@
       }
     ],
     "freeToPlay": true,
-    "attention": "ORDINARY"
+    "attention": "ORDINARY",
+    "kit": "fire_staff"
   },
   {
     "skill": "MAGIC",
     "minLevel": 43,
     "maxLevel": 55,
     "name": "Superheat Item",
-    "xpPerHour": 97000,
+    "xpPerHour": 95000,
     "notes": "Gives Smithing xp at the same time, but you pay for the ore",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Magic_training",
     "freeToPlay": true,
-    "attention": "ORDINARY"
+    "attention": "ORDINARY",
+    "kit": "fire_staff"
   },
   {
     "skill": "MAGIC",
@@ -564,7 +571,13 @@
     "xpPerHour": 144000,
     "notes": "Alch between teleports; profitable and needs no combat",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Magic_training",
-    "attention": "ORDINARY"
+    "attention": "ORDINARY",
+    "kit": "fire_staff",
+    "supplies": [
+      "Law rune",
+      "Air rune",
+      "Nature rune"
+    ]
   },
   {
     "skill": "MAGIC",
@@ -582,15 +595,16 @@
       }
     ],
     "freeToPlay": true,
-    "attention": "ORDINARY"
+    "attention": "ORDINARY",
+    "kit": "fire_staff"
   },
   {
     "skill": "MAGIC",
     "minLevel": 70,
-    "maxLevel": 99,
+    "maxLevel": 94,
     "name": "Ice Bursting maniacal monkeys",
     "xpPerHour": 310000,
-    "notes": "Roughly 400k once Ice Barrage unlocks at 94",
+    "notes": "Use Ice Barrage from 94",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Magic_training",
     "requirements": [
       {
@@ -602,34 +616,31 @@
         "value": "Desert Treasure I"
       }
     ],
-    "attention": "DEMANDING"
-  },
-  {
-    "skill": "MAGIC",
-    "minLevel": 70,
-    "maxLevel": 99,
-    "name": "Ice Bursting zombie pirates",
-    "xpPerHour": 330000,
-    "notes": "As fast as maniacal monkeys and it pays for itself, but you are a target the whole time.",
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Magic_training",
-    "risk": "PVP",
-    "requirements": [
-      {
-        "type": "QUEST_COMPLETE",
-        "value": "Desert Treasure I"
-      }
-    ],
-    "attention": "DEMANDING"
+    "attention": "DEMANDING",
+    "kit": "burst",
+    "supplies": [
+      "Water rune",
+      "Death rune",
+      "Chaos rune",
+      "Prayer potions",
+      "Bullseye lantern, because the cave is dark"
+    ]
   },
   {
     "skill": "MAGIC",
     "minLevel": 80,
     "maxLevel": 99,
     "name": "Stun-alching",
-    "xpPerHour": 256000,
-    "notes": "Fastest non-combat Magic, at a punishing click rate",
+    "xpPerHour": 184000,
+    "notes": "High alchemy and Stun in turn on something that cannot reach you. The armour is there to make Stun miss, so you can keep casting it.",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Magic_training",
-    "attention": "DEMANDING"
+    "attention": "DEMANDING",
+    "kit": "splash",
+    "supplies": [
+      "Soul rune",
+      "Fire rune",
+      "Nature rune"
+    ]
   },
   {
     "skill": "MAGIC",
@@ -658,6 +669,56 @@
       }
     ],
     "attention": "AFK"
+  },
+  {
+    "skill": "MAGIC",
+    "minLevel": 94,
+    "maxLevel": 99,
+    "name": "Ice Bursting maniacal monkeys",
+    "xpPerHour": 400000,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Magic_training",
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Monkey Madness II"
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Desert Treasure I"
+      }
+    ],
+    "attention": "DEMANDING",
+    "kit": "burst",
+    "supplies": [
+      "Water rune",
+      "Death rune",
+      "Chaos rune",
+      "Prayer potions",
+      "Bullseye lantern, because the cave is dark"
+    ]
+  },
+  {
+    "skill": "MAGIC",
+    "minLevel": 94,
+    "maxLevel": 99,
+    "name": "Ice Barraging bandits (Wilderness)",
+    "xpPerHour": 300000,
+    "notes": "On the lava bridge at the Bandit Camp. It pays for itself, but other players can attack you.",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Magic_training",
+    "risk": "PVP",
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Desert Treasure I"
+      }
+    ],
+    "attention": "DEMANDING",
+    "kit": "bandits",
+    "supplies": [
+      "Blighted ancient ice sack",
+      "Looting bag",
+      "Burning amulet"
+    ]
   },
   {
     "skill": "SMITHING",
@@ -798,7 +859,8 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Free-to-play_Ranged_training",
     "attention": "ORDINARY",
     "freeOnly": true,
-    "freeToPlay": true
+    "freeToPlay": true,
+    "kit": "ranged"
   },
   {
     "skill": "RANGED",
@@ -814,7 +876,13 @@
         "value": "Dwarf Cannon"
       }
     ],
-    "attention": "ORDINARY"
+    "attention": "ORDINARY",
+    "kit": "ranged",
+    "supplies": [
+      "Cannon base, stand, barrels and furnace",
+      "Steel cannonballs",
+      "Ranging potions"
+    ]
   },
   {
     "skill": "RANGED",
@@ -830,7 +898,11 @@
         "value": "Children of the Sun"
       }
     ],
-    "attention": "AFK"
+    "attention": "AFK",
+    "kit": "ranged",
+    "supplies": [
+      "Ranging potions"
+    ]
   },
   {
     "skill": "RANGED",
@@ -842,7 +914,8 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Free-to-play_Ranged_training",
     "attention": "ORDINARY",
     "freeOnly": true,
-    "freeToPlay": true
+    "freeToPlay": true,
+    "kit": "ranged"
   },
   {
     "skill": "RANGED",
@@ -852,7 +925,14 @@
     "xpPerHour": 290000,
     "notes": "Requires Monkey Madness II chapter II; chins are consumed, so this is expensive",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Ranged_training",
-    "attention": "DEMANDING"
+    "attention": "DEMANDING",
+    "kit": "chinning",
+    "supplies": [
+      "Ranging potions",
+      "Prayer potions",
+      "Bullseye lantern, because the cave is dark",
+      "Karamjan monkey greegree, until Monkey Madness II is finished"
+    ]
   },
   {
     "skill": "RANGED",
@@ -862,7 +942,14 @@
     "xpPerHour": 430000,
     "notes": "Expensive — budget for the chins before you start",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Ranged_training",
-    "attention": "DEMANDING"
+    "attention": "DEMANDING",
+    "kit": "chinning",
+    "supplies": [
+      "Ranging potions",
+      "Prayer potions",
+      "Bullseye lantern, because the cave is dark",
+      "Karamjan monkey greegree, until Monkey Madness II is finished"
+    ]
   },
   {
     "skill": "RANGED",
@@ -874,7 +961,8 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Free-to-play_Ranged_training",
     "attention": "ORDINARY",
     "freeOnly": true,
-    "freeToPlay": true
+    "freeToPlay": true,
+    "kit": "ranged"
   },
   {
     "skill": "RANGED",
@@ -884,17 +972,30 @@
     "xpPerHour": 690000,
     "notes": "The fastest Ranged xp there is, priced accordingly. Near 1M/hr at 99 with Rigour and void.",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Ranged_training",
-    "attention": "DEMANDING"
+    "attention": "DEMANDING",
+    "kit": "chinning",
+    "supplies": [
+      "Ranging potions",
+      "Prayer potions",
+      "Bullseye lantern, because the cave is dark",
+      "Karamjan monkey greegree, until Monkey Madness II is finished"
+    ]
   },
   {
     "skill": "RANGED",
-    "minLevel": 70,
+    "minLevel": 80,
     "maxLevel": 99,
     "name": "Nightmare Zone (venator bow)",
     "xpPerHour": 140000,
     "notes": "Largely AFK, and a fraction of the cost of chinning",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Nightmare_Zone",
-    "attention": "AFK"
+    "attention": "AFK",
+    "kit": "venator",
+    "supplies": [
+      "Super ranging potion",
+      "Overload and absorption potions, bought with the points you earn there",
+      "Prayer potions, for the first games"
+    ]
   },
   {
     "skill": "RANGED",
@@ -904,7 +1005,14 @@
     "xpPerHour": 140000,
     "notes": "Cheaper alternative to chins at the same spot",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Ranged_training",
-    "attention": "ORDINARY"
+    "attention": "ORDINARY",
+    "kit": "venator",
+    "supplies": [
+      "Ranging potions",
+      "Prayer potions",
+      "Bullseye lantern, because the cave is dark",
+      "Karamjan monkey greegree, until Monkey Madness II is finished"
+    ]
   },
   {
     "skill": "MINING",
@@ -920,7 +1028,7 @@
   {
     "skill": "MINING",
     "minLevel": 15,
-    "maxLevel": 45,
+    "maxLevel": 60,
     "name": "Iron ore (power mining)",
     "xpPerHour": 45000,
     "notes": "Drop the ore rather than banking it; Varrock armour helps",
@@ -934,16 +1042,16 @@
     "maxLevel": 99,
     "name": "Motherlode Mine",
     "xpPerHour": 35000,
-    "notes": "Low attention, and pays in nuggets and Prospector pieces. Reaches ~62k with upgrades.",
+    "notes": "Low attention, and pays in nuggets and Prospector pieces. About 52k at 90 with every upgrade.",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Motherlode_Mine",
     "attention": "AFK"
   },
   {
     "skill": "MINING",
     "minLevel": 40,
-    "maxLevel": 99,
+    "maxLevel": 50,
     "name": "Gem rocks (Shilo Village)",
-    "xpPerHour": 46000,
+    "xpPerHour": 40000,
     "notes": "Requires the medium Karamja diary; the gems are worth real money",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Mining_training",
     "attention": "ORDINARY"
@@ -951,9 +1059,9 @@
   {
     "skill": "MINING",
     "minLevel": 41,
-    "maxLevel": 99,
+    "maxLevel": 60,
     "name": "Calcified rocks (Cam Torum)",
-    "xpPerHour": 40000,
+    "xpPerHour": 23500,
     "notes": "In Cam Torum. Gives blessed bone shards for Prayer instead of ore.",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Calcified_rocks",
     "requirements": [
@@ -967,9 +1075,9 @@
   {
     "skill": "MINING",
     "minLevel": 45,
-    "maxLevel": 99,
+    "maxLevel": 55,
     "name": "3-tick granite power-mining",
-    "xpPerHour": 120000,
+    "xpPerHour": 87000,
     "notes": "Requires precise drop-and-reclick timing every game tick; very click intensive",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Mining_training",
     "intensity": "TICK_MANIPULATION"
@@ -988,23 +1096,134 @@
   },
   {
     "skill": "MINING",
+    "minLevel": 50,
+    "maxLevel": 60,
+    "name": "Gem rocks (Shilo Village)",
+    "xpPerHour": 46000,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Mining_training",
+    "attention": "ORDINARY"
+  },
+  {
+    "skill": "MINING",
+    "minLevel": 55,
+    "maxLevel": 65,
+    "name": "3-tick granite power-mining",
+    "xpPerHour": 95000,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Mining_training",
+    "intensity": "TICK_MANIPULATION"
+  },
+  {
+    "skill": "MINING",
+    "minLevel": 60,
+    "maxLevel": 70,
+    "name": "Gem rocks (Shilo Village)",
+    "xpPerHour": 52000,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Mining_training",
+    "attention": "ORDINARY"
+  },
+  {
+    "skill": "MINING",
+    "minLevel": 60,
+    "maxLevel": 70,
+    "name": "Calcified rocks (Cam Torum)",
+    "xpPerHour": 27000,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Calcified_rocks",
+    "requirements": [
+      {
+        "type": "QUEST_STARTED",
+        "value": "Perilous Moons"
+      }
+    ],
+    "attention": "AFK"
+  },
+  {
+    "skill": "MINING",
+    "minLevel": 60,
+    "maxLevel": 99,
+    "name": "Iron ore (Mining Guild)",
+    "xpPerHour": 70000,
+    "notes": "The rocks in the members' part come back twice as fast, so drop the ore and keep swinging",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Mining_training",
+    "attention": "DEMANDING"
+  },
+  {
+    "skill": "MINING",
+    "minLevel": 60,
+    "maxLevel": 99,
+    "name": "Lead rocks (power mining)",
+    "xpPerHour": null,
+    "notes": "On The Onyx Crest. Buy superior mining gloves in the Mining Guild first: with them three rocks never run out. Up to 90-100k an hour with the best mining gear.",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Mining_training",
+    "requirements": [
+      {
+        "type": "SKILL_LEVEL",
+        "value": "SAILING",
+        "threshold": 47
+      }
+    ],
+    "attention": "DEMANDING"
+  },
+  {
+    "skill": "MINING",
     "minLevel": 60,
     "maxLevel": 99,
     "name": "Crashed stars",
-    "xpPerHour": 26000,
+    "xpPerHour": 24900,
     "notes": "Very low effort; stardust charges the celestial ring",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Mining_training",
     "attention": "AFK"
   },
   {
     "skill": "MINING",
+    "minLevel": 65,
+    "maxLevel": 75,
+    "name": "3-tick granite power-mining",
+    "xpPerHour": 103000,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Mining_training",
+    "intensity": "TICK_MANIPULATION"
+  },
+  {
+    "skill": "MINING",
     "minLevel": 70,
-    "maxLevel": 99,
+    "maxLevel": 80,
+    "name": "Gem rocks (Shilo Village)",
+    "xpPerHour": 58000,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Mining_training",
+    "attention": "ORDINARY"
+  },
+  {
+    "skill": "MINING",
+    "minLevel": 70,
+    "maxLevel": 80,
+    "name": "Calcified rocks (Cam Torum)",
+    "xpPerHour": 34000,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Calcified_rocks",
+    "requirements": [
+      {
+        "type": "QUEST_STARTED",
+        "value": "Perilous Moons"
+      }
+    ],
+    "attention": "AFK"
+  },
+  {
+    "skill": "MINING",
+    "minLevel": 70,
+    "maxLevel": 80,
     "name": "Volcanic Mine",
-    "xpPerHour": 84000,
-    "notes": "Group minigame requiring Bone Voyage; fastest normal-pace Mining",
+    "xpPerHour": 68000,
+    "notes": "Group minigame requiring Bone Voyage; teams of three to five do best",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Volcanic_Mine",
     "attention": "DEMANDING"
+  },
+  {
+    "skill": "MINING",
+    "minLevel": 75,
+    "maxLevel": 85,
+    "name": "3-tick granite power-mining",
+    "xpPerHour": 109000,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Mining_training",
+    "intensity": "TICK_MANIPULATION"
   },
   {
     "skill": "MINING",
@@ -1018,6 +1237,81 @@
   },
   {
     "skill": "MINING",
+    "minLevel": 80,
+    "maxLevel": 90,
+    "name": "Gem rocks (Shilo Village)",
+    "xpPerHour": 66000,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Mining_training",
+    "attention": "ORDINARY"
+  },
+  {
+    "skill": "MINING",
+    "minLevel": 80,
+    "maxLevel": 90,
+    "name": "Calcified rocks (Cam Torum)",
+    "xpPerHour": 39000,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Calcified_rocks",
+    "requirements": [
+      {
+        "type": "QUEST_STARTED",
+        "value": "Perilous Moons"
+      }
+    ],
+    "attention": "AFK"
+  },
+  {
+    "skill": "MINING",
+    "minLevel": 80,
+    "maxLevel": 90,
+    "name": "Volcanic Mine",
+    "xpPerHour": 72000,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Volcanic_Mine",
+    "attention": "DEMANDING"
+  },
+  {
+    "skill": "MINING",
+    "minLevel": 85,
+    "maxLevel": 95,
+    "name": "3-tick granite power-mining",
+    "xpPerHour": 114000,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Mining_training",
+    "intensity": "TICK_MANIPULATION"
+  },
+  {
+    "skill": "MINING",
+    "minLevel": 90,
+    "maxLevel": 99,
+    "name": "Gem rocks (Shilo Village)",
+    "xpPerHour": 70000,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Mining_training",
+    "attention": "ORDINARY"
+  },
+  {
+    "skill": "MINING",
+    "minLevel": 90,
+    "maxLevel": 99,
+    "name": "Calcified rocks (Cam Torum)",
+    "xpPerHour": 44000,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Calcified_rocks",
+    "requirements": [
+      {
+        "type": "QUEST_STARTED",
+        "value": "Perilous Moons"
+      }
+    ],
+    "attention": "AFK"
+  },
+  {
+    "skill": "MINING",
+    "minLevel": 90,
+    "maxLevel": 99,
+    "name": "Volcanic Mine",
+    "xpPerHour": 79000,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Volcanic_Mine",
+    "attention": "DEMANDING"
+  },
+  {
+    "skill": "MINING",
     "minLevel": 92,
     "maxLevel": 99,
     "name": "Amethyst",
@@ -1025,6 +1319,15 @@
     "notes": "Slow but profitable and nearly AFK",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Mining_training",
     "attention": "AFK"
+  },
+  {
+    "skill": "MINING",
+    "minLevel": 95,
+    "maxLevel": 99,
+    "name": "3-tick granite power-mining",
+    "xpPerHour": 119000,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Mining_training",
+    "intensity": "TICK_MANIPULATION"
   },
   {
     "skill": "CRAFTING",
@@ -1630,7 +1933,8 @@
     "notes": "Start on the chickens and cows north-east of Lumbridge, across the River Lum; chickens need no food at all. Quests skip most of this bracket.",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training",
     "freeToPlay": true,
-    "attention": "ORDINARY"
+    "attention": "ORDINARY",
+    "kit": "melee"
   },
   {
     "skill": "ATTACK",
@@ -1642,7 +1946,11 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Free-to-play_melee_training",
     "attention": "ORDINARY",
     "freeOnly": true,
-    "freeToPlay": true
+    "freeToPlay": true,
+    "kit": "melee",
+    "supplies": [
+      "Strength potion"
+    ]
   },
   {
     "skill": "ATTACK",
@@ -1652,12 +1960,16 @@
     "xpPerHour": 30000,
     "notes": "Fully AFK — the default when you want to do something else at the same time",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training",
-    "attention": "AFK"
+    "attention": "AFK",
+    "kit": "melee",
+    "supplies": [
+      "Super strength and super attack potions"
+    ]
   },
   {
     "skill": "ATTACK",
     "minLevel": 30,
-    "maxLevel": 55,
+    "maxLevel": 99,
     "name": "Gemstone crab (Tlati Rainforest)",
     "xpPerHour": 50000,
     "notes": "Infinite health and low accuracy, so no food is needed",
@@ -1668,7 +1980,11 @@
         "value": "Children of the Sun"
       }
     ],
-    "attention": "AFK"
+    "attention": "AFK",
+    "kit": "melee_sets",
+    "supplies": [
+      "Super strength potion"
+    ]
   },
   {
     "skill": "ATTACK",
@@ -1680,7 +1996,12 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Free-to-play_melee_training",
     "attention": "AFK",
     "freeOnly": true,
-    "freeToPlay": true
+    "freeToPlay": true,
+    "kit": "melee",
+    "supplies": [
+      "Strength potion",
+      "Swordfish"
+    ]
   },
   {
     "skill": "ATTACK",
@@ -1690,7 +2011,13 @@
     "xpPerHour": 35000,
     "notes": "Slower per hour, but it trains Slayer at the same time and pays for itself in drops",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Slayer",
-    "attention": "ORDINARY"
+    "attention": "ORDINARY",
+    "kit": "slayer",
+    "supplies": [
+      "Enchanted gem, to check your task",
+      "Super strength and super attack potions",
+      "Prayer potions"
+    ]
   },
   {
     "skill": "ATTACK",
@@ -1705,9 +2032,14 @@
         "type": "SKILL_LEVEL",
         "value": "SLAYER",
         "threshold": 48
+      },
+      {
+        "type": "QUEST_STARTED",
+        "value": "Perilous Moons"
       }
     ],
-    "attention": "ORDINARY"
+    "attention": "ORDINARY",
+    "kit": "nagua"
   },
   {
     "skill": "ATTACK",
@@ -1717,7 +2049,13 @@
     "xpPerHour": 60000,
     "notes": "The most AFK method in the game — minutes between clicks",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Nightmare_Zone",
-    "attention": "AFK"
+    "attention": "AFK",
+    "kit": "melee_sets",
+    "supplies": [
+      "Overload and absorption potions, bought with the points you earn there",
+      "Prayer potions, for the first games",
+      "Dwarven rock cake or locator orb"
+    ]
   },
   {
     "skill": "ATTACK",
@@ -1729,7 +2067,12 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Free-to-play_melee_training",
     "attention": "ORDINARY",
     "freeOnly": true,
-    "freeToPlay": true
+    "freeToPlay": true,
+    "kit": "melee",
+    "supplies": [
+      "Strength potion",
+      "Swordfish"
+    ]
   },
   {
     "skill": "ATTACK",
@@ -1745,7 +2088,13 @@
         "value": "Monkey Madness II"
       }
     ],
-    "attention": "ORDINARY"
+    "attention": "ORDINARY",
+    "kit": "monkey_melee",
+    "supplies": [
+      "Super strength and super attack potions",
+      "Prayer potions",
+      "Bullseye lantern, because the cave is dark"
+    ]
   },
   {
     "skill": "STRENGTH",
@@ -1756,7 +2105,8 @@
     "notes": "Start on the chickens and cows north-east of Lumbridge, across the River Lum; chickens need no food at all. Quests skip most of this bracket.",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training",
     "freeToPlay": true,
-    "attention": "ORDINARY"
+    "attention": "ORDINARY",
+    "kit": "melee"
   },
   {
     "skill": "STRENGTH",
@@ -1768,7 +2118,11 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Free-to-play_melee_training",
     "attention": "ORDINARY",
     "freeOnly": true,
-    "freeToPlay": true
+    "freeToPlay": true,
+    "kit": "melee",
+    "supplies": [
+      "Strength potion"
+    ]
   },
   {
     "skill": "STRENGTH",
@@ -1778,12 +2132,16 @@
     "xpPerHour": 30000,
     "notes": "Fully AFK — the default when you want to do something else at the same time",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training",
-    "attention": "AFK"
+    "attention": "AFK",
+    "kit": "melee",
+    "supplies": [
+      "Super strength and super attack potions"
+    ]
   },
   {
     "skill": "STRENGTH",
     "minLevel": 30,
-    "maxLevel": 55,
+    "maxLevel": 99,
     "name": "Gemstone crab (Tlati Rainforest)",
     "xpPerHour": 50000,
     "notes": "Infinite health and low accuracy, so no food is needed",
@@ -1794,7 +2152,11 @@
         "value": "Children of the Sun"
       }
     ],
-    "attention": "AFK"
+    "attention": "AFK",
+    "kit": "melee_sets",
+    "supplies": [
+      "Super strength potion"
+    ]
   },
   {
     "skill": "STRENGTH",
@@ -1806,7 +2168,12 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Free-to-play_melee_training",
     "attention": "AFK",
     "freeOnly": true,
-    "freeToPlay": true
+    "freeToPlay": true,
+    "kit": "melee",
+    "supplies": [
+      "Strength potion",
+      "Swordfish"
+    ]
   },
   {
     "skill": "STRENGTH",
@@ -1816,7 +2183,13 @@
     "xpPerHour": 35000,
     "notes": "Slower per hour, but it trains Slayer at the same time and pays for itself in drops",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Slayer",
-    "attention": "ORDINARY"
+    "attention": "ORDINARY",
+    "kit": "slayer",
+    "supplies": [
+      "Enchanted gem, to check your task",
+      "Super strength and super attack potions",
+      "Prayer potions"
+    ]
   },
   {
     "skill": "STRENGTH",
@@ -1831,9 +2204,14 @@
         "type": "SKILL_LEVEL",
         "value": "SLAYER",
         "threshold": 48
+      },
+      {
+        "type": "QUEST_STARTED",
+        "value": "Perilous Moons"
       }
     ],
-    "attention": "ORDINARY"
+    "attention": "ORDINARY",
+    "kit": "nagua"
   },
   {
     "skill": "STRENGTH",
@@ -1843,7 +2221,13 @@
     "xpPerHour": 60000,
     "notes": "The most AFK method in the game — minutes between clicks",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Nightmare_Zone",
-    "attention": "AFK"
+    "attention": "AFK",
+    "kit": "melee_sets",
+    "supplies": [
+      "Overload and absorption potions, bought with the points you earn there",
+      "Prayer potions, for the first games",
+      "Dwarven rock cake or locator orb"
+    ]
   },
   {
     "skill": "STRENGTH",
@@ -1855,7 +2239,12 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Free-to-play_melee_training",
     "attention": "ORDINARY",
     "freeOnly": true,
-    "freeToPlay": true
+    "freeToPlay": true,
+    "kit": "melee",
+    "supplies": [
+      "Strength potion",
+      "Swordfish"
+    ]
   },
   {
     "skill": "STRENGTH",
@@ -1871,7 +2260,13 @@
         "value": "Monkey Madness II"
       }
     ],
-    "attention": "ORDINARY"
+    "attention": "ORDINARY",
+    "kit": "monkey_melee",
+    "supplies": [
+      "Super strength and super attack potions",
+      "Prayer potions",
+      "Bullseye lantern, because the cave is dark"
+    ]
   },
   {
     "skill": "DEFENCE",
@@ -1882,7 +2277,8 @@
     "notes": "Start on the chickens and cows north-east of Lumbridge, across the River Lum; chickens need no food at all. Quests skip most of this bracket.",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training",
     "freeToPlay": true,
-    "attention": "ORDINARY"
+    "attention": "ORDINARY",
+    "kit": "melee"
   },
   {
     "skill": "DEFENCE",
@@ -1894,7 +2290,11 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Free-to-play_melee_training",
     "attention": "ORDINARY",
     "freeOnly": true,
-    "freeToPlay": true
+    "freeToPlay": true,
+    "kit": "melee",
+    "supplies": [
+      "Strength potion"
+    ]
   },
   {
     "skill": "DEFENCE",
@@ -1904,12 +2304,16 @@
     "xpPerHour": 30000,
     "notes": "Fully AFK — the default when you want to do something else at the same time",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training",
-    "attention": "AFK"
+    "attention": "AFK",
+    "kit": "melee",
+    "supplies": [
+      "Super strength and super attack potions"
+    ]
   },
   {
     "skill": "DEFENCE",
     "minLevel": 30,
-    "maxLevel": 55,
+    "maxLevel": 99,
     "name": "Gemstone crab (Tlati Rainforest)",
     "xpPerHour": 50000,
     "notes": "Infinite health and low accuracy, so no food is needed",
@@ -1920,7 +2324,11 @@
         "value": "Children of the Sun"
       }
     ],
-    "attention": "AFK"
+    "attention": "AFK",
+    "kit": "melee_sets",
+    "supplies": [
+      "Super strength potion"
+    ]
   },
   {
     "skill": "DEFENCE",
@@ -1932,7 +2340,12 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Free-to-play_melee_training",
     "attention": "AFK",
     "freeOnly": true,
-    "freeToPlay": true
+    "freeToPlay": true,
+    "kit": "melee",
+    "supplies": [
+      "Strength potion",
+      "Swordfish"
+    ]
   },
   {
     "skill": "DEFENCE",
@@ -1942,7 +2355,13 @@
     "xpPerHour": 35000,
     "notes": "Slower per hour, but it trains Slayer at the same time and pays for itself in drops",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Slayer",
-    "attention": "ORDINARY"
+    "attention": "ORDINARY",
+    "kit": "slayer",
+    "supplies": [
+      "Enchanted gem, to check your task",
+      "Super strength and super attack potions",
+      "Prayer potions"
+    ]
   },
   {
     "skill": "DEFENCE",
@@ -1957,9 +2376,14 @@
         "type": "SKILL_LEVEL",
         "value": "SLAYER",
         "threshold": 48
+      },
+      {
+        "type": "QUEST_STARTED",
+        "value": "Perilous Moons"
       }
     ],
-    "attention": "ORDINARY"
+    "attention": "ORDINARY",
+    "kit": "nagua"
   },
   {
     "skill": "DEFENCE",
@@ -1969,7 +2393,13 @@
     "xpPerHour": 60000,
     "notes": "The most AFK method in the game — minutes between clicks",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Nightmare_Zone",
-    "attention": "AFK"
+    "attention": "AFK",
+    "kit": "melee_sets",
+    "supplies": [
+      "Overload and absorption potions, bought with the points you earn there",
+      "Prayer potions, for the first games",
+      "Dwarven rock cake or locator orb"
+    ]
   },
   {
     "skill": "DEFENCE",
@@ -1981,7 +2411,12 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Free-to-play_melee_training",
     "attention": "ORDINARY",
     "freeOnly": true,
-    "freeToPlay": true
+    "freeToPlay": true,
+    "kit": "melee",
+    "supplies": [
+      "Strength potion",
+      "Swordfish"
+    ]
   },
   {
     "skill": "DEFENCE",
@@ -1997,7 +2432,13 @@
         "value": "Monkey Madness II"
       }
     ],
-    "attention": "ORDINARY"
+    "attention": "ORDINARY",
+    "kit": "monkey_melee",
+    "supplies": [
+      "Super strength and super attack potions",
+      "Prayer potions",
+      "Bullseye lantern, because the cave is dark"
+    ]
   },
   {
     "skill": "HITPOINTS",
@@ -2554,7 +2995,13 @@
     "xpPerHour": null,
     "notes": "Start with Turael in Burthorpe, in the house just south of the general store: he has no requirements and gives the easiest tasks. Not an hourly grind. Better masters (Nieve, Duradel) unlock better tasks and more points.",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Slayer",
-    "attention": "ORDINARY"
+    "attention": "ORDINARY",
+    "kit": "slayer",
+    "supplies": [
+      "Enchanted gem, to check your task",
+      "Super strength and super attack potions",
+      "Prayer potions"
+    ]
   },
   {
     "skill": "RUNECRAFT",

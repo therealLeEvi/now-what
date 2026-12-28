@@ -130,6 +130,13 @@ wiki's framing:
   is the case: four warm-clothing slots and a hammer, written once in the
   minigame entry. `ContentDatabaseTest` checks both that the id resolves and
   that the kit actually arrives.
+- `kit` and `supplies` on a combat method come from `METHOD_KIT` in
+  `combat_kit.py`, which also holds the kits: slots, each with its pieces best
+  first and what the game asks to wear them. They are written to `kits.json`,
+  and `KitPicker` shows the best piece the player can use. The script stops if
+  a combat method has no kit. `combat=` on a piece is our advice on when it is
+  worth getting, not a rule of the game. After changing a kit run
+  `./gradlew itemnames`.
 - `plants=` is what a farming run puts in the ground: a list of kinds of patch,
   each with its saplings, levels and gardener payments. The plan names the best
   of each kind for the player's level, so the note does not list them.

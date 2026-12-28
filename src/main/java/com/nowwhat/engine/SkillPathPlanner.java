@@ -281,6 +281,7 @@ public class SkillPathPlanner
 			}
 
 			List<PathStep.Option> options = new ArrayList<>();
+			KitPicker picker = new KitPicker(state, skill, segment.start);
 			for (TrainingMethod method : segment.methods)
 			{
 				// Compact rather than fully separated: at sidebar width a label
@@ -298,12 +299,13 @@ public class SkillPathPlanner
 					method.isPvpRisk(),
 					method.isTickManipulation(),
 					method.getXpPerHour(),
-					method.getGear(),
+					method.getKitSlots().isEmpty() ? method.getGear() : picker.wear(method.getKitSlots()),
 					method.getSupplies()
 				).withAttention(method.getAttention())
 					.withNeeded(shoppingList(method, segmentXp))
 					.waitingOn(unmet(method, state))
-					.planting(method.getPlants()));
+					.planting(method.getPlants())
+					.upgradingTo(picker.upgrades(method.getKitSlots())));
 			}
 
 			// No "(choose one)" here: whether a choice is still open depends on

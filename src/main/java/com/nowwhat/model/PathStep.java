@@ -226,6 +226,20 @@ public class PathStep
 			return this;
 		}
 
+		private List<String> upgrades = Collections.emptyList();
+
+		/** Better gear the player is close to, "abyssal whip (70 Attack)". Set last. */
+		public Option upgradingTo(List<String> upgrades)
+		{
+			this.upgrades = upgrades;
+			return this;
+		}
+
+		public List<String> getUpgrades()
+		{
+			return upgrades;
+		}
+
 		private List<TrainingMethod.Plant> plants = Collections.emptyList();
 
 		/** What this option plants, at every level. Set last, as {@link #waitingOn} is. */
