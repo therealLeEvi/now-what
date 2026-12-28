@@ -12,7 +12,6 @@ import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
-import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.JLabel;
@@ -23,7 +22,6 @@ import lombok.extern.slf4j.Slf4j;
 import net.runelite.client.plugins.Plugin;
 import net.runelite.client.plugins.PluginDescriptor;
 import net.runelite.client.plugins.PluginManager;
-import net.runelite.client.ui.ColorScheme;
 import net.runelite.client.ui.PluginPanel;
 import net.runelite.client.util.LinkBrowser;
 
@@ -60,15 +58,27 @@ class PanelKit
 	 */
 	JPanel optionCard(boolean selected)
 	{
-		JPanel card = new JPanel();
+		// The space above the box is part of the component but not of the box, so
+		// the fill starts below it.
+		JPanel card = new JPanel()
+		{
+			@Override
+			protected void paintComponent(java.awt.Graphics g)
+			{
+				java.awt.Graphics2D g2 = (java.awt.Graphics2D) g.create();
+				g2.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING,
+					java.awt.RenderingHints.VALUE_ANTIALIAS_ON);
+				g2.setColor(OPTION_BG);
+				g2.fillRoundRect(0, OPTION_GAP, getWidth(), getHeight() - OPTION_GAP, 14, 14);
+				g2.setColor(selected ? CHOSEN : OPTION_EDGE);
+				g2.drawRoundRect(0, OPTION_GAP, getWidth() - 1, getHeight() - OPTION_GAP - 1, 14, 14);
+				g2.dispose();
+			}
+		};
+		card.setOpaque(false);
 		card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
-		card.setBackground(OPTION_BG);
 		card.setAlignmentX(Component.LEFT_ALIGNMENT);
-		card.setBorder(BorderFactory.createCompoundBorder(
-			new EmptyBorder(6, 0, 0, 0),
-			BorderFactory.createCompoundBorder(
-				BorderFactory.createLineBorder(selected ? CHOSEN : OPTION_EDGE, 1),
-				new EmptyBorder(7, 9, 8, 9))));
+		card.setBorder(new EmptyBorder(OPTION_GAP + 8, 10, 9, 10));
 		return card;
 	}
 
@@ -84,7 +94,7 @@ class PanelKit
 		return rule;
 	}
 
-	/** Uppercase, tracked, dim: the "STEP 3 - 1.3M XP" line above a step. */
+	/** A short heading over a list inside a box: "Bring", "Covers 91 to 99". */
 	JLabel microLabel(String text, Color color, int topPad)
 	{
 		return microLabel(text, color, topPad, 0);
@@ -92,8 +102,8 @@ class PanelKit
 
 	JLabel microLabel(String text, Color color, int topPad, int indent)
 	{
-		JLabel label = resultLine(text.toUpperCase(java.util.Locale.ROOT), color, indent);
-		label.setFont(MICRO_FONT);
+		JLabel label = resultLine(text, color, indent);
+		label.setFont(BODY_BOLD);
 		label.setBorder(new EmptyBorder(topPad, indent, 1, 0));
 		return label;
 	}
@@ -161,7 +171,7 @@ class PanelKit
 			@Override
 			public void mouseEntered(MouseEvent e)
 			{
-				label.setForeground(ColorScheme.BRAND_ORANGE);
+				label.setForeground(resting.equals(ACCENT) ? PRIMARY : ACCENT);
 			}
 
 			@Override
@@ -235,7 +245,7 @@ class PanelKit
 		int available = scrollPane == null ? 0 : scrollPane.getViewport().getWidth();
 		if (available <= 40)
 		{
-			available = TEXT_WIDTH;
+			available = PluginPanel.PANEL_WIDTH;
 		}
 		else if (!scrollPane.getVerticalScrollBar().isVisible())
 		{
@@ -243,7 +253,7 @@ class PanelKit
 			// this width away again.
 			available -= PluginPanel.SCROLLBAR_WIDTH;
 		}
-		return Math.max(60, available - indent - cardInset - 8);
+		return Math.max(60, available - indent - cardInset - 2 * PAD - 2);
 	}
 
 	String escape(String s)
@@ -263,7 +273,7 @@ class PanelKit
 		return helperPointer(QUEST_HELPER,
 			"has " + (diary ? "the task list for " : "the walkthrough for ")
 				+ (count == 1 ? (diary ? "this diary" : "this quest") : "each") + ".",
-			"step-by-step help", 10);
+			"step-by-step help", 0);
 	}
 
 	/**

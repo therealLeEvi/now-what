@@ -369,9 +369,151 @@
     "maxLevel": 99,
     "name": "Tree runs (regular, fruit and hardwood trees)",
     "xpPerHour": null,
-    "notes": "The best Farming xp there is, a few minutes of clicking per run. Regular trees: oak 15, willow 30, maple 45, yew 60, magic 75. Fruit trees from 27: apple 27, banana 33, orange 39, curry 42, pineapple 51, papaya 57, palm 68, dragonfruit 81. Hardwood trees on Fossil Island from 35, calquat 72 and celastrus 85 along the way.",
+    "notes": "The best Farming xp there is, a few minutes of clicking per run. The highest tree you can plant gives the most xp; one tier lower is often much cheaper.",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Farming_runs",
     "activity": "skilling_tree_runs",
+    "plants": [
+      {
+        "kind": "tree",
+        "item": "Oak sapling",
+        "level": 15,
+        "pay": "1 basket of tomatoes"
+      },
+      {
+        "kind": "tree",
+        "item": "Willow sapling",
+        "level": 30,
+        "pay": "1 basket of apples"
+      },
+      {
+        "kind": "tree",
+        "item": "Maple sapling",
+        "level": 45,
+        "pay": "1 basket of oranges"
+      },
+      {
+        "kind": "tree",
+        "item": "Yew sapling",
+        "level": 60,
+        "pay": "10 cactus spines"
+      },
+      {
+        "kind": "tree",
+        "item": "Magic sapling",
+        "level": 75,
+        "pay": "25 coconuts"
+      },
+      {
+        "kind": "fruit tree",
+        "item": "Apple sapling",
+        "level": 27,
+        "pay": "9 sweetcorn"
+      },
+      {
+        "kind": "fruit tree",
+        "item": "Banana sapling",
+        "level": 33,
+        "pay": "4 baskets of apples"
+      },
+      {
+        "kind": "fruit tree",
+        "item": "Orange sapling",
+        "level": 39,
+        "pay": "3 baskets of strawberries"
+      },
+      {
+        "kind": "fruit tree",
+        "item": "Curry sapling",
+        "level": 42,
+        "pay": "5 baskets of bananas"
+      },
+      {
+        "kind": "fruit tree",
+        "item": "Pineapple sapling",
+        "level": 51,
+        "pay": "10 watermelons"
+      },
+      {
+        "kind": "fruit tree",
+        "item": "Papaya sapling",
+        "level": 57,
+        "pay": "10 pineapples"
+      },
+      {
+        "kind": "fruit tree",
+        "item": "Palm sapling",
+        "level": 68,
+        "pay": "15 papaya fruit"
+      },
+      {
+        "kind": "fruit tree",
+        "item": "Dragonfruit sapling",
+        "level": 81,
+        "pay": "15 coconuts"
+      },
+      {
+        "kind": "hardwood tree",
+        "item": "Teak sapling",
+        "level": 35,
+        "pay": "15 limpwurt roots",
+        "where": "Fossil Island (Bone Voyage), Locus Oasis or Anglers' Retreat"
+      },
+      {
+        "kind": "hardwood tree",
+        "item": "Mahogany sapling",
+        "level": 55,
+        "pay": "25 yanillian hops",
+        "where": "Fossil Island (Bone Voyage), Locus Oasis or Anglers' Retreat"
+      },
+      {
+        "kind": "hardwood tree",
+        "item": "Camphor sapling",
+        "level": 66,
+        "pay": "10 white berries",
+        "where": "Fossil Island (Bone Voyage), Locus Oasis or Anglers' Retreat"
+      },
+      {
+        "kind": "hardwood tree",
+        "item": "Ironwood sapling",
+        "level": 80,
+        "pay": "10 curry leaves",
+        "where": "Fossil Island (Bone Voyage), Locus Oasis or Anglers' Retreat"
+      },
+      {
+        "kind": "hardwood tree",
+        "item": "Rosewood sapling",
+        "level": 92,
+        "pay": "8 dragonfruit",
+        "where": "Fossil Island (Bone Voyage), Locus Oasis or Anglers' Retreat"
+      },
+      {
+        "kind": "calquat",
+        "item": "Calquat sapling",
+        "level": 72,
+        "pay": "8 poison ivy berries",
+        "where": "Tai Bwo Wannai, Kastori or The Summer Shore"
+      },
+      {
+        "kind": "crystal tree",
+        "item": "Crystal sapling",
+        "level": 74,
+        "where": "Prifddinas (Song of the Elves)"
+      },
+      {
+        "kind": "celastrus",
+        "item": "Celastrus sapling",
+        "level": 85,
+        "pay": "8 potato cacti",
+        "where": "Farming Guild"
+      },
+      {
+        "kind": "redwood",
+        "item": "Redwood sapling",
+        "level": 90,
+        "pay": "6 dragonfruit",
+        "where": "Farming Guild"
+      }
+    ],
     "attention": "ORDINARY"
   },
   {

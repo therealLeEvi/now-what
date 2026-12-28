@@ -6,11 +6,13 @@ import com.nowwhat.data.ItemSourceDatabase;
 import com.nowwhat.data.TrainingMethodDatabase;
 import com.nowwhat.engine.PathPlanner;
 import com.nowwhat.engine.PrerequisiteResolver;
+import com.nowwhat.model.Goal;
 import com.nowwhat.model.PlayerState;
 import java.awt.Component;
 import java.awt.Container;
 import java.util.ArrayList;
 import java.util.List;
+import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.SwingUtilities;
 import org.junit.Test;
@@ -18,41 +20,72 @@ import org.junit.Test;
 import static org.junit.Assert.assertTrue;
 
 /**
- * Getting back out of a screen.
+ * Getting from one screen to another.
  * <p>
- * The goal form had no way back to the opening fork, so picking "Plan a path"
- * once removed the random suggestion for the rest of the session - the half of
- * the panel for a player with nothing particular in mind became unreachable by
- * using the other half.
+ * The goal form once had no way back to the opening screen, so the half of the
+ * panel for a player with nothing particular in mind became unreachable by
+ * using the other half. The bar along the top is what prevents that now.
  */
 public class NavigationTest
 {
 	@Test
-	public void theGoalFormOffersTheRollAndTheWayBack() throws Exception
+	public void everyScreenIsReachableFromEveryOther() throws Exception
 	{
-		final List<String> onScreen = new ArrayList<>();
+		String[][] tabs = {
+			{"Now", "Do this next"}, {"Goals", "What are you after?"},
+			{"Surprise", "Something to do"}, {"Almost", "Almost there"},
+		};
+		final List<String> wrong = new ArrayList<>();
 		SwingUtilities.invokeAndWait(() ->
 		{
 			NowWhatPanel panel = panel();
-			click(panel, "Plan a path");
-			onScreen.addAll(visibleText(panel));
+			for (String[] from : tabs)
+			{
+				for (String[] to : tabs)
+				{
+					press(panel, from[0]);
+					press(panel, to[0]);
+					String screen = String.join(" / ", visibleText(panel));
+					if (!screen.contains(to[1]))
+					{
+						wrong.add(from[0] + " to " + to[0] + ": " + screen);
+					}
+				}
+			}
 		});
+		assertTrue(String.join("\n", wrong), wrong.isEmpty());
+	}
 
-		assertTrue("expected the goal form to offer a roll: " + onScreen,
-			onScreen.stream().anyMatch(line -> line.contains("Surprise me")));
-		assertTrue("expected the goal form to offer a way back: " + onScreen,
-			onScreen.stream().anyMatch(line -> line.contains("Back")));
+	/** A plan has the sidebar to itself, and used to have only its own Back link out. */
+	@Test
+	public void aTabLeavesAnOpenPlan() throws Exception
+	{
+		final List<String> open = new ArrayList<>();
+		final List<String> after = new ArrayList<>();
+		SwingUtilities.invokeAndWait(() ->
+		{
+			NowWhatPanel panel = panel();
+			panel.restorePlan(Goal.skillLevel("THIEVING", 99, false).encode(), "");
+			press(panel, "Show the plan");
+			open.addAll(visibleText(panel));
+			press(panel, "Now");
+			after.addAll(visibleText(panel));
+		});
+		assertTrue("expected a plan: " + open, open.stream().anyMatch(line -> line.contains("Step 1 \u00b7")));
+		assertTrue("expected the opening screen: " + after, after.contains("Do this next"));
+		assertTrue("the plan is still showing: " + after,
+			after.stream().noneMatch(line -> line.contains("Step 1 \u00b7")));
 	}
 
 	@Test
-	public void theRollIsReachableFromTheGoalForm() throws Exception
+	public void theRollIsOneClickFromTheGoalForm() throws Exception
 	{
 		final List<String> rolled = new ArrayList<>();
 		SwingUtilities.invokeAndWait(() ->
 		{
 			NowWhatPanel panel = panel();
-			click(panel, "Plan a path");
-			click(panel, "Surprise me");
+			press(panel, "Goals");
+			press(panel, "Surprise");
 			rolled.addAll(visibleText(panel));
 		});
 
@@ -61,61 +94,67 @@ public class NavigationTest
 			rolled.stream().anyMatch(line -> line.contains("Roll again")));
 	}
 
-	private static void click(Container root, String fragment)
+	/** Presses the first button on screen whose name starts this way. */
+	static void press(Container root, String name)
 	{
-		for (JLabel label : labels(root, true))
-		{
-			if (strip(label.getText()).contains(fragment) && label.getMouseListeners().length > 0)
-			{
-				for (java.awt.event.MouseListener listener : label.getMouseListeners())
-				{
-					listener.mouseClicked(new java.awt.event.MouseEvent(label,
-						java.awt.event.MouseEvent.MOUSE_CLICKED, 0, 0, 1, 1, 1, false));
-				}
-				return;
-			}
-		}
-		throw new AssertionError("nothing clickable reading " + fragment
-			+ " on screen; found " + visibleText(root));
+		assertTrue("no button on screen called " + name + "; found " + visibleText(root),
+			pressIn(root, name));
 	}
 
-	private static List<String> visibleText(Container root)
+	private static boolean pressIn(Container root, String name)
+	{
+		for (Component child : root.getComponents())
+		{
+			if (!child.isVisible())
+			{
+				continue;
+			}
+			if (child instanceof JButton)
+			{
+				String called = child.getAccessibleContext().getAccessibleName();
+				if (called != null && called.startsWith(name))
+				{
+					((JButton) child).doClick();
+					return true;
+				}
+			}
+			if (child instanceof Container && pressIn((Container) child, name))
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
+	static List<String> visibleText(Container root)
 	{
 		List<String> lines = new ArrayList<>();
-		for (JLabel label : labels(root, true))
-		{
-			lines.add(strip(label.getText()));
-		}
+		collect(root, lines);
 		return lines;
 	}
 
 	/**
-	 * Labels under containers that are actually showing. {@code isVisible} is
+	 * Words under containers that are actually showing. {@code isVisible} is
 	 * what the panel switches between screens, and a test that reads hidden
 	 * containers would pass whatever screen was on.
 	 */
-	private static List<JLabel> labels(Container root, boolean visibleOnly)
-	{
-		List<JLabel> found = new ArrayList<>();
-		collect(root, visibleOnly, found);
-		return found;
-	}
-
-	private static void collect(Container container, boolean visibleOnly, List<JLabel> found)
+	private static void collect(Container container, List<String> found)
 	{
 		for (Component child : container.getComponents())
 		{
-			if (visibleOnly && !child.isVisible())
+			if (!child.isVisible())
 			{
 				continue;
 			}
-			if (child instanceof JLabel && ((JLabel) child).getText() != null)
+			String text = child instanceof JLabel ? ((JLabel) child).getText()
+				: child instanceof JButton ? ((JButton) child).getText() : null;
+			if (text != null && !text.isEmpty())
 			{
-				found.add((JLabel) child);
+				found.add(strip(text));
 			}
 			if (child instanceof Container)
 			{
-				collect((Container) child, visibleOnly, found);
+				collect((Container) child, found);
 			}
 		}
 	}
@@ -125,7 +164,23 @@ public class NavigationTest
 		return html == null ? "" : html.replaceAll("<[^>]*>", " ").replaceAll("\\s+", " ").trim();
 	}
 
-	private static NowWhatPanel panel()
+	static NowWhatPanel panel()
+	{
+		try
+		{
+			return panel(new PlayerState());
+		}
+		catch (RuntimeException e)
+		{
+			throw e;
+		}
+		catch (Exception e)
+		{
+			throw new RuntimeException(e);
+		}
+	}
+
+	static NowWhatPanel panel(PlayerState state)
 	{
 		try
 		{
@@ -138,7 +193,6 @@ public class NavigationTest
 			is.load();
 			PathPlanner planner = new PathPlanner(ad.getAllActivities(),
 				new PrerequisiteResolver(ad.getAllActivities()), tm, is);
-			PlayerState state = new PlayerState();
 			NowWhatConfig config = new NowWhatConfig()
 			{
 			};

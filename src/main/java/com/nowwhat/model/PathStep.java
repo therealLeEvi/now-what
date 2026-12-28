@@ -226,6 +226,21 @@ public class PathStep
 			return this;
 		}
 
+		private List<TrainingMethod.Plant> plants = Collections.emptyList();
+
+		/** What this option plants, at every level. Set last, as {@link #waitingOn} is. */
+		public Option planting(List<TrainingMethod.Plant> plants)
+		{
+			this.plants = plants;
+			return this;
+		}
+
+		/** Empty for anything but a farming run. */
+		public List<TrainingMethod.Plant> getPlants()
+		{
+			return plants;
+		}
+
 		/** Empty for an option the player can use now. */
 		public List<Requirement> getWaiting()
 		{

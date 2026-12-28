@@ -2512,10 +2512,96 @@ Still a sentence, and meant to be: what is chopped, picked, smelted or spun,
 Treasure Trail rewards, and Bandosian components, where one chestplate gives
 three and a recipe has no way to say so.
 
+## The opening screen answers (2026-12-28)
+
+First part of a visual redesign, chosen from three mock-ups ("C, one clear
+answer"). The opening screen was a menu: it asked a player who does not know
+what to do how they would like to be told. It now opens on one card, "Do this
+next".
+
+- **What the card shows**, in this order: the next step of the plan last open;
+  with no plan, one thing from the "can do now" list; logged out, a line saying
+  so. The suggestion is kept between refreshes, because a card that changes by
+  itself cannot be read. Under it: the Slayer task, which opens to the fights
+  that count, and the nearest "Almost there".
+- **A bar along the top** (`NavBar`; first at the bottom, see below) has the four screens, outside the
+  scrolling column. The Back links on each screen are gone; a plan keeps its own.
+- **New files:** `HomeView` (the screen, taken out of `NowWhatPanel`),
+  `PanelShapes` (cards, rows, buttons, tags), `PanelIcons` (RuneLite's skill
+  icons, plus line drawings done in code) and `NavBar`. Rows and buttons are
+  real `JButton`s, so the keyboard reaches them.
+- **Colours** are named by surface in `PanelStyle`, and the whole panel uses
+  them, with 10px clear down each side. Text used to start at the very edge.
+
+**Two things were wrong before.** The card read the planner's raw level
+brackets while the plan merges them, so it said "Thieving 70 to 75" about a
+plan starting 70 to 91. `PlanView.upcoming` groups steps the way the plan does,
+and `HomeViewTest` holds the two together. And a combined requirement printed
+the enum names, "165 combined ATTACK+STRENGTH".
+
+"200 Quest Points" is never the card while there is a quest to do: it is a
+threshold, not something to go and do.
+
+`PanelWidthTest` now holds content to the padded width. It caught the credit
+line at 4px over; its arrows went, its words and links did not.
+
+The other screens followed the same day; see the next section.
+
+## The goal picker, the plan and the rest (2026-12-28)
+
+The remaining screens of the redesign, after the owner tried the first one.
+
+- **Goals** (`GoalView`) was six forms down one page, each with its own box and
+  button, so a player had to know what kind of thing Vorkath is before typing
+  its name. It is one search over everything, with tiles to browse by kind.
+  Picking a boss or a quest plans it at once; a skill or an item asks for its
+  number first, and "99 mining" is taken as a whole goal. Lists mark what is
+  Done and what is Ready. `SearchPicker` is gone.
+- **The plan** is a timeline: a mark per step, with "Do this next" on the same
+  step the opening screen names. How to do it and what to bring have pages of
+  their own (Path, Fight, Bring); under forty quests nobody found them. With
+  nothing in the way it opens on how to do it. A long list of quests shows its
+  first five and offers the rest.
+- **Surprise** draws the opening screen's card (`AnswerCard`), and **Almost**
+  its rows. `ActivityCard` is gone.
+- **Movement:** a new screen fades in over 140ms (`ContentPanel.fadeIn`).
+  Opening or closing part of a plan no longer jumps to the top, and going back
+  from a plan returns to the same place in the list.
+
+Found on the way: Swing wraps only at spaces, so "Attack/Strength/Defence/
+Ranged/Magic" ran out of its box (`PanelStyle.breakable`). Gear pictures were
+always six to a row; they now fit the room they have. The width test covers
+every screen instead of two, and its message shows the words at fault, where
+the label's own HTML used to fill it.
+
+The render tools take `click=` and `type=` for any screen, for example
+`panelshot --args="242 out.png start all=70 click=Goals type=99+min"`.
+
+## Which trees, the bar on top, and a check for updates (2026-12-28)
+
+From the owner trying the redesign.
+
+- **The bar is at the top.** At the bottom it sat under the wiki credit and
+  was easy to miss.
+- **A tree run names the trees.** The note listed twenty trees with a level
+  each. `TREES` in `gen_methods.py` now holds them as data (`plants`: kind of
+  patch, sapling, level, gardener payment, where), and the plan shows "Plant
+  now, at level 60": yew, papaya, mahogany, what each gardener wants, and the
+  next three to unlock. Levels and payments are from the wiki's seed tables
+  and Farming training page, read today; every sapling id is in RuneLite.
+- **Missing until now:** camphor (66), ironwood (80) and rosewood (92) as
+  hardwoods, the crystal tree (74), and the hardwood patches at Locus Oasis
+  and Anglers' Retreat. Redwood was listed as a hardwood; it has its own patch.
+- **`tools/check_updates.py`** lists what the wiki changed since the last
+  check: quests and bosses we do not have, game updates with the names from
+  our data in them, and training guides edited. It takes seconds and changes
+  nothing. `tools/last_update_check.txt` holds the date; it starts at
+  2026-12-01, and nobody has gone through that first list yet.
+
 ## Where this stands
 
-Everything below is in git and building. Last brought up to date on
-2026-12-20.
+Everything below is in git and building. Last brought up to date on 2026-12-28.
+The redesign (2026-12-28) is on GitHub but not on the Plugin Hub yet.
 
 **Renamed to Now What on 2026-11-03.** Another plugin called Next Step, with the
 same `com.nextstep.NextStepPlugin` class, was already on the Plugin Hub. The
@@ -2535,10 +2621,18 @@ this section is history and still uses the old names.
 - Planning: prerequisite chains, skill segments with xp and time estimates,
   recursive item sourcing, and item goals that subtract what you already own.
 - Panel renders correctly at real sidebar width, with no horizontal scroll.
-- 232 tests, including content-integrity checks that fail the build on a bad
+- 244 tests, including content-integrity checks that fail the build on a bad
   quest reference, skill name, ingredient or missing item id.
 - Exercised in a real dev client against a logged-in account; the Combat
   Achievement points total matched the in-game interface.
+
+### Next update
+
+**Say what to wear for combat training.** Nightmare Zone, sulphur naguas and
+the other combat methods name a place and no gear. Only four methods show any
+(Wintertodt, herb runs, tree runs, Guardians of the Rift), all borrowed from an
+activity through `activity=`. Give the combat ones their own, by level where it
+matters, each checked against its wiki page. Asked for by the owner 2026-12-28.
 
 ### Known gaps, in rough priority order
 
@@ -2573,10 +2667,11 @@ this section is history and still uses the old names.
 
 | Command | What it does |
 | --- | --- |
-| `./gradlew test` | 232 tests, including content integrity |
+| `./gradlew test` | 244 tests, including content integrity |
 | `./gradlew run` | Launches a dev-mode RuneLite client with the plugin side-loaded, from its own jar so a rebuild cannot reach it |
 | `./gradlew panelshot --args="241 out.png activity:<id>"` | Renders the panel offline; also accepts `skill:ATTACK:99` and `item:<ID>` |
 | `./gradlew plandiag` | Dumps what the planner returns for every activity |
 | `python tools/gen_data.py` | Regenerates the content database |
 | `./gradlew -q questnames > names.txt` then `python tools/audit_quests.py <cache> names.txt` | Re-reads every quest's requirements from the wiki |
+| `python tools/check_updates.py` | What changed on the wiki since the last check; `--done` moves the date |
 | `./gradlew suggestdiag --args="1 40 70 85"` | Which fights an account with every skill at that level is suggested |

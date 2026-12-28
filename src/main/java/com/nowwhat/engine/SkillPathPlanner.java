@@ -302,7 +302,8 @@ public class SkillPathPlanner
 					method.getSupplies()
 				).withAttention(method.getAttention())
 					.withNeeded(shoppingList(method, segmentXp))
-					.waitingOn(unmet(method, state)));
+					.waitingOn(unmet(method, state))
+					.planting(method.getPlants()));
 			}
 
 			// No "(choose one)" here: whether a choice is still open depends on

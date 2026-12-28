@@ -26,14 +26,29 @@ final class PanelStyle
 	// The sidebar is a fixed 225px wide and never gets wider, so every piece of
 	// text has to be told what width to wrap at - Swing will happily report a
 	// 600px preferred width for a long label and drag the whole panel sideways.
-	static final int CONTENT_WIDTH = PluginPanel.PANEL_WIDTH - (2 * PluginPanel.BORDER_OFFSET);
-	// Fallback only, for the first render before the viewport has a real width.
-	static final int TEXT_WIDTH = CONTENT_WIDTH - PluginPanel.SCROLLBAR_WIDTH;
+	/** Space kept clear down each side. Text used to start at the sidebar's very edge. */
+	static final int PAD = 10;
+	static final int CONTENT_WIDTH = PluginPanel.PANEL_WIDTH - (2 * PAD);
 
-	static final Color SUBTLE = new Color(0xAD, 0xA6, 0x9C);
+	// The surfaces, darkest to lightest. Each is one clear step from the next,
+	// so what sits on what can be read without a line drawn round everything.
+	/** The bar along the top, and anything typed into or picked from. */
+	static final Color BAR = new Color(0x16, 0x18, 0x1A);
+	static final Color BACKGROUND = new Color(0x1D, 0x1F, 0x22);
+	static final Color CARD = new Color(0x29, 0x2C, 0x30);
+	/** A control or a tag sitting on a card. */
+	static final Color RAISED = new Color(0x36, 0x3A, 0x40);
+	/** Behind an icon: light enough that the near-black skill icons show. */
+	static final Color TILE = new Color(0x56, 0x5B, 0x62);
+	/** Text on a button filled with ACCENT. */
+	static final Color ON_ACCENT = new Color(0x0D, 0x24, 0x29);
+	/** Padding inside a rounded card. */
+	static final int CARD_PAD = 12;
+
+	static final Color SUBTLE = new Color(0xB4, 0xB2, 0xAD);
 	// Detail text sits under every option, so it is the most-read text in the
 	// panel and was the least legible: 0x808080 pixel-font on a dark background.
-	static final Color DETAIL = new Color(0xC6, 0xC0, 0xB5);
+	static final Color DETAIL = new Color(0xD5, 0xD1, 0xCA);
 	static final Color CHOSEN = new Color(0x86, 0xC9, 0x8A);
 	/**
 	 * Text, instead of pure white. White at 13px against this grey is the glare
@@ -55,7 +70,7 @@ final class PanelStyle
 	static final Color ACCENT = new Color(0x8F, 0xD3, 0xE0);
 	/** Caution, for the Wilderness tag. Amber over red: it survives colourblindness. */
 	static final Color WARN = new Color(0xE3, 0xA8, 0x55);
-	static final Color HAIRLINE = new Color(0x35, 0x33, 0x31);
+	static final Color HAIRLINE = new Color(0x33, 0x37, 0x3C);
 	/**
 	 * The things you can click sit in a box of their own.
 	 * <p>
@@ -65,8 +80,10 @@ final class PanelStyle
 	 * 1px edge is enough to say "this is a thing, and it is one of several"
 	 * without the panel turning into a stack of widgets.
 	 */
-	static final Color OPTION_BG = new Color(0x2F, 0x2D, 0x2B);
-	static final Color OPTION_EDGE = new Color(0x3D, 0x3A, 0x37);
+	static final Color OPTION_BG = CARD;
+	static final Color OPTION_EDGE = RAISED;
+	/** Space above an option box. */
+	static final int OPTION_GAP = 6;
 	/** Card padding (9px each side) plus its two 1px edges. */
 	static final int CARD_INSET = 20;
 
@@ -176,6 +193,23 @@ final class PanelStyle
 		parent.add(child);
 	}
 
+	/** Longer than this and a word can be wider than the narrowest box it goes in. */
+	private static final int LONGEST_WORD = 22;
+
+	/**
+	 * Gives a chain like "Attack/Strength/Defence/Ranged/Magic" places to wrap.
+	 * Swing breaks only at spaces, so it ran out of the side of its box.
+	 */
+	private static String breakable(String text)
+	{
+		StringBuilder out = new StringBuilder();
+		for (String word : text.split("(?<= )"))
+		{
+			out.append(word.length() > LONGEST_WORD ? word.replaceAll("(?<=\\w)/(?=\\w)", "/ ") : word);
+		}
+		return out.toString();
+	}
+
 	/**
 	 * Wraps text at an exact pixel width.
 	 *
@@ -188,6 +222,6 @@ final class PanelStyle
 	static String wrapped(String escapedText, int width)
 	{
 		return "<html><table cellpadding=0 cellspacing=0 border=0 width='" + width + "'>"
-			+ "<tr><td>" + escapedText + "</td></tr></table></html>";
+			+ "<tr><td>" + breakable(escapedText) + "</td></tr></table></html>";
 	}
 }

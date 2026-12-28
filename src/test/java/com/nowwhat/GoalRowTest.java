@@ -105,15 +105,31 @@ public class GoalRowTest
 				frame.add(panel);
 				frame.setSize(PluginPanel.PANEL_WIDTH + PluginPanel.SCROLLBAR_WIDTH, 1400);
 				frame.setVisible(true);
-				frame.validate();
 
-				List<JSpinner> spinners = new ArrayList<>();
-				findAll(panel, JSpinner.class, spinners);
-				assertTrue("expected the goal rows to have spinners", spinners.size() >= 4);
-				for (JSpinner spinner : spinners)
+				// A level, how many of an item, and the two that cover every skill.
+				String[][] routes = {{"Goals", "Skills", "Attack"}, {"Goals", "Goals", "Items"},
+					{"Goals", "Goals", "All skills"}};
+				int checked = 0;
+				for (String[] route : routes)
 				{
-					check.check(spinner, frame);
+					for (String press : route)
+					{
+						NavigationTest.press(panel, press);
+					}
+					if (route[2].equals("Items"))
+					{
+						GoalViewTest.pressEnter(panel, "Abyssal whip");
+					}
+					frame.validate();
+					List<JSpinner> spinners = new ArrayList<>();
+					findAll(panel, JSpinner.class, spinners);
+					for (JSpinner spinner : spinners)
+					{
+						check.check(spinner, frame);
+						checked++;
+					}
 				}
+				assertTrue("expected four spinners, found " + checked, checked == 4);
 			}
 			finally
 			{

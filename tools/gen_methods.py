@@ -11,7 +11,8 @@ OUT = []
 
 
 def m(skill, lo, hi, name, xp, notes=None, url=None, tick=False, pvp=False, quests=None,
-      attention=None, activity=None, xp_each=None, consumes=None, alongside=False):
+      attention=None, activity=None, xp_each=None, consumes=None, alongside=False,
+      plants=None):
     d = collections.OrderedDict()
     d["skill"] = skill
     d["minLevel"] = lo
@@ -40,6 +41,13 @@ def m(skill, lo, hi, name, xp, notes=None, url=None, tick=False, pvp=False, ques
         d["intensity"] = "TICK_MANIPULATION"
     if pvp:
         d["risk"] = "PVP"
+    if plants:
+        # What grows in each kind of patch, lowest level first. The panel names
+        # the best one for the player's level instead of listing them all.
+        d["plants"] = [collections.OrderedDict(
+            [("kind", kind), ("item", item), ("level", level)]
+            + ([("pay", pay)] if pay else []) + ([("where", where)] if where else []))
+            for kind, where, grown in plants for item, level, pay in grown]
     if alongside:
         # Done alongside the real training, not as it. Between methods that tie
         # on rate (those with none), this one is listed after the others.
@@ -129,15 +137,43 @@ F = W + "Farming_training"
 m("FARMING", 1, 15, "Quests and allotment runs", None,
   "Quests cover much of it; allotments fill the rest until oak trees open at 15.",
   F)
+# Levels and gardener payments from the wiki's Tree patch/Seeds, Fruit tree
+# patch/Seeds and Farming training pages, read 28 Dec 2026.
+TREES = [
+    ("tree", None, [
+        ("Oak sapling", 15, "1 basket of tomatoes"),
+        ("Willow sapling", 30, "1 basket of apples"),
+        ("Maple sapling", 45, "1 basket of oranges"),
+        ("Yew sapling", 60, "10 cactus spines"),
+        ("Magic sapling", 75, "25 coconuts")]),
+    ("fruit tree", None, [
+        ("Apple sapling", 27, "9 sweetcorn"),
+        ("Banana sapling", 33, "4 baskets of apples"),
+        ("Orange sapling", 39, "3 baskets of strawberries"),
+        ("Curry sapling", 42, "5 baskets of bananas"),
+        ("Pineapple sapling", 51, "10 watermelons"),
+        ("Papaya sapling", 57, "10 pineapples"),
+        ("Palm sapling", 68, "15 papaya fruit"),
+        ("Dragonfruit sapling", 81, "15 coconuts")]),
+    ("hardwood tree", "Fossil Island (Bone Voyage), Locus Oasis or Anglers' Retreat", [
+        ("Teak sapling", 35, "15 limpwurt roots"),
+        ("Mahogany sapling", 55, "25 yanillian hops"),
+        ("Camphor sapling", 66, "10 white berries"),
+        ("Ironwood sapling", 80, "10 curry leaves"),
+        ("Rosewood sapling", 92, "8 dragonfruit")]),
+    ("calquat", "Tai Bwo Wannai, Kastori or The Summer Shore", [
+        ("Calquat sapling", 72, "8 poison ivy berries")]),
+    ("crystal tree", "Prifddinas (Song of the Elves)", [("Crystal sapling", 74, None)]),
+    ("celastrus", "Farming Guild", [("Celastrus sapling", 85, "8 potato cacti")]),
+    ("redwood", "Farming Guild", [("Redwood sapling", 90, "6 dragonfruit")]),
+]
 # One tree run, not three: regular, fruit and hardwood trees all grow while
 # you are away and are planted on the same trip, so splitting them made the
 # plan read as if fruit trees were something else to do.
 m("FARMING", 15, 99, "Tree runs (regular, fruit and hardwood trees)", None,
-  "The best Farming xp there is, a few minutes of clicking per run. Regular trees: oak 15, "
-  "willow 30, maple 45, yew 60, magic 75. Fruit trees from 27: apple 27, banana 33, "
-  "orange 39, curry 42, pineapple 51, papaya 57, palm 68, dragonfruit 81. Hardwood trees "
-  "on Fossil Island from 35, calquat 72 and celastrus 85 along the way.",
-  W + "Farming_runs", activity="skilling_tree_runs")
+  "The best Farming xp there is, a few minutes of clicking per run. The highest tree you "
+  "can plant gives the most xp; one tier lower is often much cheaper.",
+  W + "Farming_runs", activity="skilling_tree_runs", plants=TREES)
 m("FARMING", 9, 99, "Herb runs", None,
   "Far less xp than a tree run, but among the best passive income in the game.",
   W + "Farming_runs", activity="skilling_herb_runs", alongside=True)

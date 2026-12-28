@@ -6,57 +6,35 @@ import com.nowwhat.model.Activity;
 import com.nowwhat.model.Goal;
 import com.nowwhat.model.ItemSource;
 import com.nowwhat.model.Path;
-import com.nowwhat.model.PathStep;
 import com.nowwhat.model.TrainingMethod;
-import com.nowwhat.data.SlayerTasks;
 import com.nowwhat.engine.XpTable;
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
-import java.util.stream.Collectors;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
-import javax.swing.DefaultListCellRenderer;
 import javax.swing.JButton;
-import javax.swing.JCheckBox;
-import javax.swing.JComboBox;
 import javax.swing.JLabel;
-import javax.swing.JList;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-import javax.swing.JSpinner;
 import javax.swing.Scrollable;
-import javax.swing.SpinnerNumberModel;
 import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
 import net.runelite.client.callback.ClientThread;
 import net.runelite.client.game.ItemManager;
 import net.runelite.client.plugins.PluginManager;
-import net.runelite.client.ui.ColorScheme;
 import net.runelite.client.ui.PluginPanel;
 
 public class NowWhatPanel extends PluginPanel
 {
-	// Matches the skill name strings NowWhatPlugin writes into PlayerState
-	// (Skill.name() from RuneLite's Skill enum) - kept as a plain constant
-	// here so the panel doesn't need a Client reference just to populate a dropdown.
-	private static final String[] SKILLS = {
-		"ATTACK", "DEFENCE", "STRENGTH", "HITPOINTS", "RANGED", "PRAYER", "MAGIC",
-		"COOKING", "WOODCUTTING", "FLETCHING", "FISHING", "FIREMAKING", "CRAFTING",
-		"SMITHING", "MINING", "HERBLORE", "AGILITY", "THIEVING", "SLAYER", "FARMING",
-		"RUNECRAFT", "HUNTER", "CONSTRUCTION", "SAILING"
-	};
-
 	private static final String WIKI_URL = "https://oldschool.runescape.wiki/";
 	private static final String LICENCE_URL = "https://creativecommons.org/licenses/by-nc-sa/3.0/";
 	private static final String ISSUES_URL = "https://github.com/therealLeEvi/now-what/issues";
@@ -65,40 +43,14 @@ public class NowWhatPanel extends PluginPanel
 	/** Activities by id, so a finished plan can look up what to wear and bring. */
 	private final Map<String, Activity> activitiesById = new HashMap<>();
 	/** The scrolling column everything is stacked into. */
-	private JPanel content;
+	private ContentPanel content;
 	/** The measured gap that holds the attribution at the foot of the panel. */
 	private final JPanel footerSpacer = new JPanel();
 	private final Map<String, ItemSource> itemSourcesById = new HashMap<>();
 
-	private final JPanel availableNowContainer = new JPanel();
-	private final JPanel almostThereContainer = new JPanel();
+	private final JPanel almostContainer = new JPanel();
 	private final JScrollPane scrollPane;
-	/** The kinds the Activity list can be narrowed to, in the order offered. */
-	private static final Activity.Category[] ACTIVITY_KINDS = {
-		Activity.Category.PVM, Activity.Category.MINIGAME, Activity.Category.SKILLING,
-		Activity.Category.DIARY, Activity.Category.COMBAT_ACHIEVEMENT,
-		Activity.Category.COLLECTION_LOG, Activity.Category.CLUE_SCROLL,
-	};
-	private static final String[] ACTIVITY_KIND_NAMES = {
-		"Bosses", "Minigames", "Skilling", "Diaries", "Combat Achievements",
-		"Collection log", "Clue scrolls",
-	};
-
-	private final SearchPicker<Activity> activityPicker;
-	private final JComboBox<String> activityKindCombo;
-	private final JComboBox<String> skillCombo;
-	private final JSpinner skillLevelSpinner;
-	private final SearchPicker<ItemSource> itemPicker;
-	private final JSpinner baseStatsSpinner;
-	private final JSpinner totalLevelSpinner;
-	private final JSpinner itemQuantitySpinner;
-	/**
-	 * Which of the two ways in the panel is open.
-	 * <p>
-	 * The sidebar used to open straight onto three dropdowns, which answers
-	 * "what do I want" and has nothing to say to the more common "I don't know
-	 * what to do tonight". START is a fork between the two.
-	 */
+	/** Which screen the panel is on; each has its tab in the bar along the top. */
 	private enum Mode
 	{
 		START,
@@ -116,12 +68,14 @@ public class NowWhatPanel extends PluginPanel
 	 * the player just asked - was the part they had to scroll to find.
 	 */
 	private boolean planOpen;
-	private JLabel almostThereHeader;
-	private JPanel almostBackRow;
-	/** The fork. */
-	private final JPanel startContainer = new JPanel();
-	/** The three goal pickers and the quest pointer - everything the panel had. */
-	private final JPanel chooseContainer = new JPanel();
+	/** The opening screen. */
+	private final HomeView home;
+	private final NavBar nav = new NavBar();
+	private final JButton[] tabs = new JButton[Mode.values().length];
+	/** Choosing what to plan for. */
+	private final GoalView goals;
+	/** How far down the last screen was, for coming back to it from a plan. */
+	private int scrolledTo;
 	/** One rolled suggestion at a time. */
 	private final JPanel randomContainer = new JPanel();
 	/** Every activity, for a roll made when the player's own state is unknown. */
@@ -152,11 +106,6 @@ public class NowWhatPanel extends PluginPanel
 	private java.util.function.BiConsumer<String, String> planMemory = (goal, choices) ->
 	{
 	};
-	/** The top of the opening screen: the plan to pick up, and the Slayer task. */
-	private final JPanel continueContainer = growingColumn();
-	private final JPanel slayerContainer = growingColumn();
-	private String slayerTask;
-	private int slayerRemaining;
 	/** Every training method, for a roll that wants something low-effort. */
 	private List<TrainingMethod> methods = java.util.Collections.emptyList();
 	private Map<String, Integer> levels = java.util.Collections.emptyMap();
@@ -164,14 +113,6 @@ public class NowWhatPanel extends PluginPanel
 	private boolean rollChill;
 	private TrainingMethod rolledMethod;
 
-	private final JCheckBox tickManipulationCheckbox;
-	/**
-	 * Whether an item goal counts what the player already owns. Sits in the item
-	 * block rather than with the global tick-manipulation preference because it
-	 * is part of asking the question, not a standing preference.
-	 */
-	private final JCheckBox countOwnedCheckbox;
-	private SearchPicker<Activity> questPicker;
 	/** Quests, diary tiers and the like the player has finished, by name. */
 	private Set<String> finished = java.util.Collections.emptySet();
 	/** Quests the player has begun and not finished, by name. */
@@ -205,6 +146,8 @@ public class NowWhatPanel extends PluginPanel
 		this.kit = new PanelKit(pluginManager);
 		this.plan = new PlanView(kit, itemManager, pathResolver, activitiesById, itemSourcesById,
 			this::sinkFooter);
+		this.home = new HomeView(kit, plan, pathResolver, activitiesById, homeActions(),
+			() -> SwingUtilities.invokeLater(this::sinkFooter));
 		this.allActivities = allActivities;
 		for (Activity activity : allActivities)
 		{
@@ -216,226 +159,26 @@ public class NowWhatPanel extends PluginPanel
 		}
 
 		setLayout(new BorderLayout());
-		setBackground(ColorScheme.DARK_GRAY_COLOR);
+		setBackground(BACKGROUND);
 
 		content = new ContentPanel();
 		content.setLayout(new BoxLayout(content, BoxLayout.Y_AXIS));
-		content.setBackground(ColorScheme.DARK_GRAY_COLOR);
+		content.setBackground(BACKGROUND);
 
-		column(startContainer);
-		column(chooseContainer);
+		content.setBorder(new EmptyBorder(0, PAD, 0, PAD));
+
+		this.goals = new GoalView(kit, allActivities, allItemSources, activitiesById,
+			config.allowTickManipulation(), goalActions());
 		column(randomContainer);
-		buildStartScreen();
-		content.add(startContainer);
-		content.add(chooseContainer);
+		column(almostContainer);
+		content.add(home.container());
+		content.add(goals.container());
 		content.add(randomContainer);
-
-		// --- Goal: an existing activity (quest/diary/pvm/etc) ---
-		stack(chooseContainer, sectionHeader("Plan a path to\u2026"));
-
-		// The way back, and the roll.
-		//
-		// This screen had neither: once you picked "Plan a path" the opening
-		// fork was gone for the rest of the session, and with it the only route
-		// to a random suggestion - which is the half of the panel meant for the
-		// player who has no goal in mind. Small, and in one row, because it is a
-		// way out of this screen rather than part of the form.
-		stack(chooseContainer, kit.linkRow(java.util.Arrays.asList(
-			kit.actionLink("\u2190 Back", () -> setMode(Mode.START)),
-			kit.actionLink("Surprise me", () ->
-			{
-				setMode(Mode.RANDOM);
-				roll();
-			}))));
-
-		tickManipulationCheckbox = new JCheckBox("Use tick-manipulation methods");
-		tickManipulationCheckbox.setBackground(ColorScheme.DARK_GRAY_COLOR);
-		tickManipulationCheckbox.setForeground(SUBTLE);
-		tickManipulationCheckbox.setFont(SMALL_FONT);
-		tickManipulationCheckbox.setSelected(config.allowTickManipulation());
-		tickManipulationCheckbox.setFocusPainted(false);
-		tickManipulationCheckbox.setToolTipText(
-			"<html>On: shows tick-manipulation methods (falls back to normal methods only where none are recorded).<br>"
-				+ "Off: shows only normal methods, never tick-manipulation.<br>"
-				+ "Either way you see one intensity, not both mixed together.</html>");
-		stack(chooseContainer, tickManipulationCheckbox);
-
-		// Quests are not in this dropdown: more than half the activities are
-		// quests, and they drowned every boss, diary and minigame in it. They
-		// have a search box of their own further down instead.
-		List<Activity> sortedActivities = allActivities.stream()
-			.filter(a -> a.getCategory() != Activity.Category.QUEST)
-			.sorted(Comparator.comparing(NowWhatPanel::listKey))
-			.collect(Collectors.toList());
-		// A kind, then a search within it. This was one dropdown of everything,
-		// which was a scroll at 150 entries and stopped being usable once every
-		// boss pet went in: 220 names in one alphabet, a pet next to a diary next
-		// to a boss. Choosing "Bosses" first leaves a list short enough to read,
-		// and typing finds a name without choosing anything.
-		activityPicker = new SearchPicker<>(sortedActivities, Activity::getName,
-			"Search for an activity", "Type to search, or pick from the list");
-		List<Activity.Category> kinds = new ArrayList<>();
-		List<String> kindNames = new ArrayList<>();
-		kinds.add(null);
-		kindNames.add("All kinds");
-		for (int i = 0; i < ACTIVITY_KINDS.length; i++)
-		{
-			Activity.Category kind = ACTIVITY_KINDS[i];
-			if (sortedActivities.stream().anyMatch(a -> a.getCategory() == kind))
-			{
-				kinds.add(kind);
-				kindNames.add(ACTIVITY_KIND_NAMES[i]);
-			}
-		}
-		activityKindCombo = new JComboBox<>(kindNames.toArray(new String[0]));
-		activityKindCombo.setToolTipText("Narrows the list below to one kind of activity");
-		activityKindCombo.setAlignmentX(Component.LEFT_ALIGNMENT);
-		constrainInput(activityKindCombo);
-		activityKindCombo.addActionListener(e ->
-		{
-			Activity.Category kind = kinds.get(Math.max(0, activityKindCombo.getSelectedIndex()));
-			activityPicker.setEntries(sortedActivities.stream()
-				.filter(a -> kind == null || a.getCategory() == kind)
-				.collect(Collectors.toList()));
-			// Open on the list: picking a kind is asking to see what is in it.
-			if (activityKindCombo.isShowing())
-			{
-				activityPicker.promptForChoice();
-			}
-		});
-		JPanel activityBlock = goalBlock("Activity", activityPicker, (Component) null, "Plan path", e ->
-		{
-			Activity selected = activityPicker.getSelected();
-			if (selected == null)
-			{
-				activityPicker.promptForChoice();
-				return;
-			}
-			showPlan(pathResolver.apply(Goal.activity(selected.getId(), selected.getName(),
-				tickManipulationCheckbox.isSelected())));
-		});
-		// Between the caption and the search box, so it reads top to bottom.
-		activityBlock.add(activityKindCombo, 1);
-		activityBlock.add(Box.createVerticalStrut(3), 2);
-		stack(chooseContainer, activityBlock);
-
-		// --- Goal: a skill level ---
-		skillCombo = new JComboBox<>(SKILLS);
-		// The values stay SHOUTED because that is how RuneLite's Skill enum names
-		// them and what PlayerState is keyed on; only the label is title-cased.
-		skillCombo.setRenderer(new DefaultListCellRenderer()
-		{
-			@Override
-			public Component getListCellRendererComponent(JList<?> list, Object value, int index,
-				boolean selected, boolean focused)
-			{
-				super.getListCellRendererComponent(list, value, index, selected, focused);
-				if (value instanceof String)
-				{
-					setText(titleCase((String) value));
-				}
-				return this;
-			}
-		});
-		constrainInput(skillCombo);
-		skillLevelSpinner = new JSpinner(new SpinnerNumberModel(99, 2, 99, 1));
-		constrainSpinner(skillLevelSpinner);
-		stack(chooseContainer, goalBlock("Skill level", skillCombo, skillLevelSpinner, "Plan path", e ->
-			showPlan(pathResolver.apply(Goal.skillLevel((String) skillCombo.getSelectedItem(),
-				(Integer) skillLevelSpinner.getValue(), tickManipulationCheckbox.isSelected())))));
-
-		// --- Goal: an item ---
-		// Typed at, not scrolled through. A bare free-text field was worse than
-		// useless when this was tried before, because anything absent from
-		// item-sources.json came back as "no source data" and the only way to
-		// get an answer was to already know what was in there. A search over
-		// what is known keeps the typing and loses the guessing - and unlike a
-		// dropdown it gets better as the database grows rather than worse.
-		List<ItemSource> sortedItems = allItemSources.stream()
-			.sorted(Comparator.comparing(ItemSource::getDisplayName))
-			.collect(Collectors.toList());
-		itemPicker = new SearchPicker<>(sortedItems, ItemSource::getDisplayName,
-			"Search for an item", "Type to search, or pick from the list");
-		itemQuantitySpinner = new JSpinner(new SpinnerNumberModel(1, 1, 10000, 1));
-		constrainSpinner(itemQuantitySpinner);
-		countOwnedCheckbox = new JCheckBox("Count what I already own");
-		countOwnedCheckbox.setBackground(ColorScheme.DARK_GRAY_COLOR);
-		countOwnedCheckbox.setForeground(SUBTLE);
-		countOwnedCheckbox.setFont(SMALL_FONT);
-		countOwnedCheckbox.setSelected(true);
-		countOwnedCheckbox.setFocusPainted(false);
-		countOwnedCheckbox.setToolTipText("On: plans only what is missing from your bank, "
-			+ "inventory and gear. Off: plans the full route as if you had none, which is what "
-			+ "you want when you already own one and are after another.");
-		itemPicker.setTrailing(itemQuantitySpinner);
-		stack(chooseContainer, goalBlock("Item", itemPicker, countOwnedCheckbox,
-			"Plan path", e ->
-			{
-				ItemSource selected = itemPicker.getSelected();
-				if (selected == null)
-				{
-					itemPicker.promptForChoice();
-					return;
-				}
-				showPlan(pathResolver.apply(Goal.itemQuantity(selected.getId(),
-					(Integer) itemQuantitySpinner.getValue(), selected.getDisplayName(),
-					tickManipulationCheckbox.isSelected(), countOwnedCheckbox.isSelected())));
-			}));
-
-		// --- Goal: a floor under every skill ---
-		// "I want 80+ in everything" is a question the panel could not be asked.
-		// Answering it one skill at a time means working out which are short and
-		// in what order by hand, which is the part a plan is for.
-		baseStatsSpinner = new JSpinner(new SpinnerNumberModel(70, 2, 99, 1));
-		constrainSpinner(baseStatsSpinner);
-		stack(chooseContainer, goalBlock("Base stats", goalCaption("Every skill at least"),
-			baseStatsSpinner, "Plan path", e ->
-				showPlan(pathResolver.apply(Goal.baseStats(
-					(Integer) baseStatsSpinner.getValue(),
-					tickManipulationCheckbox.isSelected())))));
-
-		// --- Goal: a total level ---
-		// The lower bound is 33, which is every skill at 1 and Hitpoints at 10;
-		// the upper is every skill at 99. Outside that the number means nothing.
-		totalLevelSpinner = new JSpinner(new SpinnerNumberModel(1500, 33, 2376, 1));
-		// Plain digits. The default editor groups by locale, so 1500 renders as
-		// "1.500" for anyone in Europe - which reads as one and a half, not
-		// fifteen hundred.
-		totalLevelSpinner.setEditor(new JSpinner.NumberEditor(totalLevelSpinner, "0"));
-		constrainSpinner(totalLevelSpinner);
-		stack(chooseContainer, goalBlock("Total level", goalCaption("Reach a total of"),
-			totalLevelSpinner, "Plan path", e ->
-				showPlan(pathResolver.apply(Goal.totalLevel(
-					(Integer) totalLevelSpinner.getValue(),
-					tickManipulationCheckbox.isSelected())))));
-
-		// Sits with the other goal pickers, not under the plan: it is one of the
-		// things you choose between when deciding what to do next.
-		stack(chooseContainer, questsSection());
 
 		plan.setOnClose(this::closePlan);
 		content.add(plan.container());
 
-		// --- Suggestions ---
-		// "Available now" was a list of cards whose only action was to open the
-		// wiki - the one thing this panel is trying to stop players needing to
-		// do - so the space goes to the plan instead. The container survives
-		// because the logged-out placeholder still renders into it.
-		availableNowContainer.setLayout(new BoxLayout(availableNowContainer, BoxLayout.Y_AXIS));
-		availableNowContainer.setBackground(ColorScheme.DARK_GRAY_COLOR);
-		availableNowContainer.setAlignmentX(Component.LEFT_ALIGNMENT);
-		content.add(availableNowContainer);
-
-		almostThereHeader = sectionHeader("Almost there");
-		stack(content, almostThereHeader);
-		almostBackRow = kit.linkRow(java.util.Collections.singletonList(
-			kit.actionLink("\u2190 Back", () -> setMode(Mode.START))));
-		stack(content, almostBackRow);
-		almostThereContainer.setLayout(new BoxLayout(almostThereContainer, BoxLayout.Y_AXIS));
-		almostThereContainer.setBackground(ColorScheme.DARK_GRAY_COLOR);
-		almostThereContainer.setAlignmentX(Component.LEFT_ALIGNMENT);
-		content.add(almostThereContainer);
-		setMode(Mode.START);
+		content.add(almostContainer);
 
 		// A measured gap, so the credit sits at the foot of the sidebar instead
 		// of following whatever is on screen. On a fresh login there is almost
@@ -452,8 +195,8 @@ public class NowWhatPanel extends PluginPanel
 		scrollPane = new JScrollPane(content);
 		kit.scrollPane = scrollPane;
 		scrollPane.setBorder(BorderFactory.createEmptyBorder());
-		scrollPane.setBackground(ColorScheme.DARK_GRAY_COLOR);
-		scrollPane.getViewport().setBackground(ColorScheme.DARK_GRAY_COLOR);
+		scrollPane.setBackground(BACKGROUND);
+		scrollPane.getViewport().setBackground(BACKGROUND);
 		// The ContentPanel below tracks the viewport width, so there is never
 		// anything to scroll to horizontally.
 		scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
@@ -469,161 +212,110 @@ public class NowWhatPanel extends PluginPanel
 		});
 		add(scrollPane, BorderLayout.CENTER);
 
-		showPlaceholder();
+		tabs[Mode.START.ordinal()] = nav.add(PanelIcons.Glyph.NOW, "Now",
+			"The next thing to do", () -> setMode(Mode.START));
+		tabs[Mode.CHOOSE.ordinal()] = nav.add(PanelIcons.Glyph.GOAL, "Goals",
+			"Plan a path to a boss, a quest, a level or an item", this::openGoals);
+		tabs[Mode.RANDOM.ordinal()] = nav.add(PanelIcons.Glyph.DICE, "Surprise",
+			"One thing you can already do, picked at random", this::surprise);
+		tabs[Mode.ALMOST.ordinal()] = nav.add(PanelIcons.Glyph.STAIRS, "Almost",
+			"What you are a few levels or a quest away from", () -> setMode(Mode.ALMOST));
+		add(nav, BorderLayout.NORTH);
+
+		renderAlmost(java.util.Collections.emptyList(), java.util.Collections.emptyMap());
+		setMode(Mode.START);
+		home.render();
 	}
 
-	/**
-	 * Inputs report a preferred width based on their widest content - a long
-	 * activity name or a 23-entry skill list will ask for far more than the
-	 * 225px the sidebar has. Pin them to the panel width instead.
-	 */
-	private static void constrainInput(javax.swing.JComponent input)
+	/** The goal screen as it was left, or back at its start when it is already open. */
+	private void openGoals()
 	{
-		int h = input.getPreferredSize().height;
-		input.setPreferredSize(new Dimension(CONTENT_WIDTH, h));
-		input.setMinimumSize(new Dimension(40, h));
-		input.setMaximumSize(new Dimension(Integer.MAX_VALUE, h));
-	}
-
-	/**
-	 * Pins a spinner to the width its own digits need.
-	 * <p>
-	 * This was a flat 56px, which fits two digits and an arrow box and clips the
-	 * last digit off a total level of 2000. The editor is told how many columns
-	 * the model's maximum actually takes, and the width then comes from the
-	 * spinner rather than from a guess about fonts and arrow widths.
-	 */
-	private static void constrainSpinner(JSpinner spinner)
-	{
-		if (spinner.getEditor() instanceof JSpinner.DefaultEditor
-			&& spinner.getModel() instanceof SpinnerNumberModel)
+		if (mode == Mode.CHOOSE && !planOpen)
 		{
-			Comparable<?> max = ((SpinnerNumberModel) spinner.getModel()).getMaximum();
-			int digits = max instanceof Number
-				? String.valueOf(((Number) max).longValue()).length()
-				: 2;
-			((JSpinner.DefaultEditor) spinner.getEditor()).getTextField()
-				.setColumns(Math.max(2, digits));
+			goals.start();
 		}
-		Dimension want = spinner.getPreferredSize();
-		Dimension size = new Dimension(Math.max(56, want.width), want.height);
-		spinner.setPreferredSize(size);
-		spinner.setMinimumSize(size);
-		spinner.setMaximumSize(size);
+		setMode(Mode.CHOOSE);
 	}
 
-	/**
-	 * One goal row: a caption, the input (optionally with a small trailing
-	 * spinner), and a full-width action button underneath.
-	 */
-	private JPanel goalBlock(String caption, Component input, JSpinner trailing, String buttonText,
-		java.awt.event.ActionListener action)
+	/** Plans a goal and shows the plan. */
+	public void openGoal(Goal goal)
 	{
-		return goalBlock(caption, input, trailing, null, buttonText, action);
+		showPlan(pathResolver.apply(goal));
 	}
 
-	/**
-	 * The left half of a goal row that has no list to pick from - just a
-	 * sentence and the number that finishes it. "Every skill at least [80]"
-	 * reads as one thing, where a bare spinner under a heading reads as a
-	 * setting.
-	 */
-	private JLabel goalCaption(String text)
+	private GoalView.Actions goalActions()
 	{
-		JLabel label = new JLabel(text);
-		label.setForeground(DETAIL);
-		label.setFont(SMALL_FONT);
-		return label;
-	}
-
-	/**
-	 * A goal block built round a {@link SearchPicker} instead of a dropdown.
-	 * <p>
-	 * Separate from the dropdown version because the picker owns its own height:
-	 * it is a field with a results list that appears and disappears underneath,
-	 * so pinning the input row to one line - which is right for a combo box -
-	 * would clip the matches away.
-	 */
-	private JPanel goalBlock(String caption, SearchPicker<?> picker, Component extra,
-		String buttonText, java.awt.event.ActionListener action)
-	{
-		// Its height is asked for every layout, never fixed. stack() caps a
-		// block at the height it has when the panel is built, and this one is
-		// built with the matches closed - so typing opened a list inside a block
-		// that could not grow, and the list came out 6px tall: the field took
-		// the text, and nothing showed underneath to say what it had found.
-		JPanel block = new JPanel()
+		return new GoalView.Actions()
 		{
 			@Override
-			public Dimension getMaximumSize()
+			public void open(Goal goal)
 			{
-				return new Dimension(Integer.MAX_VALUE, getPreferredSize().height);
+				openGoal(goal);
+			}
+
+			@Override
+			public void open(Activity activity)
+			{
+				planFor(activity);
+			}
+
+			@Override
+			public void redrawn(boolean moved)
+			{
+				if (moved)
+				{
+					scrollTo(0);
+					content.fadeIn();
+				}
+				SwingUtilities.invokeLater(NowWhatPanel.this::sinkFooter);
 			}
 		};
-		block.setLayout(new BoxLayout(block, BoxLayout.Y_AXIS));
-		block.setBackground(ColorScheme.DARK_GRAY_COLOR);
-		block.setBorder(new EmptyBorder(6, 0, 2, 0));
-
-		stack(block, kit.microLabel(caption, SUBTLE, 0));
-		stack(block, picker);
-		if (extra != null)
-		{
-			stack(block, extra);
-		}
-
-		JButton button = new JButton(buttonText);
-		button.setFocusPainted(false);
-		button.addActionListener(action);
-		stack(block, button);
-
-		block.setAlignmentX(Component.LEFT_ALIGNMENT);
-		return block;
 	}
 
-	/** As above, with one extra control between the inputs and the button. */
-	private JPanel goalBlock(String caption, Component input, JSpinner trailing, Component extra,
-		String buttonText, java.awt.event.ActionListener action)
+	private void surprise()
 	{
-		JPanel block = new JPanel();
-		block.setLayout(new BoxLayout(block, BoxLayout.Y_AXIS));
-		block.setBackground(ColorScheme.DARK_GRAY_COLOR);
-		block.setBorder(new EmptyBorder(6, 0, 2, 0));
+		setMode(Mode.RANDOM);
+		roll();
+	}
 
-		stack(block, kit.microLabel(caption, SUBTLE, 0));
-
-		JPanel inputRow = new JPanel(new BorderLayout(4, 0));
-		inputRow.setBackground(ColorScheme.DARK_GRAY_COLOR);
-		inputRow.add(input, BorderLayout.CENTER);
-		if (trailing != null)
+	private HomeView.Actions homeActions()
+	{
+		return new HomeView.Actions()
 		{
-			inputRow.add(trailing, BorderLayout.EAST);
-		}
-		// Tall enough for everything on the row, not just the thing in the
-		// middle of it. Two of these rows have a plain caption in the centre and
-		// the spinner beside it; a caption is some 15px tall, so taking the
-		// height from the centre alone squeezed the spinner and cut the tops and
-		// bottoms off its digits.
-		int rowHeight = input.getPreferredSize().height;
-		if (trailing != null)
-		{
-			rowHeight = Math.max(rowHeight, trailing.getPreferredSize().height);
-		}
-		inputRow.setPreferredSize(new Dimension(CONTENT_WIDTH, rowHeight));
-		stack(block, inputRow);
+			@Override
+			public void open(Goal goal)
+			{
+				openGoal(goal);
+			}
 
-		if (extra != null)
-		{
-			stack(block, extra);
-		}
+			@Override
+			public void open(Activity activity)
+			{
+				planFor(activity);
+			}
 
-		JButton button = new JButton(buttonText);
-		button.setFocusPainted(false);
-		button.addActionListener(action);
-		stack(block, button);
+			@Override
+			public void forget()
+			{
+				rememberedGoal = null;
+				remember();
+				home.setGoal(null);
+				goals.setLast(null);
+			}
 
-		block.setAlignmentX(Component.LEFT_ALIGNMENT);
-		block.setMaximumSize(new Dimension(Integer.MAX_VALUE, block.getPreferredSize().height));
-		return block;
+			@Override
+			public void surprise()
+			{
+				NowWhatPanel.this.surprise();
+			}
+
+			@Override
+			public void browse()
+			{
+				goals.start();
+				setMode(Mode.CHOOSE);
+			}
+		};
 	}
 
 	/**
@@ -640,7 +332,7 @@ public class NowWhatPanel extends PluginPanel
 	{
 		JPanel block = new JPanel();
 		block.setLayout(new BoxLayout(block, BoxLayout.Y_AXIS));
-		block.setBackground(ColorScheme.DARK_GRAY_COLOR);
+		block.setBackground(BACKGROUND);
 		block.setAlignmentX(Component.LEFT_ALIGNMENT);
 		block.setBorder(new EmptyBorder(16, 0, 4, 0));
 
@@ -652,16 +344,16 @@ public class NowWhatPanel extends PluginPanel
 		// One line. The credit the licence asks for is the wiki's name and
 		// the licence's, and both are here; the rest is on the hover, because
 		// three paragraphs of it under a two-choice screen read as content.
-		JLabel credit = kit.actionLink("Data: OSRS Wiki \u2197", () -> PanelKit.openUrl(WIKI_URL));
+		JLabel credit = kit.actionLink("Data: OSRS Wiki", () -> PanelKit.openUrl(WIKI_URL));
 		credit.setToolTipText("<html>Data from the Old School RuneScape Wiki, used under "
 			+ "CC BY-NC-SA 3.0.<br>This plugin owns none of it.<br>Not affiliated with or endorsed "
 			+ "by Jagex. RuneScape and Old School<br>RuneScape are trademarks of Jagex Ltd.</html>");
-		JLabel licence = kit.actionLink("CC BY-NC-SA 3.0 \u2197", () -> PanelKit.openUrl(LICENCE_URL));
+		JLabel licence = kit.actionLink("CC BY-NC-SA 3.0", () -> PanelKit.openUrl(LICENCE_URL));
 		licence.setToolTipText(LICENCE_URL);
 		block.add(kit.linkRow(java.util.Arrays.asList(credit, licence)));
 
 		// On its own line: it is the one link here a player may be looking for.
-		JLabel report = kit.actionLink("Report a problem or idea \u2197", () -> PanelKit.openUrl(ISSUES_URL));
+		JLabel report = kit.actionLink("Report a problem or idea", () -> PanelKit.openUrl(ISSUES_URL));
 		report.setToolTipText("<html>Wrong data, a missing item or an idea?<br>Opens the plugin's "
 			+ "issue page on GitHub.</html>");
 		block.add(Box.createVerticalStrut(4));
@@ -670,30 +362,10 @@ public class NowWhatPanel extends PluginPanel
 		return block;
 	}
 
-	/**
-	 * Plans a path to a suggested activity, as if it had been picked from the
-	 * Activity dropdown - which it also is, so the controls agree with the
-	 * result on screen rather than the plan appearing to come from nowhere.
-	 */
+	/** Plans a path to an activity, wherever in the panel it was picked. */
 	void planFor(Activity activity)
 	{
-		if (activity.getCategory() != Activity.Category.QUEST)
-		{
-			activityPicker.select(activity);
-		}
-		showPlan(pathResolver.apply(Goal.activity(activity.getId(), activity.getName(),
-			tickManipulationCheckbox.isSelected())));
-	}
-
-	/** HUNTER -> Hunter. Display only; the underlying value is untouched. */
-	private static String titleCase(String skill)
-	{
-		if (skill == null || skill.isEmpty())
-		{
-			return skill;
-		}
-		return skill.substring(0, 1).toUpperCase(java.util.Locale.ROOT)
-			+ skill.substring(1).toLowerCase(java.util.Locale.ROOT);
+		openGoal(Goal.activity(activity.getId(), activity.getName(), goals.allowsTickManipulation()));
 	}
 
 	private static final String[] TIER_WORDS = {"Easy", "Medium", "Hard", "Elite", "Master", "Grandmaster"};
@@ -725,90 +397,12 @@ public class NowWhatPanel extends PluginPanel
 		return name;
 	}
 
-	/**
-	 * A quest as a goal, typed at rather than scrolled through.
-	 * <p>
-	 * This used to be a signpost to Quest Helper and nothing else, on the
-	 * grounds that Quest Helper walks a quest better than a path could. It
-	 * does, and it still gets the walkthrough. But "what do I need before I can
-	 * start Dragon Slayer II" is this plugin's question - the levels, the
-	 * quests under it, in order - and a quest could only be asked about when it
-	 * happened to stand in front of something else. A search box keeps the 180
-	 * of them out of the Activity dropdown, which was the reason they were
-	 * left out of it.
-	 */
-	private JPanel questsSection()
-	{
-		List<Activity> quests = allActivities.stream()
-			.filter(a -> a.getCategory() == Activity.Category.QUEST)
-			.sorted(Comparator.comparing(Activity::getName))
-			.collect(Collectors.toList());
-		questPicker = new SearchPicker<>(quests, Activity::getName,
-			"Search for a quest", "Type to search, or pick from the list");
-		JLabel pointer = kit.helperPointer(PanelKit.QUEST_HELPER, "quest-helper",
-			"walks you through it once you can start.", "the walkthrough itself", 0);
-		return goalBlock("Quest", questPicker, pointer, "Plan path", e ->
-		{
-			Activity selected = questPicker.getSelected();
-			if (selected == null)
-			{
-				questPicker.promptForChoice();
-				return;
-			}
-			planFor(selected);
-		});
-	}
-
 	/** A vertical, left-aligned, transparent strip - the shape every screen uses. */
 	private void column(JPanel panel)
 	{
 		panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
-		panel.setBackground(ColorScheme.DARK_GRAY_COLOR);
+		panel.setBackground(BACKGROUND);
 		panel.setAlignmentX(Component.LEFT_ALIGNMENT);
-	}
-
-	/**
-	 * The two ways in, as two offers rather than a menu bar: naming what each
-	 * one is for is the whole point, since the second one only makes sense once
-	 * you have read it.
-	 */
-	private void buildStartScreen()
-	{
-		stack(startContainer, sectionHeader("What now?"));
-		// Not stack(): these two fill in later and have to be free to grow.
-		startContainer.add(continueContainer);
-		startContainer.add(slayerContainer);
-		stack(startContainer, startOption("Plan a path",
-			"A boss, a skill level, an item - and everything it takes to get there.",
-			() -> setMode(Mode.CHOOSE)));
-		stack(startContainer, startOption("Surprise me",
-			"One thing you can already do, picked at random. For when nothing in "
-				+ "particular is calling.",
-			() ->
-			{
-				setMode(Mode.RANDOM);
-				roll();
-			}));
-		stack(startContainer, startOption("Almost there",
-			"What you are a few levels or a quest away from being able to do.",
-			() -> setMode(Mode.ALMOST)));
-	}
-
-	/** A column whose height follows its contents, for a block that is filled in after it is placed. */
-	private static JPanel growingColumn()
-	{
-		JPanel panel = new JPanel()
-		{
-			@Override
-			public Dimension getMaximumSize()
-			{
-				return new Dimension(Integer.MAX_VALUE, getPreferredSize().height);
-			}
-		};
-		panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
-		panel.setBackground(ColorScheme.DARK_GRAY_COLOR);
-		panel.setAlignmentX(Component.LEFT_ALIGNMENT);
-		return panel;
 	}
 
 	/** Where the last plan and the chosen methods are kept between sessions. */
@@ -849,7 +443,8 @@ public class NowWhatPanel extends PluginPanel
 		{
 			rememberedGoal = null;
 		}
-		renderContinue();
+		home.setGoal(rememberedGoal);
+		goals.setLast(rememberedGoal);
 	}
 
 	private void remember()
@@ -858,165 +453,10 @@ public class NowWhatPanel extends PluginPanel
 			String.join("\n", plan.chosen()));
 	}
 
-	/** The "pick up where you left off" card, or nothing when there is no plan to pick up. */
-	private void renderContinue()
-	{
-		continueContainer.removeAll();
-		if (rememberedGoal != null)
-		{
-			final Goal goal = rememberedGoal;
-			JPanel block = kit.optionCard(false);
-			int outer = kit.cardInset;
-			kit.cardInset = CARD_INSET;
-			try
-			{
-				stack(block, kit.microLabel("Pick up where you left off", SUBTLE, 0));
-				JLabel heading = kit.resultLine(goal.getLabel() + " \u2192", ACCENT, 0);
-				heading.setFont(STEP_TITLE_FONT);
-				kit.makeClickable(heading, () -> showPlan(pathResolver.apply(goal)));
-				stack(block, heading);
-
-				String next = nextStepOf(goal);
-				if (next != null)
-				{
-					JLabel detail = kit.resultLine(next, DETAIL, 0);
-					detail.setFont(SMALL_FONT);
-					stack(block, detail);
-				}
-				stack(block, kit.linkRow(java.util.Collections.singletonList(
-					kit.actionLink("Forget this plan", () ->
-					{
-						rememberedGoal = null;
-						remember();
-						renderContinue();
-					})), 0));
-			}
-			finally
-			{
-				kit.cardInset = outer;
-			}
-			continueContainer.add(block);
-		}
-		continueContainer.revalidate();
-		continueContainer.repaint();
-		SwingUtilities.invokeLater(this::sinkFooter);
-	}
-
-	/** One line on where a remembered plan stands, or null when there is nothing useful to say. */
-	private String nextStepOf(Goal goal)
-	{
-		Path path;
-		try
-		{
-			path = pathResolver.apply(goal);
-		}
-		catch (RuntimeException e)
-		{
-			return null;
-		}
-		if (path == null)
-		{
-			return null;
-		}
-		if (path.isAlreadyComplete())
-		{
-			return "Done. Time for a new one?";
-		}
-		if (path.isRequirementsAlreadyMet())
-		{
-			return "Nothing in the way: you can go now.";
-		}
-		for (PathStep step : path.getSteps())
-		{
-			if (!step.isTarget())
-			{
-				return "Next: " + step.getTitle();
-			}
-		}
-		return null;
-	}
-
 	/** The assigned Slayer task, from the plugin's refresh; a null name for none. */
 	public void setSlayerTask(String name, int remaining)
 	{
-		if (java.util.Objects.equals(name, slayerTask) && remaining == slayerRemaining)
-		{
-			return;
-		}
-		slayerTask = name;
-		slayerRemaining = remaining;
-		renderSlayerTask();
-	}
-
-	/**
-	 * The Slayer task as the first thing on the opening screen. The game has
-	 * already answered "what now?" for anyone holding one; the panel adds what
-	 * the game does not say, which is that the task can be spent on a boss.
-	 */
-	private void renderSlayerTask()
-	{
-		slayerContainer.removeAll();
-		if (slayerTask != null && slayerRemaining > 0)
-		{
-			final String task = slayerTask;
-			JPanel block = kit.optionCard(false);
-			int outer = kit.cardInset;
-			kit.cardInset = CARD_INSET;
-			try
-			{
-				stack(block, kit.microLabel("Your Slayer task", SUBTLE, 0));
-				JLabel heading = kit.resultLine(slayerRemaining + " " + task, PRIMARY, 0);
-				heading.setFont(STEP_TITLE_FONT);
-				stack(block, heading);
-
-				Map<String, String> idsByName = new HashMap<>();
-				for (Activity activity : allActivities)
-				{
-					if (activity.getCategory() == Activity.Category.PVM)
-					{
-						idsByName.put(activity.getName().toLowerCase(Locale.ROOT), activity.getId());
-					}
-				}
-				List<String> fights = SlayerTasks.activitiesFor(task, idsByName);
-				boolean isItsOwnFight = !fights.isEmpty()
-					&& fights.get(0).equals(idsByName.get(task.toLowerCase(Locale.ROOT)));
-				if (!fights.isEmpty())
-				{
-					JLabel hint = kit.resultLine(isItsOwnFight && fights.size() == 1
-						? "Where to go and what to bring:"
-						: "Counts towards the task, with what to bring:", DETAIL, 0);
-					hint.setFont(SMALL_FONT);
-					stack(block, hint);
-				}
-				for (String id : fights)
-				{
-					final Activity fight = activitiesById.get(id);
-					if (fight == null)
-					{
-						continue;
-					}
-					JLabel link = kit.resultLine(fight.getName() + " \u2192", ACCENT, 0);
-					kit.makeClickable(link, () -> planFor(fight));
-					stack(block, link);
-				}
-				if (!isItsOwnFight)
-				{
-					final String url = SlayerTasks.wikiUrl(task);
-					JLabel wiki = kit.actionLink("Where to find them \u2197",
-						() -> PanelKit.openUrl(url));
-					wiki.setToolTipText(url);
-					stack(block, kit.linkRow(java.util.Collections.singletonList(wiki), 0));
-				}
-			}
-			finally
-			{
-				kit.cardInset = outer;
-			}
-			slayerContainer.add(block);
-		}
-		slayerContainer.revalidate();
-		slayerContainer.repaint();
-		SwingUtilities.invokeLater(this::sinkFooter);
+		home.setSlayerTask(name, remaining);
 	}
 
 	/** Every training method, so a roll can offer a low-effort one. */
@@ -1047,34 +487,6 @@ public class NowWhatPanel extends PluginPanel
 	{
 		killCounts = byActivityId == null ? java.util.Collections.emptyMap() : byActivityId;
 		plan.setKillCounts(byActivityId);
-	}
-
-	private JPanel startOption(String title, String blurb, Runnable action)
-	{
-		// The two things to do on the opening screen are the clearest case of
-		// all for a box: nothing else is on screen to tell them apart from the
-		// sentence sitting under each of them.
-		JPanel block = kit.optionCard(false);
-		int outer = kit.cardInset;
-		kit.cardInset = CARD_INSET;
-		try
-		{
-			JLabel heading = kit.resultLine(title + " \u2192", ACCENT, 0);
-			heading.setFont(STEP_TITLE_FONT);
-			kit.makeClickable(heading, action);
-			stack(block, heading);
-
-			JLabel detail = kit.resultLine(blurb, DETAIL, 0);
-			detail.setFont(SMALL_FONT);
-			stack(block, detail);
-		}
-		finally
-		{
-			kit.cardInset = outer;
-		}
-
-		block.setMaximumSize(new Dimension(Integer.MAX_VALUE, block.getPreferredSize().height));
-		return block;
 	}
 
 	/**
@@ -1121,6 +533,13 @@ public class NowWhatPanel extends PluginPanel
 			randomContainer.removeAll();
 		}
 		showScreen();
+		scrollTo(0);
+	}
+
+	private void scrollTo(int y)
+	{
+		SwingUtilities.invokeLater(() ->
+			scrollPane.getViewport().setViewPosition(new java.awt.Point(0, y)));
 	}
 
 	/**
@@ -1134,7 +553,12 @@ public class NowWhatPanel extends PluginPanel
 		{
 			rememberedGoal = path.getGoal();
 			remember();
-			renderContinue();
+			home.setGoal(rememberedGoal);
+			goals.setLast(rememberedGoal);
+		}
+		if (!planOpen)
+		{
+			scrolledTo = scrollPane.getViewport().getViewPosition().y;
 		}
 		planOpen = true;
 		showScreen();
@@ -1146,23 +570,25 @@ public class NowWhatPanel extends PluginPanel
 		planOpen = false;
 		plan.clearPath();
 		showScreen();
+		// Back to the place in the list the plan was opened from.
+		scrollTo(scrolledTo);
 	}
 
 	/** Makes what is visible agree with the mode and with whether a plan is open. */
 	private void showScreen()
 	{
-		startContainer.setVisible(!planOpen && mode == Mode.START);
-		chooseContainer.setVisible(!planOpen && mode == Mode.CHOOSE);
+		home.container().setVisible(!planOpen && mode == Mode.START);
+		goals.container().setVisible(!planOpen && mode == Mode.CHOOSE);
 		randomContainer.setVisible(!planOpen && mode == Mode.RANDOM);
 		plan.container().setVisible(planOpen);
-		availableNowContainer.setVisible(!planOpen);
 		// A screen of its own, reached from the opening one. Sitting under
 		// every other screen it made each of them a long page, and the opening
 		// screen - two choices - the longest of all.
 		boolean almost = !planOpen && mode == Mode.ALMOST;
-		almostThereHeader.setVisible(almost);
-		almostBackRow.setVisible(almost);
-		almostThereContainer.setVisible(almost);
+		almostContainer.setVisible(almost);
+		content.fadeIn();
+		// A plan opened from any screen is a goal while it is on show.
+		nav.show(tabs[(planOpen ? Mode.CHOOSE : mode).ordinal()]);
 		revalidate();
 		repaint();
 		SwingUtilities.invokeLater(this::sinkFooter);
@@ -1350,34 +776,24 @@ public class NowWhatPanel extends PluginPanel
 		showPlan(pathResolver.apply(Goal.skillLevel(method.getSkill(), Math.min(99, target), false)));
 	}
 
-	private void renderRolledMethod()
+	private AnswerCard methodCard(TrainingMethod method)
 	{
-		final TrainingMethod method = rolledMethod;
-		stack(randomContainer, kit.hairline());
-		stack(randomContainer, kit.microLabel(titleCase(method.getSkill()) + " \u00b7 nearly AFK",
-			SUBTLE, 11));
-		JLabel name = kit.resultLine(method.getName(), PRIMARY, 0);
-		name.setFont(STEP_TITLE_FONT);
-		stack(randomContainer, name);
+		AnswerCard card = new AnswerCard();
+		card.icon = PanelIcons.skill(method.getSkill());
+		card.kicker = "Train " + GoalView.titleCase(method.getSkill());
+		card.title = method.getName();
+		card.tags.add("Nearly AFK");
 		if (method.getXpPerHour() != null && method.getXpPerHour() > 0)
 		{
-			stack(randomContainer, kit.microLabel("From " + XpTable.formatXp(method.getXpPerHour())
-				+ " xp/hr", SUBTLE, 3, 0));
+			card.tags.add("From " + XpTable.formatXp(method.getXpPerHour()) + " xp/hr");
 		}
-		if (method.getNotes() != null && !method.getNotes().isEmpty())
-		{
-			JLabel notes = kit.resultLine(method.getNotes(), DETAIL, 0);
-			notes.setFont(SMALL_FONT);
-			stack(randomContainer, notes);
-		}
+		card.text = method.getNotes();
 		if (levels.isEmpty())
 		{
-			stack(randomContainer, kit.resultLine("! Rolled from every method \u2014 log in so this "
-				+ "can pick one for your levels.", Color.ORANGE, 0));
+			card.caution = "Rolled from every method. Log in so this can pick one for your levels.";
 		}
-		stack(randomContainer, kit.linkRow(java.util.Arrays.asList(
-			kit.actionLink("Plan it \u2192", () -> planMethod(method)),
-			kit.actionLink("Roll again", this::roll))));
+		card.main = () -> planMethod(method);
+		return card;
 	}
 
 	private Activity weightedPick(List<Activity> pool)
@@ -1430,166 +846,106 @@ public class NowWhatPanel extends PluginPanel
 	{
 		randomContainer.removeAll();
 		stack(randomContainer, sectionHeader("Something to do"));
-		stack(randomContainer, categoryRow());
+		randomContainer.add(categoryRow());
 
-		if (rollChill && rolledMethod != null)
+		AnswerCard card = rollChill && rolledMethod != null ? methodCard(rolledMethod)
+			: rolled != null ? rolledCard(rolled) : null;
+		if (card == null)
 		{
-			renderRolledMethod();
-		}
-		else if (rolled == null)
-		{
-			stack(randomContainer, kit.resultLine(rollChill
+			PanelShapes.below(randomContainer, 12, PanelShapes.text(rollChill
 				? "No low-effort method recorded for your levels yet."
-				: "Nothing to pick from in that category.", SUBTLE, 0));
+				: "Nothing to pick from in that category.", SMALL_FONT, SUBTLE, kit.wrapWidth(0)));
 		}
 		else
 		{
-			stack(randomContainer, kit.hairline());
-			String kind = rolled.getCategory() == null
-				? "Activity"
-				: rolled.getCategory().name().toLowerCase(java.util.Locale.ROOT).replace('_', ' ');
-			stack(randomContainer, kit.microLabel(kind, SUBTLE, 11));
-
-			JLabel name = kit.resultLine(rolled.getName(), PRIMARY, 0);
-			name.setFont(STEP_TITLE_FONT);
-			stack(randomContainer, name);
-
-			String told = rolled.getHowTo();
-			if (told != null && !told.isEmpty())
-			{
-				// A line each for a quest's start and its hardest fight; anything
-				// longer is the plan's to lay out, and gets its one-line form.
-				boolean brief = rolled.getCategory() == Activity.Category.QUEST;
-				for (String part : brief ? told.split("\n") : new String[]{rolled.getDescription()})
-				{
-					if (part.trim().isEmpty())
-					{
-						continue;
-					}
-					JLabel description = kit.resultLine(part.trim(), DETAIL, 0);
-					description.setFont(SMALL_FONT);
-					stack(randomContainer, description);
-				}
-			}
-			Integer kills = killCounts.get(rolled.getId());
-			if ((rolled.getCategory() == Activity.Category.PVM
-				|| rolled.getCategory() == Activity.Category.MINIGAME) && !availableNow.isEmpty())
-			{
-				JLabel tried = kit.resultLine(kills == null || kills <= 0
-					? "You have not done this yet." : "Your count: " + kills + ".", SUBTLE, 0);
-				tried.setFont(SMALL_FONT);
-				stack(randomContainer, tried);
-			}
-
-			if (availableNow.isEmpty())
-			{
-				stack(randomContainer, kit.resultLine("! Rolled from everything \u2014 log in so this "
-					+ "can pick something you can actually do now.", Color.ORANGE, 0));
-			}
-
-			final Activity picked = rolled;
-			stack(randomContainer, kit.linkRow(java.util.Arrays.asList(
-				kit.actionLink("Plan it \u2192", () -> planFor(picked)),
-				kit.actionLink("Roll again", this::roll))));
+			card.mainText = "Show me how";
+			card.otherText = "Roll again";
+			card.other = this::roll;
+			PanelShapes.below(randomContainer, 12, card.draw(kit.wrapWidth(0)));
 		}
 
-		stack(randomContainer, kit.linkRow(java.util.Collections.singletonList(
-			kit.actionLink("\u2190 Back", () -> setMode(Mode.START)))));
 		randomContainer.revalidate();
 		randomContainer.repaint();
+		content.fadeIn();
+		SwingUtilities.invokeLater(this::sinkFooter);
+	}
+
+	private AnswerCard rolledCard(Activity activity)
+	{
+		AnswerCard card = new AnswerCard();
+		card.icon = PanelIcons.of(activity.getCategory(), 22);
+		card.kicker = kindName(activity.getCategory());
+		card.title = activity.getName();
+		// A line each for a quest's start and its hardest fight; anything
+		// longer is the plan's to lay out, and gets its one-line form.
+		card.text = activity.getCategory() == Activity.Category.QUEST
+			? activity.getHowTo() : activity.getDescription();
+		if ((activity.getCategory() == Activity.Category.PVM
+			|| activity.getCategory() == Activity.Category.MINIGAME) && !availableNow.isEmpty())
+		{
+			Integer kills = killCounts.get(activity.getId());
+			card.tags.add(kills == null || kills <= 0 ? "New to you" : "Your count: " + kills);
+		}
+		if (availableNow.isEmpty())
+		{
+			card.caution = "Rolled from everything. Log in so this can pick something you can do now.";
+		}
+		card.main = () -> planFor(activity);
+		return card;
+	}
+
+	private static String kindName(Activity.Category category)
+	{
+		if (category == null)
+		{
+			return "Activity";
+		}
+		if (category == Activity.Category.PVM)
+		{
+			return "Boss";
+		}
+		return GoalView.titleCase(category.name().replace('_', ' '));
 	}
 
 	/**
-	 * The mood filter. Not a dropdown: at six entries a row of words is fewer
-	 * clicks than opening a combo, and it shows what the choices are.
-	 * <p>
-	 * Three to a line, because a link row lays its children out horizontally and
-	 * never wraps: six of them walked straight off the right edge of a 190px
-	 * sidebar, leaving "Anything" and two letters of "Quests" on screen.
+	 * What to roll from. Not a dropdown: at seven entries a few chips are fewer
+	 * clicks than opening one, and they show what the choices are.
 	 */
 	private JPanel categoryRow()
 	{
-		List<JLabel> top = new ArrayList<>();
-		top.add(categoryChip("Anything", null));
-		top.add(categoryChip("Quests", Activity.Category.QUEST));
-		top.add(categoryChip("Bosses", Activity.Category.PVM));
-
-		List<JLabel> bottom = new ArrayList<>();
-		bottom.add(categoryChip("Diaries", Activity.Category.DIARY));
-		bottom.add(categoryChip("Minigames", Activity.Category.MINIGAME));
-		bottom.add(categoryChip("Skilling", Activity.Category.SKILLING));
-
-		JPanel rows = new JPanel();
-		column(rows);
+		List<JButton> chips = new ArrayList<>();
+		chips.add(categoryChip("Anything", null));
+		chips.add(categoryChip("Quests", Activity.Category.QUEST));
+		chips.add(categoryChip("Bosses", Activity.Category.PVM));
+		chips.add(categoryChip("Diaries", Activity.Category.DIARY));
+		chips.add(categoryChip("Minigames", Activity.Category.MINIGAME));
+		chips.add(categoryChip("Skilling", Activity.Category.SKILLING));
 		// A mood rather than a category: it rolls a way to train, not a place to go.
-		JLabel chill = new JLabel("Something low-effort");
-		chill.setForeground(rollChill ? ACCENT : QUIET_LINK);
-		chill.setFont(SMALL_FONT);
-		chill.setToolTipText("A nearly-AFK training method you can use at your levels");
-		if (!rollChill)
+		JButton chill = PanelShapes.chip("Something low-effort", rollChill, () ->
 		{
-			kit.makeClickable(chill, () ->
-			{
-				rollChill = true;
-				roll();
-			});
-		}
-
-		rows.add(kit.linkRow(top));
-		rows.add(kit.linkRow(bottom));
-		rows.add(kit.linkRow(java.util.Collections.singletonList(chill)));
-		rows.setMaximumSize(new Dimension(Integer.MAX_VALUE, rows.getPreferredSize().height));
-		return rows;
+			rollChill = true;
+			roll();
+		});
+		chill.setToolTipText("A nearly-AFK training method you can use at your levels");
+		chips.add(chill);
+		return PanelShapes.flow(chips, kit.wrapWidth(0));
 	}
 
-	/**
-	 * A plain label, not a {@link #resultLine}: those wrap text inside a table
-	 * of the full content width, so a row of them is a row of 190px-wide blocks
-	 * and only the first one is on screen.
-	 */
-	private JLabel categoryChip(String text, Activity.Category category)
+	private JButton categoryChip(String text, Activity.Category category)
 	{
-		boolean on = !rollChill && rollCategory == category;
-		JLabel chip = new JLabel(text);
-		chip.setForeground(on ? ACCENT : QUIET_LINK);
-		chip.setFont(SMALL_FONT);
-		if (!on)
+		return PanelShapes.chip(text, !rollChill && rollCategory == category, () ->
 		{
-			kit.makeClickable(chip, () ->
-			{
-				rollChill = false;
-				rollCategory = category;
-				roll();
-			});
-		}
-		return chip;
+			rollChill = false;
+			rollCategory = category;
+			roll();
+		});
 	}
 
 	private JLabel sectionHeader(String text)
 	{
-		JLabel label = new JLabel(text);
-		label.setForeground(PRIMARY);
-		label.setFont(HEADER_FONT);
-		label.setBorder(new EmptyBorder(12, 0, 4, 0));
+		JLabel label = PanelShapes.text(text, HEADER_FONT, PRIMARY, kit.wrapWidth(0));
+		label.setBorder(new EmptyBorder(14, 0, 10, 0));
 		return label;
-	}
-
-	/**
-	 * The logged-out state, in this panel's own typography rather than
-	 * RuneLite's PluginErrorPanel.
-	 * <p>
-	 * PluginErrorPanel puts its description in an HTML label with no wrap width,
-	 * so it asked for 253px inside a 225px sidebar. Horizontal scrolling is off
-	 * here, so nothing scrolls to reach it - the tail of the sentence is simply
-	 * cut off at the viewport edge, on the one screen a new user sees first.
-	 * Text wrapped by this panel has a width by construction, and
-	 * PanelWidthTest is the guard that keeps it that way.
-	 */
-	private void showPlaceholder()
-	{
-		stack(availableNowContainer, sectionHeader("Now What"));
-		stack(availableNowContainer, kit.resultLine(
-			"Log in to see suggestions based on your progress.", SUBTLE, 0));
 	}
 
 	/** Lets gear be drawn as a worn-equipment loadout, which needs the game thread for slots. */
@@ -1629,6 +985,8 @@ public class NowWhatPanel extends PluginPanel
 	{
 		levels = currentLevels == null ? java.util.Collections.emptyMap() : currentLevels;
 		finished = finishedActivities == null ? java.util.Collections.emptySet() : finishedActivities;
+		home.setLevels(levels);
+		goals.setProgress(levels, finished);
 		plan.setProgress(currentLevels, finishedActivities);
 	}
 
@@ -1656,36 +1014,51 @@ public class NowWhatPanel extends PluginPanel
 		Map<String, String> missingById)
 	{
 		this.availableNow = availableNowList;
-		if (rememberedGoal != null && !planOpen && mode == Mode.START)
-		{
-			// The "next" line follows the player's progress while the screen is open.
-			renderContinue();
-		}
+		home.setSuggestions(availableNowList, almostAvailable, missingById);
+		goals.setAvailable(availableNowList);
 		if (mode == Mode.RANDOM && rolled == null && rolledMethod == null)
 		{
 			// The panel can open before the first refresh arrives; once it does,
 			// a roll that had nothing to draw from gets its answer.
 			roll();
 		}
-		availableNowContainer.removeAll();
-		almostThereContainer.removeAll();
+		renderAlmost(almostAvailable, missingById);
+	}
 
-		if (almostAvailable.isEmpty())
-		{
-			stack(almostThereContainer, kit.resultLine("Nothing close enough to list yet.", SUBTLE, 0));
-		}
-		else
-		{
-			for (Activity activity : almostAvailable)
-			{
-				stack(almostThereContainer, new ActivityCard(activity, missingById.get(activity.getId()),
-					kit.wrapWidth(14), this::planFor));
-			}
-		}
+	/** What is on the "Almost there" screen, so a refresh that changes nothing leaves it alone. */
+	private String almostDrawn;
 
-		availableNowContainer.revalidate();
-		availableNowContainer.repaint();
-		almostThereContainer.revalidate();
-		almostThereContainer.repaint();
+	private void renderAlmost(List<Activity> almost, Map<String, String> missingById)
+	{
+		StringBuilder signature = new StringBuilder().append(kit.wrapWidth(0));
+		for (Activity activity : almost)
+		{
+			signature.append('|').append(activity.getId()).append(missingById.get(activity.getId()));
+		}
+		if (signature.toString().equals(almostDrawn))
+		{
+			return;
+		}
+		almostDrawn = signature.toString();
+
+		almostContainer.removeAll();
+		stack(almostContainer, sectionHeader("Almost there"));
+		almostContainer.add(PanelShapes.text(almost.isEmpty()
+			? "Nothing close enough to list yet."
+			: "Each of these is one step away.", SMALL_FONT, SUBTLE, kit.wrapWidth(0)));
+		boolean first = true;
+		for (Activity activity : almost)
+		{
+			String missing = missingById.get(activity.getId());
+			PanelShapes.below(almostContainer, first ? 10 : 6, PanelShapes.row(
+				PanelIcons.of(activity.getCategory(), 22), activity.getName(),
+				missing == null ? kindName(activity.getCategory())
+					: missing.replace(", which you can start now", ""),
+				PanelIcons.glyph(PanelIcons.Glyph.CHEVRON, 12), kit.wrapWidth(0) - 78,
+				() -> planFor(activity)));
+			first = false;
+		}
+		almostContainer.revalidate();
+		almostContainer.repaint();
 	}
 }

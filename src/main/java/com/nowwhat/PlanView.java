@@ -11,7 +11,6 @@ import com.nowwhat.model.PathStep;
 import com.nowwhat.model.TrainingMethod;
 import java.awt.Color;
 import java.awt.Component;
-import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -29,7 +28,6 @@ import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
 import net.runelite.client.callback.ClientThread;
 import net.runelite.client.game.ItemManager;
-import net.runelite.client.ui.ColorScheme;
 
 /**
  * The plan to a goal as the sidebar shows it: the steps in order, which
@@ -42,6 +40,18 @@ import net.runelite.client.ui.ColorScheme;
 class PlanView
 {
 	private final JPanel pathResultContainer = new JPanel();
+	/** Where the next line goes: the step being drawn, or the page itself. */
+	private JPanel into = pathResultContainer;
+
+	/** The pages of a plan. Only the ones it has something for are offered. */
+	private enum Tab
+	{
+		PATH, HOW, BRING
+	}
+
+	private Tab tab = Tab.PATH;
+	/** The step to be getting on with, marked on the timeline; null when there is none. */
+	private PathStep nextStep;
 	/**
 	 * The player's real levels, for telling which plan steps are behind them.
 	 * Empty when logged out, which means nothing is finished - the honest answer
@@ -130,9 +140,9 @@ class PlanView
 		this.itemSourcesById = itemSourcesById;
 		this.sinkFooter = sinkFooter;
 		pathResultContainer.setLayout(new BoxLayout(pathResultContainer, BoxLayout.Y_AXIS));
-		pathResultContainer.setBackground(ColorScheme.DARK_GRAY_COLOR);
+		pathResultContainer.setBackground(BACKGROUND);
 		pathResultContainer.setAlignmentX(Component.LEFT_ALIGNMENT);
-		this.gear = new GearView(itemManager, pathResultContainer, kit::resultLine, () ->
+		this.gear = new GearView(itemManager, pathResultContainer, kit::resultLine, () -> kit.wrapWidth(0), () ->
 		{
 			if (lastPath != null)
 			{
@@ -230,7 +240,7 @@ class PlanView
 		JLabel line = kit.resultLine("Your " + target.getName() + " count: "
 			+ exact(count), SUBTLE, 0);
 		line.setFont(SMALL_FONT);
-		stack(pathResultContainer, line);
+		stack(into, line);
 	}
 
 	/**
@@ -242,258 +252,416 @@ class PlanView
 		renderPath(path, true);
 	}
 
-	private void renderPath(Path path, boolean scrollToTop)
+	/** Draws the same plan again, leaving the view where the player has it. */
+	private void redraw()
+	{
+		renderPath(lastPath, false);
+	}
+
+	/** @param opened true for a plan just asked for, which starts at its top on its first page */
+	private void renderPath(Path path, boolean opened)
 	{
 		lastPath = path;
 		optionBodiesShown.clear();
 		gear.beginRender();
 		pathResultContainer.removeAll();
+		into = pathResultContainer;
 
-		JLabel titleLabel = kit.resultLine(path.getGoal().getLabel(), ACCENT, 0);
-		titleLabel.setFont(STEP_TITLE_FONT);
-		titleLabel.setBorder(new EmptyBorder(10, 0, 0, 0));
-		stack(pathResultContainer, titleLabel);
-
-		// The way out. A plan has the sidebar to itself, so this is the only
-		// route back to the pickers and the suggestions.
-		stack(pathResultContainer, kit.linkRow(java.util.Collections.singletonList(
-			kit.actionLink("\u2190 Back", () -> onClose.run()))));
+		Upcoming next = path.isAlreadyComplete() || path.isRequirementsAlreadyMet() ? null : upcoming(path);
+		nextStep = next == null ? null : next.first;
+		renderHeader(path, next);
 		renderKillCount(path);
 
 		if (path.isAlreadyComplete())
 		{
-			stack(pathResultContainer, kit.resultLine("Already done.", ColorScheme.PROGRESS_COMPLETE_COLOR, 0));
-
 			// An item goal can be "already done" purely because one is sitting in
 			// the bank, which is a dead end for the player who wants a second one
 			// - or whose bank this plugin has read wrong. Offer the route anyway
 			// rather than making them inflate the quantity until a plan appears.
 			Goal goal = path.getGoal();
+			stack(into, spaced(kit.resultLine("Already done.", CHOSEN, 0), 10));
 			if (goal.getType() == Goal.Type.ITEM_QUANTITY && goal.isCountOwned())
 			{
-				stack(pathResultContainer, kit.linkRow(java.util.Collections.singletonList(
-					kit.actionLink("Plan it anyway, as if I had none",
-						() -> renderPath(pathResolver.apply(goal.ignoringWhatIsOwned()))))));
+				PanelShapes.below(into, 8, PanelShapes.button("Plan it anyway", null, false,
+					() -> renderPath(pathResolver.apply(goal.ignoringWhatIsOwned()))));
 			}
-		}
-		else if (path.isRequirementsAlreadyMet())
-		{
-			stack(pathResultContainer, kit.resultLine("You already meet every requirement, so you can "
-				+ "start this now.", ColorScheme.PROGRESS_COMPLETE_COLOR, 0));
-			// Meeting the requirements answers "can I", not "what do I do". For
-			// a birdhouse or herb run the how is the whole answer, and it lives
-			// in the description; without this the plan stopped at the line
-			// above. A quest or diary's description is a one-word label, and
-			// Quest Helper below says the rest.
-			String howTo = howTo(targetActivity(path));
-			if (howTo != null)
-			{
-				renderHowTo(howTo);
-			}
-			Activity target = preparationFor(path);
-			if (target != null)
-			{
-				renderPreparation(target, borrowedFrom(path, target));
-			}
-			else
-			{
-				// The one branch that had nothing to hand off to.
-				//
-				// A quest or a diary you already qualify for is exactly when
-				// Quest Helper is most useful, and this is the branch every
-				// rolled suggestion lands in - the roll only offers things whose
-				// requirements are already met. So "Surprise me" would answer
-				// "Lumbridge & Draynor Hard Diary", and then the only thing on
-				// offer was a wiki link, with the plugin that has the whole task
-				// list sitting in the same sidebar unmentioned.
-				for (PathStep step : path.getSteps())
-				{
-					if (step.isTarget() && isHandedOff(step))
-					{
-						stack(pathResultContainer, kit.questHelperPointer(step.getType(), 1));
-						break;
-					}
-				}
-
-				for (PathStep step : path.getSteps())
-				{
-					for (PathStep.Option option : step.getAlternatives())
-					{
-						if (option.getWikiUrl() != null)
-						{
-							stack(pathResultContainer, kit.wikiLink(option.getWikiUrl(), 0));
-						}
-					}
-				}
-			}
-		}
-		else if (path.getSteps().isEmpty() && path.getWarnings().isEmpty())
-		{
-			stack(pathResultContainer, kit.resultLine("Nothing to plan \u2014 should be achievable right now.", PRIMARY, 0));
 		}
 		else
 		{
-			int i = 1;
-			List<PathStep> steps = path.getSteps();
-
-			if (onlyRecommendedInTheWay(path))
-			{
-				// The suggestion list holds a fight back until the recommended
-				// stats are met; the plan has to say the same thing it does,
-				// without pretending the game is what stops the player.
-				stack(pathResultContainer, kit.resultLine("You meet every requirement, so nothing stops "
-					+ "you going now. The steps below only close the gap to the stats the wiki "
-					+ "recommends.", ColorScheme.PROGRESS_COMPLETE_COLOR, 0));
-			}
-
-			// Steps the player is already past come out of the list, so what is
-			// left is what there is left to do. They are a link away, not gone:
-			// a plan that quietly drops things is a plan you cannot check.
-			int done = finishedCount(path);
-			if (done > 0)
-			{
-				stack(pathResultContainer, doneLink(
-					showFinishedSteps
-						? "Hide the " + done + " finished"
-						: done + " step" + (done == 1 ? "" : "s") + " done already "
-							+ "\u2014 show " + (done == 1 ? "it" : "them")));
-				if (!showFinishedSteps)
-				{
-					List<PathStep> left = new ArrayList<>();
-					for (PathStep step : steps)
-					{
-						if (!isFinished(step))
-						{
-							left.add(step);
-						}
-					}
-					steps = left;
-				}
-			}
-			String summary = summary(steps);
-			if (summary != null)
-			{
-				JLabel line = kit.resultLine(summary, DETAIL, 0);
-				line.setFont(SMALL_FONT);
-				line.setBorder(new EmptyBorder(4, 0, 2, 0));
-				stack(pathResultContainer, line);
-			}
-			if (steps.isEmpty() && done > 0 && !showFinishedSteps)
-			{
-				stack(pathResultContainer, kit.resultLine("Every step in this plan is behind you "
-					+ "\u2014 plan it again to see what is next.",
-					ColorScheme.PROGRESS_COMPLETE_COLOR, 0));
-			}
-			for (int at = 0; at < steps.size(); at++)
-			{
-				PathStep step = steps.get(at);
-
-				// A run of prerequisite quests (or diary tiers) collapses into one
-				// listed block: naming them and their order is this plugin's job,
-				// walking you through them is Quest Helper's. The goal itself is
-				// excluded - it's the destination, not something needed first.
-				if (isHandedOff(step) && !step.isTarget())
-				{
-					int end = at;
-					while (end + 1 < steps.size()
-						&& steps.get(end + 1).getType() == step.getType()
-						&& !steps.get(end + 1).isTarget())
-					{
-						end++;
-					}
-					renderHandoffBlock(i, steps.subList(at, end + 1));
-					at = end;
-					i++;
-					continue;
-				}
-
-				// Consecutive brackets that resolve to the same method are one
-				// stretch of play, not several steps. Thieving 76-99 breaks into
-				// eight brackets because the Knights of Ardougne rate ramps and
-				// other methods come and go around it - but a player blackjacking
-				// thugs is doing one thing for all 23 levels, and reading the same
-				// method name under eight headings says otherwise. The brackets are
-				// still there, one link away.
-				int runEnd = sameMethodRunEnd(steps, at);
-				if (runEnd > at)
-				{
-					List<PathStep> run = steps.subList(at, runEnd + 1);
-					String runKey = runKey(run);
-					if (expandedSteps.contains(runKey))
-					{
-						for (PathStep bracket : run)
-						{
-							renderStep(i, bracket);
-							i++;
-						}
-						stack(pathResultContainer, runLink(runKey, "\u2190 Back to one step ("
-							+ run.get(0).getLevelFrom() + " \u2192 "
-							+ run.get(run.size() - 1).getLevelTo() + ")"));
-					}
-					else
-					{
-						renderMergedRun(i, run, runKey);
-						i++;
-					}
-					at = runEnd;
-					continue;
-				}
-
-				renderStep(i, step);
-				i++;
-			}
-
-			// What you actually do there, whether or not anything was in the
-			// way. It used to show only once every requirement was met, so the
-			// player who most needed telling got a list of levels and no word on
-			// what the levels were for.
-			String howTo = howTo(targetActivity(path));
-			if (howTo != null)
-			{
-				renderHowTo(howTo);
-			}
-
-			// The last step of a plan is the content itself; what to take to it
-			// is the next thing the player needs and the reason they'd otherwise
-			// open the wiki.
-			Activity target = preparationFor(path);
-			if (target != null)
-			{
-				renderPreparation(target, borrowedFrom(path, target));
-			}
-
+			renderPages(path, opened);
 		}
 
 		for (String warning : path.getWarnings())
 		{
-			stack(pathResultContainer, kit.resultLine("! " + warning, Color.ORANGE, 0));
+			stack(into, spaced(kit.resultLine("! " + warning, WARN, 0), 8));
 		}
 
 		pathResultContainer.revalidate();
 		pathResultContainer.repaint();
 
-		// Results render below three goal blocks, so on a short sidebar they can
-		// land off-screen; bring them into view rather than leaving the user to
-		// wonder whether the click did anything.
 		SwingUtilities.invokeLater(() ->
 		{
 			sinkFooter.run();
-			if (!scrollToTop)
+			if (opened)
 			{
-				return;
+				kit.scrollPane.getViewport().setViewPosition(new java.awt.Point(0, 0));
 			}
-			int visible = Math.min(pathResultContainer.getHeight(), kit.scrollPane.getViewport().getHeight());
-			pathResultContainer.scrollRectToVisible(new Rectangle(0, 0, 1, visible));
 		});
 	}
 
+	private static JLabel spaced(JLabel label, int above)
+	{
+		label.setBorder(new EmptyBorder(above, 0, 1, 0));
+		return label;
+	}
+
+	/** The way back, what the plan is for, and how much of it is left. */
+	private void renderHeader(Path path, Upcoming next)
+	{
+		Goal goal = path.getGoal();
+		String kind = kindOf(goal);
+		String left;
+		if (path.isAlreadyComplete())
+		{
+			left = "done";
+		}
+		else if (path.isRequirementsAlreadyMet() || next == null)
+		{
+			left = "ready to go";
+		}
+		else
+		{
+			left = next.total + (next.total == 1 ? " step" : " steps") + " to go";
+		}
+
+		JPanel head = new JPanel(new java.awt.BorderLayout(8, 0));
+		head.setOpaque(false);
+		head.setBorder(new EmptyBorder(10, 0, 10, 0));
+		JPanel back = PanelShapes.centred(PanelShapes.iconButton(
+			PanelIcons.glyph(PanelIcons.Glyph.CHEVRON_LEFT, 14), "Back", () -> onClose.run()), 0, 0);
+		back.setBorder(new EmptyBorder(0, 0, 0, 0));
+		head.add(back, java.awt.BorderLayout.WEST);
+		int width = kit.wrapWidth(0) - 24 - 32 - 16;
+		JPanel words = new JPanel();
+		words.setOpaque(false);
+		words.setLayout(new BoxLayout(words, BoxLayout.Y_AXIS));
+		words.add(PanelShapes.text(goal.getLabel(), STEP_TITLE_FONT, PRIMARY, width));
+		words.add(PanelShapes.text(kind + ", " + left, SMALL_FONT, SUBTLE, width));
+		head.add(words, java.awt.BorderLayout.CENTER);
+		JPanel picture = PanelShapes.centred(
+			PanelShapes.tile(PanelIcons.of(goal, activitiesById), 32), 0, 0);
+		picture.setBorder(new EmptyBorder(0, 0, 0, 0));
+		head.add(picture, java.awt.BorderLayout.EAST);
+		stack(into, head);
+	}
+
+	/** What sort of goal this is, in a word or two. */
+	private String kindOf(Goal goal)
+	{
+		Activity activity = activitiesById.get(goal.getActivityId());
+		if (activity != null)
+		{
+			switch (activity.getCategory())
+			{
+				case PVM:
+					return "Boss";
+				case QUEST:
+					return "Quest";
+				case DIARY:
+					return "Diary";
+				case MINIGAME:
+					return "Minigame";
+				case CLUE_SCROLL:
+					return "Clues";
+				default:
+					return "Activity";
+			}
+		}
+		return goal.getItemId() != null ? "Item" : goal.getSkillName() != null ? "Skill" : "All skills";
+	}
+
 	/**
-	 * A long plan in one sentence, and where to begin: "In this plan: 3 skills
-	 * to train, 4 quests and 2 things to get. Start with Agility 52 to 60."
-	 * <p>
-	 * A plan of twenty steps opened on step one with nothing to say how much
-	 * was coming or that the top was the place to start. Null for a plan short
-	 * enough to take in at a glance.
+	 * The path, what to do at the end of it, and what to take there, each on a
+	 * page of its own. In one column the kit for a boss sat under forty quests,
+	 * where nobody who did not already know it was there would find it.
+	 */
+	private void renderPages(Path path, boolean opened)
+	{
+		Activity goalActivity = targetActivity(path);
+		String howTo = howTo(goalActivity);
+		Activity kit = preparationFor(path);
+		boolean met = path.isRequirementsAlreadyMet();
+
+		List<Tab> pages = new ArrayList<>();
+		if (!met)
+		{
+			pages.add(Tab.PATH);
+		}
+		if (howTo != null)
+		{
+			pages.add(Tab.HOW);
+		}
+		if (kit != null)
+		{
+			pages.add(Tab.BRING);
+		}
+		if (opened || !pages.contains(tab))
+		{
+			// Nothing in the way opens on how to do it: "can I" is answered,
+			// and "what do I do" is the question left.
+			tab = pages.isEmpty() ? Tab.PATH : pages.get(0);
+		}
+		if (pages.size() > 1)
+		{
+			List<String> names = new ArrayList<>();
+			for (Tab page : pages)
+			{
+				names.add(page == Tab.PATH ? "Path" : page == Tab.BRING ? "Bring"
+					: goalActivity.getCategory() == Activity.Category.PVM ? "Fight" : "How to");
+			}
+			stack(into, PanelShapes.segments(names, pages.indexOf(tab), at ->
+			{
+				renderPage(pages.get(at));
+			}));
+			into.add(javax.swing.Box.createVerticalStrut(12));
+		}
+
+		if (met && (pages.isEmpty() || tab == pages.get(0)))
+		{
+			stack(into, this.kit.resultLine("You already meet every requirement, so you can "
+				+ "start this now.", CHOSEN, 0));
+		}
+		if (tab == Tab.HOW)
+		{
+			renderHowTo(howTo);
+		}
+		else if (tab == Tab.BRING)
+		{
+			renderPreparation(kit, borrowedFrom(path, kit));
+		}
+		else if (met)
+		{
+			renderHandover(path);
+		}
+		else if (path.getSteps().isEmpty())
+		{
+			if (path.getWarnings().isEmpty())
+			{
+				stack(into, this.kit.resultLine("Nothing to plan \u2014 should be achievable right now.",
+					PRIMARY, 0));
+			}
+		}
+		else
+		{
+			renderSteps(path);
+		}
+	}
+
+	/** Turns to another page of the plan, from its top. */
+	private void renderPage(Tab page)
+	{
+		tab = page;
+		redraw();
+		SwingUtilities.invokeLater(() ->
+			kit.scrollPane.getViewport().setViewPosition(new java.awt.Point(0, 0)));
+	}
+
+	/**
+	 * Something the player already qualifies for that this plugin has no page
+	 * on: a quest or a diary, mostly. That is exactly when Quest Helper is most
+	 * useful, and it is where every rolled suggestion lands.
+	 */
+	private void renderHandover(Path path)
+	{
+		for (PathStep step : path.getSteps())
+		{
+			if (step.isTarget() && isHandedOff(step))
+			{
+				stack(into, kit.questHelperPointer(step.getType(), 1));
+				break;
+			}
+		}
+		for (PathStep step : path.getSteps())
+		{
+			for (PathStep.Option option : step.getAlternatives())
+			{
+				if (option.getWikiUrl() != null)
+				{
+					stack(into, kit.wikiLink(option.getWikiUrl(), 0));
+				}
+			}
+		}
+	}
+
+	private void renderSteps(Path path)
+	{
+		List<PathStep> steps = path.getSteps();
+		if (onlyRecommendedInTheWay(path))
+		{
+			// The suggestion list holds a fight back until the recommended
+			// stats are met; the plan has to say the same thing it does,
+			// without pretending the game is what stops the player.
+			stack(into, kit.resultLine("You meet every requirement, so nothing stops "
+				+ "you going now. The steps below only close the gap to the stats the wiki "
+				+ "recommends.", CHOSEN, 0));
+		}
+		String summary = summary(steps.stream().filter(step -> !isFinished(step))
+			.collect(java.util.stream.Collectors.toList()));
+		if (summary != null)
+		{
+			JLabel line = kit.resultLine(summary, DETAIL, 0);
+			line.setFont(SMALL_FONT);
+			stack(into, line);
+		}
+
+		// Steps the player is already past come out of the list, so what is
+		// left is what there is left to do. They are a link away, not gone:
+		// a plan that quietly drops things is a plan you cannot check.
+		int done = finishedCount(path);
+		if (done > 0)
+		{
+			stack(into, doneLink(showFinishedSteps
+				? "Hide the " + done + " finished"
+				: done + " step" + (done == 1 ? "" : "s") + " done already \u2014 show "
+					+ (done == 1 ? "it" : "them")));
+			if (!showFinishedSteps)
+			{
+				List<PathStep> left = new ArrayList<>();
+				for (PathStep step : steps)
+				{
+					if (!isFinished(step))
+					{
+						left.add(step);
+					}
+				}
+				steps = left;
+			}
+		}
+		if (steps.isEmpty() && done > 0)
+		{
+			stack(into, kit.resultLine("Every step in this plan is behind you \u2014 plan it again "
+				+ "to see what is next.", CHOSEN, 0));
+		}
+		if (into.getComponentCount() > 0)
+		{
+			into.add(javax.swing.Box.createVerticalStrut(8));
+		}
+
+		int number = 1;
+		for (int at = 0; at < steps.size(); at++)
+		{
+			PathStep step = steps.get(at);
+			final int here = number;
+
+			// A run of prerequisite quests (or diary tiers) collapses into one
+			// listed block: naming them and their order is this plugin's job,
+			// walking you through them is Quest Helper's. The goal itself is
+			// excluded - it's the destination, not something needed first.
+			if (isHandedOff(step) && !step.isTarget())
+			{
+				int end = at;
+				while (end + 1 < steps.size()
+					&& steps.get(end + 1).getType() == step.getType()
+					&& !steps.get(end + 1).isTarget())
+				{
+					end++;
+				}
+				List<PathStep> items = steps.subList(at, end + 1);
+				onTimeline(items, end + 1 == steps.size(), () -> renderHandoffBlock(here, items));
+				at = end;
+				number++;
+				continue;
+			}
+
+			// Consecutive brackets that resolve to the same method are one
+			// stretch of play, not several steps. Thieving 76-99 breaks into
+			// eight brackets because the Knights of Ardougne rate ramps and
+			// other methods come and go around it - but a player blackjacking
+			// thugs is doing one thing for all 23 levels, and reading the same
+			// method name under eight headings says otherwise. The brackets are
+			// still there, one link away.
+			int runEnd = sameMethodRunEnd(steps, at);
+			if (runEnd > at)
+			{
+				List<PathStep> run = steps.subList(at, runEnd + 1);
+				String runKey = runKey(run);
+				boolean last = runEnd + 1 == steps.size();
+				if (expandedSteps.contains(runKey))
+				{
+					stack(into, runLink(runKey, "\u2190 Back to one step ("
+						+ run.get(0).getLevelFrom() + " \u2192 "
+						+ run.get(run.size() - 1).getLevelTo() + ")"));
+					for (int i = 0; i < run.size(); i++)
+					{
+						final PathStep bracket = run.get(i);
+						final int numbered = number++;
+						onTimeline(java.util.Collections.singletonList(bracket),
+							last && i == run.size() - 1, () -> renderStep(numbered, bracket));
+					}
+				}
+				else
+				{
+					onTimeline(run, last, () -> renderMergedRun(here, run, runKey));
+					number++;
+				}
+				at = runEnd;
+				continue;
+			}
+
+			onTimeline(java.util.Collections.singletonList(step), at + 1 == steps.size(),
+				() -> renderStep(here, step));
+			number++;
+		}
+	}
+
+	/** Draws one step beside its mark on the line that runs down the plan. */
+	private void onTimeline(List<PathStep> steps, boolean last, Runnable draw)
+	{
+		boolean done = true;
+		for (PathStep step : steps)
+		{
+			done &= isFinished(step);
+		}
+		PanelShapes.Mark mark = done ? PanelShapes.Mark.DONE
+			: steps.contains(nextStep) ? PanelShapes.Mark.NOW
+			: steps.get(0).isTarget() ? PanelShapes.Mark.GOAL : PanelShapes.Mark.LATER;
+		JPanel page = into;
+		int outer = kit.cardInset;
+		into = PanelShapes.timelineStep(mark, last);
+		kit.cardInset = outer + PanelShapes.RAIL;
+		try
+		{
+			if (mark == PanelShapes.Mark.NOW)
+			{
+				JLabel now = kit.resultLine("Do this next", ACCENT, 0);
+				now.setFont(SMALL_FONT);
+				stack(into, now);
+			}
+			draw.run();
+			stack(page, into);
+		}
+		finally
+		{
+			into = page;
+			kit.cardInset = outer;
+		}
+	}
+
+	/** A step's name with a quiet line under it: its number, and what it costs or is. */
+	private void renderStepTitle(String title, int number, PathStep step)
+	{
+		JLabel name = kit.resultLine(title, isFinished(step) ? SUBTLE : PRIMARY, 0);
+		name.setFont(STEP_TITLE_FONT);
+		stack(into, name);
+		JLabel caption = kit.resultLine(stepCaption(number, step), SUBTLE, 0);
+		caption.setFont(SMALL_FONT);
+		stack(into, caption);
+	}
+
+	/**
+	 * A long plan in one sentence: "In this plan: 3 skills to train, 4 quests
+	 * and 2 things to get." Where to begin is marked on the timeline instead.
+	 * Null for a plan short enough to take in at a glance.
 	 */
 	static String summary(List<PathStep> steps)
 	{
@@ -501,7 +669,6 @@ class PlanView
 		Set<String> quests = new LinkedHashSet<>();
 		Set<String> diaries = new LinkedHashSet<>();
 		int errands = 0;
-		PathStep first = null;
 		int count = 0;
 		for (PathStep step : steps)
 		{
@@ -510,10 +677,6 @@ class PlanView
 				continue;
 			}
 			count++;
-			if (first == null)
-			{
-				first = step;
-			}
 			switch (step.getType())
 			{
 				case TRAIN_SKILL:
@@ -536,7 +699,7 @@ class PlanView
 					break;
 			}
 		}
-		if (count < 4 || first == null)
+		if (count < 4)
 		{
 			return null;
 		}
@@ -564,8 +727,7 @@ class PlanView
 		}
 		String list = parts.size() == 1 ? parts.get(0)
 			: String.join(", ", parts.subList(0, parts.size() - 1)) + " and " + parts.get(parts.size() - 1);
-		String start = first.getTitle().replace(" \u2192 ", " to ");
-		return "In this plan: " + list + ". Start at the top, with " + start + ".";
+		return "In this plan: " + list + ".";
 	}
 
 	/** True when the plan has steps on the way to its goal and every one is only recommended. */
@@ -640,7 +802,8 @@ class PlanView
 			else if (line.endsWith(":") && line.length() <= 60)
 			{
 				label = kit.resultLine(line.substring(0, line.length() - 1), PRIMARY, 0);
-				label.setBorder(new EmptyBorder(8, 0, 1, 0));
+				label.setFont(STEP_TITLE_FONT);
+				label.setBorder(new EmptyBorder(10, 0, 2, 0));
 			}
 			else
 			{
@@ -650,11 +813,11 @@ class PlanView
 				{
 					JLabel paragraph = kit.resultLine(chunk, DETAIL, 0);
 					paragraph.setBorder(new EmptyBorder(6, 0, 1, 0));
-					stack(pathResultContainer, paragraph);
+					stack(into, paragraph);
 				}
 				continue;
 			}
-			stack(pathResultContainer, label);
+			stack(into, label);
 		}
 	}
 
@@ -780,14 +943,13 @@ class PlanView
 	 */
 	private void renderPreparation(Activity activity, String borrowedFrom)
 	{
-		stack(pathResultContainer, kit.hairline());
 		// Named when the gear is someone else's: asking for a pet snakeling and
 		// being handed a blowpipe and anti-venom only makes sense once the panel
 		// has said the word "Zulrah" out loud.
-		String whose = borrowedFrom == null
-			? "What to bring"
-			: "What to bring to " + borrowedFrom;
-		stack(pathResultContainer, kit.microLabel(whose, SUBTLE, 11));
+		JLabel whose = kit.resultLine(borrowedFrom == null
+			? "What to bring" : "What to bring to " + borrowedFrom, PRIMARY, 0);
+		whose.setFont(STEP_TITLE_FONT);
+		stack(into, whose);
 		if (gear.ownedWithoutBank())
 		{
 			// Without it "what you own" is what you are carrying, and a kit
@@ -795,7 +957,7 @@ class PlanView
 			JLabel note = kit.resultLine("Open your bank once and the kit below will mark "
 				+ "what you already own.", SUBTLE, 0);
 			note.setFont(SMALL_FONT);
-			stack(pathResultContainer, note);
+			stack(into, note);
 		}
 
 		for (List<Activity.GearSetup> family : GearView.setupFamilies(activity.getSetups()).values())
@@ -818,32 +980,32 @@ class PlanView
 		{
 			JLabel label = kit.resultLine("Inventory", PRIMARY, 0);
 			label.setBorder(new EmptyBorder(6, 0, 0, 0));
-			stack(pathResultContainer, label);
+			stack(into, label);
 			GearView.Pictured supplies = gear.iconsFor(activity.getSupplies());
 			gear.stackIcons(pathResultContainer, supplies);
 			for (String supply : supplies.getInWords())
 			{
 				JLabel line = kit.resultLine("\u2013 " + supply, DETAIL, 12);
 				line.setFont(SMALL_FONT);
-				stack(pathResultContainer, line);
+				stack(into, line);
 			}
 		}
 
 		if (activity.getHelperPlugin() != null)
 		{
-			stack(pathResultContainer, kit.helperPointer(activity.getHelperPlugin(),
+			stack(into, kit.helperPointer(activity.getHelperPlugin(),
 				activity.getHelperPluginId(), "will help you through the fight itself.",
-				"in-fight help", 10));
+				"in-fight help", 0));
 		}
 
 		if (activity.getStrategyUrl() != null)
 		{
 			JLabel link = kit.resultLine("Full strategy on the wiki \u2197",
-				QUIET_LINK, 10);
+				ACCENT, 0);
 			link.setFont(SMALL_FONT);
 			link.setToolTipText(activity.getStrategyUrl());
 			kit.makeClickable(link, () -> PanelKit.openUrl(activity.getStrategyUrl()));
-			stack(pathResultContainer, link);
+			stack(into, link);
 		}
 	}
 
@@ -869,77 +1031,131 @@ class PlanView
 	private void renderHandoffBlock(int number, List<PathStep> items)
 	{
 		boolean diaries = items.get(0).getType() == PathStep.Type.DO_DIARY;
-		String noun = diaries
-			? (items.size() == 1 ? "diary tier" : "diary tiers")
-			: (items.size() == 1 ? "quest" : "quests");
-		stack(pathResultContainer, kit.hairline());
-		stack(pathResultContainer, kit.microLabel("Step " + number + " \u00b7 "
-			+ (diaries ? "Diaries" : "Quests"), SUBTLE, 11));
-		JLabel header = kit.resultLine(items.size() + " " + noun + " needed first", PRIMARY, 0);
-		header.setFont(STEP_TITLE_FONT);
-		stack(pathResultContainer, header);
-
-		for (PathStep item : items)
+		if (items.size() == 1)
 		{
-			JLabel line = kit.resultLine("\u2022 " + item.getTitle(), PRIMARY, 6);
-			if (item.getWikiUrl() != null)
+			PathStep only = items.get(0);
+			renderStepTitle(only.getTitle(), number, only);
+			if (only.getTitle().startsWith("Part of ") && only.getDetail() != null)
 			{
-				line.setToolTipText(item.getWikiUrl());
-				kit.makeClickable(line, () -> PanelKit.openUrl(item.getWikiUrl()));
-			}
-			stack(pathResultContainer, line);
-			if (item.getTitle().startsWith("Part of ") && item.getDetail() != null)
-			{
-				// How far in the quest has to be, which is the whole point of
-				// the line: "Part of Monkey Madness I" alone says nothing.
-				JLabel howFar = kit.resultLine(item.getDetail(), SUBTLE, 14);
+				JLabel howFar = kit.resultLine(only.getDetail(), DETAIL, 0);
 				howFar.setFont(SMALL_FONT);
-				stack(pathResultContainer, howFar);
+				stack(into, howFar);
 			}
+			if (only.getWikiUrl() != null)
+			{
+				stack(into, kit.wikiLink(only.getWikiUrl(), 0));
+			}
+			stack(into, kit.questHelperPointer(only.getType(), 1));
+			return;
 		}
 
-		stack(pathResultContainer, kit.questHelperPointer(items.get(0).getType(), items.size()));
+		JLabel header = kit.resultLine(items.size() + (diaries ? " diary tiers" : " quests")
+			+ " needed first", PRIMARY, 0);
+		header.setFont(STEP_TITLE_FONT);
+		stack(into, header);
+		JLabel order = kit.resultLine("Step " + number + " \u00b7 in this order", SUBTLE, 0);
+		order.setFont(SMALL_FONT);
+		stack(into, order);
+
+		// The first few, because the first is the one to do. Forty names in a
+		// row pushed everything after them off the page.
+		String key = "quests:" + items.get(items.size() - 1).getTitle();
+		boolean all = items.size() <= QUESTS_SHOWN + 1 || expandedSteps.contains(key);
+		JPanel card = kit.optionCard(false);
+		int outer = kit.cardInset;
+		kit.cardInset = outer + CARD_INSET;
+		try
+		{
+			for (PathStep item : all ? items : items.subList(0, QUESTS_SHOWN))
+			{
+				boolean done = isFinished(item);
+				JLabel line = kit.resultLine((done ? "\u2714 " : "") + item.getTitle(),
+					done ? CHOSEN : PRIMARY, 0);
+				if (item.getWikiUrl() != null)
+				{
+					line.setToolTipText(item.getWikiUrl());
+					kit.makeClickable(line, () -> PanelKit.openUrl(item.getWikiUrl()));
+				}
+				stack(card, line);
+				if (item.getTitle().startsWith("Part of ") && item.getDetail() != null)
+				{
+					// How far in the quest has to be, which is the whole point of
+					// the line: "Part of Monkey Madness I" alone says nothing.
+					JLabel howFar = kit.resultLine(item.getDetail(), SUBTLE, 8);
+					howFar.setFont(SMALL_FONT);
+					stack(card, howFar);
+				}
+			}
+			if (items.size() > QUESTS_SHOWN + 1)
+			{
+				JLabel more = runLink(key, all ? "Show fewer"
+					: "Show " + (items.size() - QUESTS_SHOWN) + " more");
+				more.setBorder(new EmptyBorder(5, 0, 0, 0));
+				stack(card, more);
+			}
+		}
+		finally
+		{
+			kit.cardInset = outer;
+		}
+		stack(into, card);
+		stack(into, kit.questHelperPointer(items.get(0).getType(), items.size()));
 	}
+
+	/** How many of a long list of quests show before the rest are asked for. */
+	private static final int QUESTS_SHOWN = 5;
 
 	/** One step on its own: caption, title, and its option or option list. */
 	private void renderStep(int number, PathStep step)
 	{
-		stack(pathResultContainer, kit.hairline());
-		stack(pathResultContainer, kit.microLabel(stepCaption(number, step), SUBTLE, 11));
-		JLabel stepTitle = kit.resultLine(step.getTitle(), PRIMARY, 0);
-		stepTitle.setFont(STEP_TITLE_FONT);
-		stack(pathResultContainer, stepTitle);
+		renderStepTitle(step.getTitle(), number, step);
 		if (step.getNeededFor() != null && !doneActivities.contains(step.getNeededFor()))
 		{
 			// Which quest wants this. A plan of nine skills and a dozen quests
 			// read as two unrelated lists without it.
 			JLabel why = kit.resultLine("For " + step.getNeededFor(), SUBTLE, 0);
 			why.setFont(SMALL_FONT);
-			stack(pathResultContainer, why);
+			stack(into, why);
 		}
 
-		if (!step.hasChoice())
+		Activity goal = step.isTarget() && lastPath != null ? targetActivity(lastPath) : null;
+		if (goal != null && howTo(goal) != null)
+		{
+			// The thing itself. Its own page says how it goes; here, a line of it.
+			JLabel what = kit.resultLine(HomeView.brief(goal), DETAIL, 0);
+			what.setFont(SMALL_FONT);
+			stack(into, what);
+			JLabel more = kit.resultLine("How to do it \u2192", ACCENT, 0);
+			more.setFont(SMALL_FONT);
+			kit.makeClickable(more, () -> renderPage(Tab.HOW));
+			stack(into, more);
+			if (isHandedOff(step))
+			{
+				stack(into, kit.questHelperPointer(step.getType(), 1));
+			}
+		}
+		else if (!step.hasChoice())
 		{
 			renderOption(step, step.getAlternatives().get(0), false);
 			// Reaching a quest or diary you asked for is exactly where
 			// Quest Helper takes over.
 			if (isHandedOff(step))
 			{
-				stack(pathResultContainer, kit.questHelperPointer(step.getType(), 1));
+				stack(into, kit.questHelperPointer(step.getType(), 1));
 			}
 		}
 		else if (expandedSteps.contains(step.getTitle()))
 		{
-			JLabel hint = kit.resultLine("Click one to keep just that method:", SUBTLE, 10);
+			JLabel hint = kit.resultLine("Click one to keep just that method:", SUBTLE, 0);
 			hint.setFont(SMALL_FONT);
-			stack(pathResultContainer, hint);
+			stack(into, hint);
 
 			PathStep.Option picked = chosenFrom(step);
 			for (PathStep.Option option : step.getAlternatives())
 			{
 				renderOption(step, option, option == picked);
 			}
-			stack(pathResultContainer, toggleLink(step, "Collapse", null));
+			stack(into, toggleLink(step, "Collapse", null));
 		}
 		else
 		{
@@ -970,12 +1186,12 @@ class PlanView
 			int others = step.getAlternatives().size() - shownCount;
 			if (picked != null)
 			{
-				stack(pathResultContainer, toggleLink(step, "Change method",
+				stack(into, toggleLink(step, "Change method",
 					others + (others == 1 ? " other" : " others")));
 			}
 			else if (others > 0)
 			{
-				stack(pathResultContainer, toggleLink(step, "Show " + others
+				stack(into, toggleLink(step, "Show " + others
 					+ " other method" + (others == 1 ? "" : "s"), null));
 			}
 		}
@@ -992,9 +1208,15 @@ class PlanView
 	 */
 	private int sameMethodRunEnd(List<PathStep> steps, int at)
 	{
+		return sameMethodRunEnd(steps, at, false);
+	}
+
+	/** @param evenIfOpen merge across a bracket whose option list is open in the plan */
+	private int sameMethodRunEnd(List<PathStep> steps, int at, boolean evenIfOpen)
+	{
 		PathStep first = steps.get(at);
 		PathStep.Option shown = displayed(first);
-		if (shown == null || !mergeable(first))
+		if (shown == null || !mergeable(first, evenIfOpen))
 		{
 			return at;
 		}
@@ -1003,7 +1225,7 @@ class PlanView
 		while (end + 1 < steps.size())
 		{
 			PathStep next = steps.get(end + 1);
-			if (!mergeable(next)
+			if (!mergeable(next, evenIfOpen)
 				|| next.isRecommended() != first.isRecommended()
 				|| !next.getSkill().equals(first.getSkill())
 				|| next.getLevelFrom() != steps.get(end).getLevelTo())
@@ -1020,11 +1242,97 @@ class PlanView
 		return end;
 	}
 
-	private boolean mergeable(PathStep step)
+	private boolean mergeable(PathStep step, boolean evenIfOpen)
 	{
 		return step.getType() == PathStep.Type.TRAIN_SKILL
 			&& step.hasLevels()
-			&& !expandedSteps.contains(step.getTitle());
+			&& (evenIfOpen || !expandedSteps.contains(step.getTitle()));
+	}
+
+	/** Where a plan stands: the step to be getting on with, as the plan itself shows it. */
+	static final class Upcoming
+	{
+		/** This step's number and how many there are, counted the way the plan numbers them. */
+		int number;
+		int total;
+		/** The step, or the first and last of the run of brackets or quests shown as one. */
+		PathStep first;
+		PathStep last;
+		int count;
+		/** The method over the whole run; null for a step that is not training. */
+		PathStep.Option option;
+	}
+
+	/**
+	 * The next thing to do in a plan, or null when only the goal itself is left.
+	 * <p>
+	 * Grouped exactly as the plan groups its steps. The opening screen used to
+	 * read the planner's raw steps instead, so it said "Thieving 70 to 75" about
+	 * a plan whose first step was 70 to 91.
+	 */
+	Upcoming upcoming(Path path)
+	{
+		List<PathStep> left = new ArrayList<>();
+		for (PathStep step : path.getSteps())
+		{
+			if (!isFinished(step))
+			{
+				left.add(step);
+			}
+		}
+		Upcoming found = null;
+		// A threshold such as "200 Quest Points" is not something to go and do;
+		// the quests after it are. It is the answer only when nothing else is.
+		Upcoming threshold = null;
+		int number = 0;
+		for (int at = 0; at < left.size(); at++)
+		{
+			PathStep step = left.get(at);
+			int end = at;
+			if (isHandedOff(step) && !step.isTarget())
+			{
+				while (end + 1 < left.size()
+					&& left.get(end + 1).getType() == step.getType()
+					&& !left.get(end + 1).isTarget())
+				{
+					end++;
+				}
+			}
+			else
+			{
+				end = sameMethodRunEnd(left, at, true);
+			}
+			number++;
+			boolean info = step.getType() == PathStep.Type.INFO;
+			if (!step.isTarget() && found == null && (!info || threshold == null))
+			{
+				Upcoming here = new Upcoming();
+				here.number = number;
+				here.first = step;
+				here.last = left.get(end);
+				here.count = end - at + 1;
+				PathStep.Option shown = displayed(step);
+				if (step.getType() == PathStep.Type.TRAIN_SKILL && shown != null)
+				{
+					here.option = mergeAcross(left.subList(at, end + 1), shown.getTitle()).option;
+				}
+				if (info)
+				{
+					threshold = here;
+				}
+				else
+				{
+					found = here;
+				}
+			}
+			at = end;
+		}
+		Upcoming next = found != null ? found : threshold;
+		if (next != null)
+		{
+			next.total = number;
+		}
+		return next;
 	}
 
 	/** The option a collapsed step shows: the chosen one, else the top-rated one. */
@@ -1188,7 +1496,8 @@ class PlanView
 			template.getSupplies())
 			.withAttention(template.getAttention())
 			.withNeeded(needed)
-			.waitingOn(template.getWaiting());
+			.waitingOn(template.getWaiting())
+			.planting(template.getPlants());
 		return across;
 	}
 
@@ -1225,11 +1534,7 @@ class PlanView
 		}
 		mergedStep.neededFor(first.getNeededFor());
 
-		stack(pathResultContainer, kit.hairline());
-		stack(pathResultContainer, kit.microLabel(stepCaption(number, mergedStep), SUBTLE, 11));
-		JLabel stepTitle = kit.resultLine(title, PRIMARY, 0);
-		stepTitle.setFont(STEP_TITLE_FONT);
-		stack(pathResultContainer, stepTitle);
+		renderStepTitle(title, number, mergedStep);
 		renderOption(mergedStep, merged, picked);
 
 		// A quest route that skips part of this range stays visible even merged.
@@ -1263,7 +1568,7 @@ class PlanView
 					}
 					if (from > first.getLevelFrom() || to < last.getLevelTo())
 					{
-						stack(pathResultContainer, kit.microLabel("Shortcut \u00b7 covers "
+						stack(into, kit.microLabel("Shortcut \u00b7 covers "
 							+ from + " \u2192 " + to, SUBTLE, 6, 12));
 					}
 					renderOption(bracket, option, false);
@@ -1315,9 +1620,9 @@ class PlanView
 				}
 				PathStep altStep = new PathStep(PathStep.Type.TRAIN_SKILL, title, options)
 					.withLevels(first.getSkill(), first.getLevelFrom(), last.getLevelTo());
-				JLabel hint = kit.resultLine("Click one to keep just that method:", SUBTLE, 10);
+				JLabel hint = kit.resultLine("Click one to keep just that method:", SUBTLE, 0);
 				hint.setFont(SMALL_FONT);
-				stack(pathResultContainer, hint);
+				stack(into, hint);
 				for (Across across : alternatives)
 				{
 					// Only where it does not cover the whole run. "Covers 91 to
@@ -1325,22 +1630,22 @@ class PlanView
 					// levels under every option would not be.
 					if (across.from > first.getLevelFrom() || across.to < last.getLevelTo())
 					{
-						stack(pathResultContainer, kit.microLabel("Covers " + across.from
+						stack(into, kit.microLabel("Covers " + across.from
 							+ " \u2192 " + across.to, SUBTLE, 6, 12));
 					}
 					renderOption(altStep, across.option, false);
 				}
-				stack(pathResultContainer, runLink(altKey, "Hide other methods"));
+				stack(into, runLink(altKey, "Hide other methods"));
 			}
 			else
 			{
 				int others = alternatives.size();
-				stack(pathResultContainer, runLink(altKey, "Show " + others + " other way"
+				stack(into, runLink(altKey, "Show " + others + " other way"
 					+ (others == 1 ? "" : "s") + " to train this"));
 			}
 		}
 
-		stack(pathResultContainer, runLink(runKey, picked
+		stack(into, runLink(runKey, picked
 			? "Change method (" + run.size() + " level brackets)"
 			: "Show " + run.size() + " level brackets"));
 	}
@@ -1354,19 +1659,19 @@ class PlanView
 	 */
 	private JLabel doneLink(String text)
 	{
-		JLabel link = kit.resultLine(text, QUIET_LINK, 10);
+		JLabel link = kit.resultLine(text, ACCENT, 0);
 		link.setFont(SMALL_FONT);
 		kit.makeClickable(link, () ->
 		{
 			showFinishedSteps = !showFinishedSteps;
-			renderPath(lastPath);
+			redraw();
 		});
 		return link;
 	}
 
 	private JLabel runLink(String runKey, String text)
 	{
-		JLabel link = kit.resultLine(text, QUIET_LINK, 10);
+		JLabel link = kit.resultLine(text, ACCENT, 0);
 		link.setFont(SMALL_FONT);
 		kit.makeClickable(link, () ->
 		{
@@ -1374,7 +1679,7 @@ class PlanView
 			{
 				expandedSteps.add(runKey);
 			}
-			renderPath(lastPath);
+			redraw();
 		});
 		return link;
 	}
@@ -1420,7 +1725,7 @@ class PlanView
 	{
 		JPanel card = kit.optionCard(selected);
 		int outer = kit.cardInset;
-		kit.cardInset = CARD_INSET;
+		kit.cardInset = outer + CARD_INSET;
 		try
 		{
 			fillOption(card, step, option, selected);
@@ -1434,7 +1739,7 @@ class PlanView
 		// otherwise leave an empty box behind.
 		if (card.getComponentCount() > 0)
 		{
-			stack(pathResultContainer, card);
+			stack(into, card);
 		}
 	}
 
@@ -1467,28 +1772,38 @@ class PlanView
 		// Tags and the estimate always render. A Wilderness warning is not
 		// something to suppress as a duplicate, and the estimate is the one part
 		// that genuinely changed since the last time this method appeared.
+		List<javax.swing.JComponent> tags = new ArrayList<>();
 		if (option.isPvpRisk())
 		{
-			stack(card, kit.microLabel("Wilderness \u00b7 PvP risk", WARN, 3, 0));
+			tags.add(PanelShapes.tag("Wilderness, PvP risk", WARN));
+		}
+		if (option.getMeta() != null && !option.getMeta().isEmpty())
+		{
+			for (String fact : option.getMeta().split(" \u00b7 "))
+			{
+				tags.add(PanelShapes.tag(fact, PRIMARY));
+			}
 		}
 		if (option.isTickManipulation())
 		{
-			stack(card, kit.microLabel("Tick manipulation", SUBTLE, 3, 0));
+			tags.add(PanelShapes.tag("Tick manipulation", PRIMARY));
 		}
 		// The attention cost, where it has been judged. Deliberately not amber:
 		// amber is reserved for "you can lose what you brought". A method being
 		// hard work is a trade-off to weigh, not a warning.
 		if (option.getAttention() == TrainingMethod.Attention.DEMANDING)
 		{
-			stack(card, kit.microLabel("Constant input", SUBTLE, 3, 0));
+			tags.add(PanelShapes.tag("Constant input", PRIMARY));
 		}
 		else if (option.getAttention() == TrainingMethod.Attention.AFK)
 		{
-			stack(card, kit.microLabel("Nearly AFK", SUBTLE, 3, 0));
+			tags.add(PanelShapes.tag("Nearly AFK", PRIMARY));
 		}
-		if (option.getMeta() != null && !option.getMeta().isEmpty())
+		if (!tags.isEmpty())
 		{
-			stack(card, kit.microLabel(option.getMeta(), SUBTLE, 3, 0));
+			PanelShapes.below(card, card.getComponentCount() == 0 ? 0 : 4,
+				PanelShapes.flow(tags, kit.wrapWidth(0)));
+			card.add(javax.swing.Box.createVerticalStrut(4));
 		}
 
 		if (alreadySaid)
@@ -1511,6 +1826,8 @@ class PlanView
 			detail.setFont(SMALL_FONT);
 			stack(card, detail);
 		}
+
+		renderPlants(card, option.getPlants(), step.getLevelFrom());
 
 		// What to take, in the box with the method that needs it. The same
 		// pictures a boss setup gets: "Maniacal monkeys" answers where to go and
@@ -1752,6 +2069,71 @@ class PlanView
 		return String.format(java.util.Locale.ROOT, "%,d", quantity);
 	}
 
+	/** The best of each kind of patch at this level, in the order the kinds are written. */
+	static List<TrainingMethod.Plant> plantNow(List<TrainingMethod.Plant> plants, int level)
+	{
+		Map<String, TrainingMethod.Plant> best = new LinkedHashMap<>();
+		for (TrainingMethod.Plant plant : plants)
+		{
+			TrainingMethod.Plant other = best.get(plant.getKind());
+			if (plant.getLevel() <= level && (other == null || plant.getLevel() > other.getLevel()))
+			{
+				best.put(plant.getKind(), plant);
+			}
+		}
+		return new ArrayList<>(best.values());
+	}
+
+	/** The next thing each kind of patch opens up to after this level, soonest first. */
+	static List<TrainingMethod.Plant> plantNext(List<TrainingMethod.Plant> plants, int level)
+	{
+		Map<String, TrainingMethod.Plant> next = new LinkedHashMap<>();
+		for (TrainingMethod.Plant plant : plants)
+		{
+			TrainingMethod.Plant other = next.get(plant.getKind());
+			if (plant.getLevel() > level && (other == null || plant.getLevel() < other.getLevel()))
+			{
+				next.put(plant.getKind(), plant);
+			}
+		}
+		List<TrainingMethod.Plant> soonest = new ArrayList<>(next.values());
+		soonest.sort(java.util.Comparator.comparingInt(TrainingMethod.Plant::getLevel));
+		return soonest;
+	}
+
+	/**
+	 * What to put in the ground on this run. The player's level decides it, and
+	 * the panel knows the level, so it says "Yew sapling" and not "yew 60,
+	 * magic 75, ...".
+	 */
+	private void renderPlants(JPanel card, List<TrainingMethod.Plant> plants, int level)
+	{
+		List<TrainingMethod.Plant> now = plantNow(plants, level);
+		if (now.isEmpty())
+		{
+			return;
+		}
+		stack(card, kit.microLabel("Plant now, at level " + level, SUBTLE, 6, 0));
+		for (TrainingMethod.Plant plant : now)
+		{
+			gear.stackItemWithNotes(card, plant.getItem(),
+				plant.getPay() == null ? null : "Pay " + plant.getPay(), plant.getWhere());
+		}
+		List<TrainingMethod.Plant> next = plantNext(plants, level);
+		if (!next.isEmpty())
+		{
+			List<String> names = new ArrayList<>();
+			for (TrainingMethod.Plant plant : next.subList(0, Math.min(3, next.size())))
+			{
+				names.add(plant.getShortName().toLowerCase(Locale.ROOT) + " at " + plant.getLevel());
+			}
+			JLabel later = kit.resultLine("Next: " + String.join(", ", names) + ".", SUBTLE, 0);
+			later.setFont(SMALL_FONT);
+			later.setBorder(new EmptyBorder(4, 0, 1, 0));
+			stack(card, later);
+		}
+	}
+
 	/** One labelled row of gear or supplies inside an option box. */
 	private void renderKit(JPanel card, String label, List<String> items, boolean worn)
 	{
@@ -1792,14 +2174,14 @@ class PlanView
 		// under a key that described the old arrangement.
 		expandedSteps.removeIf(key -> key.startsWith("run:"));
 		onChoice.run();
-		renderPath(lastPath);
+		redraw();
 	}
 
 	/** Opens or closes a step's full option list. */
 	private JLabel toggleLink(PathStep step, String text, String suffix)
 	{
 		JLabel link = kit.resultLine(text + (suffix == null ? "" : " (" + suffix + ")"),
-			QUIET_LINK, 10);
+			ACCENT, 0);
 		link.setFont(SMALL_FONT);
 		kit.makeClickable(link, () ->
 		{
@@ -1807,7 +2189,7 @@ class PlanView
 			{
 				expandedSteps.add(step.getTitle());
 			}
-			renderPath(lastPath);
+			redraw();
 		});
 		return link;
 	}

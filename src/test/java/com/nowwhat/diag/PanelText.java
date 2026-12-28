@@ -17,11 +17,9 @@ import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JButton;
-import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-import javax.swing.JSpinner;
 import javax.swing.SwingUtilities;
 
 /**
@@ -151,7 +149,7 @@ public class PanelText
 			{
 				if ("roll".equals(parts[0]))
 				{
-					clickIn(panel, "Surprise me");
+					clickIn(panel, "Surprise");
 					for (int i = 1; i < args.length; i++)
 					{
 						if (args[i].startsWith("click="))
@@ -164,67 +162,8 @@ public class PanelText
 				f.dispose();
 				return;
 			}
-			List<JComboBox> combos = new ArrayList<>();
-			findAll(panel, JComboBox.class, combos);
-			List<JSpinner> spinners = new ArrayList<>();
-			findAll(panel, JSpinner.class, spinners);
-			List<JButton> buttons = new ArrayList<>();
-			findAll(panel, JButton.class, buttons);
-			List<JButton> planButtons = new ArrayList<>();
-			for (JButton b : buttons)
-			{
-				if ("Plan path".equals(b.getText()))
-				{
-					planButtons.add(b);
-				}
-			}
-
-			int row;
-			if ("skill".equals(parts[0]))
-			{
-				row = 1;
-				combos.get(1).setSelectedItem(parts[1]);
-				spinners.get(0).setValue(Integer.parseInt(parts[2]));
-			}
-			else if ("item".equals(parts[0]))
-			{
-				row = 2;
-				// The item goal is a SearchPicker now, not a dropdown.
-				List<com.nowwhat.SearchPicker> pickers = new ArrayList<>();
-				findAll(panel, com.nowwhat.SearchPicker.class, pickers);
-				selectIn(pickers.get(1), parts[1]);
-				if (parts.length > 2)
-				{
-					spinners.get(1).setValue(Integer.parseInt(parts[2]));
-				}
-			}
-			else if ("base".equals(parts[0]))
-			{
-				row = 3;
-				spinners.get(2).setValue(Integer.parseInt(parts[1]));
-			}
-			else if ("total".equals(parts[0]))
-			{
-				row = 4;
-				spinners.get(3).setValue(Integer.parseInt(parts[1]));
-			}
-			else if (parts[1].startsWith("quest_"))
-			{
-				// Quests have a search box of their own, the last goal block.
-				row = planButtons.size() - 1;
-				List<com.nowwhat.SearchPicker> pickers = new ArrayList<>();
-				findAll(panel, com.nowwhat.SearchPicker.class, pickers);
-				selectIn(pickers.get(2), parts[1]);
-			}
-			else
-			{
-				row = 0;
-				// The activity goal is a kind dropdown over a SearchPicker.
-				List<com.nowwhat.SearchPicker> pickers = new ArrayList<>();
-				findAll(panel, com.nowwhat.SearchPicker.class, pickers);
-				selectIn(pickers.get(0), parts[1]);
-			}
-			planButtons.get(row).doClick();
+			com.nowwhat.model.Goal asked = goalOf(goal, ad, is);
+			panel.openGoal(asked);
 
 			// Pre-chosen methods, so the collapsed-and-merged view a player sees
 			// after clicking a method can be dumped too, not just the first one.
@@ -249,7 +188,7 @@ public class PanelText
 				{
 					throw new RuntimeException(ex);
 				}
-				planButtons.get(row).doClick();
+				panel.openGoal(asked);
 			}
 
 			try
@@ -293,6 +232,11 @@ public class PanelText
 			{
 				continue;
 			}
+			if (child instanceof JButton && ((JButton) child).getText() != null
+				&& !((JButton) child).getText().isEmpty())
+			{
+				System.out.println(indent(depth) + "[" + ((JButton) child).getText() + "]");
+			}
 			if (child instanceof JLabel)
 			{
 				String text = plain((JLabel) child);
@@ -325,6 +269,15 @@ public class PanelText
 	{
 		for (Component child : c.getComponents())
 		{
+			if (child instanceof JButton && child.isVisible())
+			{
+				String name = child.getAccessibleContext().getAccessibleName();
+				if (name != null && name.contains(needle))
+				{
+					((JButton) child).doClick();
+					return true;
+				}
+			}
 			if (child instanceof JLabel)
 			{
 				String text = plain((JLabel) child);
@@ -350,7 +303,7 @@ public class PanelText
 
 	private static String plain(JLabel label)
 	{
-		return label.getText().replaceAll("<[^>]*>", "").replace("&nbsp;", " ").trim();
+		return String.valueOf(label.getText() == null ? "" : label.getText()).replaceAll("<[^>]*>", "").replace("&nbsp;", " ").trim();
 	}
 
 	private static String indent(int depth)
@@ -363,27 +316,40 @@ public class PanelText
 		return sb.toString();
 	}
 
-	/**
-	 * Picks an entry out of a {@link com.nowwhat.SearchPicker} by id, which is
-	 * what the harness means by "item:TWISTED_BOW". The picker is a text field
-	 * and a filtered list, so there is no index to set - the entry is looked up
-	 * and handed back to it.
-	 */
-	@SuppressWarnings("unchecked")
-	private static void selectIn(com.nowwhat.SearchPicker picker, String id)
+	/** "skill:THIEVING:99", "item:TWISTED_BOW:2", "base:70", "total:1500" or "activity:id". */
+	static com.nowwhat.model.Goal goalOf(String spec, ActivityDatabase ad, ItemSourceDatabase is)
 	{
-		for (Object o : picker.getEntries())
+		String[] parts = spec.split(":");
+		int number = parts.length > 2 ? Integer.parseInt(parts[2]) : 1;
+		switch (parts[0])
 		{
-			String key = o instanceof Activity ? ((Activity) o).getId()
-				: o instanceof ItemSource ? ((ItemSource) o).getId()
-				: String.valueOf(o);
-			if (key.equalsIgnoreCase(id))
-			{
-				picker.select(o);
-				return;
-			}
+			case "skill":
+				return com.nowwhat.model.Goal.skillLevel(parts[1], number, false);
+			case "base":
+				return com.nowwhat.model.Goal.baseStats(Integer.parseInt(parts[1]), false);
+			case "total":
+				return com.nowwhat.model.Goal.totalLevel(Integer.parseInt(parts[1]), false);
+			case "item":
+				for (ItemSource item : is.getAllSources())
+				{
+					if (item.getId().equalsIgnoreCase(parts[1]))
+					{
+						return com.nowwhat.model.Goal.itemQuantity(item.getId(), number,
+							item.getDisplayName(), false, true);
+					}
+				}
+				break;
+			default:
+				for (Activity activity : ad.getAllActivities())
+				{
+					if (activity.getId().equalsIgnoreCase(parts[1]))
+					{
+						return com.nowwhat.model.Goal.activity(activity.getId(), activity.getName(), false);
+					}
+				}
+				break;
 		}
-		throw new IllegalArgumentException("no picker entry for " + id);
+		throw new IllegalArgumentException("nothing called " + parts[1]);
 	}
 
 	/** The panel's plan view, which holds the rendered plan and the choices made in it. */
@@ -392,38 +358,5 @@ public class PanelText
 		Field plan = NowWhatPanel.class.getDeclaredField("plan");
 		plan.setAccessible(true);
 		return plan.get(panel);
-	}
-
-	private static void select(JComboBox combo, String id)
-	{
-		for (int i = 0; i < combo.getItemCount(); i++)
-		{
-			Object o = combo.getItemAt(i);
-			String key = o instanceof Activity ? ((Activity) o).getId()
-				: o instanceof ItemSource ? ((ItemSource) o).getId()
-				: String.valueOf(o);
-			if (key.equalsIgnoreCase(id))
-			{
-				combo.setSelectedIndex(i);
-				return;
-			}
-		}
-		throw new IllegalArgumentException("no combo entry for " + id);
-	}
-
-	@SuppressWarnings("unchecked")
-	private static <T> void findAll(Container root, Class<T> type, List<T> acc)
-	{
-		for (Component c : root.getComponents())
-		{
-			if (type.isInstance(c))
-			{
-				acc.add((T) c);
-			}
-			if (c instanceof Container)
-			{
-				findAll((Container) c, type, acc);
-			}
-		}
 	}
 }

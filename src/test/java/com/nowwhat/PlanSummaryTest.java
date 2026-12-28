@@ -28,7 +28,7 @@ public class PlanSummaryTest
 	}
 
 	@Test
-	public void aLongPlanSaysWhatIsInItAndWhereToStart()
+	public void aLongPlanSaysWhatIsInIt()
 	{
 		List<PathStep> steps = Arrays.asList(
 			train("AGILITY", 52, 60),
@@ -39,8 +39,7 @@ public class PlanSummaryTest
 			new PathStep(PathStep.Type.ACQUIRE_ITEM, "Buy 1x Rope", null, null),
 			new PathStep(PathStep.Type.DO_QUEST, "Desert Treasure I", null, null, true));
 
-		assertEquals("In this plan: 2 skills to train, 2 quests and 1 thing to get. "
-			+ "Start at the top, with Agility 52 to 60.", PlanView.summary(steps));
+		assertEquals("In this plan: 2 skills to train, 2 quests and 1 thing to get.", PlanView.summary(steps));
 	}
 
 	@Test

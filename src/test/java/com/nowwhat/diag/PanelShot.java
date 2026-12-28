@@ -9,7 +9,6 @@ import com.nowwhat.data.TrainingMethodDatabase;
 import com.nowwhat.engine.PathPlanner;
 import com.nowwhat.engine.PrerequisiteResolver;
 import com.nowwhat.model.Activity;
-import com.nowwhat.model.ItemSource;
 import java.awt.Component;
 import java.awt.Container;
 import java.awt.Dimension;
@@ -18,8 +17,6 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 import javax.imageio.ImageIO;
-import javax.swing.JButton;
-import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 import net.runelite.client.ui.PluginPanel;
@@ -112,7 +109,8 @@ public class PanelShot
 			f.setSize(width, height);
 			f.validate();
 
-			if ("start".equals(pickActivity) || "chill".equals(pickActivity))
+			if (java.util.Arrays.asList("start", "chill", "fresh", "slayer", "almost")
+				.contains(pickActivity))
 			{
 				// The opening screen as a returning player sees it: a plan to
 				// pick up and a Slayer task. "chill" goes on to roll a
@@ -127,10 +125,31 @@ public class PanelShot
 				panel.restorePlan(com.nowwhat.model.Goal.skillLevel("THIEVING", 99, false).encode(),
 					"Pyramid Plunder");
 				panel.setSlayerTask("Gargoyles", 143);
-				panel.update(ad.getAllActivities(), ad.getAllActivities().subList(0, 4));
+				com.nowwhat.engine.SuggestionEngine engine = new com.nowwhat.engine.SuggestionEngine();
+				List<Activity> near = engine.getAlmostAvailable(ad.getAllActivities(), STATE,
+					java.util.Collections.emptySet(), true);
+				java.util.Map<String, String> missing = new java.util.HashMap<>();
+				for (Activity activity : near)
+				{
+					missing.put(activity.getId(), engine.whatIsMissing(activity, STATE));
+				}
+				panel.update(engine.getAvailableNow(ad.getAllActivities(), STATE,
+					java.util.Collections.emptySet(), true), near, missing);
+				if ("fresh".equals(pickActivity))
+				{
+					clickLabel(panel, "Forget this plan");
+				}
+				if ("slayer".equals(pickActivity))
+				{
+					clickLabel(panel, "143 Gargoyles");
+				}
+				if ("almost".equals(pickActivity))
+				{
+					clickLabel(panel, "Almost");
+				}
 				if ("chill".equals(pickActivity))
 				{
-					clickLabel(panel, "Surprise me");
+					clickLabel(panel, "Surprise");
 					clickLabel(panel, "Something low-effort");
 				}
 			}
@@ -139,64 +158,26 @@ public class PanelShot
 				// The opening fork: click through to the screen being checked,
 				// the way a player reaches it.
 				panel.update(ad.getAllActivities(), ad.getAllActivities().subList(0, 4));
-				clickLabel(panel, "choose".equals(pickActivity) ? "Plan a path" : "Surprise me");
-			}
-			else if (pickActivity != null && pickActivity.startsWith("kind:"))
-			{
-				// The Activity list narrowed to one kind, with its matches open.
-				panel.update(ad.getAllActivities(), ad.getAllActivities().subList(0, 4));
-				clickLabel(panel, "Plan a path");
-				List<JComboBox> combos = new ArrayList<>();
-				findAll(panel, JComboBox.class, combos);
-				combos.get(0).setSelectedItem(pickActivity.substring(5).replace('+', ' '));
-				List<com.nowwhat.SearchPicker> pickers = new ArrayList<>();
-				findAll(panel, com.nowwhat.SearchPicker.class, pickers);
-				pickers.get(0).promptForChoice();
+				clickLabel(panel, "choose".equals(pickActivity) ? "Goals" : "Surprise");
 			}
 			else if (pickActivity != null)
 			{
-				// mode is "activity:<id>", "skill:<SKILL>:<level>" or "item:<ID>"
-				String[] parts = pickActivity.split(":");
-				List<JComboBox> combos = new ArrayList<>();
-				findAll(panel, JComboBox.class, combos);
-				List<javax.swing.JSpinner> spinners = new ArrayList<>();
-				findAll(panel, javax.swing.JSpinner.class, spinners);
-				// NB: a JComboBox contains its own arrow JButton, so filter by label.
-				List<JButton> all = new ArrayList<>();
-				findAll(panel, JButton.class, all);
-				List<JButton> planButtons = new ArrayList<>();
-				for (JButton b : all)
+				panel.openGoal(PanelText.goalOf(pickActivity, ad, is));
+			}
+			// What to do once there: "click=Bosses", "type=99+min".
+			for (String arg : args)
+			{
+				String words = arg.substring(arg.indexOf('=') + 1).replace('+', ' ');
+				if (arg.startsWith("click=") && !clickLabel(panel, words))
 				{
-					if ("Plan path".equals(b.getText()))
-					{
-						planButtons.add(b);
-					}
+					System.out.println("!! nothing clickable containing: " + words);
 				}
-
-				int row;
-				if ("skill".equals(parts[0]))
+				if (arg.startsWith("type="))
 				{
-					row = 1;
-					combos.get(1).setSelectedItem(parts[1]);
-					spinners.get(0).setValue(Integer.parseInt(parts[2]));
+					List<javax.swing.JTextField> fields = new ArrayList<>();
+					findAll(panel, javax.swing.JTextField.class, fields);
+					fields.get(0).setText(words);
 				}
-				else if ("item".equals(parts[0]))
-				{
-					row = 2;
-					// The item goal is a SearchPicker now, not a dropdown.
-					List<com.nowwhat.SearchPicker> pickers = new ArrayList<>();
-					findAll(panel, com.nowwhat.SearchPicker.class, pickers);
-					selectIn(pickers.get(1), parts[1]);
-				}
-				else
-				{
-					row = 0;
-					// The activity goal is a kind dropdown over a SearchPicker.
-					List<com.nowwhat.SearchPicker> pickers = new ArrayList<>();
-					findAll(panel, com.nowwhat.SearchPicker.class, pickers);
-					selectIn(pickers.get(0), parts[1]);
-				}
-				planButtons.get(row).doClick();
 			}
 			window[0] = f;
 		});
@@ -248,9 +229,21 @@ public class PanelShot
 	{
 		for (Component child : c.getComponents())
 		{
+			if (child instanceof javax.swing.AbstractButton && child.isVisible())
+			{
+				// A row's words are in the labels laid out inside it, and its
+				// spoken name carries all of them.
+				javax.swing.AbstractButton button = (javax.swing.AbstractButton) child;
+				String name = button.getAccessibleContext().getAccessibleName();
+				if (name != null && name.contains(needle))
+				{
+					button.doClick();
+					return true;
+				}
+			}
 			if (child instanceof javax.swing.JLabel)
 			{
-				String text = ((javax.swing.JLabel) child).getText()
+				String text = String.valueOf(((javax.swing.JLabel) child).getText())
 					.replaceAll("<[^>]*>", "").replace("&nbsp;", " ").trim();
 				if (text.contains(needle) && child.getMouseListeners().length > 0)
 				{
@@ -302,46 +295,6 @@ public class PanelShot
 				dumpResults((Container) c, acc);
 			}
 		}
-	}
-
-	/**
-	 * Picks an entry out of a {@link com.nowwhat.SearchPicker} by id, which is
-	 * what the harness means by "item:TWISTED_BOW". The picker is a text field
-	 * and a filtered list, so there is no index to set - the entry is looked up
-	 * and handed back to it.
-	 */
-	@SuppressWarnings("unchecked")
-	private static void selectIn(com.nowwhat.SearchPicker picker, String id)
-	{
-		for (Object o : picker.getEntries())
-		{
-			String key = o instanceof Activity ? ((Activity) o).getId()
-				: o instanceof ItemSource ? ((ItemSource) o).getId()
-				: String.valueOf(o);
-			if (key.equalsIgnoreCase(id))
-			{
-				picker.select(o);
-				return;
-			}
-		}
-		throw new IllegalArgumentException("no picker entry for " + id);
-	}
-
-	static void select(JComboBox combo, String id)
-	{
-		for (int i = 0; i < combo.getItemCount(); i++)
-		{
-			Object o = combo.getItemAt(i);
-			String key = o instanceof Activity ? ((Activity) o).getId()
-				: o instanceof com.nowwhat.model.ItemSource ? ((com.nowwhat.model.ItemSource) o).getId()
-				: String.valueOf(o);
-			if (key.equalsIgnoreCase(id))
-			{
-				combo.setSelectedIndex(i);
-				return;
-			}
-		}
-		throw new IllegalArgumentException("no combo entry for " + id);
 	}
 
 	@SuppressWarnings("unchecked")

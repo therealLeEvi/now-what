@@ -590,7 +590,7 @@ public class PathPlanner
 			// would need an explicit player preference this scaffold doesn't
 			// collect yet, so it's surfaced as information instead of a plan.
 			String detail = "Currently " + combinedCurrent + "/" + req.getThreshold() + " combined. Raise "
-				+ String.join(" and/or ", skillNames) + " in whatever split suits you"
+				+ skillNames(req, " and/or ") + " in whatever split suits you"
 				+ (req.getHint() != null ? " \u2014 " + req.getHint() : "");
 			steps.add(new PathStep(PathStep.Type.INFO, describeRequirement(req), detail, null));
 			return;
@@ -842,6 +842,17 @@ public class PathPlanner
 			default:
 				return null;
 		}
+	}
+
+	/** "ATTACK,STRENGTH" as a player would write it: "Attack + Strength". */
+	private static String skillNames(Requirement req, String between)
+	{
+		List<String> names = new ArrayList<>();
+		for (String skill : req.getValue().split(","))
+		{
+			names.add(capitalize(skill.trim()));
+		}
+		return String.join(between, names);
 	}
 
 	private static int combined(Requirement req, PlayerState state)
@@ -1103,7 +1114,7 @@ public class PathPlanner
 			case DIARY_COMPLETE:
 				return req.getValue() + " diary";
 			case COMBINED_SKILL_LEVEL:
-				return req.getThreshold() + " combined " + String.join("+", req.getValue().split(","));
+				return req.getThreshold() + " combined " + skillNames(req, " + ");
 			default:
 				return req.getType() + " " + req.getValue() + " " + req.getThreshold();
 		}

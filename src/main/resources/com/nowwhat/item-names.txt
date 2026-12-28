@@ -65,12 +65,12 @@
 1409	ibans staff	known
 1434	dragon mace
 1506	gas mask	known
-1513	magic logs
+1513	magic logs	known
 1515	yew logs	known
 1517	maple logs
 1523	lockpick
 1540	antidragon shield	known
-1603	ruby
+1603	ruby	known
 1617	uncut diamond
 1619	uncut ruby
 1621	uncut emerald
@@ -169,6 +169,19 @@
 5331	watering can
 5341	rake
 5343	seed dibber
+5370	oak sapling
+5371	willow sapling
+5372	maple sapling
+5373	yew sapling
+5374	magic sapling
+5496	apple sapling
+5497	banana sapling
+5498	orange sapling
+5499	curry sapling
+5500	pineapple sapling
+5501	papaya sapling
+5502	palm sapling
+5503	calquat sapling
 5516	elemental talisman
 6032	compost
 6034	supercompost
@@ -383,6 +396,8 @@
 21301	obsidian platebody
 21304	obsidian platelegs
 21326	amethyst arrow
+21477	teak sapling
+21480	mahogany sapling
 21633	ancient wyvern shield	known
 21643	granite boots	known
 21733	guardian boots	known
@@ -422,6 +437,9 @@
 22557	amulet of avarice	known
 22599	icy basalt
 22601	stony basalt
+22856	celastrus sapling
+22859	redwood sapling
+22866	dragonfruit sapling
 22875	hespori seed
 22935	celastrus bark
 22945	radas blessing 3	known
@@ -436,6 +454,7 @@
 23246	fremennik kilt
 23261	gilded dhide vambraces
 23528	sarachnis cudgel	known
+23659	crystal sapling
 23685	divine super combat potion(4)
 23733	divine ranging potion(4)
 23836	linum tirinum
@@ -610,6 +629,9 @@
 31142	eclipse moon armour set
 31248	belles folly	known
 31398	tortugan shield	known
+31502	camphor sapling
+31505	ironwood sapling
+31508	rosewood sapling
 31583	rosewood blowpipe
 31590	haemostatic dressing 4
 31650	armadyl brew(4)

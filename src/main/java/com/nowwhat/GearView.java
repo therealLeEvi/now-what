@@ -87,15 +87,20 @@ class GearView
 	/** Draws the open plan again, once slots that were being looked up have arrived. */
 	private final Runnable redraw;
 
-	GearView(ItemManager itemManager, JPanel into, Lines lines, Runnable redraw)
+	GearView(ItemManager itemManager, JPanel into, Lines lines, java.util.function.IntSupplier room,
+		Runnable redraw)
 	{
 		this.itemManager = itemManager;
 		this.into = into;
 		this.lines = lines;
+		this.room = room;
 		this.redraw = redraw;
 	}
 
 	/** Lets gear be drawn as a worn-equipment loadout, which needs the game thread for slots. */
+	/** How wide a line may be where the next pictures are going. */
+	private final java.util.function.IntSupplier room;
+
 	void setClientThread(ClientThread clientThread)
 	{
 		this.clientThread = clientThread;
@@ -736,7 +741,9 @@ class GearView
 		JPanel view = new JPanel();
 		view.setLayout(new BoxLayout(view, BoxLayout.Y_AXIS));
 		view.setOpaque(false);
-		view.setBorder(new EmptyBorder(4, 12, 2, 0));
+		// Indented only where there is room to be: inside a step there is not.
+		int indent = Math.max(0, Math.min(12, room.getAsInt() - LOADOUT_WIDTH));
+		view.setBorder(new EmptyBorder(4, indent, 2, 0));
 		view.add(column);
 		return view;
 	}
@@ -1086,9 +1093,12 @@ class GearView
 		{
 			return;
 		}
-		int rows = (pictured.names.size() + ICON_COLUMNS - 1) / ICON_COLUMNS;
+		// Fewer to a row inside a step's box than on the page: a sprite needs
+		// some 30px, and squeezed below that it loses its edges.
+		int columns = Math.max(3, Math.min(ICON_COLUMNS, (room.getAsInt() - 12) / 30));
+		int rows = (pictured.names.size() + columns - 1) / columns;
 		boolean counted = !pictured.counts.isEmpty();
-		JPanel grid = new JPanel(new java.awt.GridLayout(rows, ICON_COLUMNS, 2, 2));
+		JPanel grid = new JPanel(new java.awt.GridLayout(rows, columns, 2, 2));
 		grid.setOpaque(false);
 		grid.setAlignmentX(Component.LEFT_ALIGNMENT);
 		grid.setBorder(new EmptyBorder(4, 12, 2, 0));
@@ -1111,13 +1121,45 @@ class GearView
 		}
 		// GridLayout stretches its cells to fill the row, so the last row is
 		// padded rather than left to spread four icons across the full width.
-		for (int i = pictured.names.size(); i < rows * ICON_COLUMNS; i++)
+		for (int i = pictured.names.size(); i < rows * columns; i++)
 		{
 			grid.add(new JLabel());
 		}
 		grid.setMaximumSize(new Dimension(Integer.MAX_VALUE,
 			rows * (counted ? 44 : 34) + 8));
 		stack(target, grid);
+	}
+
+	/** An item with its picture, its name, and a quiet line under it for each note given. */
+	void stackItemWithNotes(JPanel target, String item, String... notes)
+	{
+		Integer id = firstItemFor(item);
+		// 36px of sprite and the gap beside it, when there is a sprite.
+		int width = room.getAsInt() - (id == null ? 0 : 44);
+		JPanel words = new JPanel();
+		words.setOpaque(false);
+		words.setLayout(new BoxLayout(words, BoxLayout.Y_AXIS));
+		words.add(PanelShapes.text(item, SMALL_FONT, PRIMARY, width));
+		for (String note : notes)
+		{
+			if (note != null)
+			{
+				words.add(PanelShapes.text(note, SMALL_FONT, SUBTLE, width));
+			}
+		}
+		JPanel row = new JPanel(new BorderLayout(8, 0));
+		row.setOpaque(false);
+		row.setBorder(new EmptyBorder(3, 0, 2, 0));
+		if (id != null)
+		{
+			JLabel picture = new JLabel();
+			picture.setVerticalAlignment(JLabel.TOP);
+			picture.setPreferredSize(new Dimension(36, 32));
+			itemManager.getImage(id).addTo(picture);
+			row.add(picture, BorderLayout.WEST);
+		}
+		row.add(words, BorderLayout.CENTER);
+		stack(target, row);
 	}
 
 	/**

@@ -130,6 +130,9 @@ wiki's framing:
   is the case: four warm-clothing slots and a hammer, written once in the
   minigame entry. `ContentDatabaseTest` checks both that the id resolves and
   that the kit actually arrives.
+- `plants=` is what a farming run puts in the ground: a list of kinds of patch,
+  each with its saplings, levels and gardener payments. The plan names the best
+  of each kind for the player's level, so the note does not list them.
 - `xp_each=` and `consumes=` are the shopping list: the xp of one action, and
   what one action uses up as `[("Dragon bones", 1)]` or `[("Redwood logs", 2)]`.
   The planner divides the level range's xp by `xp_each`, rounds **up to whole
@@ -169,6 +172,24 @@ Two known inaccuracies, both deliberate:
 Diary activity ids are `REGION_TIER` and must keep matching what
 `DiaryTracker` writes into `PlayerState`, or completion stops reading across.
 Same applies to `CA_<TIER>` and `CombatAchievementTracker`.
+
+## check_updates.py
+
+What the game and the wiki changed since the last check, to read through now
+and then or after a big update. It prints and changes nothing:
+
+```
+python tools/check_updates.py              # since the last check
+python tools/check_updates.py 2026-11-01   # since a date
+python tools/check_updates.py --done       # remember today as the last check
+```
+
+It lists quests and bosses the database lacks (unreleased ones apart), game
+updates with the names from our data that appear in them, and training guides
+edited, biggest change first with a link to the difference. A name in an update
+is a place to look, not proof that something of ours is out of date. A boss
+fought only in a quest can still show up when the wiki has not tagged it so.
+The date is in `last_update_check.txt`.
 
 ## MakeIcon.java
 

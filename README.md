@@ -9,9 +9,9 @@ have to do first, including what to wear and what to bring when you get there.
 
 ## What it does
 
-**Something to do.** The panel opens on what you can start right now, ranked,
-plus an "Almost there" list of things you are a short step from: one requirement
-away, and within a few levels. Each one says what is missing ("Needs 91 Slayer,
+**Something to do.** The panel opens on one answer, "Do this next": the next step
+of your plan, or something you can start right now. "Almost" lists the things you
+are a short step from: one requirement away, and within a few levels. Each one says what is missing ("Needs 91 Slayer,
 you have 87"). A fight is only suggested once you have the stats the wiki
 recommends for it, so a new account is not pointed at the Inferno; a few levels
 short, it shows as "Recommended 90 Ranged, you have 87". If you would rather not
@@ -29,13 +29,13 @@ Grotesque Guardians, a hellhound task lists Cerberus.
 actually do, then what to bring. A birdhouse or tree run comes with its route
 and which patches you have unlocked.
 
-**Plan a path to anything.** Pick a goal three ways:
+**Plan a path to anything.** Search for a goal in one box, or browse by kind:
 
 - **an activity**: a boss, a raid, a diary tier, a minigame
 - **a quest**: type to search for it. The plan is everything that stands
   between you and starting, and says where the quest starts, how long the wiki
   calls it and the hardest thing you have to fight
-- **a skill level**: "99 Attack", broken into the methods that get you there
+- **a skill level**: type "99 attack", or pick the skill. It is broken into the methods that get you there
 - **an item**: the drop, the raid, or the Grand Exchange. Type to search it:
   "drag cl" finds Dragon claws, "seers ring" finds Seers' ring with or without
   the apostrophe

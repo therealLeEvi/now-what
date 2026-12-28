@@ -12,9 +12,7 @@ import java.awt.Container;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import javax.swing.JButton;
 import javax.swing.JLabel;
-import javax.swing.JSpinner;
 import javax.swing.SwingUtilities;
 import org.junit.Test;
 
@@ -133,6 +131,8 @@ public class FinishedStepsTest
 		{
 			built[0] = panel(new PlayerState());
 			built[0].planFor(goal);
+			// The list shows its first few quests until asked for the rest.
+			click(built[0], " more");
 		});
 
 		List<String> before = text(built[0]);
@@ -194,13 +194,7 @@ public class FinishedStepsTest
 
 	private static void planBaseStats(NowWhatPanel panel, int level)
 	{
-		List<JSpinner> spinners = new ArrayList<>();
-		findAll(panel, JSpinner.class, spinners);
-		List<JButton> buttons = new ArrayList<>();
-		findAll(panel, JButton.class, buttons);
-		buttons.removeIf(b -> !"Plan path".equals(b.getText()));
-		spinners.get(2).setValue(level);
-		buttons.get(3).doClick();
+		panel.openGoal(com.nowwhat.model.Goal.baseStats(level, false));
 	}
 
 	/** Clicks the first label whose text contains {@code fragment}. */

@@ -6,16 +6,14 @@ import com.nowwhat.data.ItemSourceDatabase;
 import com.nowwhat.data.TrainingMethodDatabase;
 import com.nowwhat.engine.PathPlanner;
 import com.nowwhat.engine.PrerequisiteResolver;
+import com.nowwhat.model.Goal;
 import com.nowwhat.model.PlayerState;
 import java.awt.Component;
 import java.awt.Container;
 import java.util.ArrayList;
 import java.util.List;
-import javax.swing.JButton;
-import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JScrollPane;
-import javax.swing.JSpinner;
 import javax.swing.JViewport;
 import javax.swing.SwingUtilities;
 import net.runelite.client.ui.PluginPanel;
@@ -55,8 +53,8 @@ public class PanelWidthTest
 		// child is, and naming the parent sends you looking in the wrong file.
 		collect(viewport.getView(), describe(viewport.getView()), offenders);
 
-		assertTrue("these components ask to be wider than the " + PluginPanel.PANEL_WIDTH
-			+ "px sidebar:\n  " + String.join("\n  ", offenders), offenders.isEmpty());
+		assertTrue("these components ask to be wider than the " + PanelStyle.CONTENT_WIDTH
+			+ "px the sidebar leaves them:\n  " + String.join("\n  ", offenders), offenders.isEmpty());
 	}
 
 	/**
@@ -71,7 +69,7 @@ public class PanelWidthTest
 		SwingUtilities.invokeAndWait(() ->
 		{
 			NowWhatPanel panel = panel();
-			plan(panel, "WOODCUTTING", 99);
+			panel.openGoal(Goal.skillLevel("WOODCUTTING", 99, false));
 			Component view = viewportOf(panel).getView();
 			// Without this the test passes by rendering nothing at all, which is
 			// the one way a width check can be green and worthless.
@@ -79,8 +77,8 @@ public class PanelWidthTest
 			collect(view, describe(view), offenders);
 		});
 
-		assertTrue("these components ask to be wider than the " + PluginPanel.PANEL_WIDTH
-			+ "px sidebar:\n  " + String.join("\n  ", offenders), offenders.isEmpty());
+		assertTrue("these components ask to be wider than the " + PanelStyle.CONTENT_WIDTH
+			+ "px the sidebar leaves them:\n  " + String.join("\n  ", offenders), offenders.isEmpty());
 	}
 
 	private static boolean rendersAStep(Component component)
@@ -88,7 +86,7 @@ public class PanelWidthTest
 		if (component instanceof JLabel)
 		{
 			String text = ((JLabel) component).getText();
-			if (text != null && text.contains("STEP"))
+			if (text != null && text.contains("Step 1"))
 			{
 				return true;
 			}
@@ -106,36 +104,35 @@ public class PanelWidthTest
 		return false;
 	}
 
-	/** Drives the skill goal row the way a player would, then plans it. */
-	private static void plan(NowWhatPanel panel, String skill, int level)
+	/** Every other screen, and each page of a plan that has a fight and a kit. */
+	@Test
+	public void noScreenAsksToBeWiderThanTheSidebar() throws Exception
 	{
-		List<JComboBox> combos = new ArrayList<>();
-		findAll(panel, JComboBox.class, combos);
-		List<JSpinner> spinners = new ArrayList<>();
-		findAll(panel, JSpinner.class, spinners);
-		List<JButton> planButtons = new ArrayList<>();
-		findAll(panel, JButton.class, planButtons);
-		planButtons.removeIf(b -> !"Plan path".equals(b.getText()));
-
-		combos.get(1).setSelectedItem(skill);
-		spinners.get(0).setValue(level);
-		planButtons.get(1).doClick();
-	}
-
-	@SuppressWarnings("unchecked")
-	private static <T> void findAll(Container root, Class<T> type, List<T> acc)
-	{
-		for (Component c : root.getComponents())
+		String[][] routes = {{"Goals"}, {"Bosses"}, {"Goals", "Quests"}, {"Goals", "Skills"},
+			{"Attack"}, {"Goals", "Goals", "All skills"}, {"Goals", "More"}, {"Surprise"},
+			{"Something low-effort"}, {"Almost"}};
+		final List<String> offenders = new ArrayList<>();
+		SwingUtilities.invokeAndWait(() ->
 		{
-			if (type.isInstance(c))
+			NowWhatPanel panel = panel();
+			Component view = viewportOf(panel).getView();
+			for (String[] route : routes)
 			{
-				acc.add((T) c);
+				for (String press : route)
+				{
+					NavigationTest.press(panel, press);
+				}
+				collect(view, String.join(", ", route), offenders);
 			}
-			if (c instanceof Container)
+			panel.openGoal(Goal.activity("pvm_vorkath", "Vorkath", false));
+			for (String page : new String[]{"Path", "Fight", "Bring"})
 			{
-				findAll((Container) c, type, acc);
+				NavigationTest.press(panel, page);
+				collect(view, "Vorkath, " + page, offenders);
 			}
-		}
+		});
+		assertTrue("these ask to be wider than the " + PanelStyle.CONTENT_WIDTH + "px they have:\n  "
+			+ String.join("\n  ", offenders), offenders.isEmpty());
 	}
 
 	private static JViewport viewportOf(Container container)
@@ -171,7 +168,11 @@ public class PanelWidthTest
 				blamedAChild |= offenders.size() > before;
 			}
 		}
-		if (width > PluginPanel.PANEL_WIDTH && !blamedAChild)
+		// The column itself has the whole width; what is in it has the padding
+		// down each side taken off.
+		int limit = component instanceof ContentPanel
+			? PluginPanel.PANEL_WIDTH : PanelStyle.CONTENT_WIDTH;
+		if (width > limit && !blamedAChild)
 		{
 			offenders.add(width + "px: " + path);
 		}
@@ -189,7 +190,7 @@ public class PanelWidthTest
 			String text = ((JLabel) component).getText();
 			if (text != null && !text.isEmpty())
 			{
-				name += "(\"" + (text.length() > 60 ? text.substring(0, 60) + "..." : text) + "\")";
+				name += "(\"" + (text.length() > 200 ? text.substring(0, 200) + "..." : text) + "\")";
 			}
 		}
 		return name;

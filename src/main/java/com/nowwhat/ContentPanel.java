@@ -13,6 +13,52 @@ import javax.swing.Scrollable;
  */
 class ContentPanel extends JPanel implements Scrollable
 {
+	private static final int FADE_MILLIS = 140;
+
+	/** How much of the page is still covered while a new one fades in, from 1 to 0. */
+	private float veil;
+	private long fadeStart;
+	private final javax.swing.Timer fade = new javax.swing.Timer(15, e -> step());
+
+	/** Brings a new screen in over a moment instead of in one jump. */
+	void fadeIn()
+	{
+		if (!isShowing())
+		{
+			return;
+		}
+		fadeStart = System.nanoTime();
+		veil = 0.9f;
+		fade.start();
+	}
+
+	private void step()
+	{
+		// By the clock, not by counting ticks: a slow machine drops frames and
+		// still finishes on time.
+		float passed = (System.nanoTime() - fadeStart) / 1_000_000f / FADE_MILLIS;
+		veil = Math.max(0f, 0.9f * (1f - passed));
+		if (veil == 0f || !isShowing())
+		{
+			veil = 0f;
+			fade.stop();
+		}
+		repaint();
+	}
+
+	@Override
+	protected void paintChildren(java.awt.Graphics g)
+	{
+		super.paintChildren(g);
+		if (veil > 0f)
+		{
+			java.awt.Color page = PanelStyle.BACKGROUND;
+			g.setColor(new java.awt.Color(page.getRed(), page.getGreen(), page.getBlue(),
+				Math.round(veil * 255)));
+			g.fillRect(0, 0, getWidth(), getHeight());
+		}
+	}
+
 	@Override
 	public Dimension getPreferredScrollableViewportSize()
 	{

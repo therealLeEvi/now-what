@@ -108,6 +108,67 @@ public class TrainingMethod
 		}
 	}
 
+	/**
+	 * Something that can be planted for this method: the sapling, the level it
+	 * takes, and what the gardener wants for looking after it.
+	 * <p>
+	 * The note used to list twenty trees with a level each and leave the player
+	 * to work out which were theirs.
+	 */
+	public static class Plant
+	{
+		/** The kind of patch it goes in; one of each kind is planted per run. */
+		private String kind;
+		private String item;
+		private int level;
+		/** Null when nobody there takes payment. */
+		private String pay;
+		/** Where the patches are, for a kind that is not all over the map. */
+		private String where;
+
+		public Plant()
+		{
+		}
+
+		public Plant(String kind, String item, int level)
+		{
+			this.kind = kind;
+			this.item = item;
+			this.level = level;
+		}
+
+		public String getKind()
+		{
+			return kind;
+		}
+
+		public String getItem()
+		{
+			return item;
+		}
+
+		public int getLevel()
+		{
+			return level;
+		}
+
+		public String getPay()
+		{
+			return pay;
+		}
+
+		public String getWhere()
+		{
+			return where;
+		}
+
+		/** "Yew sapling" as the tree it becomes: "Yew". */
+		public String getShortName()
+		{
+			return item.replace(" sapling", "");
+		}
+	}
+
 	public enum Risk
 	{
 		/** No PvP exposure - the default assumption if a method omits this field. */
@@ -171,6 +232,8 @@ public class TrainingMethod
 	private Double xpPerAction;
 	/** What one action uses up. Empty for a method that consumes nothing. */
 	private java.util.List<Consumed> consumes;
+	/** What to plant at which level, for a farming run. Empty for everything else. */
+	private java.util.List<Plant> plants;
 	/**
 	 * Quests that cover this level range outright, for a method that is "do
 	 * these quests" rather than an hourly grind. Named here rather than buried
@@ -326,6 +389,12 @@ public class TrainingMethod
 	public Double getXpPerAction()
 	{
 		return xpPerAction;
+	}
+
+	/** Never null - a method that plants nothing returns an empty list. */
+	public java.util.List<Plant> getPlants()
+	{
+		return plants == null ? java.util.Collections.emptyList() : plants;
 	}
 
 	/** Never null - a method that consumes nothing returns an empty list. */

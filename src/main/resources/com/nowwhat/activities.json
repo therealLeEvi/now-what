@@ -14755,7 +14755,7 @@
     "id": "skilling_tree_runs",
     "name": "Start tree runs",
     "category": "SKILLING",
-    "description": "One trip for every tree patch you have: regular trees, fruit trees and, once you can reach Fossil Island, hardwood trees.\nAt each patch:\n* Check the grown tree's health for the xp\n* Pay the gardener to clear it\n* Plant the next sapling\n* Pay the gardener to protect it\nRegular trees, about 1,400 coins in clearing fees:\n* Lumbridge, Varrock, Falador and Taverley\n* Gnome Stronghold\n* Farming Guild (65 Farming)\n* Auburn Valley (Children of the Sun)\nFruit trees, about a day to grow, so once a day:\n* Gnome Stronghold and Tree Gnome Village\n* Catherby and Brimhaven\n* Lletya (Mourning's End Part I)\n* Farming Guild (85 Farming)\n* Kastori\nHardwood trees on Fossil Island need Bone Voyage and 35 Farming.\nLevels:\n* Trees: oak 15, willow 30, maple 45, yew 60, magic 75\n* Fruit trees: apple 27, banana 33, orange 39, curry 42, pineapple 51, papaya 57, palm 68, dragonfruit 81\n* Hardwood: teak 35, mahogany 55, redwood 90\n* Calquat 72, celastrus 85",
+    "description": "One trip for every tree patch you have: regular trees, fruit trees and, once you can reach a patch for them, hardwood trees.\nAt each patch:\n* Check the grown tree's health for the xp\n* Pay the gardener to clear it\n* Plant the next sapling\n* Pay the gardener to protect it\nRegular trees, about 1,400 coins in clearing fees:\n* Lumbridge, Varrock, Falador and Taverley\n* Gnome Stronghold\n* Farming Guild (65 Farming)\n* Auburn Valley (Children of the Sun)\nFruit trees, about a day to grow, so once a day:\n* Gnome Stronghold and Tree Gnome Village\n* Catherby and Brimhaven\n* Lletya (Mourning's End Part I)\n* Farming Guild (85 Farming)\n* Kastori\nHardwood trees, three to four days to grow:\n* Fossil Island, three patches (Bone Voyage)\n* Locus Oasis (The Ribbiting Tale of a Lily Pad Labour Dispute)\n* Anglers' Retreat (51 Sailing)\nLevels:\n* Trees: oak 15, willow 30, maple 45, yew 60, magic 75\n* Fruit trees: apple 27, banana 33, orange 39, curry 42, pineapple 51, papaya 57, palm 68, dragonfruit 81\n* Hardwood: teak 35, mahogany 55, camphor 66, ironwood 80, rosewood 92\n* Calquat 72, crystal 74, celastrus 85, redwood 90",
     "reasonTemplate": "Available to you now",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Farming_runs",
     "priority": 4,
@@ -14776,7 +14776,7 @@
     ],
     "supplies": [
       "One sapling per patch: tree, fruit tree and hardwood saplings",
-      "The gardener payment for each sapling (the wiki lists each one)",
+      "Payment for each gardener, to protect the tree",
       "Coins for clearing the patches",
       "rake and spade",
       "ring of wealth for Falador Park",

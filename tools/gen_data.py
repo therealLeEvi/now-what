@@ -1075,7 +1075,7 @@ MISC = [
     ("skilling_tree_runs", "Start tree runs", "SKILLING", [("SKILL_LEVEL", "FARMING", 15)],
      (
         "One trip for every tree patch you have: regular trees, fruit trees and, once you can "
-        "reach Fossil Island, hardwood trees.\n"
+        "reach a patch for them, hardwood trees.\n"
         "At each patch:\n"
         "* Check the grown tree's health for the xp\n"
         "* Pay the gardener to clear it\n"
@@ -1092,13 +1092,16 @@ MISC = [
         "* Lletya (Mourning's End Part I)\n"
         "* Farming Guild (85 Farming)\n"
         "* Kastori\n"
-        "Hardwood trees on Fossil Island need Bone Voyage and 35 Farming.\n"
+        "Hardwood trees, three to four days to grow:\n"
+        "* Fossil Island, three patches (Bone Voyage)\n"
+        "* Locus Oasis (The Ribbiting Tale of a Lily Pad Labour Dispute)\n"
+        "* Anglers' Retreat (51 Sailing)\n"
         "Levels:\n"
         "* Trees: oak 15, willow 30, maple 45, yew 60, magic 75\n"
         "* Fruit trees: apple 27, banana 33, orange 39, curry 42, pineapple 51, papaya 57, "
         "palm 68, dragonfruit 81\n"
-        "* Hardwood: teak 35, mahogany 55, redwood 90\n"
-        "* Calquat 72, celastrus 85")),
+        "* Hardwood: teak 35, mahogany 55, camphor 66, ironwood 80, rosewood 92\n"
+        "* Calquat 72, crystal 74, celastrus 85, redwood 90")),
     ("skilling_birdhouse_runs", "Start birdhouse runs", "SKILLING",
      [("QUEST_COMPLETE", "Bone Voyage", 0), ("SKILL_LEVEL", "HUNTER", 5),
       ("SKILL_LEVEL", "CRAFTING", 5)],
@@ -1193,7 +1196,7 @@ MISC_PREP = {'minigame_last_man_standing': {'supplies': [
  'skilling_tree_runs': {'setups': [['Equipment',
                                     ["Farmer's strawhat, jacket, boro trousers and boots, or graceful"]]],
                         'supplies': ['One sapling per patch: tree, fruit tree and hardwood saplings',
-                                     'The gardener payment for each sapling (the wiki lists each one)',
+                                     'Payment for each gardener, to protect the tree',
                                      'Coins for clearing the patches',
                                      'rake and spade',
                                      'ring of wealth for Falador Park',

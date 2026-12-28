@@ -147,6 +147,10 @@ public final class ItemNamesTable
 			{
 				lines.add(consumed.getItem());
 			}
+			for (TrainingMethod.Plant plant : method.getPlants())
+			{
+				lines.add(plant.getItem());
+			}
 		}
 		return lines;
 	}
