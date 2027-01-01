@@ -2691,8 +2691,8 @@ from antifires (393,000) to something slower.
 ## Where this stands
 
 Everything up to the Herblore rates (2027-01-01) is in git. Last brought up to date
-on 2027-01-01. The redesign (2026-12-28) and the active path are on GitHub but
-not on the Plugin Hub yet.
+on 2027-01-01. The redesign has been on the Plugin Hub since 2026-12-28 (#23348);
+the active path and the Herblore rates are in the next update to it.
 
 **Renamed to Now What on 2026-11-03.** Another plugin called Next Step, with the
 same `com.nextstep.NextStepPlugin` class, was already on the Plugin Hub. The
