@@ -3,7 +3,9 @@
 8	cannon stand
 12	cannon furnace
 113	strength potion(4)
+221	eye of newt
 223	red spiders eggs
+225	limpwurt root
 231	snape grass
 239	white berries
 241	dragon scale dust
@@ -248,6 +250,7 @@
 6585	amulet of fury	known
 6660	fishing explosive
 6685	saradomin brew(4)
+6693	crushed nest
 6714	holy wrench	known
 6731	seers ring	known
 6737	berserker ring	known
@@ -351,6 +354,7 @@
 11941	looting bag	known
 11951	extended antifire(4)
 11959	black chinchompa
+11994	lava scale shard
 11998	smoke battlestaff
 12002	occult necklace	known
 12006	abyssal tentacle	known
@@ -475,6 +479,8 @@
 21944	ruby dragon bolts (e)
 21946	diamond dragon bolts (e)
 21948	dragonstone dragon bolts (e)
+21975	crushed superior dragon bones
+21978	super antifire potion(4)
 21994	super antifire mix(2)
 22002	dragonfire ward	known
 22081	locator orb

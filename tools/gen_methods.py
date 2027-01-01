@@ -475,8 +475,11 @@ m("FIREMAKING", 90, 99, "Burning redwood logs", 519000,
 
 # ---------------------------------------------------------------- HERBLORE
 H = W + "Herblore_training"
-m("HERBLORE", 1, 30, "Attack and antipoison potions", 62000,
-  "Druidic Ritual unlocks the skill at level 3 and quests cover much of the rest of this bracket", H)
+m("HERBLORE", 1, 12, "Attack potions", 62500,
+  "Druidic Ritual unlocks the skill at level 3 and quests cover much of the way to 19", H,
+  xp_each=25, consumes=[("Guam potion (unf)", 1), ("Eye of newt", 1)])
+m("HERBLORE", 12, 30, "Strength potions", 125000, None, H,
+  xp_each=50, consumes=[("Tarromin potion (unf)", 1), ("Limpwurt root", 1)])
 m("HERBLORE", 30, 38, "Defence potions", 187000, None, H,
   xp_each=75, consumes=[("Ranarr potion (unf)", 1), ("White berries", 1)])
 m("HERBLORE", 38, 63, "Prayer potions", 218000, "Profitable as well as fast", H,
@@ -486,11 +489,19 @@ m("HERBLORE", 60, 99, "Mastering Mixology", 105000,
   W + "Mastering_Mixology")
 m("HERBLORE", 63, 69, "Super restores", 356000, None, H,
   xp_each=142.5, consumes=[("Snapdragon potion (unf)", 1), ("Red spiders' eggs", 1)])
-m("HERBLORE", 69, 92, "Antifire potions", 393000, None, H,
+m("HERBLORE", 69, 99, "Antifire potions", 393000, None, H,
   xp_each=157.5, consumes=[("Lantadyme potion (unf)", 1), ("Dragon scale dust", 1)])
 m("HERBLORE", 77, 99, "Stamina / extended antifire with tick manipulation", 535000,
   "Tick-perfect mixing; the fastest Herblore short of the very top potions", H, tick=True)
-m("HERBLORE", 92, 99, "Super antifire potions", 450000, None, H)
+m("HERBLORE", 81, 99, "Saradomin brews", 450000, None, H,
+  xp_each=180, consumes=[("Toadflax potion (unf)", 1), ("Crushed nest", 1)])
+# 130 xp at 2,500 an hour: slower than plain antifires, so a choice and not the way to 99.
+m("HERBLORE", 92, 99, "Super antifire potions", 325000, None, H,
+  xp_each=130, consumes=[("Antifire potion(4)", 1), ("Crushed superior dragon bones", 1)])
+# 20,155 gp of ingredients a potion against a brew's 5,810 on 2027-01-01.
+m("HERBLORE", 98, 99, "Extended super antifire potions", 440000,
+  "Needs far more money up front than brews, for no more xp an hour", H,
+  xp_each=160, consumes=[("Super antifire potion(4)", 1), ("Lava scale shard", 4)])
 
 # ---------------------------------------------------------------- SLAYER
 m("SLAYER", 1, 99, "Tasks from your assigned Slayer master", None,
@@ -767,9 +778,10 @@ ATTENTION = {
         "Wintertodt": ORD, "Burning magic logs": ORD, "Burning redwood logs": ORD,
     },
     "HERBLORE": {
-        "Attack and antipoison potions": ORD, "Defence potions": ORD, "Prayer potions": ORD,
+        "Attack potions": ORD, "Strength potions": ORD, "Defence potions": ORD, "Prayer potions": ORD,
         "Mastering Mixology": ORD, "Super restores": ORD, "Antifire potions": ORD,
-        "Super antifire potions": ORD,
+        "Saradomin brews": ORD, "Super antifire potions": ORD,
+        "Extended super antifire potions": ORD,
     },
     "SLAYER": {"Tasks from your assigned Slayer master": ORD},
     "RUNECRAFT": {
@@ -1098,6 +1110,8 @@ NEEDS = [
       "the colossal pouch. The 85+ rate assumes a small coordinated team.":
       "Passive Mining and Crafting xp, plus the Raiments of the Eye and the colossal pouch. "
       "The 85+ rate assumes a small coordinated team."}),
+    ("Super antifire potions", [Q("Dragon Slayer II")], {}),
+    ("Extended super antifire potions", [Q("Dragon Slayer II")], {}),
     ("Double astral runes", [Q("Lunar Diplomacy")],
      {"Requires Lunar Diplomacy; strong profit alongside the xp": "Strong profit alongside the xp"}),
     ("Bird house runs", [Q("Bone Voyage")],
@@ -1152,6 +1166,21 @@ def hide(colour):
 GEM = ("Mine the gem rocks in Shilo Village (40 Mining, after Shilo Village); also found while "
        "mining ores and as a monster drop")
 GATHER = {
+    "Antifire potion(4)": "A lantadyme potion (unf) and dragon scale dust, at 69 Herblore, "
+                          "decanted to four doses",
+    "Crushed nest": "Use a pestle and mortar on an empty bird nest; nests come from "
+                    "Woodcutting, bird houses and the Giant Mole",
+    "Crushed superior dragon bones": "Use a pestle and mortar on superior dragon bones, from "
+                                     "Vorkath or frost dragons",
+    "Eye of newt": "Buy eye of newt packs at a herblore shop",
+    "Guam potion (unf)": "A guam leaf in a vial of water, at 3 Herblore",
+    "Lava scale shard": "Use a pestle and mortar on lava scales, from lava dragons or brutal "
+                        "black dragons",
+    "Super antifire potion(4)": "An antifire potion(4) and crushed superior dragon bones, at "
+                                "92 Herblore",
+    "Limpwurt root": "Grow them at 26 Farming; hill giants and hobgoblins drop them",
+    "Tarromin potion (unf)": "A tarromin in a vial of water, at 12 Herblore",
+    "Toadflax potion (unf)": "A toadflax in a vial of water, at 34 Herblore",
     "Astral rune": "Craft them at the Astral Altar on Lunar Isle with 40 Runecraft, after "
                    "Lunar Diplomacy",
     "Big bones": "Dropped by giants, ogres, trolls and cyclopes",

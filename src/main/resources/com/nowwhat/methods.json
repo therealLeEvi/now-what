@@ -2818,11 +2818,48 @@
   {
     "skill": "HERBLORE",
     "minLevel": 1,
-    "maxLevel": 30,
-    "name": "Attack and antipoison potions",
-    "xpPerHour": 62000,
-    "notes": "Druidic Ritual unlocks the skill at level 3 and quests cover much of the rest of this bracket",
+    "maxLevel": 12,
+    "name": "Attack potions",
+    "xpPerHour": 62500,
+    "notes": "Druidic Ritual unlocks the skill at level 3 and quests cover much of the way to 19",
     "wikiUrl": "https://oldschool.runescape.wiki/w/Herblore_training",
+    "xpPerAction": 25,
+    "consumes": [
+      {
+        "item": "Guam potion (unf)",
+        "gather": "A guam leaf in a vial of water, at 3 Herblore"
+      },
+      {
+        "item": "Eye of newt",
+        "gather": "Buy eye of newt packs at a herblore shop"
+      }
+    ],
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Druidic Ritual"
+      }
+    ],
+    "attention": "ORDINARY"
+  },
+  {
+    "skill": "HERBLORE",
+    "minLevel": 12,
+    "maxLevel": 30,
+    "name": "Strength potions",
+    "xpPerHour": 125000,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Herblore_training",
+    "xpPerAction": 50,
+    "consumes": [
+      {
+        "item": "Tarromin potion (unf)",
+        "gather": "A tarromin in a vial of water, at 12 Herblore"
+      },
+      {
+        "item": "Limpwurt root",
+        "gather": "Grow them at 26 Farming; hill giants and hobgoblins drop them"
+      }
+    ],
     "requirements": [
       {
         "type": "QUEST_COMPLETE",
@@ -2933,7 +2970,7 @@
   {
     "skill": "HERBLORE",
     "minLevel": 69,
-    "maxLevel": 92,
+    "maxLevel": 99,
     "name": "Antifire potions",
     "xpPerHour": 393000,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Herblore_training",
@@ -2974,15 +3011,88 @@
   },
   {
     "skill": "HERBLORE",
-    "minLevel": 92,
+    "minLevel": 81,
     "maxLevel": 99,
-    "name": "Super antifire potions",
+    "name": "Saradomin brews",
     "xpPerHour": 450000,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Herblore_training",
+    "xpPerAction": 180,
+    "consumes": [
+      {
+        "item": "Toadflax potion (unf)",
+        "gather": "A toadflax in a vial of water, at 34 Herblore"
+      },
+      {
+        "item": "Crushed nest",
+        "gather": "Use a pestle and mortar on an empty bird nest; nests come from Woodcutting, bird houses and the Giant Mole"
+      }
+    ],
     "requirements": [
       {
         "type": "QUEST_COMPLETE",
         "value": "Druidic Ritual"
+      }
+    ],
+    "attention": "ORDINARY"
+  },
+  {
+    "skill": "HERBLORE",
+    "minLevel": 92,
+    "maxLevel": 99,
+    "name": "Super antifire potions",
+    "xpPerHour": 325000,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Herblore_training",
+    "xpPerAction": 130,
+    "consumes": [
+      {
+        "item": "Antifire potion(4)",
+        "gather": "A lantadyme potion (unf) and dragon scale dust, at 69 Herblore, decanted to four doses"
+      },
+      {
+        "item": "Crushed superior dragon bones",
+        "gather": "Use a pestle and mortar on superior dragon bones, from Vorkath or frost dragons"
+      }
+    ],
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Druidic Ritual"
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Dragon Slayer II"
+      }
+    ],
+    "attention": "ORDINARY"
+  },
+  {
+    "skill": "HERBLORE",
+    "minLevel": 98,
+    "maxLevel": 99,
+    "name": "Extended super antifire potions",
+    "xpPerHour": 440000,
+    "notes": "Needs far more money up front than brews, for no more xp an hour",
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Herblore_training",
+    "xpPerAction": 160,
+    "consumes": [
+      {
+        "item": "Super antifire potion(4)",
+        "gather": "An antifire potion(4) and crushed superior dragon bones, at 92 Herblore"
+      },
+      {
+        "item": "Lava scale shard",
+        "each": 4,
+        "gather": "Use a pestle and mortar on lava scales, from lava dragons or brutal black dragons"
+      }
+    ],
+    "requirements": [
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Druidic Ritual"
+      },
+      {
+        "type": "QUEST_COMPLETE",
+        "value": "Dragon Slayer II"
       }
     ],
     "attention": "ORDINARY"

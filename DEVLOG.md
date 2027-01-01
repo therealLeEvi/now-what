@@ -2667,14 +2667,30 @@ first one's.
 
 **Not covered:** a Slayer task with no fight in our data (bloodvelds, say) has no
 plan page, so nothing to make active. Its row still counts down. A method with no
-shopping list has no count either, and Super antifires (92 to 99) is one of them.
+shopping list has no count either, such as Mastering Mixology.
 
 **Live:** the owner tried the box in the dev client and it was saved for the
 account. The count of potions was added after that and is not yet seen live.
 
+## Herblore rates, and a count for every ordinary potion (2027-01-01)
+
+Adding the missing counts meant reading the wiki's potion table again, and one
+rate was wrong from the first commit: **Super antifires are 325,000 xp/hr (130 xp
+each), not 450,000**, and need Dragon Slayer II. The plan moved a player at 92
+from antifires (393,000) to something slower.
+
+- **Saradomin brews**, 81 to 99, are what gives 450,000 and now lead from 81.
+  Antifires stay a choice up to 99, as do Super antifires at their real rate.
+- **Extended super antifires**, from 98, asked for by the owner as a choice only:
+  20,155 gp of ingredients a potion against 5,810 for a brew that day, for 440,000
+  xp/hr. The note says so without the figures, which move.
+- "Attack and antipoison potions" is now Attack (1 to 12) and Strength (12 to 30),
+  each with its ingredients.
+- New ingredients need `./gradlew itemnames`, or the plan shows words for pictures.
+
 ## Where this stands
 
-Everything up to the active path (2027-01-01) is in git. Last brought up to date
+Everything up to the Herblore rates (2027-01-01) is in git. Last brought up to date
 on 2027-01-01. The redesign (2026-12-28) and the active path are on GitHub but
 not on the Plugin Hub yet.
 
