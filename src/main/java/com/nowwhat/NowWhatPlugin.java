@@ -161,6 +161,13 @@ public class NowWhatPlugin extends Plugin
 			saveOrClear(LAST_GOAL_KEY, goal);
 			saveOrClear(LAST_CHOICES_KEY, choices);
 		});
+		panel.setActiveMemory(goal ->
+		{
+			if (configManager.getRSProfileKey() != null)
+			{
+				saveOrClear(ACTIVE_GOAL_KEY, goal);
+			}
+		});
 		// Lets the panel open another plugin's sidebar panel when it points at
 		// one - the toolbar is the only thing that can.
 
@@ -229,14 +236,15 @@ public class NowWhatPlugin extends Plugin
 	}
 
 	/**
-	 * Claiming a Combat Achievement tier, or earning the points for one, shows
-	 * on the next tick and not up to half a minute later.
+	 * Claiming a Combat Achievement tier, earning the points for one, or a kill
+	 * on a Slayer task shows on the next tick and not up to half a minute later.
 	 */
 	@Subscribe
 	public void onVarbitChanged(net.runelite.api.events.VarbitChanged event)
 	{
 		if (com.nowwhat.data.CombatAchievementTracker.watches(event.getVarbitId())
-			|| event.getVarbitId() == VarbitID.IRONMAN)
+			|| event.getVarbitId() == VarbitID.IRONMAN
+			|| event.getVarpId() == VarPlayerID.SLAYER_COUNT)
 		{
 			ticksSinceRefresh = REFRESH_INTERVAL_TICKS; // refresh on the next tick
 		}
@@ -245,6 +253,7 @@ public class NowWhatPlugin extends Plugin
 	private static final String CONFIG_GROUP = "nowwhat";
 	private static final String LAST_GOAL_KEY = "lastGoal";
 	private static final String LAST_CHOICES_KEY = "lastChoices";
+	private static final String ACTIVE_GOAL_KEY = "activeGoal";
 	private static final String COLLECTION_LOG_KEY = "collectionLog";
 	/** The collection log goals in the data, and how to tell each is filled. */
 	private com.nowwhat.data.CollectionLog collectionLog =
@@ -358,6 +367,8 @@ public class NowWhatPlugin extends Plugin
 				? configManager.getRSProfileConfiguration(CONFIG_GROUP, LAST_GOAL_KEY) : null;
 			final String lastChoices = restore
 				? configManager.getRSProfileConfiguration(CONFIG_GROUP, LAST_CHOICES_KEY) : null;
+			final String activeGoal = restore
+				? configManager.getRSProfileConfiguration(CONFIG_GROUP, ACTIVE_GOAL_KEY) : null;
 			if (restore)
 			{
 				memoryLoadedFor = account;
@@ -390,12 +401,14 @@ public class NowWhatPlugin extends Plugin
 				if (restore)
 				{
 					panel.restorePlan(lastGoal, lastChoices);
+					panel.restoreActive(activeGoal);
 				}
 				panel.setAccount(state.isIronman(), state.isFreeToPlay());
 				panel.setStartedQuests(started);
 				panel.setOwned(owned, state.isBankSnapshotAvailable());
 				panel.setKillCounts(killCounts);
-				panel.setSlayerTask(state.getSlayerTask(), state.getSlayerTaskRemaining());
+				panel.setSlayerTask(state.getSlayerTask(), state.getSlayerTaskRemaining(),
+					state.getSlayerTaskAssigned());
 				Set<Activity.Category> hidden = hiddenCategories();
 				// Before the suggestions, because this can rebuild a rendered
 				// plan and the update below repaints around it.
@@ -612,7 +625,7 @@ public class NowWhatPlugin extends Plugin
 			}
 			String name = (String) client.getDBTableField(row,
 				DBTableID.SlayerTask.COL_NAME_UPPERCASE, 0)[0];
-			state.setSlayerTask(name, remaining);
+			state.setSlayerTask(name, remaining, client.getVarpValue(VarPlayerID.SLAYER_COUNT_ORIGINAL));
 		}
 		catch (RuntimeException e)
 		{

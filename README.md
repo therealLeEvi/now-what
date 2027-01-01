@@ -24,6 +24,13 @@ named, so "what was I doing?" is one click. If you have a Slayer task it is
 there too, with the bosses it can be spent on: a gargoyle task lists the
 Grotesque Guardians, a hellhound task lists Cerberus.
 
+**Your active path.** "Make this my active path" on any plan puts the plan away
+and leaves one small box: what to do now and what is left, counted down as you
+play. For a skill that is the xp and how many potions, bones or logs are left,
+for a Slayer task the kills, for anything else the steps. Click the box for the
+whole plan again. It is kept per account until you stop it, whatever else you
+look at in between.
+
 **What to do there.** Picking something you can already do does not stop at
 "you meet the requirements": it says where it is, how to get there and what you
 actually do, then what to bring. A birdhouse or tree run comes with its route

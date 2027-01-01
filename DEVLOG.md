@@ -2637,10 +2637,46 @@ pages.
 Tests: `KitPickerTest`, including that every quest and diary a piece names
 exists and that every combat method has a weapon at the level it opens.
 
+## The active path, as one small box (2027-01-01)
+
+From the owner, after a few days with the redesign: a plan is good to read once
+and then only takes up room. Every plan that is not already done now has "Make
+this my active path" under its name. It puts the plan away, and the opening screen becomes one
+box the size of the Slayer row.
+
+- **What the box counts.** A fight the current Slayer task can be spent on: the
+  kills left, with a bar against how many were assigned (`SLAYER_COUNT_ORIGINAL`).
+  A skill: the method in hand and the xp left, from real xp. Anything else: the
+  next step and how many there are. A kill now asks for a refresh on the next
+  tick, as a level-up does; xp follows the ordinary refresh.
+- **How many to make**, asked for after trying it: a method with a shopping list
+  says the plan's own count, "1,850 potions to lvl 92" or "Oak plank: 412 to lvl
+  80", without the name when the method already says it. It runs to the end of that method and the xp to the end of the path,
+  so the count names its level. Two ingredients: the first one is counted.
+- **It is not the last plan opened.** That one is replaced by every plan looked
+  at; this one stays until stopped. Saved per account as `activeGoal`.
+- Clicking the box opens the plan, where the button reads "Stop this path". A
+  finished goal gets the "Done" card. A finished task says so, and the next
+  task is listed under the box if the path cannot count it.
+- "Do this next" and the "Almost there" row are not drawn beside the box; both
+  are a tab away. A Slayer task the box is not counting still is.
+
+**Found by its test:** at login the "Done" card of the last plan and of the
+active path look the same, so the second was not drawn and the buttons were the
+first one's.
+
+**Not covered:** a Slayer task with no fight in our data (bloodvelds, say) has no
+plan page, so nothing to make active. Its row still counts down. A method with no
+shopping list has no count either, and Super antifires (92 to 99) is one of them.
+
+**Live:** the owner tried the box in the dev client and it was saved for the
+account. The count of potions was added after that and is not yet seen live.
+
 ## Where this stands
 
-Everything below is in git and building. Last brought up to date on 2026-12-28.
-The redesign (2026-12-28) is on GitHub but not on the Plugin Hub yet.
+Everything up to the active path (2027-01-01) is in git. Last brought up to date
+on 2027-01-01. The redesign (2026-12-28) and the active path are on GitHub but
+not on the Plugin Hub yet.
 
 **Renamed to Now What on 2026-11-03.** Another plugin called Next Step, with the
 same `com.nextstep.NextStepPlugin` class, was already on the Plugin Hub. The
@@ -2660,7 +2696,7 @@ this section is history and still uses the old names.
 - Planning: prerequisite chains, skill segments with xp and time estimates,
   recursive item sourcing, and item goals that subtract what you already own.
 - Panel renders correctly at real sidebar width, with no horizontal scroll.
-- 256 tests, including content-integrity checks that fail the build on a bad
+- 260 tests, including content-integrity checks that fail the build on a bad
   quest reference, skill name, ingredient or missing item id.
 - Exercised in a real dev client against a logged-in account; the Combat
   Achievement points total matched the in-game interface.
@@ -2698,7 +2734,7 @@ this section is history and still uses the old names.
 
 | Command | What it does |
 | --- | --- |
-| `./gradlew test` | 244 tests, including content integrity |
+| `./gradlew test` | 260 tests, including content integrity |
 | `./gradlew run` | Launches a dev-mode RuneLite client with the plugin side-loaded, from its own jar so a rebuild cannot reach it |
 | `./gradlew panelshot --args="241 out.png activity:<id>"` | Renders the panel offline; also accepts `skill:ATTACK:99` and `item:<ID>` |
 | `./gradlew plandiag` | Dumps what the planner returns for every activity |

@@ -130,6 +130,15 @@ public class PanelWidthTest
 				NavigationTest.press(panel, page);
 				collect(view, "Vorkath, " + page, offenders);
 			}
+			panel.setSlayerTask("Fossil island wyverns", 143, 170);
+			for (Goal goal : new Goal[]{Goal.activity("pvm_vorkath", "Vorkath", false),
+				Goal.skillLevel("HERBLORE", 99, false), Goal.baseStats(80, false),
+				Goal.activity("pvm_spitting_wyverns", "Spitting Wyverns", false)})
+			{
+				panel.openGoal(goal);
+				NavigationTest.press(panel, "Make this my active path");
+				collect(view, "active " + goal.getLabel(), offenders);
+			}
 		});
 		assertTrue("these ask to be wider than the " + PanelStyle.CONTENT_WIDTH + "px they have:\n  "
 			+ String.join("\n  ", offenders), offenders.isEmpty());

@@ -124,7 +124,7 @@ public class PanelShot
 				panel.setTrainingMethods(tm.getAllMethods());
 				panel.restorePlan(com.nowwhat.model.Goal.skillLevel("THIEVING", 99, false).encode(),
 					"Pyramid Plunder");
-				panel.setSlayerTask("Gargoyles", 143);
+				panel.setSlayerTask("Gargoyles", 143, 170);
 				com.nowwhat.engine.SuggestionEngine engine = new com.nowwhat.engine.SuggestionEngine();
 				List<Activity> near = engine.getAlmostAvailable(ad.getAllActivities(), STATE,
 					java.util.Collections.emptySet(), true);

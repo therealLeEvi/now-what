@@ -117,6 +117,121 @@ public class HomeViewTest
 		assertTrue(open.toString(), open.stream().anyMatch(line -> line.startsWith("Grotesque Guardians")));
 	}
 
+	/** One button puts the plan away as a small box that counts the xp down and opens it again. */
+	@Test
+	public void anActivePathIsOneSmallBox() throws Exception
+	{
+		List<String> home = new ArrayList<>();
+		List<String> again = new ArrayList<>();
+		List<String> looked = new ArrayList<>();
+		List<String> stopped = new ArrayList<>();
+		List<String> saved = new ArrayList<>();
+		SwingUtilities.invokeAndWait(() ->
+		{
+			NowWhatPanel panel = everySkillAt(70);
+			panel.setActiveMemory(saved::add);
+			panel.openGoal(Goal.skillLevel("THIEVING", 99, false));
+			NavigationTest.press(panel, "Make this my active path");
+			home.addAll(NavigationTest.visibleText(panel));
+			// Looking at another plan must not replace the one being done.
+			panel.openGoal(Goal.activity("pvm_vorkath", "Vorkath", false));
+			NavigationTest.press(panel, "Now");
+			looked.addAll(NavigationTest.visibleText(panel));
+			NavigationTest.press(panel, "99 Thieving");
+			again.addAll(NavigationTest.visibleText(panel));
+			NavigationTest.press(panel, "Stop this path");
+			again.addAll(NavigationTest.visibleText(panel));
+			NavigationTest.press(panel, "Now");
+			stopped.addAll(NavigationTest.visibleText(panel));
+		});
+		for (List<String> box : java.util.Arrays.asList(home, looked))
+		{
+			assertTrue(box.toString(), box.contains("Your active path"));
+			assertTrue(box.toString(), box.contains("99 Thieving"));
+			assertTrue(box.toString(), box.stream().anyMatch(line -> line.matches("[\\d,]+ xp to go")));
+			assertFalse("nothing else on the screen: " + box, box.contains("Do this next"));
+			assertFalse(box.toString(), box.contains("Something else"));
+		}
+		assertTrue("the box opens the plan: " + again, again.contains("Stop this path"));
+		assertTrue("stopping leaves it open: " + again, again.contains("Make this my active path"));
+		assertTrue(stopped.toString(), stopped.contains("Do this next"));
+		assertEquals(java.util.Arrays.asList(Goal.skillLevel("THIEVING", 99, false).encode(), null), saved);
+	}
+
+	/** The box gives the same number the plan's shopping list does, and the level it lasts to. */
+	@Test
+	public void anActiveSkillCountsWhatIsLeftToMake() throws Exception
+	{
+		for (String[] skill : new String[][]{{"HERBLORE", "99 Herblore", "([\\d,]+) potions to lvl \\d+"},
+			{"PRAYER", "99 Prayer", "([\\d,]+) to lvl \\d+"},
+			{"CONSTRUCTION", "99 Construction", "[A-Z][a-z ]+: ([\\d,]+) to lvl \\d+"}})
+		{
+			List<String> plan = new ArrayList<>();
+			List<String> box = new ArrayList<>();
+			SwingUtilities.invokeAndWait(() ->
+			{
+				NowWhatPanel panel = everySkillAt(70, "Druidic Ritual");
+				panel.openGoal(Goal.skillLevel(skill[0], 99, false));
+				plan.addAll(NavigationTest.visibleText(panel));
+				NavigationTest.press(panel, "Make this my active path");
+				box.addAll(NavigationTest.visibleText(panel));
+			});
+			String line = box.stream().filter(text -> text.matches(skill[2])).findFirst()
+				.orElseThrow(() -> new AssertionError("no count in " + box));
+			String count = line.replaceAll(skill[2], "$1");
+			assertTrue(count + " is not in the plan: " + plan, plan.stream().anyMatch(text ->
+				text.matches("(.*[^\\d,])?" + count + "([^\\d,].*)?")));
+			assertTrue(box.toString(), box.contains(skill[1]));
+			assertTrue(box.toString(), box.stream().anyMatch(text -> text.matches("[\\d,]+ xp to go")));
+		}
+	}
+
+	/** On a Slayer task the box is the count, and says when it is over. */
+	@Test
+	public void anActiveSlayerFightCountsTheTaskDown() throws Exception
+	{
+		List<List<String>> seen = new ArrayList<>();
+		SwingUtilities.invokeAndWait(() ->
+		{
+			NowWhatPanel panel = everySkillAt(99);
+			panel.restoreActive(Goal.activity("pvm_gargoyles", "Gargoyles", false).encode());
+			panel.setSlayerTask("Gargoyles", 23, 150);
+			seen.add(NavigationTest.visibleText(panel));
+			panel.setSlayerTask("Gargoyles", 22, 150);
+			seen.add(NavigationTest.visibleText(panel));
+			panel.setSlayerTask(null, 0, 0);
+			seen.add(NavigationTest.visibleText(panel));
+			panel.setSlayerTask("Hydras", 90, 90);
+			seen.add(NavigationTest.visibleText(panel));
+		});
+		assertTrue(seen.get(0).toString(), seen.get(0).contains("23 Gargoyles"));
+		assertFalse("one box, not two: " + seen.get(0), seen.get(0).contains("Also waiting"));
+		assertTrue(seen.get(1).toString(), seen.get(1).contains("22 Gargoyles"));
+		assertTrue(seen.get(2).toString(), seen.get(2).contains("Slayer task finished"));
+		assertTrue("the next task is listed: " + seen.get(3), seen.get(3).contains("90 Hydras"));
+		assertFalse(seen.get(3).toString(), seen.get(3).contains("Slayer task finished"));
+	}
+
+	/** Reaching the goal is said, and putting it away does not bring it straight back. */
+	@Test
+	public void aFinishedActivePathSaysSoOnce() throws Exception
+	{
+		List<String> done = new ArrayList<>();
+		List<String> after = new ArrayList<>();
+		SwingUtilities.invokeAndWait(() ->
+		{
+			NowWhatPanel panel = everySkillAt(99);
+			String goal = Goal.skillLevel("THIEVING", 99, false).encode();
+			panel.restorePlan(goal, "");
+			panel.restoreActive(goal);
+			done.addAll(NavigationTest.visibleText(panel));
+			NavigationTest.press(panel, "Forget this plan");
+			after.addAll(NavigationTest.visibleText(panel));
+		});
+		assertTrue(done.toString(), done.contains("Done"));
+		assertFalse(after.toString(), after.contains("99 Thieving"));
+	}
+
 	/** A tree run names the trees for this level, not all twenty of them. */
 	@Test
 	public void aTreeRunSaysWhatToPlantAtThisLevel() throws Exception
@@ -175,7 +290,7 @@ public class HomeViewTest
 		assertEquals("Later.", HomeView.brief(NEAR));
 	}
 
-	private static NowWhatPanel everySkillAt(int level)
+	private static NowWhatPanel everySkillAt(int level, String... questsDone)
 	{
 		PlayerState state = new PlayerState();
 		Map<String, Integer> levels = new HashMap<>();
@@ -183,6 +298,10 @@ public class HomeViewTest
 		{
 			state.setSkillLevel(skill.name(), level);
 			levels.put(skill.name(), level);
+		}
+		for (String quest : questsDone)
+		{
+			state.addCompletedQuest(quest);
 		}
 		NowWhatPanel panel = NavigationTest.panel(state);
 		panel.setProgress(levels, Collections.emptySet());

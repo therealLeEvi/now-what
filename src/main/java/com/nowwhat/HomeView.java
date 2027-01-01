@@ -35,6 +35,9 @@ import javax.swing.border.EmptyBorder;
  * player who does not know what to do to choose how they would like to be told.
  * It answers now. The next step of the plan they have open comes first; with
  * no plan, something they can already do; the menu moved to {@link NavBar}.
+ * <p>
+ * A player who has made a plan their active path has answered the question, so
+ * for them the screen is one small box that counts down what is left.
  */
 class HomeView
 {
@@ -46,6 +49,9 @@ class HomeView
 		void open(Activity activity);
 
 		void forget();
+
+		/** Takes the active path off the screen. */
+		void stop();
 
 		void surprise();
 
@@ -69,8 +75,12 @@ class HomeView
 	private final Runnable resized;
 
 	private Goal goal;
+	private Goal active;
+	/** True once the active path has counted down a Slayer task, so its end can be said. */
+	private boolean countedTask;
 	private String slayerTask;
 	private int slayerRemaining;
+	private int slayerAssigned;
 	private boolean slayerOpen;
 	private Map<String, Integer> levels = Collections.emptyMap();
 	private List<Activity> availableNow = Collections.emptyList();
@@ -107,10 +117,19 @@ class HomeView
 		render();
 	}
 
-	void setSlayerTask(String task, int remaining)
+	/** The path to show as the small box, or null for the usual screen. */
+	void setActive(Goal active)
+	{
+		this.active = active;
+		countedTask = false;
+		render();
+	}
+
+	void setSlayerTask(String task, int remaining, int assigned)
 	{
 		slayerTask = task;
 		slayerRemaining = remaining;
+		slayerAssigned = assigned;
 		render();
 	}
 
@@ -129,10 +148,16 @@ class HomeView
 
 	void render()
 	{
-		AnswerCard card = card();
+		Path activePath = active == null ? null : resolve(active);
+		if (activePath != null && !activePath.isAlreadyComplete())
+		{
+			renderActive(activePath);
+			return;
+		}
+		AnswerCard card = card(activePath);
 		List<Activity> fights = slayerFights();
 		Activity near = almost.isEmpty() ? null : almost.get(0);
-		String signature = card.signature() + "#" + slayerTask + slayerRemaining + slayerOpen
+		String signature = (activePath != null) + card.signature() + "#" + slayerTask + slayerRemaining + slayerOpen
 			+ "#" + (near == null ? "" : near.getId() + missing.get(near.getId()))
 			+ "#" + kit.wrapWidth(0);
 		if (signature.equals(drawn))
@@ -142,9 +167,7 @@ class HomeView
 		drawn = signature;
 
 		column.removeAll();
-		JLabel heading = PanelShapes.text("Do this next", HEADER_FONT, PRIMARY, kit.wrapWidth(0));
-		heading.setBorder(new EmptyBorder(14, 0, 10, 0));
-		column.add(heading);
+		addHeading("Do this next");
 		card.otherText = "Something else";
 		card.other = actions::surprise;
 		column.add(card.draw(kit.wrapWidth(0)));
@@ -152,17 +175,11 @@ class HomeView
 		boolean task = slayerTask != null && slayerRemaining > 0;
 		if (task || near != null)
 		{
-			JLabel also = PanelShapes.text("Also waiting", BODY_BOLD, SUBTLE, kit.wrapWidth(0));
-			also.setBorder(new EmptyBorder(14, 0, 7, 0));
-			column.add(also);
+			addAlsoWaiting();
 		}
 		if (task)
 		{
-			column.add(slayerRow(fights));
-			if (slayerOpen)
-			{
-				PanelShapes.below(column, 4, slayerFightList(fights));
-			}
+			addSlayerTask(fights);
 		}
 		if (near != null)
 		{
@@ -176,6 +193,179 @@ class HomeView
 		resized.run();
 	}
 
+	private void addHeading(String words)
+	{
+		JLabel heading = PanelShapes.text(words, HEADER_FONT, PRIMARY, kit.wrapWidth(0));
+		heading.setBorder(new EmptyBorder(14, 0, 10, 0));
+		column.add(heading);
+	}
+
+	private void addAlsoWaiting()
+	{
+		JLabel also = PanelShapes.text("Also waiting", BODY_BOLD, SUBTLE, kit.wrapWidth(0));
+		also.setBorder(new EmptyBorder(14, 0, 7, 0));
+		column.add(also);
+	}
+
+	private void addSlayerTask(List<Activity> fights)
+	{
+		column.add(slayerRow(fights));
+		if (slayerOpen)
+		{
+			PanelShapes.below(column, 4, slayerFightList(fights));
+		}
+	}
+
+	/**
+	 * The active path as one small box that opens the whole plan. The only other
+	 * thing beside it is a Slayer task it is not already counting down.
+	 */
+	private void renderActive(Path path)
+	{
+		List<Activity> fights = slayerFights();
+		boolean task = slayerTask != null && slayerRemaining > 0;
+		boolean counting = fights.stream().anyMatch(fight -> fight.getId().equals(active.getActivityId()));
+		if (task)
+		{
+			countedTask = counting;
+		}
+
+		String title = active.getLabel();
+		List<String> details = new ArrayList<>();
+		Double done = null;
+		PlanView.Upcoming next = path.isRequirementsAlreadyMet() ? null : plan.upcoming(path);
+		if (counting)
+		{
+			title = slayerRemaining + " " + slayerTask;
+			details.add(active.getLabel().equalsIgnoreCase(slayerTask) ? "Your Slayer task"
+				: "Slayer task, " + active.getLabel());
+			if (slayerAssigned >= slayerRemaining)
+			{
+				done = 1 - slayerRemaining / (double) slayerAssigned;
+			}
+		}
+		else if (countedTask)
+		{
+			details.add("Slayer task finished");
+			done = 1.0;
+		}
+		else if (next == null)
+		{
+			details.add("Ready to go");
+		}
+		else
+		{
+			String toMake = countInWords(next);
+			if (toMake == null)
+			{
+				details.add(nextInWords(next));
+			}
+			else
+			{
+				details.add(next.option.getTitle());
+				details.add(toMake);
+			}
+			long left = active.getType() == Goal.Type.SKILL_LEVEL ? xpLeft(path) : 0;
+			if (left > 0)
+			{
+				details.add(PlanView.exact(left) + " xp to go");
+				done = 1 - left / (double) XpTable.xpForLevel(active.getTargetLevel());
+			}
+			else
+			{
+				details.add(next.total + (next.total == 1 ? " step" : " steps") + " to go");
+			}
+		}
+
+		String signature = "active#" + active.encode() + title + details + done + "#" + (counting ? ""
+			: slayerTask + slayerRemaining + slayerOpen) + "#" + kit.wrapWidth(0);
+		if (signature.equals(drawn))
+		{
+			return;
+		}
+		drawn = signature;
+
+		final Goal wanted = active;
+		column.removeAll();
+		addHeading("Your active path");
+		column.add(PanelShapes.row(counting ? PanelIcons.skill("SLAYER") : PanelIcons.of(active, activitiesById),
+			title, details, done, PanelIcons.glyph(PanelIcons.Glyph.CHEVRON, 12), rowText(),
+			() -> actions.open(wanted)));
+		if (task && !counting)
+		{
+			addAlsoWaiting();
+			addSlayerTask(fights);
+		}
+		column.revalidate();
+		column.repaint();
+		resized.run();
+	}
+
+	/** "Antifire potions to level 92", or the name of a step that is not training. */
+	private String nextInWords(PlanView.Upcoming next)
+	{
+		PathStep step = next.first;
+		if (step.getType() != PathStep.Type.TRAIN_SKILL || !step.hasLevels() || next.option == null)
+		{
+			return step.getTitle();
+		}
+		return next.option.getTitle() + " to " + levelInWords(next);
+	}
+
+	/** "level 92" in the active path's own skill, "92 Herblore" in any other. */
+	private String levelInWords(PlanView.Upcoming next)
+	{
+		String skill = next.first.getSkill();
+		return skill.equalsIgnoreCase(active.getSkillName()) ? "level " + next.last.getLevelTo()
+			: next.last.getLevelTo() + " " + GoalView.titleCase(skill);
+	}
+
+	/**
+	 * "1,850 potions to lvl 92" or "Oak plank: 412 to lvl 80", from the
+	 * plan's own shopping list. Null for a method that uses nothing countable.
+	 * The level is said because the xp under it runs to the end of the path.
+	 */
+	private String countInWords(PlanView.Upcoming next)
+	{
+		PathStep step = next.first;
+		if (step.getType() != PathStep.Type.TRAIN_SKILL || !step.hasLevels() || next.option == null
+			|| next.option.getNeeded().isEmpty())
+		{
+			return null;
+		}
+		PathStep.Option.Needed first = next.option.getNeeded().get(0);
+		long count = first.getQuantity();
+		String what = PlanView.exact(count);
+		if ("HERBLORE".equalsIgnoreCase(step.getSkill()))
+		{
+			// A potion takes one unfinished potion, so the first ingredient counts the potions.
+			what += count == 1 ? " potion" : " potions";
+		}
+		else if (!next.option.getTitle().toLowerCase(java.util.Locale.ROOT)
+			.contains(first.getItem().toLowerCase(java.util.Locale.ROOT)))
+		{
+			// The line above already names the bones in "Gilded altar with dragon bones".
+			what = first.getItem() + ": " + what;
+		}
+		// Short, so that five digits and the level stay on one line.
+		return what + " to " + levelInWords(next).replace("level ", "lvl ");
+	}
+
+	/** The xp still to earn in the active path's own skill, counted from the player's real xp. */
+	private long xpLeft(Path path)
+	{
+		long left = 0;
+		for (PathStep step : path.getSteps())
+		{
+			if (step.getType() == PathStep.Type.TRAIN_SKILL
+				&& active.getSkillName().equalsIgnoreCase(step.getSkill()))
+			{
+				left += step.getXpCost();
+			}
+		}
+		return left;
+	}
+
 	/** Row padding, tile, arrow and the gaps between them come off the width. */
 	private int rowText()
 	{
@@ -187,28 +377,40 @@ class HomeView
 		return kit.wrapWidth(0) - 2 * CARD_PAD;
 	}
 
-	private AnswerCard card()
+	/** @param finished the active path once it is complete, which is said before anything else */
+	private AnswerCard card(Path finished)
 	{
-		AnswerCard card = goal == null ? null : goalCard();
-		return card != null ? card : suggestionCard();
+		if (finished != null)
+		{
+			AnswerCard card = goalCard(active, finished);
+			card.forget = actions::stop;
+			card.main = () ->
+			{
+				actions.stop();
+				actions.browse();
+			};
+			return card;
+		}
+		Path path = goal == null ? null : resolve(goal);
+		return path != null ? goalCard(goal, path) : suggestionCard();
 	}
 
-	/** The next step of the plan the player last had open, or null when it cannot be planned. */
-	private AnswerCard goalCard()
+	/** The plan to a goal, or null when it cannot be planned. */
+	private Path resolve(Goal goal)
 	{
-		Path path;
 		try
 		{
-			path = pathResolver.apply(goal);
+			return pathResolver.apply(goal);
 		}
 		catch (RuntimeException e)
 		{
 			return null;
 		}
-		if (path == null)
-		{
-			return null;
-		}
+	}
+
+	/** The next step of a plan: the one the player last had open, or their active path once done. */
+	private AnswerCard goalCard(Goal goal, Path path)
+	{
 		final Goal wanted = goal;
 		AnswerCard card = new AnswerCard();
 		card.forget = actions::forget;

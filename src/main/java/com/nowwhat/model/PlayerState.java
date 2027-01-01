@@ -239,6 +239,7 @@ public class PlayerState
 
 	private String slayerTask;
 	private int slayerTaskRemaining;
+	private int slayerTaskAssigned;
 
 	private boolean ironman;
 	private boolean freeToPlay;
@@ -271,9 +272,13 @@ public class PlayerState
 		this.freeToPlay = freeToPlay;
 	}
 
-	/** The assigned Slayer task and how many are left to kill; a null name for none. */
-	public void setSlayerTask(String name, int remaining)
+	/**
+	 * The assigned Slayer task, how many are left to kill and how many there
+	 * were to begin with; a null name for none.
+	 */
+	public void setSlayerTask(String name, int remaining, int assigned)
 	{
+		this.slayerTaskAssigned = assigned;
 		this.slayerTask = name;
 		this.slayerTaskRemaining = remaining;
 	}
@@ -282,6 +287,12 @@ public class PlayerState
 	public String getSlayerTask()
 	{
 		return slayerTask;
+	}
+
+	/** How many the task was for when it was given; 0 when the game does not say. */
+	public int getSlayerTaskAssigned()
+	{
+		return slayerTaskAssigned;
 	}
 
 	public int getSlayerTaskRemaining()

@@ -178,7 +178,14 @@ final class PanelShapes
 	static JButton row(Icon icon, String title, String detail, Icon arrow, int textWidth,
 		Runnable action)
 	{
-		JButton row = framed(title + ". " + detail, action);
+		return row(icon, title, java.util.Collections.singletonList(detail), null, arrow, textWidth, action);
+	}
+
+	/** @param done how far along it is, from 0 to 1, drawn as a bar; null for no bar */
+	static JButton row(Icon icon, String title, List<String> details, Double done, Icon arrow,
+		int textWidth, Runnable action)
+	{
+		JButton row = framed(title + ". " + String.join(". ", details), action);
 		row.setLayout(new BorderLayout(9, 0));
 
 		JPanel lines = new JPanel();
@@ -187,7 +194,14 @@ final class PanelShapes
 		lines.setBorder(new EmptyBorder(8, 0, 8, 0));
 		lines.add(Box.createVerticalGlue());
 		lines.add(text(title, STEP_TITLE_FONT, PRIMARY, textWidth));
-		lines.add(text(detail, SMALL_FONT, SUBTLE, textWidth));
+		for (String detail : details)
+		{
+			lines.add(text(detail, SMALL_FONT, SUBTLE, textWidth));
+		}
+		if (done != null)
+		{
+			below(lines, 6, progress(done));
+		}
 		lines.add(Box.createVerticalGlue());
 
 		row.add(centred(tile(icon, 32), 8, 0), BorderLayout.WEST);

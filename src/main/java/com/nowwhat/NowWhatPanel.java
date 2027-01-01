@@ -106,6 +106,15 @@ public class NowWhatPanel extends PluginPanel
 	private java.util.function.BiConsumer<String, String> planMemory = (goal, choices) ->
 	{
 	};
+	/**
+	 * The one plan the player has said they are doing, shrunk to a small box on
+	 * the opening screen until they stop it. Kept apart from
+	 * {@link #rememberedGoal}, which every plan they so much as look at replaces.
+	 */
+	private Goal activeGoal;
+	private java.util.function.Consumer<String> activeMemory = goal ->
+	{
+	};
 	/** Every training method, for a roll that wants something low-effort. */
 	private List<TrainingMethod> methods = java.util.Collections.emptyList();
 	private Map<String, Integer> levels = java.util.Collections.emptyMap();
@@ -176,6 +185,7 @@ public class NowWhatPanel extends PluginPanel
 		content.add(randomContainer);
 
 		plan.setOnClose(this::closePlan);
+		plan.setActivation(this::isActive, this::toggleActive);
 		content.add(plan.container());
 
 		content.add(almostContainer);
@@ -301,6 +311,18 @@ public class NowWhatPanel extends PluginPanel
 				remember();
 				home.setGoal(null);
 				goals.setLast(null);
+			}
+
+			@Override
+			public void stop()
+			{
+				// It is usually the plan last open as well, and would come
+				// straight back as that.
+				if (isActive(rememberedGoal))
+				{
+					forget();
+				}
+				setActive(null);
 			}
 
 			@Override
@@ -430,21 +452,65 @@ public class NowWhatPanel extends PluginPanel
 			}
 		}
 		plan.setChosen(picked);
-		rememberedGoal = Goal.decode(goal);
-		// A goal naming something a later version no longer ships would plan to
-		// nowhere, so it is dropped rather than offered.
-		if (rememberedGoal != null && rememberedGoal.getActivityId() != null
-			&& !activitiesById.containsKey(rememberedGoal.getActivityId()))
-		{
-			rememberedGoal = null;
-		}
-		if (rememberedGoal != null && rememberedGoal.getItemId() != null
-			&& !itemSourcesById.containsKey(rememberedGoal.getItemId()))
-		{
-			rememberedGoal = null;
-		}
+		rememberedGoal = known(Goal.decode(goal));
 		home.setGoal(rememberedGoal);
 		goals.setLast(rememberedGoal);
+	}
+
+	/**
+	 * The goal, or null for one naming something a later version no longer
+	 * ships: it would plan to nowhere, so it is dropped rather than offered.
+	 */
+	private Goal known(Goal goal)
+	{
+		if (goal == null
+			|| (goal.getActivityId() != null && !activitiesById.containsKey(goal.getActivityId()))
+			|| (goal.getItemId() != null && !itemSourcesById.containsKey(goal.getItemId())))
+		{
+			return null;
+		}
+		return goal;
+	}
+
+	/** Where the active path is kept between sessions; given null when there is none. */
+	public void setActiveMemory(java.util.function.Consumer<String> memory)
+	{
+		activeMemory = memory;
+	}
+
+	/** Hands back the active path an earlier session saved, or null for none. */
+	public void restoreActive(String goal)
+	{
+		activeGoal = known(Goal.decode(goal));
+		home.setActive(activeGoal);
+	}
+
+	private boolean isActive(Goal goal)
+	{
+		return activeGoal != null && goal != null && activeGoal.encode().equals(goal.encode());
+	}
+
+	private void setActive(Goal goal)
+	{
+		activeGoal = goal;
+		activeMemory.accept(goal == null ? null : goal.encode());
+		home.setActive(goal);
+	}
+
+	/**
+	 * Making a plan the active one puts it away as the small box, which is what
+	 * the player asked for. Stopping it leaves the plan open, so a slip is one
+	 * click to undo.
+	 */
+	private void toggleActive(Goal goal)
+	{
+		if (isActive(goal))
+		{
+			setActive(null);
+			return;
+		}
+		setActive(goal);
+		setMode(Mode.START);
 	}
 
 	private void remember()
@@ -456,7 +522,13 @@ public class NowWhatPanel extends PluginPanel
 	/** The assigned Slayer task, from the plugin's refresh; a null name for none. */
 	public void setSlayerTask(String name, int remaining)
 	{
-		home.setSlayerTask(name, remaining);
+		setSlayerTask(name, remaining, 0);
+	}
+
+	/** @param assigned how many the task was for to begin with, or 0 when not known */
+	public void setSlayerTask(String name, int remaining, int assigned)
+	{
+		home.setSlayerTask(name, remaining, assigned);
 	}
 
 	/** Every training method, so a roll can offer a low-effort one. */

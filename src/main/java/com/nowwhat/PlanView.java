@@ -20,7 +20,9 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Consumer;
 import java.util.function.Function;
+import java.util.function.Predicate;
 import javax.swing.BoxLayout;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -160,6 +162,34 @@ class PlanView
 		this.onClose = onClose;
 	}
 
+	/** Whether a goal is the player's active path, and what the button for that does. */
+	private Predicate<Goal> isActive = goal -> false;
+	private Consumer<Goal> toggleActive = goal ->
+	{
+	};
+
+	void setActivation(Predicate<Goal> isActive, Consumer<Goal> toggleActive)
+	{
+		this.isActive = isActive;
+		this.toggleActive = toggleActive;
+	}
+
+	/** Shrinks the plan to the small box on the opening screen, or takes it off there. */
+	private void renderActivation(Goal goal)
+	{
+		boolean active = isActive.test(goal);
+		into.add(PanelShapes.button(active ? "Stop this path" : "Make this my active path", null, !active, () ->
+		{
+			toggleActive.accept(goal);
+			// Still open after stopping: the button has changed what it says.
+			if (lastPath != null)
+			{
+				redraw();
+			}
+		}));
+		into.add(javax.swing.Box.createVerticalStrut(12));
+	}
+
 	/** The column the plan is drawn into, for the panel to place. */
 	JPanel container()
 	{
@@ -288,6 +318,7 @@ class PlanView
 		}
 		else
 		{
+			renderActivation(path.getGoal());
 			renderPages(path, opened);
 		}
 
@@ -2070,7 +2101,7 @@ class PlanView
 	 * Exchange, and rounding it is how the player ends up two bones short at
 	 * level 98.
 	 */
-	private static String exact(long quantity)
+	static String exact(long quantity)
 	{
 		return String.format(java.util.Locale.ROOT, "%,d", quantity);
 	}
